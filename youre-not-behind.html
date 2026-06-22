@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>You're Not Behind — Just Start Creators Club</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;600;700&family=Lora:ital,wght@0,400;0,500;1,400&family=Quicksand:wght@400;500;600;700&display=swap" rel="stylesheet" />
+<style>
+  :root{
+    --blush:#E3A9A1;--blush-soft:#F4DAD6;--cream:#FBF6EF;--mint:#B9DDC9;
+    --lilac:#CDB9DE;--taupe:#BCA890;--gold:#C9A53D;--charcoal:#403B38;
+    --serif:'Playfair Display',Georgia,serif;--serif-body:'Lora',Georgia,serif;
+    --sans:'Quicksand',-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;
+    --radius:16px;--radius-lg:20px;
+    --shadow:0 6px 20px rgba(64,59,56,.08);--shadow-lg:0 12px 32px rgba(64,59,56,.12);
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{font-family:var(--sans);color:var(--charcoal);background:var(--cream);line-height:1.6;-webkit-font-smoothing:antialiased}
+  .wrap{max-width:620px;margin:0 auto;padding:20px 18px 56px}
+  .app-header{background:linear-gradient(135deg,var(--blush-soft) 0%,var(--lilac) 55%,var(--blush) 100%);border-radius:var(--radius-lg);padding:24px 22px;box-shadow:var(--shadow);text-align:center;position:relative;overflow:hidden}
+  .app-header::after{content:"";position:absolute;top:-40px;right:-40px;width:130px;height:130px;background:radial-gradient(circle,rgba(201,165,61,.35),transparent 70%)}
+  .wordmark{font-weight:700;letter-spacing:.12em;text-transform:uppercase;font-size:.68rem;color:var(--charcoal);opacity:.75}
+  .app-header h1{font-family:var(--serif);font-weight:700;font-size:1.7rem;margin:6px 0 2px}
+  .app-header .sub{font-family:var(--serif-body);font-style:italic;opacity:.82;font-size:.98rem}
+  .desc{text-align:center;font-family:var(--serif-body);opacity:.85;margin:18px 4px 8px}
+  .card{background:#fff;border-radius:var(--radius);padding:22px;box-shadow:var(--shadow);border:1px solid rgba(188,168,144,.18);margin-top:20px}
+  label{display:block;font-weight:600;font-size:.9rem;margin:12px 0 6px}
+  select,input{width:100%;font-family:var(--sans);font-size:1rem;color:var(--charcoal);padding:13px 15px;border:1.5px solid rgba(188,168,144,.45);border-radius:12px;background:#fff}
+  select:focus,input:focus{outline:none;border-color:var(--blush);box-shadow:0 0 0 3px var(--blush-soft)}
+  .btn{font-family:var(--sans);font-weight:600;font-size:1rem;border:none;cursor:pointer;padding:14px 24px;border-radius:999px;transition:transform .15s,box-shadow .15s;box-shadow:var(--shadow);width:100%}
+  .btn:hover{transform:translateY(-2px);box-shadow:var(--shadow-lg)}
+  .btn:active{transform:translateY(0)}
+  .btn-primary{background:var(--gold);color:#fff;margin-top:18px}
+  .btn-ghost{background:transparent;border:2px solid var(--taupe);color:var(--charcoal);box-shadow:none;margin-top:10px}
+  .btn-big{font-size:1.12rem;padding:18px 24px;background:linear-gradient(135deg,var(--blush) 0%,var(--lilac) 100%);color:#fff;margin-top:6px}
+  .triggers{margin-top:18px}
+  .triggers .tlabel{font-weight:600;font-size:.86rem;text-align:center;opacity:.8;margin-bottom:10px}
+  .chips{display:flex;flex-wrap:wrap;gap:8px;justify-content:center}
+  .chip{font-family:var(--sans);font-weight:600;font-size:.84rem;cursor:pointer;padding:9px 15px;border-radius:999px;border:1.5px solid rgba(188,168,144,.45);background:var(--cream);color:var(--charcoal);transition:all .15s}
+  .chip:hover{border-color:var(--blush);transform:translateY(-1px)}
+  .chip.active{background:var(--blush-soft);border-color:var(--blush)}
+  .result{margin-top:20px;background:linear-gradient(135deg,var(--cream),var(--blush-soft));border-radius:var(--radius);padding:26px 22px;text-align:center;border:1px solid rgba(188,168,144,.25)}
+  .result .tag{display:inline-block;background:var(--gold);color:#fff;font-weight:600;font-size:.72rem;letter-spacing:.08em;text-transform:uppercase;padding:5px 13px;border-radius:999px;margin-bottom:14px}
+  .result h2{font-family:var(--serif);font-size:1.4rem;line-height:1.35;margin-bottom:10px}
+  .result p{font-family:var(--serif-body);opacity:.9}
+  .result .shift{margin-top:16px;background:rgba(185,221,201,.4);border-radius:12px;padding:14px 16px;text-align:left}
+  .result .shift .shiftlabel{display:block;font-family:var(--sans);font-weight:700;font-size:.74rem;letter-spacing:.06em;text-transform:uppercase;color:var(--charcoal);opacity:.7;margin-bottom:4px}
+  .result .shift p{font-family:var(--serif-body);font-style:italic;opacity:.9}
+  .empty{font-family:var(--serif-body);font-style:italic;opacity:.85;text-align:center;padding:14px 6px;line-height:1.7}
+  .copied{text-align:center;margin-top:14px;font-weight:600;color:var(--gold);font-size:.92rem;height:1.2em}
+  .app-footer{margin-top:38px;text-align:center;font-family:var(--serif-body);font-style:italic;opacity:.8;border-top:1px solid rgba(188,168,144,.3);padding-top:20px;font-size:.92rem}
+  .app-footer a{color:var(--gold);font-family:var(--sans);font-style:normal;font-weight:600;text-decoration:none}
+  @media (max-width:520px){.app-header h1{font-size:1.45rem}.result h2{font-size:1.25rem}}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header class="app-header">
+    <div class="wordmark">Just Start Creators Club</div>
+    <h1>You're Not Behind</h1>
+    <div class="sub">Quiet the comparison spiral with grounding truths</div>
+  </header>
+
+  <p class="desc">Caught comparing yourself again? Take a breath. Tap the button and let a gentle truth meet you right where you are. 💛</p>
+
+  <div class="card">
+    <button class="btn btn-big" id="go">I'm Feeling Behind 💛</button>
+
+    <div class="triggers">
+      <div class="tlabel">Or tell me what set it off:</div>
+      <div class="chips" id="chips">
+        <button class="chip" data-trigger="launch">Someone's big launch</button>
+        <button class="chip" data-trigger="followers">Follower counts</button>
+        <button class="chip" data-trigger="success">Others' success</button>
+        <button class="chip" data-trigger="age">Starting late / my age</button>
+        <button class="chip" data-trigger="slow">Slow progress</button>
+      </div>
+    </div>
+
+    <div id="out" class="empty">
+      You opened this app instead of spiraling — that's already strength. 🌿<br />
+      Whenever you're ready, tap the button above.
+    </div>
+
+    <button class="btn btn-ghost" id="again" style="display:none">Give Me Another Truth</button>
+    <button class="btn btn-ghost" id="copy" style="display:none">Copy This Truth</button>
+    <div class="copied" id="copied"></div>
+    <button class="btn btn-ghost" id="reset" style="display:none">Start Over</button>
+  </div>
+
+  <footer class="app-footer">
+    Just Start. Perfect Not Required. 💛<br />
+    Just Start Creators Club
+  </footer>
+
+</div>
+
+<script>
+  /* Each entry: [grounding truth, tiny perspective-shift action] */
+  var BANK = {
+    launch:[
+      ["Her launch is the end of her quiet, messy season — the one you didn't see. You're just earlier on the same road, not behind on it.","Close the tab and write one sentence about YOUR next small step. Visibility shifts with action, not scrolling."],
+      ["A launch is a highlight reel, not a head start. You have no idea how many drafts, doubts, and do-overs it took her to get there.","Send her a genuine 'congrats' — generosity dissolves comparison faster than anything."],
+      ["Someone else launching doesn't close a door for you. There is no single seat at the table; the table keeps getting longer.","Jot down one thing her launch taught you that you can borrow for yours."],
+      ["You're comparing your behind-the-scenes to her grand opening. That's not a fair fight, and you don't have to enter it.","Name one thing you've already built that past-you would be proud of."]
+    ],
+    followers:[
+      ["A follower number is a vanity metric, not a verdict on your worth or your work. Small audiences buy. Big audiences scroll past.","Count instead: how many people did YOU genuinely help this month? That's the number that pays."],
+      ["You don't need a crowd — you need the right few who feel seen by you. Depth beats breadth every single time.","Reply thoughtfully to one person today. One real connection outranks a hundred silent followers."],
+      ["She's been planting seeds for years that you're seeing bloom in a moment. Her count is her timeline, not your scoreboard.","Mute or unfollow one account that makes you feel small. You're allowed to protect your peace."],
+      ["Followers can be bought, faked, and inflated. Trust can't. You're building the thing that actually lasts.","Write down one person who'd vouch for you. That's your real follower count."]
+    ],
+    success:[
+      ["Her success is proof it's possible — not proof you've missed your chance. Someone winning ahead of you is a map, not a closed gate.","Pick one specific thing she does well and try a tiny version of it this week."],
+      ["You are not running her race. Comparison only works when the goals are identical, and yours are uniquely, beautifully yours.","Write your own definition of success in one sentence — not hers, yours."],
+      ["What looks like overnight success is almost always years of unseen, unglamorous showing up. You're in the unseen part. That's normal.","List 3 quiet wins of your own from the last 90 days. The proof is there."],
+      ["There is enough room. Her full plate doesn't empty yours. Abundance isn't a pie — it's a garden, and yours is still growing.","Bless someone else's win out loud today. What you celebrate, you make room for."]
+    ],
+    age:[
+      ["You are not late — you're right on time for the path that's actually yours. The people you admire started older than you think.","Write the age of someone who started 'late' and thrived. Then add ten years to your imagined deadline. There's more time than the panic says."],
+      ["Every year you've lived is raw material — the wisdom, the stories, the resilience. You're not starting from zero. You're starting from experience.","List 3 life lessons only your years could have taught you. That's your unfair advantage."],
+      ["The best time was years ago. The second best time is right now. You can't reclaim the past, but you absolutely own today.","Take ONE tiny action in the next ten minutes. Late + started beats early + still waiting."],
+      ["Your timeline is between you and God, not you and a stranger's progress. He doesn't run late, and neither do you.","Whisper a quick prayer of trust over your timing, then do one small thing in faith."]
+    ],
+    slow:[
+      ["Slow is still moving. A seed underground looks like nothing is happening — right up until it breaks the surface.","Look back 6 months: name one thing you can do now that you couldn't then. That's growth you forgot to count."],
+      ["You're not stuck — you're building roots. The trees that grow fastest also fall fastest. You're building something that lasts.","Choose the smallest possible next step and do only that. Momentum is built, not summoned."],
+      ["Progress isn't always visible, but it's always compounding. The boring, repeated days are the ones quietly stacking your future.","Track ONE tiny action daily this week. Watching the chain grow rewires the 'I'm not moving' lie."],
+      ["Comparison measures speed. God measures faithfulness. You're doing better than the voice in your head will admit.","Write down what you DID do today, not what you didn't. Give yourself the honest credit."]
+    ],
+    general:[
+      ["You're not behind. You're exactly where your story needs you to be right now. There is no universal clock you're losing against.","Put a hand on your heart, take one slow breath, and say out loud: 'I'm right on time.'"],
+      ["Comparison is the thief of joy — and it's also a liar. It shows you her chapter 20 while you're writing your chapter 2.","Name your chapter. Where are you in YOUR story? Honoring it quiets the noise."],
+      ["The only fair person to compare yourself to is who you were yesterday — and against that, you're winning.","Write one way you've grown this year that no one else even noticed."],
+      ["You were never meant to bloom on someone else's schedule. Flowers don't compete with the ones beside them — they just open when it's time.","Step away from the screen for five minutes. Comparison loses its grip when you're not feeding it."],
+      ["God isn't grading you on a curve against everyone else. Your path is custom-built, and nothing for you will pass you by.","Pray one honest line: 'Help me trust my own timing today.' Then take a single small step."],
+      ["The fact that you care this much means you're someone who shows up — and that's the whole game. Quitters don't feel behind; builders do.","Forgive yourself for the comparison spiral. Then gently pick one next thing and begin again."],
+      ["Your worth was never tied to your output, your follower count, or your launch date. You are valuable before you produce a single thing.","Speak one kind sentence to yourself the way you'd speak to your dearest friend."],
+      ["Everyone you envy has a list of things they envy too. The grass isn't greener — it's just a different garden you can't see the weeds in.","Write 3 things in YOUR life right now that someone else is praying for."]
+    ]
+  };
+
+  var TAGS = {
+    launch:"On Someone's Launch",
+    followers:"On Follower Counts",
+    success:"On Others' Success",
+    age:"On Starting Late",
+    slow:"On Slow Progress",
+    general:"A Grounding Truth"
+  };
+
+  var currentTrigger = 'general';
+  var lastIdx = -1;
+  var currentTruth = '';
+
+  function pickFrom(key){
+    var p = BANK[key] || BANK.general;
+    var i = Math.floor(Math.random()*p.length);
+    if(p.length>1){ while(i===lastIdx){ i=Math.floor(Math.random()*p.length); } }
+    lastIdx = i;
+    var t = p[i];
+    currentTruth = t[0] + '\n\nPerspective shift: ' + t[1];
+    var out = document.getElementById('out');
+    out.className = '';
+    out.innerHTML =
+      '<div class="result">'+
+        '<span class="tag">'+TAGS[key]+'</span>'+
+        '<h2>'+t[0]+'</h2>'+
+        '<div class="shift"><span class="shiftlabel">Tiny perspective shift</span><p>'+t[1]+'</p></div>'+
+      '</div>';
+    document.getElementById('again').style.display='block';
+    document.getElementById('copy').style.display='block';
+    document.getElementById('reset').style.display='block';
+    document.getElementById('copied').textContent='';
+  }
+
+  function go(){ pickFrom(currentTrigger); }
+
+  document.getElementById('go').addEventListener('click',function(){
+    currentTrigger = 'general';
+    setActiveChip(null);
+    lastIdx = -1;
+    go();
+  });
+
+  document.getElementById('again').addEventListener('click',go);
+
+  function setActiveChip(el){
+    var chips = document.querySelectorAll('.chip');
+    for(var i=0;i<chips.length;i++){ chips[i].classList.remove('active'); }
+    if(el){ el.classList.add('active'); }
+  }
+
+  var chipWrap = document.getElementById('chips');
+  var chipBtns = chipWrap.querySelectorAll('.chip');
+  for(var c=0;c<chipBtns.length;c++){
+    chipBtns[c].addEventListener('click',function(){
+      currentTrigger = this.getAttribute('data-trigger');
+      setActiveChip(this);
+      lastIdx = -1;
+      go();
+    });
+  }
+
+  document.getElementById('copy').addEventListener('click',function(){
+    var note = document.getElementById('copied');
+    function done(){ note.textContent='Copied! 💛'; setTimeout(function(){ note.textContent=''; },2200); }
+    if(navigator.clipboard && navigator.clipboard.writeText){
+      navigator.clipboard.writeText(currentTruth).then(done,fallback);
+    } else { fallback(); }
+    function fallback(){
+      try{
+        var ta=document.createElement('textarea');
+        ta.value=currentTruth; ta.style.position='fixed'; ta.style.opacity='0';
+        document.body.appendChild(ta); ta.focus(); ta.select();
+        document.execCommand('copy'); document.body.removeChild(ta); done();
+      }catch(e){ note.textContent='Copy didn’t work — select &amp; copy manually 💛'; }
+    }
+  });
+
+  document.getElementById('reset').addEventListener('click',function(){
+    currentTrigger='general'; lastIdx=-1; currentTruth='';
+    setActiveChip(null);
+    var out=document.getElementById('out');
+    out.className='empty';
+    out.innerHTML='You opened this app instead of spiraling — that’s already strength. 🌿<br />Whenever you’re ready, tap the button above.';
+    document.getElementById('again').style.display='none';
+    document.getElementById('copy').style.display='none';
+    document.getElementById('reset').style.display='none';
+    document.getElementById('copied').textContent='';
+  });
+</script>
+</body>
+</html>

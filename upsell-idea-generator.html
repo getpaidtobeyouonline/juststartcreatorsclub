@@ -1,0 +1,277 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Upsell Idea Generator — Just Start Creators Club</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;600;700&family=Lora:ital,wght@0,400;0,500;1,400&family=Quicksand:wght@400;500;600;700&display=swap" rel="stylesheet" />
+<style>
+  :root{
+    --blush:#E3A9A1;--blush-soft:#F4DAD6;--cream:#FBF6EF;--mint:#B9DDC9;
+    --lilac:#CDB9DE;--taupe:#BCA890;--gold:#C9A53D;--charcoal:#403B38;
+    --serif:'Playfair Display',Georgia,serif;--serif-body:'Lora',Georgia,serif;
+    --sans:'Quicksand',-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;
+    --radius:16px;--radius-lg:20px;
+    --shadow:0 6px 20px rgba(64,59,56,.08);--shadow-lg:0 12px 32px rgba(64,59,56,.12);
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{font-family:var(--sans);color:var(--charcoal);background:var(--cream);line-height:1.6;-webkit-font-smoothing:antialiased}
+  .wrap{max-width:620px;margin:0 auto;padding:20px 18px 56px}
+  .app-header{background:linear-gradient(135deg,var(--blush-soft) 0%,var(--lilac) 55%,var(--blush) 100%);border-radius:var(--radius-lg);padding:24px 22px;box-shadow:var(--shadow);text-align:center;position:relative;overflow:hidden}
+  .app-header::after{content:"";position:absolute;top:-40px;right:-40px;width:130px;height:130px;background:radial-gradient(circle,rgba(201,165,61,.35),transparent 70%)}
+  .wordmark{font-weight:700;letter-spacing:.12em;text-transform:uppercase;font-size:.68rem;color:var(--charcoal);opacity:.75}
+  .app-header h1{font-family:var(--serif);font-weight:700;font-size:1.7rem;margin:6px 0 2px}
+  .app-header .sub{font-family:var(--serif-body);font-style:italic;opacity:.82;font-size:.98rem}
+  .desc{text-align:center;font-family:var(--serif-body);opacity:.85;margin:18px 4px 8px}
+  .card{background:#fff;border-radius:var(--radius);padding:22px;box-shadow:var(--shadow);border:1px solid rgba(188,168,144,.18);margin-top:20px}
+  label{display:block;font-weight:600;font-size:.9rem;margin:12px 0 6px}
+  select,input{width:100%;font-family:var(--sans);font-size:1rem;color:var(--charcoal);padding:13px 15px;border:1.5px solid rgba(188,168,144,.45);border-radius:12px;background:#fff}
+  select:focus,input:focus{outline:none;border-color:var(--blush);box-shadow:0 0 0 3px var(--blush-soft)}
+  .hint{font-size:.82rem;font-family:var(--serif-body);font-style:italic;opacity:.7;margin-top:6px}
+  .btn{font-family:var(--sans);font-weight:600;font-size:1rem;border:none;cursor:pointer;padding:14px 24px;border-radius:999px;transition:transform .15s,box-shadow .15s;box-shadow:var(--shadow);width:100%}
+  .btn:hover{transform:translateY(-2px);box-shadow:var(--shadow-lg)}
+  .btn:active{transform:translateY(0)}
+  .btn-primary{background:var(--gold);color:#fff;margin-top:18px}
+  .btn-ghost{background:transparent;border:2px solid var(--taupe);color:var(--charcoal);box-shadow:none;margin-top:10px}
+  .empty{font-family:var(--serif-body);font-style:italic;opacity:.8;text-align:center;padding:8px 0}
+  .ideas{margin-top:6px}
+  .idea{margin-top:16px;background:linear-gradient(135deg,var(--cream),var(--blush-soft));border-radius:var(--radius);padding:18px 18px 16px;border:1px solid rgba(188,168,144,.25);position:relative}
+  .idea .tag{display:inline-block;background:var(--gold);color:#fff;font-weight:600;font-size:.68rem;letter-spacing:.07em;text-transform:uppercase;padding:4px 12px;border-radius:999px;margin-bottom:10px}
+  .idea h3{font-family:var(--serif);font-size:1.18rem;margin-bottom:4px;line-height:1.3}
+  .idea .price{font-weight:600;font-size:.86rem;color:var(--charcoal);background:var(--mint);display:inline-block;padding:3px 11px;border-radius:999px;margin-bottom:10px}
+  .idea .pitch{font-family:var(--serif-body);font-size:.96rem;opacity:.9;background:#fff;border-radius:12px;padding:11px 13px;border:1px dashed rgba(188,168,144,.5)}
+  .idea .copy{margin-top:11px;background:#fff;border:2px solid var(--taupe);color:var(--charcoal);font-family:var(--sans);font-weight:600;font-size:.84rem;cursor:pointer;padding:8px 16px;border-radius:999px;transition:transform .15s,background .2s,color .2s}
+  .idea .copy:hover{transform:translateY(-1px)}
+  .idea .copy.done{background:var(--mint);border-color:var(--mint);color:var(--charcoal)}
+  .lead{font-family:var(--serif-body);font-style:italic;opacity:.85;text-align:center;margin-top:18px}
+  .app-footer{margin-top:38px;text-align:center;font-family:var(--serif-body);font-style:italic;opacity:.8;border-top:1px solid rgba(188,168,144,.3);padding-top:20px;font-size:.92rem}
+  .app-footer a{color:var(--gold);font-family:var(--sans);font-style:normal;font-weight:600;text-decoration:none}
+  @media (max-width:520px){.app-header h1{font-size:1.45rem}}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header class="app-header">
+    <div class="wordmark">Just Start Creators Club</div>
+    <h1>Upsell Idea Generator</h1>
+    <div class="sub">Suggest the natural next products to offer your buyers</div>
+  </header>
+
+  <p class="desc">Tell me what you sell and I'll show you the easy next "yes" — products your buyers already want. 💛</p>
+
+  <div class="card">
+    <label for="product">What do you sell right now?</label>
+    <select id="product">
+      <option value="">Pick a product type…</option>
+      <option value="planner">A planner or printable</option>
+      <option value="ebook">An ebook or guide</option>
+      <option value="template">A template or template pack</option>
+      <option value="course">A course or workshop</option>
+      <option value="coaching">1:1 coaching or a session</option>
+      <option value="membership">A membership or community</option>
+      <option value="canva">A Canva / design product</option>
+      <option value="prompts">An AI prompt pack</option>
+      <option value="journal">A journal or workbook</option>
+      <option value="physical">A physical / handmade item</option>
+      <option value="service">A done-for-you service</option>
+      <option value="other">Something else</option>
+    </select>
+    <p class="hint">Not on the list? Pick "Something else" for universal upsell ideas that work for anything.</p>
+
+    <button class="btn btn-primary" id="go">Show Me Upsell Ideas</button>
+    <button class="btn btn-ghost" id="more" style="display:none">Show Me More 💡</button>
+    <button class="btn btn-ghost" id="reset" style="display:none">Reset</button>
+
+    <div id="out" class="ideas">
+      <div class="empty">Every happy buyer is already raising her hand for more. Let's find your next offer. 💛</div>
+    </div>
+  </div>
+
+  <footer class="app-footer">
+    Just Start. Perfect Not Required. 💛<br />
+    Just Start Creators Club
+  </footer>
+
+</div>
+
+<script>
+  /* Each idea: [name, price-relative-to-main, copy-paste pitch] */
+  var LIB = {
+    planner:[
+      ["The Full Planner Bundle","2–4× the single price","Loved this one? The complete bundle has every layout you'll ever need — get the whole system for less than buying them one by one."],
+      ["Video Walkthrough","Add $9–$19","Want me to walk you through setting it up step by step? This short video shows you exactly how to make it work in minutes."],
+      ["1:1 Setup Call","Add $47–$97","Prefer it done with you? Book a quick call and we'll customise your planner together so it actually fits your life."],
+      ["Matching Template Pack","Add $12–$24","Keep the look consistent — grab the matching templates so your whole system feels calm and put-together."],
+      ["Printable Sticker / Add-on Pack","Add $5–$12","Make it yours — these little add-ons turn your planner into something you'll actually want to open."]
+    ],
+    ebook:[
+      ["The Action Workbook","Add $12–$24","Reading is step one — this companion workbook helps you actually DO what's inside, page by page."],
+      ["Audio Version","Add $9–$15","Short on time? Listen on the go with the full audio version and absorb it while you live your life."],
+      ["The Deep-Dive Course","2–5× the price","Ready to go further? The full course expands every chapter into video lessons and real examples."],
+      ["1:1 Strategy Session","Add $47–$127","Want this tailored to YOU? Book a session and we'll map your next steps together."],
+      ["Resource & Template Pack","Add $14–$29","Skip the blank page — grab the done-for-you templates that go with everything in the guide."]
+    ],
+    template:[
+      ["The Complete Template Vault","2–4× the price","Why buy one when the full vault gives you a template for every situation? Best value, all in one place."],
+      ["Customisation Tutorial","Add $9–$19","I'll show you exactly how to make these your own — quick video, zero overwhelm."],
+      ["Done-For-You Customisation","Add $47–$147","No time to tweak? Send me your details and I'll set it up for you, ready to use."],
+      ["Matching Bundle Add-ons","Add $12–$29","Round out your toolkit with the matching pieces designed to work together seamlessly."],
+      ["Monthly Template Membership","$9–$19/month","Love these? Get fresh templates every month so you're never starting from scratch again."]
+    ],
+    course:[
+      ["1:1 Coaching Upgrade","Add $97–$497","Want me in your corner? Add private coaching calls to get personal feedback as you go."],
+      ["The Templates & Swipe Files","Add $19–$47","Move faster — grab the ready-made templates so you can implement instead of building from zero."],
+      ["VIP / Accountability Tier","Add $47–$197","Stay on track with a small accountability group and direct access to me when you're stuck."],
+      ["The Advanced Masterclass","2–3× the price","Finished and hungry for more? The advanced class takes you to the next level."],
+      ["Lifetime Community Access","Add $27–$97","Never do it alone — join the community for ongoing support, answers, and encouragement."]
+    ],
+    coaching:[
+      ["A Coaching Package","3–6× one session","One call is great — but real change happens over time. Save with a multi-session package."],
+      ["A Self-Study Course","Add $47–$197","Want to revisit the work between calls? This course lets you go deeper on your own schedule."],
+      ["The Resource Toolkit","Add $19–$49","Take the work home with templates and worksheets you'll use long after our call."],
+      ["VIP Day / Intensive","2–4× a session","Want fast progress? Spend a focused half-day together and walk away with a real plan."],
+      ["Monthly Support Membership","$27–$97/month","Keep the momentum going with check-ins and ongoing access between sessions."]
+    ],
+    membership:[
+      ["Annual Plan","Save vs monthly","Already getting value? Switch to annual and get two months free — same community, smaller price."],
+      ["VIP / Inner Circle Tier","Add $27–$97/month","Want more of me? The inner circle gets extra calls, faster answers, and bonus resources."],
+      ["The Starter Course","Add $47–$147","New here? This quick-start course gets you results in your first 30 days inside."],
+      ["1:1 Power Hour","Add $97–$197","Need personal help fast? Book a focused hour and we'll solve your biggest blocker."],
+      ["Done-With-You Workshop","Add $47–$127","Join a hands-on workshop and build the thing together, live, with support."]
+    ],
+    canva:[
+      ["The Mega Design Bundle","2–4× the price","Get every design in one bundle — way more value than buying piece by piece."],
+      ["Editing Tutorial","Add $9–$19","Brand new to Canva? This short tutorial shows you how to edit it confidently."],
+      ["Custom Branding Service","Add $47–$197","Want it in YOUR colours and fonts? I'll customise it to match your brand."],
+      ["Matching Social Templates","Add $14–$29","Keep your feed consistent — grab the matching social media templates."],
+      ["Monthly Design Drops","$9–$19/month","Fresh designs every month so your content always looks polished and new."]
+    ],
+    prompts:[
+      ["The Ultimate Prompt Vault","2–5× the price","Want every prompt I've got? The full vault covers every task you'll ever need."],
+      ["Video Tutorial Pack","Add $12–$29","I'll show you exactly how to use these prompts for real results — watch and copy."],
+      ["The AI Workflow Course","Add $47–$147","Go beyond prompts — learn the full workflow that turns AI into your assistant."],
+      ["1:1 AI Setup Session","Add $47–$127","Want it set up for your business? Let's build your custom AI system together."],
+      ["Monthly Prompt Membership","$9–$19/month","New prompts every month so you're always ahead of the curve."]
+    ],
+    journal:[
+      ["The Complete Journal Set","2–4× the price","One journal is a beautiful start — the full set carries you through every season."],
+      ["Guided Audio / Prompts","Add $9–$19","Add gentle audio guidance to make your journaling practice feel supported, not lonely."],
+      ["The Companion Course","Add $27–$97","Go deeper with a course that turns these pages into real, lasting change."],
+      ["1:1 Reflection Session","Add $47–$97","Want to talk it through? Book a session to process what's coming up for you."],
+      ["Printable Add-on Pack","Add $5–$15","Extra prompts, trackers, and pages to keep your journal fresh and inspiring."]
+    ],
+    physical:[
+      ["A Matching Set / Bundle","1.5–3× the price","Buy the set and save — these pieces were made to go together beautifully."],
+      ["Gift Wrapping / Personalisation","Add $5–$19","Make it extra special — add personalised touches or gift-ready wrapping."],
+      ["A Care Kit or Refill","Add $9–$24","Keep it looking lovely for longer with the matching care kit or refills."],
+      ["A Digital Companion","Add $7–$19","Pair it with the digital guide or printable that makes it even more useful."],
+      ["VIP / Repeat Buyer Discount","10–20% off next order","Loved it? Here's a little thank-you toward your next order — you're one of my favourites."]
+    ],
+    service:[
+      ["A Retainer / Ongoing Package","3–6× one-off","Don't stop at one — a monthly retainer keeps the results coming and saves you per-project."],
+      ["A Rush / Priority Upgrade","Add 25–50%","Need it sooner? Bump to priority and I'll move you to the front of the line."],
+      ["An Add-On Service","Add $97–$497","Want the full result? Add the complementary service that takes this to the finish line."],
+      ["A Strategy Session","Add $97–$197","Before we start, let's map the smartest plan together so every dollar works harder."],
+      ["A DIY Template / Toolkit","Add $27–$97","Want to maintain it yourself after? Grab the toolkit so you're never stuck."]
+    ],
+    other:[
+      ["A Bigger Bundle Version","2–4× the price","Whatever you sell, there's almost always a 'get it all' version — bundle it and offer the best value."],
+      ["A Done-For-You Upgrade","Add $47–$197","Some buyers want it handled for them. Offer to do it with or for them at a premium."],
+      ["A Quick Walkthrough Video","Add $9–$19","Add a short 'how to use it' video — easy to make, and buyers love the hand-holding."],
+      ["A 1:1 Call or Session","Add $47–$127","Your time is your most valuable offer. Add a personal call for buyers who want YOU."],
+      ["A Monthly Membership","$9–$29/month","Turn one-time buyers into repeat fans with ongoing value they pay for each month."]
+    ]
+  };
+
+  var LABELS = {
+    planner:"planner or printable", ebook:"ebook or guide", template:"template pack",
+    course:"course or workshop", coaching:"1:1 coaching", membership:"membership",
+    canva:"Canva product", prompts:"prompt pack", journal:"journal or workbook",
+    physical:"physical product", service:"done-for-you service", other:"product"
+  };
+
+  var currentSet = [];
+
+  function shuffle(a){
+    a = a.slice();
+    for(var i=a.length-1;i>0;i--){
+      var j=Math.floor(Math.random()*(i+1));
+      var t=a[i];a[i]=a[j];a[j]=t;
+    }
+    return a;
+  }
+
+  function esc(s){return s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');}
+
+  function render(){
+    var sel=document.getElementById('product');
+    var key=sel.value;
+    if(!key){
+      document.getElementById('out').innerHTML='<div class="empty">Pick what you sell above, then tap the button. 💛</div>';
+      return;
+    }
+    var lib=LIB[key]||LIB.other;
+    // 3–5 ideas, shuffled
+    var count=Math.min(lib.length, 3+Math.floor(Math.random()*3)); // 3,4,or 5
+    currentSet=shuffle(lib).slice(0,count);
+
+    var html='<p class="lead">Sold a '+esc(LABELS[key]||'product')+'? Here are your natural next offers 👇</p>';
+    for(var i=0;i<currentSet.length;i++){
+      var it=currentSet[i];
+      html+='<div class="idea">'+
+        '<span class="tag">Upsell Idea '+(i+1)+'</span>'+
+        '<h3>'+esc(it[0])+'</h3>'+
+        '<div class="price">💰 '+esc(it[1])+'</div>'+
+        '<div class="pitch">"'+esc(it[2])+'"</div>'+
+        '<button class="copy" data-pitch="'+esc(it[2]).replace(/"/g,'&quot;')+'">Copy this pitch</button>'+
+      '</div>';
+    }
+    document.getElementById('out').innerHTML=html;
+    document.getElementById('more').style.display='block';
+    document.getElementById('reset').style.display='block';
+    bindCopy();
+  }
+
+  function bindCopy(){
+    var btns=document.querySelectorAll('.copy');
+    for(var i=0;i<btns.length;i++){
+      btns[i].addEventListener('click',function(){
+        var btn=this;
+        var text=btn.getAttribute('data-pitch');
+        var done=function(){
+          var orig=btn.textContent;
+          btn.textContent='Copied! 💛';
+          btn.classList.add('done');
+          setTimeout(function(){btn.textContent=orig;btn.classList.remove('done');},1800);
+        };
+        if(navigator.clipboard&&navigator.clipboard.writeText){
+          navigator.clipboard.writeText(text).then(done,function(){fallback(text);done();});
+        }else{fallback(text);done();}
+      });
+    }
+  }
+  function fallback(text){
+    try{
+      var ta=document.createElement('textarea');
+      ta.value=text;ta.style.position='fixed';ta.style.opacity='0';
+      document.body.appendChild(ta);ta.focus();ta.select();
+      document.execCommand('copy');document.body.removeChild(ta);
+    }catch(e){}
+  }
+
+  function reset(){
+    document.getElementById('product').value='';
+    document.getElementById('out').innerHTML='<div class="empty">Every happy buyer is already raising her hand for more. Let’s find your next offer. 💛</div>';
+    document.getElementById('more').style.display='none';
+    document.getElementById('reset').style.display='none';
+  }
+
+  document.getElementById('go').addEventListener('click',render);
+  document.getElementById('more').addEventListener('click',render);
+  document.getElementById('reset').addEventListener('click',reset);
+</script>
+</body>
+</html>

@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Supply Cost Tracker — Just Start Creators Club</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;600;700&family=Lora:ital,wght@0,400;0,500;1,400&family=Quicksand:wght@400;500;600;700&display=swap" rel="stylesheet" />
+<style>
+  :root{
+    --blush:#E3A9A1;--blush-soft:#F4DAD6;--cream:#FBF6EF;--mint:#B9DDC9;
+    --lilac:#CDB9DE;--taupe:#BCA890;--gold:#C9A53D;--charcoal:#403B38;
+    --serif:'Playfair Display',Georgia,serif;--serif-body:'Lora',Georgia,serif;
+    --sans:'Quicksand',-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;
+    --radius:16px;--radius-lg:20px;
+    --shadow:0 6px 20px rgba(64,59,56,.08);--shadow-lg:0 12px 32px rgba(64,59,56,.12);
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{font-family:var(--sans);color:var(--charcoal);background:var(--cream);line-height:1.6;-webkit-font-smoothing:antialiased}
+  .wrap{max-width:620px;margin:0 auto;padding:20px 18px 56px}
+  .app-header{background:linear-gradient(135deg,var(--blush-soft) 0%,var(--lilac) 55%,var(--blush) 100%);border-radius:var(--radius-lg);padding:24px 22px;box-shadow:var(--shadow);text-align:center;position:relative;overflow:hidden}
+  .app-header::after{content:"";position:absolute;top:-40px;right:-40px;width:130px;height:130px;background:radial-gradient(circle,rgba(201,165,61,.35),transparent 70%)}
+  .wordmark{font-weight:700;letter-spacing:.12em;text-transform:uppercase;font-size:.68rem;color:var(--charcoal);opacity:.75}
+  .app-header h1{font-family:var(--serif);font-weight:700;font-size:1.7rem;margin:6px 0 2px}
+  .app-header .sub{font-family:var(--serif-body);font-style:italic;opacity:.82;font-size:.98rem}
+  .desc{text-align:center;font-family:var(--serif-body);opacity:.85;margin:18px 4px 8px}
+  .card{background:#fff;border-radius:var(--radius);padding:22px;box-shadow:var(--shadow);border:1px solid rgba(188,168,144,.18);margin-top:20px}
+  .card h3{font-family:var(--serif);font-size:1.15rem;margin-bottom:4px}
+  .card .hint{font-family:var(--serif-body);font-style:italic;opacity:.78;font-size:.88rem;margin-bottom:6px}
+  label{display:block;font-weight:600;font-size:.9rem;margin:12px 0 6px}
+  select,input{width:100%;font-family:var(--sans);font-size:1rem;color:var(--charcoal);padding:13px 15px;border:1.5px solid rgba(188,168,144,.45);border-radius:12px;background:#fff}
+  select:focus,input:focus{outline:none;border-color:var(--blush);box-shadow:0 0 0 3px var(--blush-soft)}
+  .row{display:flex;gap:10px;align-items:flex-end}
+  .row .grow{flex:1}
+  .row .shrink{flex:0 0 120px}
+  .btn{font-family:var(--sans);font-weight:600;font-size:1rem;border:none;cursor:pointer;padding:14px 24px;border-radius:999px;transition:transform .15s,box-shadow .15s;box-shadow:var(--shadow);width:100%}
+  .btn:hover{transform:translateY(-2px);box-shadow:var(--shadow-lg)}
+  .btn:active{transform:translateY(0)}
+  .btn-primary{background:var(--gold);color:#fff;margin-top:18px}
+  .btn-ghost{background:transparent;border:2px solid var(--taupe);color:var(--charcoal);box-shadow:none;margin-top:10px}
+  .items{list-style:none;margin-top:16px}
+  .items li{display:flex;align-items:center;gap:10px;padding:12px 14px;background:var(--cream);border:1px solid rgba(188,168,144,.25);border-radius:12px;margin-bottom:8px}
+  .items li .name{flex:1;font-weight:600;font-size:.95rem}
+  .items li .cost{font-family:var(--serif-body);font-weight:600;color:var(--charcoal)}
+  .items li .rm{flex:0 0 auto;background:transparent;border:none;cursor:pointer;color:var(--blush);font-size:1.2rem;line-height:1;padding:4px 8px;border-radius:8px}
+  .items li .rm:hover{background:var(--blush-soft)}
+  .empty{font-family:var(--serif-body);font-style:italic;opacity:.8;text-align:center;padding:14px 0}
+  .result{margin-top:20px;background:linear-gradient(135deg,var(--cream),var(--blush-soft));border-radius:var(--radius);padding:24px;text-align:center;border:1px solid rgba(188,168,144,.25)}
+  .result .tag{display:inline-block;background:var(--gold);color:#fff;font-weight:600;font-size:.72rem;letter-spacing:.08em;text-transform:uppercase;padding:5px 13px;border-radius:999px;margin-bottom:14px}
+  .result h2{font-family:var(--serif);font-size:1.45rem;margin-bottom:4px}
+  .stats{display:flex;flex-wrap:wrap;gap:12px;margin-top:6px}
+  .stat{flex:1;min-width:120px;background:#fff;border:1px solid rgba(188,168,144,.25);border-radius:12px;padding:14px 10px}
+  .stat .k{font-size:.72rem;letter-spacing:.06em;text-transform:uppercase;opacity:.7;font-weight:600}
+  .stat .v{font-family:var(--serif);font-size:1.35rem;margin-top:4px}
+  .stat .v.pos{color:#3f8a63}
+  .stat .v.neg{color:#b5524a}
+  .note{margin-top:16px;font-family:var(--serif-body);font-size:.92rem;font-style:italic;background:#fff;border-radius:12px;padding:14px 16px;border:1px solid rgba(188,168,144,.25);text-align:left}
+  .note.warn{border-color:var(--blush);background:linear-gradient(135deg,#fff,var(--blush-soft))}
+  .note.good{border-color:var(--mint);background:linear-gradient(135deg,#fff,rgba(185,221,201,.4))}
+  .app-footer{margin-top:38px;text-align:center;font-family:var(--serif-body);font-style:italic;opacity:.8;border-top:1px solid rgba(188,168,144,.3);padding-top:20px;font-size:.92rem}
+  .app-footer a{color:var(--gold);font-family:var(--sans);font-style:normal;font-weight:600;text-decoration:none}
+  @media (max-width:520px){.app-header h1{font-size:1.45rem}.row{flex-wrap:wrap}.row .shrink{flex:1 1 100%}}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header class="app-header">
+    <div class="wordmark">Just Start Creators Club</div>
+    <h1>Supply Cost Tracker</h1>
+    <div class="sub">Track materials cost vs selling price for handmade goods</div>
+  </header>
+
+  <p class="desc">Add every little supply that goes into one piece, pop in your price, and see your real profit. Pricing your craft fairly is part of honoring your gift. 💛</p>
+
+  <div class="card">
+    <h3>Add your supplies</h3>
+    <p class="hint">List each material that goes into ONE finished item.</p>
+    <div class="row">
+      <div class="grow">
+        <label for="iname">Supply name</label>
+        <input id="iname" type="text" placeholder="e.g. Wax, beads, fabric" />
+      </div>
+      <div class="shrink">
+        <label for="icost">Cost ($)</label>
+        <input id="icost" type="number" min="0" step="0.01" inputmode="decimal" placeholder="0.00" />
+      </div>
+    </div>
+    <button class="btn btn-primary" id="add">+ Add Supply Item</button>
+
+    <ul class="items" id="list"></ul>
+    <div id="emptyItems" class="empty">No supplies yet — add your first material above to get started. 🧵</div>
+
+    <label for="labor">Labor / time value ($) — optional</label>
+    <input id="labor" type="number" min="0" step="0.01" inputmode="decimal" placeholder="Pay yourself for your time" />
+
+    <label for="price">Selling price ($)</label>
+    <input id="price" type="number" min="0" step="0.01" inputmode="decimal" placeholder="What you charge per item" />
+
+    <button class="btn btn-ghost" id="reset">Reset / Clear All</button>
+  </div>
+
+  <div id="out"></div>
+
+  <footer class="app-footer">
+    Just Start. Perfect Not Required. 💛<br />
+    Just Start Creators Club
+  </footer>
+
+</div>
+
+<script>
+  var KEY='jscc_supply_cost';
+  var state={items:[],labor:'',price:''};
+
+  function load(){
+    try{
+      var raw=localStorage.getItem(KEY);
+      if(raw){
+        var d=JSON.parse(raw);
+        if(d&&typeof d==='object'){
+          state.items=Array.isArray(d.items)?d.items:[];
+          state.labor=d.labor||'';
+          state.price=d.price||'';
+        }
+      }
+    }catch(e){}
+  }
+  function save(){
+    try{ localStorage.setItem(KEY,JSON.stringify(state)); }catch(e){}
+  }
+
+  function money(n){ return '$'+(Math.round(n*100)/100).toFixed(2); }
+
+  function addItem(){
+    var nameEl=document.getElementById('iname');
+    var costEl=document.getElementById('icost');
+    var name=(nameEl.value||'').trim();
+    var cost=parseFloat(costEl.value);
+    if(!name){ nameEl.focus(); return; }
+    if(isNaN(cost)||cost<0){ cost=0; }
+    state.items.push({name:name,cost:cost});
+    nameEl.value=''; costEl.value=''; nameEl.focus();
+    save(); render();
+  }
+
+  function removeItem(i){
+    state.items.splice(i,1);
+    save(); render();
+  }
+
+  function resetAll(){
+    state={items:[],labor:'',price:''};
+    document.getElementById('labor').value='';
+    document.getElementById('price').value='';
+    document.getElementById('iname').value='';
+    document.getElementById('icost').value='';
+    save(); render();
+  }
+
+  function render(){
+    var list=document.getElementById('list');
+    var empty=document.getElementById('emptyItems');
+    list.innerHTML='';
+    if(state.items.length===0){
+      empty.style.display='block';
+    }else{
+      empty.style.display='none';
+      state.items.forEach(function(it,i){
+        var li=document.createElement('li');
+        var nm=document.createElement('span'); nm.className='name'; nm.textContent=it.name;
+        var ct=document.createElement('span'); ct.className='cost'; ct.textContent=money(it.cost);
+        var rm=document.createElement('button'); rm.className='rm'; rm.setAttribute('aria-label','Remove '+it.name); rm.innerHTML='✕';
+        rm.addEventListener('click',function(){ removeItem(i); });
+        li.appendChild(nm); li.appendChild(ct); li.appendChild(rm);
+        list.appendChild(li);
+      });
+    }
+    renderSummary();
+  }
+
+  function renderSummary(){
+    var out=document.getElementById('out');
+    var supplyTotal=state.items.reduce(function(s,it){ return s+(Number(it.cost)||0); },0);
+    var labor=parseFloat(state.labor); if(isNaN(labor)||labor<0) labor=0;
+    var price=parseFloat(state.price);
+    var totalCost=supplyTotal+labor;
+
+    if(state.items.length===0 && !labor && (isNaN(price)||price<=0)){
+      out.innerHTML='';
+      return;
+    }
+    if(isNaN(price)||price<=0){
+      out.innerHTML='<div class="result"><span class="tag">Your Numbers</span>'+
+        '<h2>'+money(totalCost)+'</h2>'+
+        '<div class="empty" style="padding:6px 0 0">That\'s your cost so far. Add a selling price above to see your profit and margin. 💛</div>'+
+        '</div>';
+      return;
+    }
+
+    var profit=price-totalCost;
+    var margin=price>0?(profit/price)*100:0;
+    var pos=profit>=0;
+    var marginRounded=Math.round(margin*10)/10;
+
+    var note='';
+    if(profit<0){
+      note='<div class="note warn">Sweet friend, right now this item costs more to make than you\'re charging. That\'s not a failure — it\'s information. Try nudging your price up, or see if any supply has a more affordable swap. Your work is worth a fair price. 💛</div>';
+    }else if(margin<25){
+      note='<div class="note warn">You\'re making a profit — well done! But this margin is on the thin side. Once you factor in fees, packaging, and your time, it can disappear fast. A small price increase is allowed. You deserve to be paid properly.</div>';
+    }else if(margin<50){
+      note='<div class="note">Solid, healthy margin — this is a sustainable place to be. Keep an eye on supply costs and you can grow from here. 💛</div>';
+    }else{
+      note='<div class="note good">Beautiful margins! Your pricing leaves room for fees, growth, and paying yourself well. This is what a thriving little craft business looks like. 🌿</div>';
+    }
+
+    out.innerHTML='<div class="result"><span class="tag">Your Numbers</span>'+
+      '<h2>'+money(profit)+' profit per item</h2>'+
+      '<div class="stats">'+
+        '<div class="stat"><div class="k">Supply Cost</div><div class="v">'+money(supplyTotal)+'</div></div>'+
+        (labor>0?'<div class="stat"><div class="k">Labor / Time</div><div class="v">'+money(labor)+'</div></div>':'')+
+        '<div class="stat"><div class="k">Total Cost</div><div class="v">'+money(totalCost)+'</div></div>'+
+        '<div class="stat"><div class="k">Selling Price</div><div class="v">'+money(price)+'</div></div>'+
+        '<div class="stat"><div class="k">Margin</div><div class="v '+(pos?'pos':'neg')+'">'+marginRounded+'%</div></div>'+
+      '</div>'+note+'</div>';
+  }
+
+  document.getElementById('add').addEventListener('click',addItem);
+  document.getElementById('iname').addEventListener('keydown',function(e){ if(e.key==='Enter'){ e.preventDefault(); addItem(); } });
+  document.getElementById('icost').addEventListener('keydown',function(e){ if(e.key==='Enter'){ e.preventDefault(); addItem(); } });
+  document.getElementById('reset').addEventListener('click',resetAll);
+  document.getElementById('labor').addEventListener('input',function(){ state.labor=this.value; save(); renderSummary(); });
+  document.getElementById('price').addEventListener('input',function(){ state.price=this.value; save(); renderSummary(); });
+
+  load();
+  document.getElementById('labor').value=state.labor;
+  document.getElementById('price').value=state.price;
+  render();
+</script>
+</body>
+</html>

@@ -1,0 +1,282 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Weekly Creator Planner — Just Start Creators Club</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;600;700&family=Lora:ital,wght@0,400;0,500;1,400&family=Quicksand:wght@400;500;600;700&display=swap" rel="stylesheet" />
+<style>
+  :root{
+    --blush:#E3A9A1;--blush-soft:#F4DAD6;--cream:#FBF6EF;--mint:#B9DDC9;
+    --lilac:#CDB9DE;--taupe:#BCA890;--gold:#C9A53D;--charcoal:#403B38;
+    --serif:'Playfair Display',Georgia,serif;--serif-body:'Lora',Georgia,serif;
+    --sans:'Quicksand',-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;
+    --radius:16px;--radius-lg:20px;
+    --shadow:0 6px 20px rgba(64,59,56,.08);--shadow-lg:0 12px 32px rgba(64,59,56,.12);
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{font-family:var(--sans);color:var(--charcoal);background:var(--cream);line-height:1.6;-webkit-font-smoothing:antialiased}
+  .wrap{max-width:620px;margin:0 auto;padding:20px 18px 56px}
+  .app-header{background:linear-gradient(135deg,var(--blush-soft) 0%,var(--lilac) 55%,var(--blush) 100%);border-radius:var(--radius-lg);padding:24px 22px;box-shadow:var(--shadow);text-align:center;position:relative;overflow:hidden}
+  .app-header::after{content:"";position:absolute;top:-40px;right:-40px;width:130px;height:130px;background:radial-gradient(circle,rgba(201,165,61,.35),transparent 70%)}
+  .wordmark{font-weight:700;letter-spacing:.12em;text-transform:uppercase;font-size:.68rem;color:var(--charcoal);opacity:.75}
+  .app-header h1{font-family:var(--serif);font-weight:700;font-size:1.7rem;margin:6px 0 2px}
+  .app-header .sub{font-family:var(--serif-body);font-style:italic;opacity:.82;font-size:.98rem}
+  .desc{text-align:center;font-family:var(--serif-body);opacity:.85;margin:18px 4px 8px}
+  .card{background:#fff;border-radius:var(--radius);padding:22px;box-shadow:var(--shadow);border:1px solid rgba(188,168,144,.18);margin-top:20px}
+  label{display:block;font-weight:600;font-size:.9rem;margin:12px 0 6px}
+  select,input,textarea{width:100%;font-family:var(--sans);font-size:1rem;color:var(--charcoal);padding:13px 15px;border:1.5px solid rgba(188,168,144,.45);border-radius:12px;background:#fff}
+  select:focus,input:focus,textarea:focus{outline:none;border-color:var(--blush);box-shadow:0 0 0 3px var(--blush-soft)}
+  .btn{font-family:var(--sans);font-weight:600;font-size:1rem;border:none;cursor:pointer;padding:14px 24px;border-radius:999px;transition:transform .15s,box-shadow .15s;box-shadow:var(--shadow);width:100%}
+  .btn:hover{transform:translateY(-2px);box-shadow:var(--shadow-lg)}
+  .btn:active{transform:translateY(0)}
+  .btn-primary{background:var(--gold);color:#fff;margin-top:18px}
+  .btn-ghost{background:transparent;border:2px solid var(--taupe);color:var(--charcoal);box-shadow:none;margin-top:10px}
+  .empty{font-family:var(--serif-body);font-style:italic;opacity:.8;text-align:center;padding:8px 0}
+  .app-footer{margin-top:38px;text-align:center;font-family:var(--serif-body);font-style:italic;opacity:.8;border-top:1px solid rgba(188,168,144,.3);padding-top:20px;font-size:.92rem}
+  .app-footer a{color:var(--gold);font-family:var(--sans);font-style:normal;font-weight:600;text-decoration:none}
+
+  /* progress */
+  .progress-wrap{margin-top:20px;background:linear-gradient(135deg,var(--cream),var(--blush-soft));border-radius:var(--radius);padding:20px;text-align:center;border:1px solid rgba(188,168,144,.25)}
+  .progress-count{font-family:var(--serif);font-size:1.35rem}
+  .progress-count span{color:var(--gold)}
+  .bar{height:12px;border-radius:999px;background:rgba(188,168,144,.25);margin:12px 0 10px;overflow:hidden}
+  .bar > i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--mint),var(--gold));transition:width .4s ease}
+  .note{font-family:var(--serif-body);font-style:italic;opacity:.9;font-size:.95rem}
+
+  /* days */
+  .day{margin-top:16px;border:1px solid rgba(188,168,144,.22);border-radius:var(--radius);padding:16px;background:#fff}
+  .day.today{border-color:var(--blush);box-shadow:0 0 0 3px var(--blush-soft)}
+  .day-head{display:flex;align-items:baseline;justify-content:space-between;gap:10px}
+  .day-name{font-family:var(--serif);font-weight:700;font-size:1.12rem}
+  .day-name .badge{font-family:var(--sans);font-size:.62rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:#fff;background:var(--blush);padding:3px 9px;border-radius:999px;margin-left:8px;vertical-align:middle}
+  .day-meta{font-size:.78rem;font-weight:600;opacity:.65}
+  .tasks{list-style:none;margin:12px 0 0}
+  .task{display:flex;align-items:center;gap:10px;padding:11px 12px;border-radius:12px;background:var(--cream);margin-top:8px;cursor:pointer;transition:background .15s}
+  .task:hover{background:var(--blush-soft)}
+  .task .check{flex:0 0 auto;width:24px;height:24px;border-radius:50%;border:2px solid var(--taupe);display:flex;align-items:center;justify-content:center;font-size:.8rem;color:#fff;transition:all .15s}
+  .task.done .check{background:var(--mint);border-color:var(--mint)}
+  .task .text{flex:1 1 auto;font-size:.95rem;word-break:break-word}
+  .task.done .text{text-decoration:line-through;opacity:.55}
+  .task .del{flex:0 0 auto;background:none;border:none;cursor:pointer;color:var(--taupe);font-size:1.1rem;line-height:1;padding:4px 6px;border-radius:8px}
+  .task .del:hover{background:rgba(227,169,161,.25);color:var(--blush)}
+  .day-empty{font-family:var(--serif-body);font-style:italic;opacity:.6;font-size:.88rem;padding:8px 2px 2px}
+  .add-row{display:flex;gap:8px;margin-top:10px}
+  .add-row input{flex:1 1 auto;padding:11px 13px;font-size:.95rem}
+  .add-row button{flex:0 0 auto;width:48px;height:48px;border-radius:12px;border:none;background:var(--gold);color:#fff;font-size:1.4rem;line-height:1;cursor:pointer;box-shadow:var(--shadow)}
+  .add-row button:hover{transform:translateY(-1px)}
+  .add-row button:disabled{opacity:.4;cursor:not-allowed;transform:none}
+  .cap-note{font-size:.78rem;font-style:italic;opacity:.7;margin-top:8px}
+  @media (max-width:520px){.app-header h1{font-size:1.45rem}}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header class="app-header">
+    <div class="wordmark">Just Start Creators Club</div>
+    <h1>Weekly Creator Planner</h1>
+    <div class="sub">Plan a simple, doable creator week</div>
+  </header>
+
+  <p class="desc">Set one focus for the week, add just 1–3 little tasks a day, and tap them off as you go. Light and doable — no overwhelm allowed. 💛</p>
+
+  <div class="card">
+    <label for="focus">This week I'm focusing on…</label>
+    <input id="focus" type="text" placeholder="e.g. Finish my first Canva product" maxlength="90" />
+
+    <div id="progress" class="progress-wrap" style="display:none">
+      <div class="progress-count"><span id="pdone">0</span> of <span id="ptotal">0</span> tasks done</div>
+      <div class="bar"><i id="pbar"></i></div>
+      <div class="note" id="pnote"></div>
+    </div>
+
+    <div id="empty" class="empty" style="margin-top:18px">Your week is a blank, beautiful canvas. Add one tiny task below to begin. 💛</div>
+
+    <div id="days"></div>
+
+    <button class="btn btn-ghost" id="reset">✨ New Week / Reset</button>
+  </div>
+
+  <footer class="app-footer">
+    Just Start. Perfect Not Required. 💛<br />
+    Just Start Creators Club
+  </footer>
+
+</div>
+
+<script>
+  var KEY='jscc_weekly_planner';
+  var DAYS=['Monday','Tuesday','Wednesday','Thursday','Friday','Saturday','Sunday'];
+  var MAX=3;
+
+  // JS getDay(): 0=Sun..6=Sat -> map to our Mon-first index
+  var todayIdx=(new Date().getDay()+6)%7;
+
+  var NOTES_EMPTY=[
+    "A gentle week ahead. Add a task and take the first step. 💛",
+    "Nothing planned yet — and that's okay. Start with just one.",
+    "Blank pages are full of possibility. Pop in your first task."
+  ];
+  var NOTES_GOING=[
+    "Look at you, showing up. Keep it gentle. 💛",
+    "Progress, not perfection — you're doing beautifully.",
+    "Every little tick counts. Proud of you, lovely.",
+    "Small steps, big momentum. Keep going."
+  ];
+  var NOTES_DONE=[
+    "You did the whole week! Take a breath and celebrate. 🎉💛",
+    "Every task done — that's a creator who shows up. So proud of you!",
+    "Week complete! You proved that 'just start' really works. ✨"
+  ];
+
+  var state=load();
+
+  function load(){
+    try{
+      var raw=localStorage.getItem(KEY);
+      if(raw){ var d=JSON.parse(raw); if(d&&d.days){ return d; } }
+    }catch(e){}
+    return fresh();
+  }
+  function fresh(){
+    var days=[];
+    for(var i=0;i<7;i++){ days.push([]); }
+    return {focus:'',days:days};
+  }
+  function save(){
+    try{ localStorage.setItem(KEY,JSON.stringify(state)); }catch(e){}
+  }
+  function pick(arr){ return arr[Math.floor(Math.random()*arr.length)]; }
+  function esc(s){ return s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;'); }
+
+  function counts(){
+    var total=0,done=0;
+    for(var i=0;i<7;i++){
+      for(var j=0;j<state.days[i].length;j++){
+        total++; if(state.days[i][j].done){ done++; }
+      }
+    }
+    return {total:total,done:done};
+  }
+
+  function render(){
+    document.getElementById('focus').value=state.focus||'';
+
+    var c=counts();
+    var pEl=document.getElementById('progress');
+    var emptyEl=document.getElementById('empty');
+    if(c.total>0){
+      pEl.style.display='block';
+      emptyEl.style.display='none';
+      document.getElementById('pdone').textContent=c.done;
+      document.getElementById('ptotal').textContent=c.total;
+      var pct=Math.round((c.done/c.total)*100);
+      document.getElementById('pbar').style.width=pct+'%';
+      var note;
+      if(c.done===0){ note=pick(NOTES_GOING); }
+      else if(c.done===c.total){ note=pick(NOTES_DONE); }
+      else{ note=pick(NOTES_GOING); }
+      document.getElementById('pnote').textContent=note;
+    }else{
+      pEl.style.display='none';
+      emptyEl.style.display='block';
+      emptyEl.textContent=pick(NOTES_EMPTY);
+    }
+
+    var html='';
+    for(var i=0;i<7;i++){
+      var tasks=state.days[i];
+      var isToday=(i===todayIdx);
+      var d=tasks.filter(function(t){return t.done;}).length;
+      html+='<div class="day'+(isToday?' today':'')+'">';
+      html+='<div class="day-head"><div class="day-name">'+DAYS[i]+(isToday?'<span class="badge">Today</span>':'')+'</div>';
+      html+='<div class="day-meta">'+(tasks.length?d+'/'+tasks.length+' done':'')+'</div></div>';
+
+      if(tasks.length){
+        html+='<ul class="tasks">';
+        for(var j=0;j<tasks.length;j++){
+          var t=tasks[j];
+          html+='<li class="task'+(t.done?' done':'')+'" data-day="'+i+'" data-idx="'+j+'">';
+          html+='<span class="check">'+(t.done?'✓':'')+'</span>';
+          html+='<span class="text">'+esc(t.text)+'</span>';
+          html+='<button class="del" data-day="'+i+'" data-idx="'+j+'" aria-label="Remove task">×</button>';
+          html+='</li>';
+        }
+        html+='</ul>';
+      }else{
+        html+='<div class="day-empty">No tasks yet — keep it light, or add just one.</div>';
+      }
+
+      var atCap=tasks.length>=MAX;
+      html+='<div class="add-row">';
+      html+='<input type="text" placeholder="'+(atCap?'Day is full (max 3) 💛':'Add a tiny task…')+'" maxlength="80" data-add="'+i+'"'+(atCap?' disabled':'')+' />';
+      html+='<button data-addbtn="'+i+'"'+(atCap?' disabled':'')+'>+</button>';
+      html+='</div>';
+      if(atCap){ html+='<div class="cap-note">Three is plenty — you can do this. 💛</div>'; }
+      html+='</div>';
+    }
+    document.getElementById('days').innerHTML=html;
+    wire();
+  }
+
+  function wire(){
+    var tasks=document.querySelectorAll('.task');
+    tasks.forEach(function(el){
+      el.addEventListener('click',function(e){
+        if(e.target.classList.contains('del')){ return; }
+        var di=+el.getAttribute('data-day'), ix=+el.getAttribute('data-idx');
+        state.days[di][ix].done=!state.days[di][ix].done;
+        save(); render();
+      });
+    });
+    document.querySelectorAll('.del').forEach(function(b){
+      b.addEventListener('click',function(e){
+        e.stopPropagation();
+        var di=+b.getAttribute('data-day'), ix=+b.getAttribute('data-idx');
+        state.days[di].splice(ix,1);
+        save(); render();
+      });
+    });
+    document.querySelectorAll('[data-addbtn]').forEach(function(b){
+      b.addEventListener('click',function(){ addTask(+b.getAttribute('data-addbtn')); });
+    });
+    document.querySelectorAll('[data-add]').forEach(function(inp){
+      inp.addEventListener('keydown',function(e){
+        if(e.key==='Enter'){ e.preventDefault(); addTask(+inp.getAttribute('data-add')); }
+      });
+    });
+  }
+
+  function addTask(di){
+    var inp=document.querySelector('[data-add="'+di+'"]');
+    if(!inp){ return; }
+    var v=inp.value.trim();
+    if(!v){ return; }
+    if(state.days[di].length>=MAX){ return; }
+    state.days[di].push({text:v,done:false});
+    save(); render();
+    // refocus same day's input after re-render (if still available)
+    var again=document.querySelector('[data-add="'+di+'"]');
+    if(again && !again.disabled){ again.focus(); }
+  }
+
+  document.getElementById('focus').addEventListener('input',function(){
+    state.focus=this.value;
+    save();
+  });
+
+  document.getElementById('reset').addEventListener('click',function(){
+    if(confirm('Start a fresh new week? This clears your focus and all tasks. 💛')){
+      state=fresh();
+      save(); render();
+      document.getElementById('focus').focus();
+    }
+  });
+
+  render();
+</script>
+</body>
+</html>

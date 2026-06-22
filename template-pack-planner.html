@@ -1,0 +1,336 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Template Pack Planner — Just Start Creators Club</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;600;700&family=Lora:ital,wght@0,400;0,500;1,400&family=Quicksand:wght@400;500;600;700&display=swap" rel="stylesheet" />
+<style>
+  :root{
+    --blush:#E3A9A1;--blush-soft:#F4DAD6;--cream:#FBF6EF;--mint:#B9DDC9;
+    --lilac:#CDB9DE;--taupe:#BCA890;--gold:#C9A53D;--charcoal:#403B38;
+    --serif:'Playfair Display',Georgia,serif;--serif-body:'Lora',Georgia,serif;
+    --sans:'Quicksand',-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;
+    --radius:16px;--radius-lg:20px;
+    --shadow:0 6px 20px rgba(64,59,56,.08);--shadow-lg:0 12px 32px rgba(64,59,56,.12);
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{font-family:var(--sans);color:var(--charcoal);background:var(--cream);line-height:1.6;-webkit-font-smoothing:antialiased}
+  .wrap{max-width:620px;margin:0 auto;padding:20px 18px 56px}
+  .app-header{background:linear-gradient(135deg,var(--blush-soft) 0%,var(--lilac) 55%,var(--blush) 100%);border-radius:var(--radius-lg);padding:24px 22px;box-shadow:var(--shadow);text-align:center;position:relative;overflow:hidden}
+  .app-header::after{content:"";position:absolute;top:-40px;right:-40px;width:130px;height:130px;background:radial-gradient(circle,rgba(201,165,61,.35),transparent 70%)}
+  .wordmark{font-weight:700;letter-spacing:.12em;text-transform:uppercase;font-size:.68rem;color:var(--charcoal);opacity:.75}
+  .app-header h1{font-family:var(--serif);font-weight:700;font-size:1.7rem;margin:6px 0 2px}
+  .app-header .sub{font-family:var(--serif-body);font-style:italic;opacity:.82;font-size:.98rem}
+  .desc{text-align:center;font-family:var(--serif-body);opacity:.85;margin:18px 4px 8px}
+  .card{background:#fff;border-radius:var(--radius);padding:22px;box-shadow:var(--shadow);border:1px solid rgba(188,168,144,.18);margin-top:20px}
+  label{display:block;font-weight:600;font-size:.9rem;margin:12px 0 6px}
+  select,input{width:100%;font-family:var(--sans);font-size:1rem;color:var(--charcoal);padding:13px 15px;border:1.5px solid rgba(188,168,144,.45);border-radius:12px;background:#fff}
+  select:focus,input:focus{outline:none;border-color:var(--blush);box-shadow:0 0 0 3px var(--blush-soft)}
+  .btn{font-family:var(--sans);font-weight:600;font-size:1rem;border:none;cursor:pointer;padding:14px 24px;border-radius:999px;transition:transform .15s,box-shadow .15s;box-shadow:var(--shadow);width:100%}
+  .btn:hover{transform:translateY(-2px);box-shadow:var(--shadow-lg)}
+  .btn:active{transform:translateY(0)}
+  .btn-primary{background:var(--gold);color:#fff;margin-top:18px}
+  .btn-ghost{background:transparent;border:2px solid var(--taupe);color:var(--charcoal);box-shadow:none;margin-top:10px}
+  .result{margin-top:20px;background:linear-gradient(135deg,var(--cream),var(--blush-soft));border-radius:var(--radius);padding:24px;border:1px solid rgba(188,168,144,.25)}
+  .result .tag{display:inline-block;background:var(--gold);color:#fff;font-weight:600;font-size:.72rem;letter-spacing:.08em;text-transform:uppercase;padding:5px 13px;border-radius:999px;margin-bottom:12px}
+  .result h2{font-family:var(--serif);font-size:1.45rem;margin-bottom:6px;text-align:center}
+  .result .packsub{font-family:var(--serif-body);font-style:italic;opacity:.85;text-align:center;margin-bottom:18px}
+  .sec{margin-top:20px}
+  .sec h3{font-family:var(--serif);font-size:1.08rem;margin-bottom:8px;display:flex;align-items:center;gap:7px}
+  .sec h3 .dot{width:9px;height:9px;border-radius:50%;background:var(--blush);display:inline-block}
+  .tmpl{background:#fff;border:1px solid rgba(188,168,144,.25);border-radius:12px;padding:12px 14px;margin-bottom:8px}
+  .tmpl .name{font-weight:600;font-size:.96rem}
+  .tmpl .d{font-family:var(--serif-body);font-size:.9rem;opacity:.85;margin-top:2px}
+  .pill-row{display:flex;flex-wrap:wrap;gap:8px;margin-top:4px}
+  .pill{background:#fff;border:1px solid rgba(188,168,144,.4);border-radius:999px;padding:5px 12px;font-size:.82rem;font-weight:500}
+  .swatches{display:flex;gap:8px;margin:8px 0 4px}
+  .sw{width:34px;height:34px;border-radius:9px;box-shadow:inset 0 0 0 1px rgba(64,59,56,.12)}
+  .note{font-family:var(--serif-body);font-size:.92rem;opacity:.9}
+  .price{font-family:var(--serif);font-size:1.5rem;color:var(--gold);font-weight:700}
+  .price small{font-family:var(--serif-body);font-size:.85rem;color:var(--charcoal);opacity:.75;font-weight:400}
+  ol.steps{margin:6px 0 0 0;padding-left:20px}
+  ol.steps li{font-family:var(--serif-body);font-size:.93rem;margin-bottom:6px}
+  .empty{font-family:var(--serif-body);font-style:italic;opacity:.8;text-align:center;padding:8px 0}
+  .toast{text-align:center;margin-top:14px;font-weight:600;color:var(--gold);min-height:1.1em}
+  .app-footer{margin-top:38px;text-align:center;font-family:var(--serif-body);font-style:italic;opacity:.8;border-top:1px solid rgba(188,168,144,.3);padding-top:20px;font-size:.92rem}
+  .app-footer a{color:var(--gold);font-family:var(--sans);font-style:normal;font-weight:600;text-decoration:none}
+  @media (max-width:520px){.app-header h1{font-size:1.45rem}}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header class="app-header">
+    <div class="wordmark">Just Start Creators Club</div>
+    <h1>Template Pack Planner</h1>
+    <div class="sub">Plan a bundle of Canva templates around one theme</div>
+  </header>
+
+  <p class="desc">Tell me your theme and what you want to make — I'll map out your whole pack so you can open Canva and just start. 💛</p>
+
+  <div class="card">
+    <label for="theme">What's your theme or niche?</label>
+    <input id="theme" type="text" placeholder="e.g. cozy faith mornings, fitness for busy mums, candle shop" />
+
+    <label for="type">What kind of pack?</label>
+    <select id="type">
+      <option value="instagram">Instagram posts</option>
+      <option value="story">Story templates</option>
+      <option value="quote">Quote graphics</option>
+      <option value="leadmagnet">Lead magnet</option>
+      <option value="planner">Planner pages</option>
+    </select>
+
+    <label for="count">How many templates?</label>
+    <select id="count">
+      <option value="5">5 — a sweet little starter pack</option>
+      <option value="10" selected>10 — a solid sellable bundle</option>
+      <option value="15">15 — a generous value pack</option>
+      <option value="20">20 — the big premium bundle</option>
+    </select>
+
+    <button class="btn btn-primary" id="go">Plan My Pack</button>
+    <button class="btn btn-ghost" id="copy" style="display:none">Copy My Pack Plan</button>
+    <button class="btn btn-ghost" id="reset" style="display:none">Reset</button>
+
+    <div id="out" class="empty" style="margin-top:18px">Your pack plan will bloom right here. One theme, one bundle, one brave start. 💛</div>
+    <div class="toast" id="toast"></div>
+  </div>
+
+  <footer class="app-footer">
+    Just Start. Perfect Not Required. 💛<br />
+    Just Start Creators Club
+  </footer>
+
+</div>
+
+<script>
+  var PACKS = {
+    instagram:{
+      label:"Instagram Posts",
+      sizes:["1080 × 1080 px (square feed post)","1080 × 1350 px (portrait, more reach)"],
+      colors:["--blush","--lilac","--gold","--cream"],
+      colorNames:["Blush #E3A9A1","Lilac #CDB9DE","Gold #C9A53D","Cream #FBF6EF"],
+      fontNote:"Pair a soft serif headline (like Playfair Display) with a clean rounded body font (like Quicksand). Warm, feminine, easy to read on a phone.",
+      base:["Welcome / introduce yourself","Share a quick tip","Carousel: 3 things to know","Behind-the-scenes moment","Client or community shout-out","Mini how-to","Myth vs truth","Question for your audience","Your offer / what you sell","This-or-that poll","Testimonial highlight","Motivational reminder","Did-you-know fact","Weekly recap","Save-this checklist","Meet the founder","FAQ answer","Before & after","Free resource shout","Gentle call to action"],
+      priceLow:9,priceHigh:19,unit:"post template",steps:[
+        "Open Canva, search '{type}' and pick one clean layout you love — that becomes your master.",
+        "Drop in your theme colors and fonts, then duplicate the page once for each template in the list above.",
+        "Swap the headline and image on each page to match the prompts — then share or sell as one tidy bundle."]
+    },
+    story:{
+      label:"Story Templates",
+      sizes:["1080 × 1920 px (full-screen vertical story)"],
+      colors:["--lilac","--blush-soft","--gold","--charcoal"],
+      colorNames:["Lilac #CDB9DE","Blush Soft #F4DAD6","Gold #C9A53D","Charcoal #403B38"],
+      fontNote:"Bold serif for big story moments, paired with a light rounded font for captions. Leave breathing room at top and bottom so nothing hides behind story icons.",
+      base:["Intro / hello story","Poll sticker frame","Question-box prompt","Countdown to launch","Swipe-up / link frame","Tip of the day","Quote moment","This-or-that","Behind-the-scenes","Testimonial frame","New post alert","Offer announcement","Quick checklist","Mini tutorial step","Gratitude / faith moment","Day-in-the-life","FAQ frame","Freebie reminder","Welcome new followers","Save-the-date"],
+      priceLow:12,priceHigh:24,unit:"story template",steps:[
+        "Open Canva, choose the 'Instagram Story' size, and design one frame in your theme as the master.",
+        "Duplicate it once per template, keeping colors and fonts consistent across every frame.",
+        "Add the sticker and prompt for each frame from the list, then export as PNGs or share the editable link."]
+    },
+    quote:{
+      label:"Quote Graphics",
+      sizes:["1080 × 1080 px (square)","1080 × 1350 px (portrait)"],
+      colors:["--cream","--blush","--taupe","--gold"],
+      colorNames:["Cream #FBF6EF","Blush #E3A9A1","Taupe #BCA890","Gold #C9A53D"],
+      fontNote:"Let an elegant serif carry the quote, with a small sans-serif credit line. Keep backgrounds calm so the words stay the hero.",
+      base:["Encouraging quote","Faith-led affirmation","Motivational push","Gentle reminder","Mindset shift","Self-worth note","Start-today nudge","Gratitude line","Rest-is-productive note","You-can-do-hard-things","Tiny-step reminder","Trust-the-process quote","Worthy-as-you-are","Progress-over-perfect","Show-up-anyway","Speak-kindly-to-yourself","Dream-bigger line","One-day-or-day-one","Grace-over-grind","Keep-going truth"],
+      priceLow:7,priceHigh:15,unit:"quote template",steps:[
+        "Open Canva and create one beautifully spaced quote layout in your theme colors — this is your master.",
+        "Duplicate the page once per quote, keeping the same font and frame so the set feels like a family.",
+        "Type each quote from the list, tweak the background tone slightly, and bundle them as a download."]
+    },
+    leadmagnet:{
+      label:"Lead Magnet",
+      sizes:["A4 / US Letter (8.5 × 11 in, PDF-ready)"],
+      colors:["--cream","--lilac","--gold","--charcoal"],
+      colorNames:["Cream #FBF6EF","Lilac #CDB9DE","Gold #C9A53D","Charcoal #403B38"],
+      fontNote:"Clean serif headings with a readable rounded body. Add gentle gold dividers between sections so it feels premium but printable.",
+      base:["Cover page","Welcome / who this is for","The big promise","Step 1 page","Step 2 page","Step 3 page","Checklist page","Worksheet / fill-in page","Common mistakes page","Quick-win tips","Resource list","Inspiration / quote break","Reflection prompts","Progress tracker","Bonus tip page","FAQ page","About the creator","Next-step / your offer page","Thank-you page","Back cover"],
+      priceLow:0,priceHigh:27,unit:"page",steps:[
+        "Open Canva, pick the 'A4 Document' size, and design a warm cover page in your theme — that's your master style.",
+        "Add a page for each item in the list, reusing your headings, colors, and dividers for a consistent look.",
+        "Fill in your real content, then download as a PDF to give away free or sell as a low-cost product."]
+    },
+    planner:{
+      label:"Planner Pages",
+      sizes:["A4 / US Letter (8.5 × 11 in, print + digital)"],
+      colors:["--cream","--mint","--blush-soft","--gold"],
+      colorNames:["Cream #FBF6EF","Mint #B9DDC9","Blush Soft #F4DAD6","Gold #C9A53D"],
+      fontNote:"A friendly serif for section titles and a tidy rounded font for the writing lines. Soft pastel headers keep it calm and inviting to use daily.",
+      base:["Cover page","Monthly overview","Weekly spread","Daily planner page","To-do / priorities page","Goal-setting page","Habit tracker","Gratitude page","Brain-dump page","Meal planner","Budget tracker","Self-care checklist","Prayer / reflection page","Notes page","Vision / dream page","Project planner","Important dates page","Wins & lessons page","Mood tracker","Weekly review page"],
+      priceLow:12,priceHigh:29,unit:"planner page",steps:[
+        "Open Canva, choose the 'A4 Document' size, and build one master page with your header style and theme colors.",
+        "Duplicate it for each page in the list, keeping margins and fonts identical for a polished planner feel.",
+        "Add the layout for each page, then export as a print-ready PDF — ready to sell or use yourself."]
+    }
+  };
+
+  function cap(s){ return s.charAt(0).toUpperCase()+s.slice(1); }
+  function cssVar(name){ return getComputedStyle(document.documentElement).getPropertyValue(name).trim(); }
+
+  function packName(theme,info){
+    var t = cap(theme);
+    var templates = [
+      t + " — The " + info.label + " Pack",
+      "The " + t + " " + info.label + " Bundle",
+      t + " Essentials: " + info.label,
+      "Beautifully " + t + " — " + info.label + " Kit"
+    ];
+    return templates[Math.floor(Math.random()*templates.length)];
+  }
+
+  function suggestPrice(info,count){
+    if(info.priceLow===0){
+      var p = Math.round((info.priceHigh) * (count/10));
+      p = Math.max(0,Math.min(info.priceHigh,p));
+      return "Free (list-builder) up to $" + (p||info.priceHigh);
+    }
+    var per = info.priceLow + (info.priceHigh-info.priceLow)*0.5;
+    var total = Math.round((per * count) / 5) * 5;
+    var low = Math.round(total*0.8/5)*5;
+    return "$" + low + " – $" + total;
+  }
+
+  var current = null;
+
+  function buildPlan(){
+    var theme = document.getElementById('theme').value.trim();
+    var type = document.getElementById('type').value;
+    var count = parseInt(document.getElementById('count').value,10);
+    if(!theme){
+      var out=document.getElementById('out');
+      out.className='empty';
+      out.innerHTML="Pop in a theme or niche first — even one word is plenty to start. 💛";
+      return;
+    }
+    var info = PACKS[type];
+    var name = packName(theme,info);
+    var list = info.base.slice(0,count);
+
+    var swatchHTML='', namesHTML='';
+    for(var c=0;c<info.colors.length;c++){
+      swatchHTML += '<div class="sw" style="background:'+cssVar(info.colors[c])+'"></div>';
+    }
+    namesHTML = info.colorNames.join(" · ");
+
+    var tmplHTML='';
+    for(var i=0;i<list.length;i++){
+      tmplHTML += '<div class="tmpl"><div class="name">'+(i+1)+'. '+list[i]+'</div><div class="d">A '+theme.toLowerCase()+' take on a '+list[i].toLowerCase()+' — designed to match the rest of the set.</div></div>';
+    }
+
+    var sizesHTML='';
+    for(var s=0;s<info.sizes.length;s++){ sizesHTML += '<span class="pill">'+info.sizes[s]+'</span>'; }
+
+    var stepsHTML='';
+    for(var k=0;k<info.steps.length;k++){
+      stepsHTML += '<li>'+info.steps[k].replace('{type}',info.label.toLowerCase())+'</li>';
+    }
+
+    var price = suggestPrice(info,count);
+
+    var html = '<div class="result">'
+      + '<span class="tag" style="display:block;margin:0 auto 12px;width:fit-content">Your Pack Plan</span>'
+      + '<h2>'+name+'</h2>'
+      + '<div class="packsub">'+count+' '+info.label.toLowerCase()+' templates · one cohesive theme</div>'
+
+      + '<div class="sec"><h3><span class="dot"></span>The Templates</h3>'+tmplHTML+'</div>'
+
+      + '<div class="sec"><h3><span class="dot"></span>Color & Font Direction</h3>'
+      + '<div class="swatches">'+swatchHTML+'</div>'
+      + '<p class="note"><strong>Palette:</strong> '+namesHTML+'</p>'
+      + '<p class="note" style="margin-top:6px">'+info.fontNote+'</p></div>'
+
+      + '<div class="sec"><h3><span class="dot"></span>Sizes & Dimensions</h3><div class="pill-row">'+sizesHTML+'</div></div>'
+
+      + '<div class="sec"><h3><span class="dot"></span>Price Suggestion</h3>'
+      + '<p class="price">'+price+'</p>'
+      + '<p class="note">Start on the lower end for your first launch — you can always raise it once the reviews roll in.</p></div>'
+
+      + '<div class="sec"><h3><span class="dot"></span>Make It In Canva — 3 Steps</h3><ol class="steps">'+stepsHTML+'</ol></div>'
+
+      + '</div>';
+
+    var out=document.getElementById('out');
+    out.className='';
+    out.innerHTML=html;
+
+    document.getElementById('copy').style.display='block';
+    document.getElementById('reset').style.display='block';
+    document.getElementById('toast').textContent='';
+
+    current = { theme:theme, name:name, label:info.label, count:count, list:list,
+                palette:namesHTML, fontNote:info.fontNote, sizes:info.sizes,
+                price:price, steps:info.steps.map(function(x){return x.replace('{type}',info.label.toLowerCase());}) };
+  }
+
+  function planToText(p){
+    var lines=[];
+    lines.push(p.name.toUpperCase());
+    lines.push('Theme: '+p.theme+'  |  '+p.count+' '+p.label+' templates');
+    lines.push('');
+    lines.push('THE TEMPLATES');
+    for(var i=0;i<p.list.length;i++){
+      lines.push((i+1)+'. '+p.list[i]+' — a '+p.theme.toLowerCase()+' take, matched to the set.');
+    }
+    lines.push('');
+    lines.push('COLOR & FONT DIRECTION');
+    lines.push('Palette: '+p.palette);
+    lines.push(p.fontNote);
+    lines.push('');
+    lines.push('SIZES & DIMENSIONS');
+    for(var s=0;s<p.sizes.length;s++){ lines.push('- '+p.sizes[s]); }
+    lines.push('');
+    lines.push('PRICE SUGGESTION: '+p.price);
+    lines.push('');
+    lines.push('MAKE IT IN CANVA — 3 STEPS');
+    for(var k=0;k<p.steps.length;k++){ lines.push((k+1)+'. '+p.steps[k]); }
+    lines.push('');
+    lines.push('Just Start. Perfect Not Required. 💛 — Just Start Creators Club');
+    return lines.join('\n');
+  }
+
+  function copyPlan(){
+    if(!current) return;
+    var text = planToText(current);
+    var done=function(){ document.getElementById('toast').textContent='Copied! 💛'; };
+    var fail=function(){ document.getElementById('toast').textContent='Couldn’t copy — but your plan is right above to grab. 💛'; };
+    if(navigator.clipboard && navigator.clipboard.writeText){
+      navigator.clipboard.writeText(text).then(done).catch(function(){ legacyCopy(text,done,fail); });
+    } else { legacyCopy(text,done,fail); }
+  }
+  function legacyCopy(text,done,fail){
+    try{
+      var ta=document.createElement('textarea');
+      ta.value=text; ta.style.position='fixed'; ta.style.opacity='0';
+      document.body.appendChild(ta); ta.select();
+      document.execCommand('copy'); document.body.removeChild(ta); done();
+    }catch(e){ fail(); }
+  }
+
+  function resetAll(){
+    document.getElementById('theme').value='';
+    document.getElementById('type').selectedIndex=0;
+    document.getElementById('count').value='10';
+    var out=document.getElementById('out');
+    out.className='empty';
+    out.innerHTML='Your pack plan will bloom right here. One theme, one bundle, one brave start. 💛';
+    document.getElementById('copy').style.display='none';
+    document.getElementById('reset').style.display='none';
+    document.getElementById('toast').textContent='';
+    current=null;
+    document.getElementById('theme').focus();
+  }
+
+  document.getElementById('go').addEventListener('click',buildPlan);
+  document.getElementById('copy').addEventListener('click',copyPlan);
+  document.getElementById('reset').addEventListener('click',resetAll);
+  document.getElementById('theme').addEventListener('keydown',function(e){ if(e.key==='Enter'){ buildPlan(); } });
+</script>
+</body>
+</html>

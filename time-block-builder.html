@@ -1,0 +1,298 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Time Block Builder — Just Start Creators Club</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;600;700&family=Lora:ital,wght@0,400;0,500;1,400&family=Quicksand:wght@400;500;600;700&display=swap" rel="stylesheet" />
+<style>
+  :root{
+    --blush:#E3A9A1;--blush-soft:#F4DAD6;--cream:#FBF6EF;--mint:#B9DDC9;
+    --lilac:#CDB9DE;--taupe:#BCA890;--gold:#C9A53D;--charcoal:#403B38;
+    --serif:'Playfair Display',Georgia,serif;--serif-body:'Lora',Georgia,serif;
+    --sans:'Quicksand',-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;
+    --radius:16px;--radius-lg:20px;
+    --shadow:0 6px 20px rgba(64,59,56,.08);--shadow-lg:0 12px 32px rgba(64,59,56,.12);
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{font-family:var(--sans);color:var(--charcoal);background:var(--cream);line-height:1.6;-webkit-font-smoothing:antialiased}
+  .wrap{max-width:620px;margin:0 auto;padding:20px 18px 56px}
+  .app-header{background:linear-gradient(135deg,var(--blush-soft) 0%,var(--lilac) 55%,var(--blush) 100%);border-radius:var(--radius-lg);padding:24px 22px;box-shadow:var(--shadow);text-align:center;position:relative;overflow:hidden}
+  .app-header::after{content:"";position:absolute;top:-40px;right:-40px;width:130px;height:130px;background:radial-gradient(circle,rgba(201,165,61,.35),transparent 70%)}
+  .wordmark{font-weight:700;letter-spacing:.12em;text-transform:uppercase;font-size:.68rem;color:var(--charcoal);opacity:.75}
+  .app-header h1{font-family:var(--serif);font-weight:700;font-size:1.7rem;margin:6px 0 2px}
+  .app-header .sub{font-family:var(--serif-body);font-style:italic;opacity:.82;font-size:.98rem}
+  .desc{text-align:center;font-family:var(--serif-body);opacity:.85;margin:18px 4px 8px}
+  .card{background:#fff;border-radius:var(--radius);padding:22px;box-shadow:var(--shadow);border:1px solid rgba(188,168,144,.18);margin-top:20px}
+  label{display:block;font-weight:600;font-size:.9rem;margin:12px 0 6px}
+  select,input{width:100%;font-family:var(--sans);font-size:1rem;color:var(--charcoal);padding:13px 15px;border:1.5px solid rgba(188,168,144,.45);border-radius:12px;background:#fff}
+  select:focus,input:focus{outline:none;border-color:var(--blush);box-shadow:0 0 0 3px var(--blush-soft)}
+  .btn{font-family:var(--sans);font-weight:600;font-size:1rem;border:none;cursor:pointer;padding:14px 24px;border-radius:999px;transition:transform .15s,box-shadow .15s;box-shadow:var(--shadow);width:100%}
+  .btn:hover{transform:translateY(-2px);box-shadow:var(--shadow-lg)}
+  .btn:active{transform:translateY(0)}
+  .btn-primary{background:var(--gold);color:#fff;margin-top:18px}
+  .btn-ghost{background:transparent;border:2px solid var(--taupe);color:var(--charcoal);box-shadow:none;margin-top:10px}
+  .section-title{font-family:var(--serif);font-size:1.15rem;margin-bottom:2px}
+  .row{display:flex;gap:12px}
+  .row > div{flex:1}
+  .chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:6px}
+  .chip{font-family:var(--sans);font-weight:600;font-size:.82rem;cursor:pointer;padding:8px 14px;border-radius:999px;border:1.5px solid rgba(188,168,144,.5);background:#fff;color:var(--charcoal);transition:all .15s}
+  .chip:hover{transform:translateY(-1px);box-shadow:var(--shadow)}
+  .chip.dw{border-color:var(--blush)} .chip.ct{border-color:var(--lilac)}
+  .chip.ad{border-color:var(--taupe)} .chip.rs{border-color:var(--mint)}
+  .meter{margin-top:18px;background:linear-gradient(135deg,var(--cream),var(--blush-soft));border-radius:var(--radius);padding:16px 18px;border:1px solid rgba(188,168,144,.25)}
+  .meter .nums{display:flex;justify-content:space-between;font-size:.88rem;font-weight:600}
+  .meter .nums span{color:var(--gold)}
+  .bar{height:12px;border-radius:999px;background:rgba(188,168,144,.25);margin-top:10px;overflow:hidden}
+  .bar > i{display:block;height:100%;width:0;border-radius:999px;background:var(--mint);transition:width .3s,background .3s}
+  .bar.over > i{background:var(--blush)}
+  .warn{margin-top:10px;font-family:var(--serif-body);font-style:italic;font-size:.9rem;color:var(--charcoal);background:var(--blush-soft);border-radius:12px;padding:10px 14px;display:none}
+  .warn.show{display:block}
+  .timeline{margin-top:18px;display:flex;flex-direction:column;gap:10px}
+  .block{display:flex;align-items:center;gap:14px;background:#fff;border-radius:var(--radius);padding:14px 16px;box-shadow:var(--shadow);border:1px solid rgba(188,168,144,.2);border-left:6px solid var(--taupe)}
+  .block.dw{border-left-color:var(--blush)} .block.ct{border-left-color:var(--lilac)}
+  .block.ad{border-left-color:var(--taupe)} .block.rs{border-left-color:var(--mint)}
+  .block .time{font-weight:700;font-size:.82rem;color:var(--charcoal);opacity:.7;white-space:nowrap;min-width:118px}
+  .block .body{flex:1}
+  .block .body .name{font-weight:600}
+  .block .body .dur{font-size:.8rem;opacity:.7}
+  .block .del{background:none;border:none;cursor:pointer;font-size:1.1rem;color:var(--charcoal);opacity:.45;padding:4px 6px;line-height:1}
+  .block .del:hover{opacity:.9}
+  .empty{font-family:var(--serif-body);font-style:italic;opacity:.8;text-align:center;padding:18px 8px}
+  .app-footer{margin-top:38px;text-align:center;font-family:var(--serif-body);font-style:italic;opacity:.8;border-top:1px solid rgba(188,168,144,.3);padding-top:20px;font-size:.92rem}
+  .app-footer a{color:var(--gold);font-family:var(--sans);font-style:normal;font-weight:600;text-decoration:none}
+  @media (max-width:520px){.app-header h1{font-size:1.45rem}.row{flex-direction:column;gap:0}.block .time{min-width:0}}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header class="app-header">
+    <div class="wordmark">Just Start Creators Club</div>
+    <h1>Time Block Builder</h1>
+    <div class="sub">Build a realistic schedule around your real life</div>
+  </header>
+
+  <p class="desc">Set the hours you actually have, then stack in your blocks. We'll lay out your day and gently tell you if you're packing in too much. 💛</p>
+
+  <div class="card">
+    <div class="section-title">Your work window</div>
+    <div class="row">
+      <div>
+        <label for="start">Start time</label>
+        <input type="time" id="start" value="09:00" />
+      </div>
+      <div>
+        <label for="end">End time</label>
+        <input type="time" id="end" value="13:00" />
+      </div>
+    </div>
+
+    <label for="act" style="margin-top:18px">Add a time block</label>
+    <input type="text" id="act" placeholder="e.g. Write this week's newsletter" />
+    <div class="chips" aria-label="Suggested block types">
+      <button type="button" class="chip dw" data-type="dw" data-name="Deep work" data-dur="60">🎯 Deep work</button>
+      <button type="button" class="chip ct" data-type="ct" data-name="Content" data-dur="45">✍️ Content</button>
+      <button type="button" class="chip ad" data-type="ad" data-name="Admin" data-dur="30">📋 Admin</button>
+      <button type="button" class="chip rs" data-type="rs" data-name="Rest" data-dur="15">🌿 Rest</button>
+    </div>
+
+    <div class="row" style="margin-top:14px">
+      <div style="flex:1.3">
+        <label for="dur">How long? (minutes)</label>
+        <input type="number" id="dur" min="5" max="600" step="5" value="60" />
+      </div>
+      <div>
+        <label for="typesel">Type</label>
+        <select id="typesel">
+          <option value="dw">Deep work</option>
+          <option value="ct">Content</option>
+          <option value="ad">Admin</option>
+          <option value="rs">Rest</option>
+        </select>
+      </div>
+    </div>
+
+    <button class="btn btn-primary" id="add">Add This Block</button>
+
+    <div class="meter">
+      <div class="nums"><div>Scheduled: <span id="schedTxt">0 min</span></div><div>Available: <span id="availTxt">0 min</span></div></div>
+      <div class="bar" id="bar"><i id="barFill"></i></div>
+      <div class="warn" id="warn"></div>
+    </div>
+
+    <div class="timeline" id="timeline">
+      <div class="empty" id="empty">No blocks yet — and that's perfectly okay. Add your first one above. One block is a real start. 💛</div>
+    </div>
+
+    <button class="btn btn-primary" id="copy" style="display:none">Copy My Schedule</button>
+    <button class="btn btn-ghost" id="reset" style="display:none">Start Fresh</button>
+  </div>
+
+  <footer class="app-footer">
+    Just Start. Perfect Not Required. 💛<br />
+    Just Start Creators Club
+  </footer>
+
+</div>
+
+<script>
+  var KEY='jscc_time_block_builder';
+  var TYPE_LABEL={dw:'Deep work',ct:'Content',ad:'Admin',rs:'Rest'};
+  var blocks=[];
+
+  function load(){
+    try{
+      var d=JSON.parse(localStorage.getItem(KEY)||'{}');
+      if(d.start)document.getElementById('start').value=d.start;
+      if(d.end)document.getElementById('end').value=d.end;
+      if(Array.isArray(d.blocks))blocks=d.blocks;
+    }catch(e){}
+  }
+  function save(){
+    try{
+      localStorage.setItem(KEY,JSON.stringify({
+        start:document.getElementById('start').value,
+        end:document.getElementById('end').value,
+        blocks:blocks
+      }));
+    }catch(e){}
+  }
+
+  function toMin(t){ if(!t)return null; var p=t.split(':'); return (+p[0])*60+(+p[1]); }
+  function fmt(m){
+    m=((m%1440)+1440)%1440;
+    var h=Math.floor(m/60),mn=m%60,ap=h<12?'AM':'PM',h12=h%12; if(h12===0)h12=12;
+    return h12+':'+(mn<10?'0':'')+mn+' '+ap;
+  }
+  function fmtDur(m){
+    var h=Math.floor(m/60),mn=m%60,s='';
+    if(h)s+=h+'h'; if(mn)s+=(h?' ':'')+mn+'m'; return s||'0m';
+  }
+
+  function avail(){
+    var s=toMin(document.getElementById('start').value);
+    var e=toMin(document.getElementById('end').value);
+    if(s===null||e===null)return 0;
+    var d=e-s; if(d<0)d+=1440; return d;
+  }
+
+  function render(){
+    var tl=document.getElementById('timeline');
+    var s=toMin(document.getElementById('start').value);
+    var a=avail();
+    var scheduled=0; for(var k=0;k<blocks.length;k++)scheduled+=blocks[k].dur;
+
+    // timeline
+    if(blocks.length===0){
+      tl.innerHTML='<div class="empty" id="empty">No blocks yet — and that’s perfectly okay. Add your first one above. One block is a real start. 💛</div>';
+    }else{
+      var html='',cursor=(s===null?540:s);
+      for(var i=0;i<blocks.length;i++){
+        var b=blocks[i],from=cursor,to=cursor+b.dur;
+        html+='<div class="block '+b.type+'">'
+          +'<div class="time">'+fmt(from)+' – '+fmt(to)+'</div>'
+          +'<div class="body"><div class="name">'+esc(b.name)+'</div>'
+          +'<div class="dur">'+TYPE_LABEL[b.type]+' · '+fmtDur(b.dur)+'</div></div>'
+          +'<button class="del" data-i="'+i+'" title="Remove">✕</button></div>';
+        cursor=to;
+      }
+      tl.innerHTML=html;
+      var dels=tl.querySelectorAll('.del');
+      for(var j=0;j<dels.length;j++){
+        dels[j].addEventListener('click',function(){
+          blocks.splice(+this.getAttribute('data-i'),1); save(); render();
+        });
+      }
+    }
+
+    // meter
+    document.getElementById('schedTxt').textContent=fmtDur(scheduled)+(scheduled?'':'');
+    document.getElementById('availTxt').textContent=a?fmtDur(a):'set your window';
+    var pct=a>0?Math.min(100,Math.round(scheduled/a*100)):0;
+    var fill=document.getElementById('barFill'); fill.style.width=pct+'%';
+    var bar=document.getElementById('bar'), warn=document.getElementById('warn');
+    var over=a>0 && scheduled>a;
+    if(over){
+      bar.classList.add('over'); fill.style.width='100%';
+      warn.className='warn show';
+      warn.innerHTML='Gently — you’re over by <strong>'+fmtDur(scheduled-a)+'</strong>. Trim a block or stretch your window. A realistic day beats a perfect-on-paper one. 💛';
+    }else{
+      bar.classList.remove('over');
+      if(a>0 && blocks.length){
+        warn.className='warn show';
+        warn.innerHTML='Lovely — '+fmtDur(a-scheduled)+' of breathing room left in your day. 💛';
+      }else{ warn.className='warn'; }
+    }
+
+    var has=blocks.length>0;
+    document.getElementById('copy').style.display=has?'block':'none';
+    document.getElementById('reset').style.display=has?'block':'none';
+  }
+
+  function esc(s){ return String(s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];}); }
+
+  function addBlock(){
+    var name=document.getElementById('act').value.trim();
+    var type=document.getElementById('typesel').value;
+    var dur=parseInt(document.getElementById('dur').value,10);
+    if(!name)name=TYPE_LABEL[type];
+    if(!dur||dur<5)dur=15;
+    blocks.push({name:name,type:type,dur:dur});
+    document.getElementById('act').value='';
+    save(); render();
+  }
+
+  // chip prefill
+  var chips=document.querySelectorAll('.chip');
+  for(var c=0;c<chips.length;c++){
+    chips[c].addEventListener('click',function(){
+      document.getElementById('typesel').value=this.getAttribute('data-type');
+      document.getElementById('dur').value=this.getAttribute('data-dur');
+      var act=document.getElementById('act');
+      if(!act.value.trim())act.value=this.getAttribute('data-name');
+      act.focus();
+    });
+  }
+
+  document.getElementById('add').addEventListener('click',addBlock);
+  document.getElementById('act').addEventListener('keydown',function(e){ if(e.key==='Enter')addBlock(); });
+  document.getElementById('start').addEventListener('change',function(){save();render();});
+  document.getElementById('end').addEventListener('change',function(){save();render();});
+
+  document.getElementById('reset').addEventListener('click',function(){
+    if(!confirm('Clear all your blocks and start fresh?'))return;
+    blocks=[]; save(); render();
+  });
+
+  document.getElementById('copy').addEventListener('click',function(){
+    var s=toMin(document.getElementById('start').value);
+    var cursor=(s===null?540:s),lines=['🗓️ My Day — Just Start Creators Club',''];
+    for(var i=0;i<blocks.length;i++){
+      var b=blocks[i],to=cursor+b.dur;
+      lines.push(fmt(cursor)+' – '+fmt(to)+'  '+b.name+' ('+fmtDur(b.dur)+')');
+      cursor=to;
+    }
+    var sched=0; for(var k=0;k<blocks.length;k++)sched+=blocks[k].dur;
+    lines.push(''); lines.push('Total: '+fmtDur(sched)+' of '+fmtDur(avail())+' available');
+    lines.push('Just Start. Perfect Not Required. 💛');
+    var text=lines.join('\n'),btn=this,orig=btn.textContent;
+    var done=function(){ btn.textContent='Copied! 💛'; setTimeout(function(){btn.textContent=orig;},1800); };
+    if(navigator.clipboard&&navigator.clipboard.writeText){
+      navigator.clipboard.writeText(text).then(done,function(){fallback(text);done();});
+    }else{ fallback(text); done(); }
+  });
+  function fallback(text){
+    try{
+      var ta=document.createElement('textarea'); ta.value=text;
+      ta.style.position='fixed'; ta.style.opacity='0'; document.body.appendChild(ta);
+      ta.select(); document.execCommand('copy'); document.body.removeChild(ta);
+    }catch(e){}
+  }
+
+  load(); render();
+</script>
+</body>
+</html>

@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Welcome Email Writer — Just Start Creators Club</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;600;700&family=Lora:ital,wght@0,400;0,500;1,400&family=Quicksand:wght@400;500;600;700&display=swap" rel="stylesheet" />
+<style>
+  :root{
+    --blush:#E3A9A1;--blush-soft:#F4DAD6;--cream:#FBF6EF;--mint:#B9DDC9;
+    --lilac:#CDB9DE;--taupe:#BCA890;--gold:#C9A53D;--charcoal:#403B38;
+    --serif:'Playfair Display',Georgia,serif;--serif-body:'Lora',Georgia,serif;
+    --sans:'Quicksand',-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;
+    --radius:16px;--radius-lg:20px;
+    --shadow:0 6px 20px rgba(64,59,56,.08);--shadow-lg:0 12px 32px rgba(64,59,56,.12);
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{font-family:var(--sans);color:var(--charcoal);background:var(--cream);line-height:1.6;-webkit-font-smoothing:antialiased}
+  .wrap{max-width:620px;margin:0 auto;padding:20px 18px 56px}
+  .app-header{background:linear-gradient(135deg,var(--blush-soft) 0%,var(--lilac) 55%,var(--blush) 100%);border-radius:var(--radius-lg);padding:24px 22px;box-shadow:var(--shadow);text-align:center;position:relative;overflow:hidden}
+  .app-header::after{content:"";position:absolute;top:-40px;right:-40px;width:130px;height:130px;background:radial-gradient(circle,rgba(201,165,61,.35),transparent 70%)}
+  .wordmark{font-weight:700;letter-spacing:.12em;text-transform:uppercase;font-size:.68rem;color:var(--charcoal);opacity:.75}
+  .app-header h1{font-family:var(--serif);font-weight:700;font-size:1.7rem;margin:6px 0 2px}
+  .app-header .sub{font-family:var(--serif-body);font-style:italic;opacity:.82;font-size:.98rem}
+  .desc{text-align:center;font-family:var(--serif-body);opacity:.85;margin:18px 4px 8px}
+  .card{background:#fff;border-radius:var(--radius);padding:22px;box-shadow:var(--shadow);border:1px solid rgba(188,168,144,.18);margin-top:20px}
+  label{display:block;font-weight:600;font-size:.9rem;margin:12px 0 6px}
+  select,input,textarea{width:100%;font-family:var(--sans);font-size:1rem;color:var(--charcoal);padding:13px 15px;border:1.5px solid rgba(188,168,144,.45);border-radius:12px;background:#fff}
+  textarea{resize:vertical;min-height:64px;line-height:1.5}
+  select:focus,input:focus,textarea:focus{outline:none;border-color:var(--blush);box-shadow:0 0 0 3px var(--blush-soft)}
+  .btn{font-family:var(--sans);font-weight:600;font-size:1rem;border:none;cursor:pointer;padding:14px 24px;border-radius:999px;transition:transform .15s,box-shadow .15s;box-shadow:var(--shadow);width:100%}
+  .btn:hover{transform:translateY(-2px);box-shadow:var(--shadow-lg)}
+  .btn:active{transform:translateY(0)}
+  .btn-primary{background:var(--gold);color:#fff;margin-top:18px}
+  .btn-ghost{background:transparent;border:2px solid var(--taupe);color:var(--charcoal);box-shadow:none;margin-top:10px}
+  .tones{display:flex;gap:8px;flex-wrap:wrap;margin-top:6px}
+  .tone{flex:1 1 auto;min-width:88px;font-family:var(--sans);font-weight:600;font-size:.88rem;cursor:pointer;padding:11px 10px;border-radius:999px;border:1.5px solid rgba(188,168,144,.45);background:#fff;color:var(--charcoal);transition:all .15s;text-align:center}
+  .tone.active{background:var(--blush);color:#fff;border-color:var(--blush);box-shadow:var(--shadow)}
+  .email{margin-top:20px;background:#fff;border-radius:var(--radius);box-shadow:var(--shadow-lg);border:1px solid rgba(188,168,144,.25);overflow:hidden}
+  .email-bar{background:linear-gradient(135deg,var(--cream),var(--blush-soft));padding:14px 18px;border-bottom:1px solid rgba(188,168,144,.25)}
+  .email-bar .dots{display:flex;gap:6px;margin-bottom:10px}
+  .email-bar .dots span{width:10px;height:10px;border-radius:50%;background:rgba(188,168,144,.5)}
+  .email-bar .dots span:first-child{background:var(--blush)}
+  .email-bar .dots span:nth-child(2){background:var(--gold)}
+  .email-bar .dots span:nth-child(3){background:var(--mint)}
+  .email-meta{font-size:.82rem;opacity:.75}
+  .email-subject{font-family:var(--serif);font-weight:600;font-size:1.18rem;margin-top:3px}
+  .email-body{padding:20px 18px;font-family:var(--serif-body);white-space:pre-wrap;line-height:1.7;font-size:.98rem}
+  .empty{font-family:var(--serif-body);font-style:italic;opacity:.8;text-align:center;padding:8px 0}
+  .toast{text-align:center;margin-top:12px;font-weight:600;color:var(--gold);font-size:.92rem;height:1.2em}
+  .app-footer{margin-top:38px;text-align:center;font-family:var(--serif-body);font-style:italic;opacity:.8;border-top:1px solid rgba(188,168,144,.3);padding-top:20px;font-size:.92rem}
+  .app-footer a{color:var(--gold);font-family:var(--sans);font-style:normal;font-weight:600;text-decoration:none}
+  @media (max-width:520px){.app-header h1{font-size:1.45rem}}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header class="app-header">
+    <div class="wordmark">Just Start Creators Club</div>
+    <h1>Welcome Email Writer</h1>
+    <div class="sub">A warm first email for your new subscribers</div>
+  </header>
+
+  <p class="desc">Tell me a little about you and your freebie, and I'll write a ready-to-send welcome email that sounds like the real you. 💛</p>
+
+  <div class="card">
+    <label for="name">Your name or brand</label>
+    <input id="name" type="text" placeholder="e.g. Lillie, or The Cozy Creative" />
+
+    <label for="freebie">What did they sign up for? (your freebie)</label>
+    <input id="freebie" type="text" placeholder="e.g. my free Canva starter kit" />
+
+    <label for="helps">Who do you help &amp; with what?</label>
+    <input id="helps" type="text" placeholder="e.g. busy mums starting a side hustle" />
+
+    <label for="link">Freebie link (optional)</label>
+    <input id="link" type="text" placeholder="e.g. yoursite.com/free-kit" />
+
+    <label>Pick your vibe</label>
+    <div class="tones" id="tones">
+      <button type="button" class="tone active" data-tone="warm">💛 Warm</button>
+      <button type="button" class="tone" data-tone="professional">✨ Professional</button>
+      <button type="button" class="tone" data-tone="faith">🙏 Faith-led</button>
+    </div>
+
+    <button class="btn btn-primary" id="go">Write My Welcome Email</button>
+    <button class="btn btn-ghost" id="reset" style="display:none">Start Over</button>
+
+    <div id="out" class="empty" style="margin-top:18px">Fill in a few details above and I'll do the writing. No perfect words required. 💛</div>
+  </div>
+
+  <footer class="app-footer">
+    Just Start. Perfect Not Required. 💛<br />
+    Just Start Creators Club
+  </footer>
+
+</div>
+
+<script>
+  var tone='warm';
+  var tones=document.getElementById('tones');
+  tones.addEventListener('click',function(e){
+    var b=e.target.closest('.tone'); if(!b) return;
+    tone=b.getAttribute('data-tone');
+    var all=tones.querySelectorAll('.tone');
+    for(var i=0;i<all.length;i++){ all[i].classList.remove('active'); }
+    b.classList.add('active');
+    if(document.getElementById('email')){ render(); }
+  });
+
+  function val(id){ return document.getElementById(id).value.trim(); }
+
+  function build(){
+    var name=val('name')||'me';
+    var freebie=val('freebie')||'my free guide';
+    var helps=val('helps')||'creators just like you';
+    var link=val('link');
+    var deliver= link
+      ? "Here's your link, ready and waiting: " + link
+      : "Keep an eye on your inbox — it's on its way to you right now.";
+
+    var T={};
+    if(tone==='warm'){
+      T.subject="Yay — it's here! Welcome in 💛";
+      T.body=
+"Hi friend,\n\n"+
+"I'm so happy you're here — welcome! 💛\n\n"+
+"You signed up for "+freebie+", and I couldn't wait to get it into your hands. "+deliver+"\n\n"+
+"A little about me: I'm "+name+", and I help "+helps+". I believe the messy first step always beats the perfect plan that never happens.\n\n"+
+"Over the next little while, I'll pop into your inbox with simple, doable ideas — never spammy, always from the heart.\n\n"+
+"For now? Go enjoy your freebie. And if it helps even a tiny bit, hit reply and tell me — I read every single message.\n\n"+
+"Cheering you on,\n"+name+" 💛";
+    } else if(tone==='professional'){
+      T.subject="Welcome — your "+freebie+" is ready";
+      T.body=
+"Hi there,\n\n"+
+"Thank you for subscribing, and welcome aboard.\n\n"+
+"You requested "+freebie+". "+deliver+"\n\n"+
+"Quick introduction: I'm "+name+", and I help "+helps+". My goal is to share practical, genuinely useful resources you can put to work right away.\n\n"+
+"Here's what to expect from me: clear, focused emails with real value — and nothing you didn't ask for. You can unsubscribe anytime.\n\n"+
+"If you have any questions, simply reply to this email and I'll be glad to help.\n\n"+
+"Warm regards,\n"+name;
+    } else {
+      T.subject="Welcome, friend — so glad you're here 🙏";
+      T.body=
+"Hi friend,\n\n"+
+"Welcome — I truly believe you landing here is no accident. 🙏\n\n"+
+"You signed up for "+freebie+", and I'm delighted to share it with you. "+deliver+"\n\n"+
+"A little about me: I'm "+name+", and I help "+helps+". I do this work with faith at the centre, trusting that small, brave steps are how big things grow.\n\n"+
+"In the emails ahead, I'll share encouragement and practical help — gently, and always rooting for you.\n\n"+
+"Take your time with your freebie today. And know this: you don't have to have it all figured out to begin. Just start.\n\n"+
+"With grace and gratitude,\n"+name+" 💛";
+    }
+    return T;
+  }
+
+  function render(){
+    var T=build();
+    var out=document.getElementById('out');
+    out.className='';
+    out.innerHTML=
+      '<div class="email" id="email">'+
+        '<div class="email-bar">'+
+          '<div class="dots"><span></span><span></span><span></span></div>'+
+          '<div class="email-meta">Subject:</div>'+
+          '<div class="email-subject" id="subj"></div>'+
+        '</div>'+
+        '<div class="email-body" id="body"></div>'+
+      '</div>'+
+      '<button class="btn btn-primary" id="copy" style="margin-top:14px">Copy Email 💌</button>'+
+      '<div class="toast" id="toast"></div>';
+    document.getElementById('subj').textContent=T.subject;
+    document.getElementById('body').textContent=T.body;
+    document.getElementById('reset').style.display='block';
+    document.getElementById('copy').addEventListener('click',function(){ copyEmail(T); });
+  }
+
+  function copyEmail(T){
+    var text='Subject: '+T.subject+'\n\n'+T.body;
+    var toast=document.getElementById('toast');
+    function done(){ toast.textContent='Copied! 💛'; setTimeout(function(){ toast.textContent=''; },2200); }
+    if(navigator.clipboard&&navigator.clipboard.writeText){
+      navigator.clipboard.writeText(text).then(done,function(){ fallback(text,done); });
+    } else { fallback(text,done); }
+  }
+  function fallback(text,cb){
+    var ta=document.createElement('textarea');
+    ta.value=text; ta.style.position='fixed'; ta.style.opacity='0';
+    document.body.appendChild(ta); ta.select();
+    try{ document.execCommand('copy'); }catch(e){}
+    document.body.removeChild(ta); cb();
+  }
+
+  document.getElementById('go').addEventListener('click',render);
+  document.getElementById('reset').addEventListener('click',function(){
+    document.getElementById('name').value='';
+    document.getElementById('freebie').value='';
+    document.getElementById('helps').value='';
+    document.getElementById('link').value='';
+    tone='warm';
+    var all=tones.querySelectorAll('.tone');
+    for(var i=0;i<all.length;i++){ all[i].classList.remove('active'); }
+    tones.querySelector('[data-tone="warm"]').classList.add('active');
+    var out=document.getElementById('out');
+    out.className='empty';
+    out.style.marginTop='18px';
+    out.textContent='Fill in a few details above and I’ll do the writing. No perfect words required. 💛';
+    document.getElementById('reset').style.display='none';
+  });
+</script>
+</body>
+</html>

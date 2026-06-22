@@ -1,0 +1,285 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Sticker &amp; Printable Generator — Just Start Creators Club</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;600;700&family=Lora:ital,wght@0,400;0,500;1,400&family=Quicksand:wght@400;500;600;700&display=swap" rel="stylesheet" />
+<style>
+  :root{
+    --blush:#E3A9A1;--blush-soft:#F4DAD6;--cream:#FBF6EF;--mint:#B9DDC9;
+    --lilac:#CDB9DE;--taupe:#BCA890;--gold:#C9A53D;--charcoal:#403B38;
+    --serif:'Playfair Display',Georgia,serif;--serif-body:'Lora',Georgia,serif;
+    --sans:'Quicksand',-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;
+    --radius:16px;--radius-lg:20px;
+    --shadow:0 6px 20px rgba(64,59,56,.08);--shadow-lg:0 12px 32px rgba(64,59,56,.12);
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{font-family:var(--sans);color:var(--charcoal);background:var(--cream);line-height:1.6;-webkit-font-smoothing:antialiased}
+  .wrap{max-width:620px;margin:0 auto;padding:20px 18px 56px}
+  .app-header{background:linear-gradient(135deg,var(--blush-soft) 0%,var(--lilac) 55%,var(--blush) 100%);border-radius:var(--radius-lg);padding:24px 22px;box-shadow:var(--shadow);text-align:center;position:relative;overflow:hidden}
+  .app-header::after{content:"";position:absolute;top:-40px;right:-40px;width:130px;height:130px;background:radial-gradient(circle,rgba(201,165,61,.35),transparent 70%)}
+  .wordmark{font-weight:700;letter-spacing:.12em;text-transform:uppercase;font-size:.68rem;color:var(--charcoal);opacity:.75}
+  .app-header h1{font-family:var(--serif);font-weight:700;font-size:1.7rem;margin:6px 0 2px}
+  .app-header .sub{font-family:var(--serif-body);font-style:italic;opacity:.82;font-size:.98rem}
+  .desc{text-align:center;font-family:var(--serif-body);opacity:.85;margin:18px 4px 8px}
+  .card{background:#fff;border-radius:var(--radius);padding:22px;box-shadow:var(--shadow);border:1px solid rgba(188,168,144,.18);margin-top:20px}
+  label{display:block;font-weight:600;font-size:.9rem;margin:12px 0 6px}
+  select,input{width:100%;font-family:var(--sans);font-size:1rem;color:var(--charcoal);padding:13px 15px;border:1.5px solid rgba(188,168,144,.45);border-radius:12px;background:#fff}
+  select:focus,input:focus{outline:none;border-color:var(--blush);box-shadow:0 0 0 3px var(--blush-soft)}
+  .btn{font-family:var(--sans);font-weight:600;font-size:1rem;border:none;cursor:pointer;padding:14px 24px;border-radius:999px;transition:transform .15s,box-shadow .15s;box-shadow:var(--shadow);width:100%}
+  .btn:hover{transform:translateY(-2px);box-shadow:var(--shadow-lg)}
+  .btn:active{transform:translateY(0)}
+  .btn-primary{background:var(--gold);color:#fff;margin-top:18px}
+  .btn-ghost{background:transparent;border:2px solid var(--taupe);color:var(--charcoal);box-shadow:none;margin-top:10px}
+  .empty{font-family:var(--serif-body);font-style:italic;opacity:.8;text-align:center;padding:8px 0}
+  .results{margin-top:6px}
+  .concept{margin-top:18px;background:linear-gradient(135deg,var(--cream),var(--blush-soft));border-radius:var(--radius);padding:20px;border:1px solid rgba(188,168,144,.25);position:relative}
+  .concept .tag{display:inline-block;background:var(--gold);color:#fff;font-weight:600;font-size:.72rem;letter-spacing:.08em;text-transform:uppercase;padding:5px 13px;border-radius:999px;margin-bottom:10px}
+  .concept h2{font-family:var(--serif);font-size:1.3rem;margin-bottom:8px;line-height:1.25}
+  .concept p.descr{font-family:var(--serif-body);opacity:.9;margin-bottom:12px}
+  .meta{font-size:.9rem;margin-top:8px;display:flex;gap:8px}
+  .meta .icon{flex:0 0 auto}
+  .meta .lbl{font-weight:600;margin-right:4px}
+  .meta .style-line{padding:10px 12px;background:rgba(185,221,201,.35);border-radius:10px;display:block;width:100%}
+  .meta .include-line{padding:10px 12px;background:rgba(205,185,222,.32);border-radius:10px;display:block;width:100%}
+  .swatches{display:inline-flex;gap:5px;vertical-align:middle;margin-left:6px}
+  .swatch{width:14px;height:14px;border-radius:50%;border:1px solid rgba(64,59,56,.15);display:inline-block}
+  .copy-btn{margin-top:14px;font-family:var(--sans);font-weight:600;font-size:.85rem;border:1.5px solid var(--taupe);background:#fff;color:var(--charcoal);cursor:pointer;padding:8px 16px;border-radius:999px;transition:background .15s,color .15s}
+  .copy-btn:hover{background:var(--gold);color:#fff;border-color:var(--gold)}
+  .copy-btn.copied{background:var(--mint);border-color:var(--mint);color:var(--charcoal)}
+  .app-footer{margin-top:38px;text-align:center;font-family:var(--serif-body);font-style:italic;opacity:.8;border-top:1px solid rgba(188,168,144,.3);padding-top:20px;font-size:.92rem}
+  .app-footer a{color:var(--gold);font-family:var(--sans);font-style:normal;font-weight:600;text-decoration:none}
+  @media (max-width:520px){.app-header h1{font-size:1.45rem}}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header class="app-header">
+    <div class="wordmark">Just Start Creators Club</div>
+    <h1>Sticker &amp; Printable Generator</h1>
+    <div class="sub">Generate trending sticker and printable concepts</div>
+  </header>
+
+  <p class="desc">Pick a vibe and a product, then let me hand you fresh, sellable concepts — ready to open in Canva today. 💛</p>
+
+  <div class="card">
+    <label for="cat">What kind of vibe?</label>
+    <select id="cat">
+      <option value="planner">Planner stickers</option>
+      <option value="motivational">Motivational</option>
+      <option value="faith">Faith</option>
+      <option value="kids">Kids</option>
+      <option value="seasonal">Seasonal</option>
+      <option value="selfcare">Self-care</option>
+      <option value="funny">Funny</option>
+    </select>
+
+    <label for="prod">What product are you making?</label>
+    <select id="prod">
+      <option value="sheet">Sticker sheet</option>
+      <option value="diecut">Single die-cut sticker</option>
+      <option value="wallart">Printable wall art</option>
+      <option value="pack">Printable pack</option>
+    </select>
+
+    <button class="btn btn-primary" id="go">Generate Concepts</button>
+    <button class="btn btn-ghost" id="more" style="display:none">Generate More</button>
+    <button class="btn btn-ghost" id="reset" style="display:none">Reset</button>
+
+    <div id="out" class="results">
+      <div class="empty">Take a breath, Craft Diva — your next bestseller is one tap away. Pick a vibe and let's create. 💛</div>
+    </div>
+  </div>
+
+  <footer class="app-footer">
+    Just Start. Perfect Not Required. 💛<br />
+    Just Start Creators Club
+  </footer>
+
+</div>
+
+<script>
+  /* ---- Color palettes (name + hex swatches) ---- */
+  var PAL = {
+    blushGold:["Blush + warm gold",["#F4DAD6","#E3A9A1","#C9A53D"]],
+    sageCream:["Sage green + cream",["#B9DDC9","#FBF6EF","#BCA890"]],
+    lilacDream:["Soft lilac + dusty rose",["#CDB9DE","#E3A9A1","#FBF6EF"]],
+    earthy:["Earthy taupe + terracotta",["#BCA890","#E3A9A1","#403B38"]],
+    pastelRainbow:["Muted pastel rainbow",["#F4DAD6","#B9DDC9","#CDB9DE","#C9A53D"]],
+    creamNoir:["Cream + charcoal ink",["#FBF6EF","#403B38","#C9A53D"]],
+    candy:["Bright candy pop",["#E3A9A1","#CDB9DE","#B9DDC9"]]
+  };
+
+  /* ---- Style descriptors ---- */
+  var STYLES = {
+    planner:["Clean flat-vector with thin outlines","Kawaii doodle with rounded edges","Minimalist line-art, single weight","Boho hand-drawn with subtle texture"],
+    motivational:["Bold modern script over a soft shape","Retro 70s groovy lettering","Hand-lettered brush style","Clean sans-serif on a pastel blob"],
+    faith:["Elegant serif with delicate florals","Watercolor wash with hand-lettering","Minimalist line-art cross + script","Soft botanical frame, gentle script"],
+    kids:["Chunky kawaii cartoon, thick outlines","Playful crayon-texture doodles","Bright flat shapes, rounded everything","Storybook watercolor style"],
+    seasonal:["Cozy hand-drawn with grain texture","Vintage holiday illustration","Flat-vector seasonal icons","Watercolor seasonal botanicals"],
+    selfcare:["Soft gradient with rounded sans script","Dreamy watercolor + thin line-art","Minimal pastel shapes, airy spacing","Cozy doodle with warm neutrals"],
+    funny:["Bold meme-style sans, high contrast","Retro cartoon with wobbly outlines","Hand-drawn sarcastic doodle","Loud groovy lettering, punchy color"]
+  };
+
+  /* ---- Product framing ---- */
+  var PRODUCT = {
+    sheet:{tag:"Sticker Sheet",noun:"sticker sheet",includeHint:"Aim for 12–20 cohesive pieces"},
+    diecut:{tag:"Die-Cut Sticker",noun:"single die-cut",includeHint:"One strong hero design, clean outline"},
+    wallart:{tag:"Printable Wall Art",noun:"wall art print",includeHint:"Design at 8x10 + 5x7 + 11x14 sizes"},
+    pack:{tag:"Printable Pack",noun:"printable pack",includeHint:"Bundle several matching pages buyers can print at home"}
+  };
+
+  /* ---- Concept library: [name, description, paletteKey, includeNote] ---- */
+  var LIB = {
+    planner:[
+      ["Cozy Productivity Set","Warm, calming icons that make to-do lists feel gentle instead of stressful.","blushGold","Coffee cups, checkboxes, 'today' headers, washi strips, little stars."],
+      ["Mood & Habit Trackers","Mix-and-match trackers for water, mood, sleep and habits in one cohesive style.","sageCream","Water glasses, mood faces, habit circles, sleep moons, mini banners."],
+      ["Weekly Spread Essentials","Everything needed to dress up a weekly planner spread in seconds.","lilacDream","Day-of-week tabs, weather icons, 'meal plan' + 'goals' headers, dividers."],
+      ["Budget & Money Stickers","Finance-themed planner stickers that make budgeting feel doable.","earthy","Bill-due flags, savings jars, 'payday' banners, dollar doodles, no-spend stars."],
+      ["Functional Date Covers","Tiny boxes, flags and tabs to organize and color-code any planner.","pastelRainbow","Date dots, half-boxes, full-boxes, side tabs, arrow flags."],
+      ["Self-Employed Boss Set","Planner stickers for solopreneurs tracking work, launches and content.","creamNoir","'Post today', 'launch day', invoice flags, client call icons, deadline tags."]
+    ],
+    motivational:[
+      ["You've Got This Bundle","Punchy encouragement phrases for laptops, journals and water bottles.","candy","'You've got this', 'one step at a time', 'keep going', tiny hearts + stars."],
+      ["Tiny Wins Collection","Celebrates small progress — perfect for habit and goal lovers.","sageCream","'Tiny wins count', 'progress not perfection', checkmarks, sprout doodles."],
+      ["Hustle Soft Era","Soft, anti-burnout motivation for people who want gentle ambition.","blushGold","'Slow is still moving', 'rest is productive', clouds, soft suns."],
+      ["Boss Babe Energy","Bold confidence quotes for the ambitious creator.","creamNoir","'CEO of my life', 'paid in full', lightning bolts, crowns, sparkles."],
+      ["Just Start Mantras","On-brand reminders that done beats perfect.","lilacDream","'Just start', 'perfect not required', 'begin messy', little 💛 accents."],
+      ["Dream Big Pack","Aspirational, dreamy quotes with a celestial feel.","pastelRainbow","'Dream big', 'shoot for the moon', stars, moons, rainbows, comets."]
+    ],
+    faith:[
+      ["Daily Scripture Set","Short, beloved verses styled beautifully for journaling Bibles.","blushGold","Psalm 46:5, Phil 4:13, Jer 29:11, delicate florals, thin crosses."],
+      ["Grace & Faith Florals","Gentle faith words wrapped in soft botanical art.","sageCream","'Grace upon grace', 'be still', olive branches, wildflowers, doves."],
+      ["Prayer & Gratitude","Stickers that prompt prayer, praise and thankfulness.","lilacDream","'Pray about it', 'grateful', 'amen', praying hands, candle, heart."],
+      ["She Is Strong","Faith-led affirmations of strength for women.","earthy","Prov 31:25, 'clothed in strength', 'she is brave', laurels, crown."],
+      ["Worship & Praise","Joyful, worship-themed pieces for faith planners.","candy","'Hallelujah', 'worthy', music notes, raised hands, sunrise rays."],
+      ["Bible Study Helpers","Functional faith stickers to organize a Bible study or devotional.","creamNoir","'Today's verse', 'prayer list', 'reflection', tabs, ribbon bookmarks."]
+    ],
+    kids:[
+      ["Reward Chart Stars","Bright praise stickers for chores, potty training and good behavior.","candy","'Great job!', 'super star', smiley suns, gold stars, thumbs up."],
+      ["Cute Animal Friends","Lovable animal characters kids adore on water bottles and notebooks.","pastelRainbow","Bunny, bear, cat, fox, puppy — all smiling, with little hearts."],
+      ["ABC & 123 Learning","Playful educational stickers for letters, numbers and shapes.","sageCream","Alphabet letters, counting numbers, circles/squares, friendly faces."],
+      ["Dinosaur Adventure","Roar-some dino designs that kids (and parents) love.","earthy","T-rex, stego, triceratops, volcano, leaves, footprints, 'roar!'"],
+      ["Under the Sea","Ocean friends in cheerful, chunky cartoon style.","lilacDream","Whale, octopus, fish, starfish, bubbles, waves, seashells."],
+      ["Birthday Party Pack","Fun party stickers for goody bags, cards and decorations.","candy","Balloons, cake, 'happy birthday', confetti, party hats, '5 today!'"]
+    ],
+    seasonal:[
+      ["Cozy Autumn Set","Warm fall vibes for planners, journals and shop drops.","earthy","Pumpkins, falling leaves, sweaters, hot drinks, 'hello fall'."],
+      ["Christmas Magic","Festive holiday designs people buy every single year.","sageCream","Tree, ornaments, snowflakes, gingerbread, 'merry & bright'."],
+      ["Spring Bloom","Fresh florals and pastels for the new-season refresh.","pastelRainbow","Tulips, bees, butterflies, raindrops, 'hello spring', sunshine."],
+      ["Summer Sunshine","Bright beachy designs for the warm months.","candy","Sun, ice cream, popsicles, watermelon, flip-flops, 'good vibes'."],
+      ["Halloween Spooky-Cute","Friendly, not-too-scary Halloween art.","creamNoir","Ghost, pumpkin, bat, candy, 'boo!', spider web, witch hat."],
+      ["New Year Fresh Start","Goal-setting and celebration designs for January.","lilacDream","'New year new me', confetti, fireworks, goal lists, calendar."]
+    ],
+    selfcare:[
+      ["Rest Is Productive","Soothing reminders to slow down and recharge.","blushGold","'Rest is productive', 'take a breath', moon, tea, cozy blanket."],
+      ["Mindful Moments","Calming stickers for meditation and journaling.","lilacDream","'Breathe in, breathe out', lotus, candle, 'be present', clouds."],
+      ["Glow Routine","Beauty and skincare self-care icons.","blushGold","Face roller, serum drops, 'glow up', water glass, '10 min for me'."],
+      ["Soft Life Era","Gentle, slow-living affirmations for the soft-life lover.","sageCream","'Soft life', 'protect your peace', clouds, hammock, warm sun."],
+      ["Therapy Reminders","Supportive mental-health affirmations.","earthy","'You are enough', 'feelings are okay', heart, brain, growth sprout."],
+      ["Self-Love Notes","Kind little love-letters to yourself.","candy","'I am worthy', 'be kind to you', mirror, hearts, 'me time'."]
+    ],
+    funny:[
+      ["Sarcastic Office Set","Relatable, dry-humor stickers for work laptops and water bottles.","creamNoir","'Maybe later', 'I survived another meeting', coffee IV, eye-roll."],
+      ["Tired Mom Club","Hilarious, honest mom-life one-liners.","earthy","'Running on coffee & chaos', 'mom of the year (ish)', messy bun."],
+      ["Plant Lady Problems","Punny plant-obsessed humor.","sageCream","'Plant parent', 'aloe you vera much', 'rooting for you', leaves."],
+      ["Pet Person Energy","Funny stickers for dog and cat people.","candy","'Dog mom', 'my cat runs this house', paw prints, 'feed me'."],
+      ["Caffeine Dependent","Coffee-addict humor that sells itself.","blushGold","'But first, coffee', 'do not talk to me yet', mugs, 'iced everything'."],
+      ["Adulting Is Hard","Millennial/Gen-Z relatable chaos quotes.","lilacDream","'Adulting is hard', 'I'm doing my best', 'send snacks', side-eye doodle."]
+    ]
+  };
+
+  function esc(s){return s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');}
+
+  function swatchHTML(hexes){
+    var s='<span class="swatches">';
+    for(var i=0;i<hexes.length;i++){ s+='<span class="swatch" style="background:'+hexes[i]+'"></span>'; }
+    return s+'</span>';
+  }
+
+  /* Shuffle copy of array */
+  function shuffled(arr){
+    var a=arr.slice();
+    for(var i=a.length-1;i>0;i--){ var j=Math.floor(Math.random()*(i+1)); var t=a[i];a[i]=a[j];a[j]=t; }
+    return a;
+  }
+
+  function buildConcept(item, prod){
+    var name=item[0], descr=item[1], palKey=item[2], include=item[3];
+    var pal=PAL[palKey];
+    var palName=pal[0], palHex=pal[1];
+    var cat=document.getElementById('cat').value;
+    var styleArr=STYLES[cat];
+    var style=styleArr[Math.floor(Math.random()*styleArr.length)];
+    var p=PRODUCT[prod];
+
+    var plainCopy=
+      name+' ('+p.tag+')\n'+
+      descr+'\n'+
+      'Style & colors: '+style+' — '+palName+'\n'+
+      'What to include: '+include+'\n'+
+      'Tip: '+p.includeHint+'.';
+
+    var card=document.createElement('div');
+    card.className='concept';
+    card.innerHTML=
+      '<span class="tag">'+esc(p.tag)+'</span>'+
+      '<h2>'+esc(name)+'</h2>'+
+      '<p class="descr">'+esc(descr)+'</p>'+
+      '<div class="meta"><span class="icon">🎨</span><span class="style-line"><span class="lbl">Style &amp; colors:</span>'+esc(style)+' — '+esc(palName)+swatchHTML(palHex)+'</span></div>'+
+      '<div class="meta"><span class="icon">📝</span><span class="include-line"><span class="lbl">What to include:</span>'+esc(include)+' <em>('+esc(p.includeHint)+')</em></span></div>'+
+      '<button class="copy-btn">Copy</button>';
+
+    var btn=card.querySelector('.copy-btn');
+    btn.addEventListener('click',function(){ copyConcept(plainCopy, btn); });
+    return card;
+  }
+
+  function copyConcept(text, btn){
+    function done(){
+      var orig='Copy';
+      btn.textContent='Copied! 💛';
+      btn.classList.add('copied');
+      setTimeout(function(){ btn.textContent=orig; btn.classList.remove('copied'); },1600);
+    }
+    if(navigator.clipboard && navigator.clipboard.writeText){
+      navigator.clipboard.writeText(text).then(done,function(){ fallbackCopy(text); done(); });
+    }else{ fallbackCopy(text); done(); }
+  }
+  function fallbackCopy(text){
+    try{
+      var ta=document.createElement('textarea');
+      ta.value=text; ta.style.position='fixed'; ta.style.opacity='0';
+      document.body.appendChild(ta); ta.focus(); ta.select();
+      document.execCommand('copy'); document.body.removeChild(ta);
+    }catch(e){}
+  }
+
+  function generate(){
+    var cat=document.getElementById('cat').value;
+    var prod=document.getElementById('prod').value;
+    var items=shuffled(LIB[cat]).slice(0,3);
+    var out=document.getElementById('out');
+    out.innerHTML='';
+    for(var i=0;i<items.length;i++){ out.appendChild(buildConcept(items[i], prod)); }
+    document.getElementById('more').style.display='block';
+    document.getElementById('reset').style.display='block';
+  }
+
+  function reset(){
+    var out=document.getElementById('out');
+    out.innerHTML='<div class="empty">Fresh slate, Craft Diva. Pick a vibe and a product, and let’s make something people will love. 💛</div>';
+    document.getElementById('more').style.display='none';
+    document.getElementById('reset').style.display='none';
+  }
+
+  document.getElementById('go').addEventListener('click',generate);
+  document.getElementById('more').addEventListener('click',generate);
+  document.getElementById('reset').addEventListener('click',reset);
+</script>
+</body>
+</html>

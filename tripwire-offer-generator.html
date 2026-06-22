@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Tripwire Offer Generator — Just Start Creators Club</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;600;700&family=Lora:ital,wght@0,400;0,500;1,400&family=Quicksand:wght@400;500;600;700&display=swap" rel="stylesheet" />
+<style>
+  :root{
+    --blush:#E3A9A1;--blush-soft:#F4DAD6;--cream:#FBF6EF;--mint:#B9DDC9;
+    --lilac:#CDB9DE;--taupe:#BCA890;--gold:#C9A53D;--charcoal:#403B38;
+    --serif:'Playfair Display',Georgia,serif;--serif-body:'Lora',Georgia,serif;
+    --sans:'Quicksand',-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;
+    --radius:16px;--radius-lg:20px;
+    --shadow:0 6px 20px rgba(64,59,56,.08);--shadow-lg:0 12px 32px rgba(64,59,56,.12);
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{font-family:var(--sans);color:var(--charcoal);background:var(--cream);line-height:1.6;-webkit-font-smoothing:antialiased}
+  .wrap{max-width:620px;margin:0 auto;padding:20px 18px 56px}
+  .app-header{background:linear-gradient(135deg,var(--blush-soft) 0%,var(--lilac) 55%,var(--blush) 100%);border-radius:var(--radius-lg);padding:24px 22px;box-shadow:var(--shadow);text-align:center;position:relative;overflow:hidden}
+  .app-header::after{content:"";position:absolute;top:-40px;right:-40px;width:130px;height:130px;background:radial-gradient(circle,rgba(201,165,61,.35),transparent 70%)}
+  .wordmark{font-weight:700;letter-spacing:.12em;text-transform:uppercase;font-size:.68rem;color:var(--charcoal);opacity:.75}
+  .app-header h1{font-family:var(--serif);font-weight:700;font-size:1.7rem;margin:6px 0 2px}
+  .app-header .sub{font-family:var(--serif-body);font-style:italic;opacity:.82;font-size:.98rem}
+  .desc{text-align:center;font-family:var(--serif-body);opacity:.85;margin:18px 4px 8px}
+  .explainer{background:linear-gradient(135deg,var(--cream),var(--mint));border-radius:var(--radius);padding:16px 18px;margin-top:16px;border:1px solid rgba(188,168,144,.25);font-family:var(--serif-body);font-size:.94rem}
+  .explainer strong{font-family:var(--sans);font-weight:700;color:var(--gold)}
+  .card{background:#fff;border-radius:var(--radius);padding:22px;box-shadow:var(--shadow);border:1px solid rgba(188,168,144,.18);margin-top:20px}
+  label{display:block;font-weight:600;font-size:.9rem;margin:12px 0 6px}
+  label:first-child{margin-top:0}
+  select,input{width:100%;font-family:var(--sans);font-size:1rem;color:var(--charcoal);padding:13px 15px;border:1.5px solid rgba(188,168,144,.45);border-radius:12px;background:#fff}
+  select:focus,input:focus{outline:none;border-color:var(--blush);box-shadow:0 0 0 3px var(--blush-soft)}
+  .btn{font-family:var(--sans);font-weight:600;font-size:1rem;border:none;cursor:pointer;padding:14px 24px;border-radius:999px;transition:transform .15s,box-shadow .15s;box-shadow:var(--shadow);width:100%}
+  .btn:hover{transform:translateY(-2px);box-shadow:var(--shadow-lg)}
+  .btn:active{transform:translateY(0)}
+  .btn-primary{background:var(--gold);color:#fff;margin-top:18px}
+  .btn-ghost{background:transparent;border:2px solid var(--taupe);color:var(--charcoal);box-shadow:none;margin-top:10px}
+  .empty{font-family:var(--serif-body);font-style:italic;opacity:.8;text-align:center;padding:18px 6px}
+  .offer{margin-top:18px;background:linear-gradient(135deg,var(--cream),var(--blush-soft));border-radius:var(--radius);padding:20px;border:1px solid rgba(188,168,144,.25);position:relative}
+  .offer .row{display:flex;align-items:baseline;justify-content:space-between;gap:10px;flex-wrap:wrap}
+  .offer .tag{display:inline-block;background:var(--lilac);color:var(--charcoal);font-weight:600;font-size:.68rem;letter-spacing:.07em;text-transform:uppercase;padding:5px 12px;border-radius:999px;margin-bottom:10px}
+  .offer .price{background:var(--gold);color:#fff;font-family:var(--sans);font-weight:700;font-size:1.05rem;padding:5px 14px;border-radius:999px;white-space:nowrap}
+  .offer h2{font-family:var(--serif);font-size:1.3rem;margin:2px 0 4px;line-height:1.25}
+  .offer .idea{font-family:var(--serif-body);opacity:.92;font-size:.96rem}
+  .offer .why{margin-top:12px;font-size:.88rem;font-style:italic;opacity:.85;border-top:1px dashed rgba(188,168,144,.5);padding-top:12px}
+  .offer .why b{font-style:normal;font-family:var(--sans);color:var(--gold)}
+  .copy{margin-top:14px;background:transparent;border:1.5px solid var(--taupe);color:var(--charcoal);font-family:var(--sans);font-weight:600;font-size:.85rem;cursor:pointer;padding:8px 16px;border-radius:999px;transition:background .15s,color .15s}
+  .copy:hover{background:var(--taupe);color:#fff}
+  .copy.done{background:var(--mint);border-color:var(--mint);color:var(--charcoal)}
+  .app-footer{margin-top:38px;text-align:center;font-family:var(--serif-body);font-style:italic;opacity:.8;border-top:1px solid rgba(188,168,144,.3);padding-top:20px;font-size:.92rem}
+  .app-footer a{color:var(--gold);font-family:var(--sans);font-style:normal;font-weight:600;text-decoration:none}
+  @media (max-width:520px){.app-header h1{font-size:1.45rem}}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header class="app-header">
+    <div class="wordmark">Just Start Creators Club</div>
+    <h1>Tripwire Offer Generator</h1>
+    <div class="sub">Create a low-price entry offer that turns browsers into buyers</div>
+  </header>
+
+  <p class="desc">Tell me what you do, and I'll hand you a few irresistible little offers to start with. 💛</p>
+
+  <div class="explainer">
+    <strong>What's a tripwire?</strong> It's a small, irresistible offer (usually <strong>$7–$27</strong>) you show right after someone opts in. It's so easy to say yes to that a browser becomes a buyer — and buyers are far more likely to buy from you again.
+  </div>
+
+  <div class="card">
+    <label for="niche">What's your niche or main offer?</label>
+    <input id="niche" type="text" placeholder="e.g. faith-based journaling, Canva templates, dog training" />
+
+    <label for="format">What kind of tripwire feels like you?</label>
+    <select id="format">
+      <option value="any" selected>Surprise me — mix it up</option>
+      <option value="template">Templates &amp; swipe files</option>
+      <option value="guide">Cheat sheets &amp; mini guides</option>
+      <option value="pack">Starter packs &amp; bundles</option>
+      <option value="tool">Trackers, planners &amp; tools</option>
+    </select>
+
+    <button class="btn btn-primary" id="go">Generate My Tripwire Ideas</button>
+    <button class="btn btn-ghost" id="again" style="display:none">Generate More Ideas</button>
+    <button class="btn btn-ghost" id="reset" style="display:none">Reset</button>
+
+    <div id="out"><div class="empty">Every big business started with one tiny "yes." Pop in your niche above and let's create yours. 💛</div></div>
+  </div>
+
+  <footer class="app-footer">
+    Just Start. Perfect Not Required. 💛<br />
+    Just Start Creators Club
+  </footer>
+
+</div>
+
+<script>
+  /* Tripwire idea library. Each item: type, name template, idea template, why it works.
+     {topic} is replaced with the user's niche. Prices stay in the $7-$27 sweet spot. */
+  var LIB = [
+    {type:'template',price:'$9',name:'The {topic} Quick-Start Template',idea:'A plug-and-play template they can copy, fill in, and use today for {topic}.',why:'Templates remove the blank-page fear — instant value for a tiny price.'},
+    {type:'template',price:'$12',name:'{topic} Swipe File',idea:'A done-for-you swipe file of proven words, layouts, or examples for {topic}.',why:'People happily pay to skip the guesswork and just copy what works.'},
+    {type:'template',price:'$17',name:'The "Steal My Setup" {topic} Kit',idea:'Your exact templates and structure for {topic}, ready to duplicate.',why:'"Steal my setup" feels generous and irresistible — a frictionless first yes.'},
+    {type:'guide',price:'$7',name:'The {topic} Cheat Sheet',idea:'A one-page cheat sheet covering the must-know basics of {topic}.',why:'At $7 it is an impulse buy — easy yes that proves they trust your wallet.'},
+    {type:'guide',price:'$11',name:'{topic} in 5 Simple Steps',idea:'A short, skimmable mini guide that walks them through {topic} step by step.',why:'A clear quick win builds confidence and warms them up for your bigger offer.'},
+    {type:'guide',price:'$14',name:'The {topic} Mistakes Mini-Guide',idea:'A short guide on the top mistakes to avoid with {topic} — and what to do instead.',why:'Fear of getting it wrong is a powerful, low-cost reason to buy now.'},
+    {type:'pack',price:'$19',name:'The {topic} Starter Pack',idea:'A small bundle of your best resources to get someone going with {topic}.',why:'A "pack" feels like more value than the price — high perceived worth, low risk.'},
+    {type:'pack',price:'$22',name:'{topic} Quick-Win Bundle',idea:'A curated mini-bundle of tools and prompts for a fast win in {topic}.',why:'Bundling small items raises the perceived value while staying impulse-priced.'},
+    {type:'pack',price:'$27',name:'The Complete {topic} Beginner Bundle',idea:'Everything a beginner needs to start with {topic}, all in one tidy pack.',why:'$27 is the top of the tripwire range — still painless, but it filters serious buyers.'},
+    {type:'tool',price:'$9',name:'The {topic} Tracker',idea:'A simple printable or digital tracker to stay consistent with {topic}.',why:'Trackers create daily use — they keep your brand top of mind after the sale.'},
+    {type:'tool',price:'$13',name:'{topic} Planner',idea:'A focused mini planner to map out and organize {topic}.',why:'Planners feel practical and personal, an easy yes that delivers ongoing value.'},
+    {type:'tool',price:'$15',name:'The {topic} Workbook',idea:'A short fill-in workbook that turns {topic} from idea into action.',why:'Interactive workbooks feel premium yet stay affordable — perfect entry buy.'}
+  ];
+
+  function titleCase(s){
+    return s.replace(/\w\S*/g,function(t){return t.charAt(0).toUpperCase()+t.slice(1);});
+  }
+  function fill(str,topic){ return str.replace(/\{topic\}/g, topic); }
+
+  function getNiche(){
+    var raw=document.getElementById('niche').value.trim();
+    return raw ? raw : 'your offer';
+  }
+  function nicePhrase(){
+    var raw=document.getElementById('niche').value.trim();
+    return raw ? raw : 'your niche';
+  }
+
+  function shuffle(arr){
+    var a=arr.slice();
+    for(var i=a.length-1;i>0;i--){
+      var j=Math.floor(Math.random()*(i+1));
+      var tmp=a[i];a[i]=a[j];a[j]=tmp;
+    }
+    return a;
+  }
+
+  function poolFor(format){
+    if(format==='any') return LIB;
+    return LIB.filter(function(o){return o.type===format;});
+  }
+
+  function render(){
+    var topic=nicePhrase();
+    var topicTitle=titleCase(topic);
+    var format=document.getElementById('format').value;
+    var pool=shuffle(poolFor(format));
+    var count=Math.min(pool.length, 3 + Math.floor(Math.random()*3)); /* 3-5 */
+    var picks=pool.slice(0,count);
+
+    var html='';
+    for(var i=0;i<picks.length;i++){
+      var o=picks[i];
+      var name=fill(o.name,topicTitle);
+      var idea=fill(o.idea,topic);
+      var why=fill(o.why,topic);
+      var labels={template:'Template',guide:'Cheat Sheet / Guide',pack:'Starter Pack',tool:'Tool / Planner'};
+      html+=''+
+        '<div class="offer">'+
+          '<span class="tag">'+labels[o.type]+'</span>'+
+          '<div class="row">'+
+            '<h2>'+name+'</h2>'+
+            '<span class="price">'+o.price+'</span>'+
+          '</div>'+
+          '<div class="idea">'+idea+'</div>'+
+          '<div class="why"><b>Why it works:</b> '+why+'</div>'+
+          '<button class="copy" data-copy="'+encodeURIComponent(buildCopy(name,o.price,idea,why))+'">Copy 💛</button>'+
+        '</div>';
+    }
+    document.getElementById('out').innerHTML=html;
+    document.getElementById('again').style.display='block';
+    document.getElementById('reset').style.display='block';
+    wireCopy();
+  }
+
+  function buildCopy(name,price,idea,why){
+    return 'Tripwire Offer: '+name+'\nPrice: '+price+'\nIdea: '+idea+'\nWhy it works: '+why;
+  }
+
+  function wireCopy(){
+    var btns=document.querySelectorAll('.copy');
+    for(var i=0;i<btns.length;i++){
+      btns[i].addEventListener('click',function(){
+        var text=decodeURIComponent(this.getAttribute('data-copy'));
+        var self=this;
+        var done=function(){
+          self.textContent='Copied! 💛';
+          self.classList.add('done');
+          setTimeout(function(){ self.textContent='Copy 💛'; self.classList.remove('done'); },1800);
+        };
+        if(navigator.clipboard && navigator.clipboard.writeText){
+          navigator.clipboard.writeText(text).then(done,function(){ fallbackCopy(text); done(); });
+        } else { fallbackCopy(text); done(); }
+      });
+    }
+  }
+  function fallbackCopy(text){
+    try{
+      var ta=document.createElement('textarea');
+      ta.value=text; ta.style.position='fixed'; ta.style.opacity='0';
+      document.body.appendChild(ta); ta.select();
+      document.execCommand('copy'); document.body.removeChild(ta);
+    }catch(e){}
+  }
+
+  function reset(){
+    document.getElementById('niche').value='';
+    document.getElementById('format').value='any';
+    document.getElementById('again').style.display='none';
+    document.getElementById('reset').style.display='none';
+    document.getElementById('out').innerHTML='<div class="empty">Every big business started with one tiny "yes." Pop in your niche above and let\'s create yours. 💛</div>';
+  }
+
+  document.getElementById('go').addEventListener('click',render);
+  document.getElementById('again').addEventListener('click',render);
+  document.getElementById('reset').addEventListener('click',reset);
+  document.getElementById('niche').addEventListener('keydown',function(e){ if(e.key==='Enter'){ render(); } });
+</script>
+</body>
+</html>

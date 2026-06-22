@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Story Prompt Generator — Just Start Creators Club</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;600;700&family=Lora:ital,wght@0,400;0,500;1,400&family=Quicksand:wght@400;500;600;700&display=swap" rel="stylesheet" />
+<style>
+  :root{
+    --blush:#E3A9A1;--blush-soft:#F4DAD6;--cream:#FBF6EF;--mint:#B9DDC9;
+    --lilac:#CDB9DE;--taupe:#BCA890;--gold:#C9A53D;--charcoal:#403B38;
+    --serif:'Playfair Display',Georgia,serif;--serif-body:'Lora',Georgia,serif;
+    --sans:'Quicksand',-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;
+    --radius:16px;--radius-lg:20px;
+    --shadow:0 6px 20px rgba(64,59,56,.08);--shadow-lg:0 12px 32px rgba(64,59,56,.12);
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{font-family:var(--sans);color:var(--charcoal);background:var(--cream);line-height:1.6;-webkit-font-smoothing:antialiased}
+  .wrap{max-width:620px;margin:0 auto;padding:20px 18px 56px}
+  .app-header{background:linear-gradient(135deg,var(--blush-soft) 0%,var(--lilac) 55%,var(--blush) 100%);border-radius:var(--radius-lg);padding:24px 22px;box-shadow:var(--shadow);text-align:center;position:relative;overflow:hidden}
+  .app-header::after{content:"";position:absolute;top:-40px;right:-40px;width:130px;height:130px;background:radial-gradient(circle,rgba(201,165,61,.35),transparent 70%)}
+  .wordmark{font-weight:700;letter-spacing:.12em;text-transform:uppercase;font-size:.68rem;color:var(--charcoal);opacity:.75}
+  .app-header h1{font-family:var(--serif);font-weight:700;font-size:1.7rem;margin:6px 0 2px}
+  .app-header .sub{font-family:var(--serif-body);font-style:italic;opacity:.82;font-size:.98rem}
+  .desc{text-align:center;font-family:var(--serif-body);opacity:.85;margin:18px 4px 8px}
+  .card{background:#fff;border-radius:var(--radius);padding:22px;box-shadow:var(--shadow);border:1px solid rgba(188,168,144,.18);margin-top:20px}
+  label{display:block;font-weight:600;font-size:.9rem;margin:12px 0 6px}
+  select,input{width:100%;font-family:var(--sans);font-size:1rem;color:var(--charcoal);padding:13px 15px;border:1.5px solid rgba(188,168,144,.45);border-radius:12px;background:#fff}
+  select:focus,input:focus{outline:none;border-color:var(--blush);box-shadow:0 0 0 3px var(--blush-soft)}
+  .btn{font-family:var(--sans);font-weight:600;font-size:1rem;border:none;cursor:pointer;padding:14px 24px;border-radius:999px;transition:transform .15s,box-shadow .15s;box-shadow:var(--shadow);width:100%}
+  .btn:hover{transform:translateY(-2px);box-shadow:var(--shadow-lg)}
+  .btn:active{transform:translateY(0)}
+  .btn-primary{background:var(--gold);color:#fff;margin-top:18px}
+  .btn-ghost{background:transparent;border:2px solid var(--taupe);color:var(--charcoal);box-shadow:none;margin-top:10px}
+  .toggle-row{display:flex;gap:10px;margin-top:18px}
+  .toggle-row .btn{margin-top:0}
+  .result{margin-top:20px;background:linear-gradient(135deg,var(--cream),var(--blush-soft));border-radius:var(--radius);padding:24px;text-align:center;border:1px solid rgba(188,168,144,.25)}
+  .result .tag{display:inline-block;background:var(--gold);color:#fff;font-weight:600;font-size:.72rem;letter-spacing:.08em;text-transform:uppercase;padding:5px 13px;border-radius:999px;margin-bottom:12px}
+  .result h2{font-family:var(--serif);font-size:1.45rem;margin-bottom:8px}
+  .result p{font-family:var(--serif-body);opacity:.9}
+  .result .why{margin-top:12px;font-size:.9rem;font-style:italic;opacity:.8}
+  .copy-btn{font-family:var(--sans);font-weight:600;font-size:.85rem;cursor:pointer;border:2px solid var(--taupe);background:#fff;color:var(--charcoal);padding:9px 18px;border-radius:999px;margin-top:16px;transition:all .15s}
+  .copy-btn:hover{border-color:var(--gold);color:var(--gold)}
+  .copy-btn.copied{background:var(--mint);border-color:var(--mint);color:var(--charcoal)}
+  .week{margin-top:20px}
+  .week-item{background:#fff;border:1px solid rgba(188,168,144,.25);border-radius:var(--radius);padding:18px 20px;margin-bottom:12px;text-align:left}
+  .week-item .day{font-weight:700;font-size:.7rem;letter-spacing:.08em;text-transform:uppercase;color:var(--gold)}
+  .week-item .vibe{font-size:.7rem;letter-spacing:.05em;text-transform:uppercase;opacity:.55;font-weight:600;float:right}
+  .week-item h3{font-family:var(--serif);font-size:1.15rem;margin:6px 0 4px;clear:both}
+  .week-item .why{font-family:var(--serif-body);font-size:.85rem;font-style:italic;opacity:.8}
+  .week-item .copy-btn{margin-top:10px;font-size:.78rem;padding:7px 14px}
+  .empty{font-family:var(--serif-body);font-style:italic;opacity:.8;text-align:center;padding:8px 0}
+  .app-footer{margin-top:38px;text-align:center;font-family:var(--serif-body);font-style:italic;opacity:.8;border-top:1px solid rgba(188,168,144,.3);padding-top:20px;font-size:.92rem}
+  .app-footer a{color:var(--gold);font-family:var(--sans);font-style:normal;font-weight:600;text-decoration:none}
+  @media (max-width:520px){.app-header h1{font-size:1.45rem}.toggle-row{flex-direction:column}}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header class="app-header">
+    <div class="wordmark">Just Start Creators Club</div>
+    <h1>Story Prompt Generator</h1>
+    <div class="sub">Daily story prompts to stay visible — without the stress</div>
+  </header>
+
+  <p class="desc">Pick a vibe (or don't!), tap the button, and get a story idea you can post today. Showing up beats showing off. 💛</p>
+
+  <div class="card">
+    <label for="vibe">What's the vibe today?</label>
+    <select id="vibe">
+      <option value="any">Surprise me — anything goes</option>
+      <option value="engage">Get them chatting (engage)</option>
+      <option value="bts">Behind-the-scenes</option>
+      <option value="sell">Sell softly</option>
+      <option value="faith">Personal / faith</option>
+      <option value="value">Teach &amp; give value</option>
+    </select>
+
+    <button class="btn btn-primary" id="go">Give Me a Story Prompt</button>
+    <button class="btn btn-ghost" id="again" style="display:none">Give Me Another</button>
+
+    <div class="toggle-row">
+      <button class="btn btn-ghost" id="week" style="margin-top:18px">📅 5 Prompts for the Week</button>
+      <button class="btn btn-ghost" id="reset" style="margin-top:18px;display:none">Reset</button>
+    </div>
+
+    <div id="out" class="empty" style="margin-top:18px">A blank story box isn't pressure — it's an invitation. Let's fill it. 💛</div>
+  </div>
+
+  <footer class="app-footer">
+    Just Start. Perfect Not Required. 💛<br />
+    Just Start Creators Club
+  </footer>
+
+</div>
+
+<script>
+  var VIBES = {
+    engage:{label:"Engage",bank:[
+      ["Poll: “Which do you prefer?” — show two options of yours.","Polls are the lowest-effort way to get taps and replies."],
+      ["Ask a this-or-that question (coffee or tea? cosy or bold?).","Easy yes/no taps warm up the algorithm and the human."],
+      ["Run a “guess what I'm working on” with the question sticker.","Curiosity gets replies — then you get to share the reveal."],
+      ["Post a slider sticker: “How excited are you for ___?”","Sliders feel playful and people can't resist dragging them."],
+      ["Ask: “What should I make next?” and let them vote.","People support what they help create."],
+      ["Drop a “finish this sentence” box: “I always wish I had time to ___.”","Open boxes invite real stories — and DMs."],
+      ["Two-photo poll: “Help me choose!” (a colour, design, or option).","Letting them decide makes them feel like an insider."],
+      ["Ask your audience to rate something 1–10 with the slider.","Ratings are fun, fast, and tell you what they love."]
+    ]},
+    bts:{label:"Behind-the-Scenes",bank:[
+      ["Share a peek at what you're working on right now.","People buy from people — the messy middle builds trust."],
+      ["Film your workspace exactly as it is (yes, even the mess).","Real beats polished. They'll feel like they know you."],
+      ["Show a 'before' of a project you'll reveal later.","A teaser today earns attention for the reveal tomorrow."],
+      ["Record yourself talking through one decision you made today.","Process stories make people root for you."],
+      ["Share a tiny win you had this week, big or small.","Celebrating out loud invites people to cheer you on."],
+      ["Show what your morning actually looks like as a creator.","Day-in-the-life content is endlessly re-watchable."],
+      ["Film a quick 'oops' or blooper and laugh about it.","Imperfection is relatable — and unforgettable."],
+      ["Show your tools or setup — what helps you create.","People love a peek at how the magic happens."]
+    ]},
+    sell:{label:"Sell Softly",bank:[
+      ["Share a customer's kind words (screenshot a review or DM).","Other people's words sell better than your own."],
+      ["Post a 'now available' with one clear line on what it is.","Clarity sells. Tell them exactly what they get."],
+      ["Show your product in real use — not a flat photo.","Seeing it in action helps them picture owning it."],
+      ["Answer the #1 question people ask before they buy.","Removing one doubt removes one reason to scroll past."],
+      ["Share the 'why' behind what you made — the heart of it.","Mission sells deeper than features ever will."],
+      ["Do a soft 'DM me ___ if you want the link' offer.","Low-pressure invites feel like a chat, not a pitch."],
+      ["Show a before/after that your offer helps create.","Transformation is the most persuasive story you have."],
+      ["Tease one feature people don't know about yet.","A small surprise reignites interest in what you sell."],
+      ["Remind them it's there — 'still open, still here for you.'","Most people need to see an offer more than once."]
+    ]},
+    faith:{label:"Personal / Faith",bank:[
+      ["Share a verse or quote carrying you through this week.","Your faith is part of your brand — let it breathe."],
+      ["Tell the story of a moment you almost gave up (but didn't).","Honesty about the hard parts builds deep connection."],
+      ["Share what you're praying for or trusting God with right now.","Vulnerability invites others to feel seen too."],
+      ["Post a gratitude moment — three things you're thankful for.","Gratitude is magnetic and lifts everyone who sees it."],
+      ["Share a lesson God (or life) has been teaching you lately.","Growth stories remind people you're real and rooted."],
+      ["Tell them WHY you started — the calling behind the work.","Your 'why' is the thread that connects every post."],
+      ["Share a quiet reminder: 'just start, perfect not required.'","Encouragement is content too — be the calm voice."],
+      ["Open up about a fear you're working through as a creator.","Naming the fear out loud frees you — and your people."]
+    ]},
+    value:{label:"Teach & Give Value",bank:[
+      ["Share one quick tip you wish you'd known when you started.","Teaching positions you as the helpful go-to."],
+      ["Bust a common myth in your niche.","Surprising truths stop the scroll."],
+      ["Show a 3-step mini how-to in your stories.","Bite-sized wins make people save and share."],
+      ["Answer a question someone recently asked you.","Real questions make the best, most relevant content."],
+      ["Share your favourite free tool or resource.","Generosity earns trust — and trust earns sales."],
+      ["Give a 'do this, not that' tip with a clear example.","Contrast makes advice instantly understandable."],
+      ["Share one mistake to avoid (you've learned it the hard way).","Saving people pain makes you memorable."],
+      ["Teach the one thing beginners always overcomplicate.","Simplifying something hard makes you the expert."]
+    ]}
+  };
+
+  function poolFor(vibe){
+    if(vibe==='any'){
+      var all=[];
+      for(var k in VIBES){ for(var i=0;i<VIBES[k].bank.length;i++){ all.push([VIBES[k].label,VIBES[k].bank[i][0],VIBES[k].bank[i][1]]); } }
+      return all;
+    }
+    var v=VIBES[vibe]; var out=[];
+    for(var j=0;j<v.bank.length;j++){ out.push([v.label,v.bank[j][0],v.bank[j][1]]); }
+    return out;
+  }
+
+  function esc(s){ return s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;'); }
+
+  var lastIdx=-1;
+  function single(){
+    var vibe=document.getElementById('vibe').value;
+    var p=poolFor(vibe);
+    var i=Math.floor(Math.random()*p.length);
+    if(p.length>1){ while(i===lastIdx){ i=Math.floor(Math.random()*p.length); } }
+    lastIdx=i;
+    var t=p[i];
+    var out=document.getElementById('out');
+    out.className='';
+    out.innerHTML=
+      '<div class="result"><span class="tag">'+esc(t[0])+'</span><h2>'+esc(t[1])+'</h2>'+
+      '<p class="why">'+esc(t[2])+'</p>'+
+      '<button class="copy-btn" data-text="'+esc(t[1])+'">📋 Copy this prompt</button></div>';
+    document.getElementById('again').style.display='block';
+    document.getElementById('reset').style.display='block';
+    wireCopies();
+  }
+
+  function week(){
+    var vibe=document.getElementById('vibe').value;
+    var days=['Monday','Tuesday','Wednesday','Thursday','Friday'];
+    var picks=[];
+    if(vibe==='any'){
+      // one from each vibe for variety
+      var keys=Object.keys(VIBES);
+      for(var d=0;d<5;d++){
+        var v=VIBES[keys[d]];
+        var b=v.bank[Math.floor(Math.random()*v.bank.length)];
+        picks.push([v.label,b[0],b[1]]);
+      }
+    } else {
+      var p=poolFor(vibe).slice();
+      for(var n=0;n<5 && p.length;n++){
+        var r=Math.floor(Math.random()*p.length);
+        picks.push(p.splice(r,1)[0]);
+      }
+      while(picks.length<5){ var q=poolFor(vibe); picks.push(q[Math.floor(Math.random()*q.length)]); }
+    }
+    var html='<div class="week">';
+    for(var k=0;k<5;k++){
+      var t=picks[k];
+      html+='<div class="week-item"><span class="vibe">'+esc(t[0])+'</span>'+
+        '<span class="day">'+days[k]+'</span>'+
+        '<h3>'+esc(t[1])+'</h3>'+
+        '<p class="why">'+esc(t[2])+'</p>'+
+        '<button class="copy-btn" data-text="'+esc(t[1])+'">📋 Copy</button></div>';
+    }
+    html+='</div>';
+    var out=document.getElementById('out');
+    out.className='';
+    out.innerHTML=html;
+    document.getElementById('again').style.display='none';
+    document.getElementById('reset').style.display='block';
+    wireCopies();
+  }
+
+  function wireCopies(){
+    var btns=document.querySelectorAll('.copy-btn');
+    for(var i=0;i<btns.length;i++){
+      btns[i].addEventListener('click',function(){
+        var btn=this;
+        var text=btn.getAttribute('data-text');
+        var done=function(){
+          var orig=btn.innerHTML;
+          btn.innerHTML='Copied! 💛';
+          btn.classList.add('copied');
+          setTimeout(function(){ btn.innerHTML=orig; btn.classList.remove('copied'); },1600);
+        };
+        if(navigator.clipboard && navigator.clipboard.writeText){
+          navigator.clipboard.writeText(text).then(done,function(){ fallbackCopy(text,done); });
+        } else { fallbackCopy(text,done); }
+      });
+    }
+  }
+  function fallbackCopy(text,cb){
+    try{
+      var ta=document.createElement('textarea');
+      ta.value=text; ta.style.position='fixed'; ta.style.opacity='0';
+      document.body.appendChild(ta); ta.focus(); ta.select();
+      document.execCommand('copy'); document.body.removeChild(ta); cb();
+    }catch(e){}
+  }
+
+  function reset(){
+    lastIdx=-1;
+    var out=document.getElementById('out');
+    out.className='empty'; out.style.marginTop='18px';
+    out.innerHTML='A blank story box isn’t pressure — it’s an invitation. Let’s fill it. 💛';
+    document.getElementById('again').style.display='none';
+    document.getElementById('reset').style.display='none';
+    document.getElementById('vibe').value='any';
+  }
+
+  document.getElementById('go').addEventListener('click',single);
+  document.getElementById('again').addEventListener('click',single);
+  document.getElementById('week').addEventListener('click',week);
+  document.getElementById('reset').addEventListener('click',reset);
+</script>
+</body>
+</html>

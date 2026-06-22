@@ -1,0 +1,273 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Vision Board &amp; Goal Manifestation — Just Start Creators Club</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;600;700&family=Lora:ital,wght@0,400;0,500;1,400&family=Quicksand:wght@400;500;600;700&display=swap" rel="stylesheet" />
+<style>
+  :root{
+    --blush:#E3A9A1;--blush-soft:#F4DAD6;--cream:#FBF6EF;--mint:#B9DDC9;
+    --lilac:#CDB9DE;--taupe:#BCA890;--gold:#C9A53D;--charcoal:#403B38;
+    --serif:'Playfair Display',Georgia,serif;--serif-body:'Lora',Georgia,serif;
+    --sans:'Quicksand',-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;
+    --radius:16px;--radius-lg:20px;
+    --shadow:0 6px 20px rgba(64,59,56,.08);--shadow-lg:0 12px 32px rgba(64,59,56,.12);
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{font-family:var(--sans);color:var(--charcoal);background:var(--cream);line-height:1.6;-webkit-font-smoothing:antialiased}
+  .wrap{max-width:720px;margin:0 auto;padding:20px 18px 56px}
+  .app-header{background:linear-gradient(135deg,var(--blush-soft) 0%,var(--lilac) 55%,var(--blush) 100%);border-radius:var(--radius-lg);padding:24px 22px;box-shadow:var(--shadow);text-align:center;position:relative;overflow:hidden}
+  .app-header::after{content:"";position:absolute;top:-40px;right:-40px;width:130px;height:130px;background:radial-gradient(circle,rgba(201,165,61,.35),transparent 70%)}
+  .wordmark{font-weight:700;letter-spacing:.12em;text-transform:uppercase;font-size:.68rem;color:var(--charcoal);opacity:.75}
+  .app-header h1{font-family:var(--serif);font-weight:700;font-size:1.7rem;margin:6px 0 2px}
+  .app-header .sub{font-family:var(--serif-body);font-style:italic;opacity:.82;font-size:.98rem}
+  .desc{text-align:center;font-family:var(--serif-body);opacity:.85;margin:18px 4px 8px}
+  .card{background:#fff;border-radius:var(--radius);padding:22px;box-shadow:var(--shadow);border:1px solid rgba(188,168,144,.18);margin-top:20px}
+  label{display:block;font-weight:600;font-size:.9rem;margin:12px 0 6px}
+  select,input,textarea{width:100%;font-family:var(--sans);font-size:1rem;color:var(--charcoal);padding:13px 15px;border:1.5px solid rgba(188,168,144,.45);border-radius:12px;background:#fff}
+  textarea{resize:vertical;min-height:60px;line-height:1.5}
+  select:focus,input:focus,textarea:focus{outline:none;border-color:var(--blush);box-shadow:0 0 0 3px var(--blush-soft)}
+  .btn{font-family:var(--sans);font-weight:600;font-size:1rem;border:none;cursor:pointer;padding:14px 24px;border-radius:999px;transition:transform .15s,box-shadow .15s;box-shadow:var(--shadow);width:100%}
+  .btn:hover{transform:translateY(-2px);box-shadow:var(--shadow-lg)}
+  .btn:active{transform:translateY(0)}
+  .btn-primary{background:var(--gold);color:#fff;margin-top:18px}
+  .btn-ghost{background:transparent;border:2px solid var(--taupe);color:var(--charcoal);box-shadow:none;margin-top:10px}
+
+  /* affirmation bar */
+  .affirm{margin-top:20px;background:linear-gradient(135deg,var(--cream),var(--mint));border-radius:var(--radius);padding:16px 18px;border:1px solid rgba(188,168,144,.25);text-align:center}
+  .affirm label{margin:0 0 8px;text-align:left;opacity:.9}
+  .affirm input{background:rgba(255,255,255,.7);font-family:var(--serif-body);font-style:italic;text-align:center}
+
+  /* emoji picker */
+  .emoji-row{display:flex;flex-wrap:wrap;gap:8px;margin-top:6px}
+  .emoji-row button{font-size:1.25rem;width:46px;height:46px;border-radius:12px;border:1.5px solid rgba(188,168,144,.4);background:var(--cream);cursor:pointer;transition:transform .12s,border-color .12s,box-shadow .12s}
+  .emoji-row button:hover{transform:translateY(-2px)}
+  .emoji-row button.sel{border-color:var(--gold);box-shadow:0 0 0 3px var(--blush-soft);background:#fff}
+
+  /* category pills in form */
+  .cat-row{display:flex;flex-wrap:wrap;gap:8px;margin-top:6px}
+  .cat-row button{font-family:var(--sans);font-weight:600;font-size:.82rem;padding:9px 15px;border-radius:999px;border:1.5px solid rgba(188,168,144,.4);background:#fff;color:var(--charcoal);cursor:pointer;transition:transform .12s,box-shadow .12s}
+  .cat-row button:hover{transform:translateY(-1px)}
+  .cat-row button.sel{color:#fff;border-color:transparent;box-shadow:var(--shadow)}
+
+  .count{text-align:center;font-size:.85rem;font-weight:600;opacity:.7;margin-top:24px}
+
+  /* pinboard grid */
+  .board{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:16px;margin-top:14px}
+  .vcard{background:#fff;border-radius:var(--radius);padding:18px 16px 16px;box-shadow:var(--shadow);border:1px solid rgba(188,168,144,.18);position:relative;border-top:5px solid var(--taupe);display:flex;flex-direction:column}
+  .vcard .pin{position:absolute;top:-9px;left:50%;transform:translateX(-50%);width:14px;height:14px;border-radius:50%;background:var(--gold);box-shadow:0 2px 5px rgba(64,59,56,.3),inset 0 1px 2px rgba(255,255,255,.6)}
+  .vcard .vemoji{font-size:2rem;text-align:center;margin-top:4px}
+  .vcard .vcat{display:inline-block;align-self:center;color:#fff;font-weight:600;font-size:.66rem;letter-spacing:.07em;text-transform:uppercase;padding:4px 11px;border-radius:999px;margin:8px 0 10px}
+  .vcard .vgoal{font-family:var(--serif);font-size:1.12rem;text-align:center;line-height:1.35;margin-bottom:12px}
+  .vcard .action{margin-top:auto;background:var(--cream);border-radius:12px;padding:11px 12px;border:1px dashed rgba(188,168,144,.5)}
+  .vcard .action .lbl{font-size:.68rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--gold);margin-bottom:5px}
+  .vcard .action textarea{min-height:46px;font-size:.9rem;padding:8px 10px;font-family:var(--serif-body);background:#fff;border-color:rgba(188,168,144,.35)}
+  .vcard .remove{position:absolute;top:8px;right:10px;background:transparent;border:none;color:var(--taupe);font-size:1.1rem;cursor:pointer;line-height:1;opacity:.6;transition:opacity .15s,transform .15s}
+  .vcard .remove:hover{opacity:1;transform:scale(1.15)}
+
+  .empty{font-family:var(--serif-body);font-style:italic;opacity:.85;text-align:center;padding:28px 14px}
+  .empty .big{font-size:2rem;display:block;margin-bottom:8px}
+
+  .app-footer{margin-top:38px;text-align:center;font-family:var(--serif-body);font-style:italic;opacity:.8;border-top:1px solid rgba(188,168,144,.3);padding-top:20px;font-size:.92rem}
+  .app-footer a{color:var(--gold);font-family:var(--sans);font-style:normal;font-weight:600;text-decoration:none}
+  @media (max-width:520px){.app-header h1{font-size:1.45rem}.board{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header class="app-header">
+    <div class="wordmark">Just Start Creators Club</div>
+    <h1>Vision Board &amp; Goal Manifestation</h1>
+    <div class="sub">Visual goals with action prompts</div>
+  </header>
+
+  <p class="desc">Pin your dreams where you can see them — then pair each one with a tiny step. Vision plus action, not just wishing. 💛</p>
+
+  <div class="affirm">
+    <label for="affirm">Today I'm believing&hellip;</label>
+    <input id="affirm" type="text" maxlength="120" placeholder="e.g. I am becoming the woman who finishes what she starts." />
+  </div>
+
+  <div class="card">
+    <label for="goal">What's the dream? ✨</label>
+    <input id="goal" type="text" maxlength="120" placeholder="e.g. Launch my first digital product" />
+
+    <label>Pick an icon for it</label>
+    <div class="emoji-row" id="emojiRow"></div>
+
+    <label>Which part of life is this?</label>
+    <div class="cat-row" id="catRow"></div>
+
+    <button class="btn btn-primary" id="add">Pin It to My Board</button>
+  </div>
+
+  <div class="count" id="count"></div>
+  <div id="board" class="board"></div>
+
+  <div class="card" id="resetCard" style="display:none">
+    <button class="btn btn-ghost" id="reset">Clear My Whole Board</button>
+  </div>
+
+  <footer class="app-footer">
+    Just Start. Perfect Not Required. 💛<br />
+    Just Start Creators Club
+  </footer>
+
+</div>
+
+<script>
+  var KEY='jscc_vision_board';
+
+  var CATS={
+    business:{label:'Business',color:'#E3A9A1'},
+    money:{label:'Money',color:'#C9A53D'},
+    lifestyle:{label:'Lifestyle',color:'#CDB9DE'},
+    faith:{label:'Faith',color:'#B9DDC9'},
+    growth:{label:'Growth',color:'#BCA890'}
+  };
+  var CAT_ORDER=['business','money','lifestyle','faith','growth'];
+
+  var EMOJIS=['✨','💼','💰','🏡','🙏','🌱','📚','💪','❤️','🌍','🎨','⭐','🦋','🌸','🔥','👑'];
+
+  var ACTION_HINTS={
+    business:'One action toward this (e.g. open the doc, sketch the offer)',
+    money:'One action toward this (e.g. set the price, send one offer)',
+    lifestyle:'One action toward this (e.g. block one hour, plan the trip)',
+    faith:'One action toward this (e.g. write the prayer, show up daily)',
+    growth:'One action toward this (e.g. read 5 pages, join the call)'
+  };
+
+  var selEmoji=EMOJIS[0];
+  var selCat='business';
+
+  // build emoji picker
+  (function(){
+    var row=document.getElementById('emojiRow');
+    EMOJIS.forEach(function(e){
+      var b=document.createElement('button');
+      b.type='button';b.textContent=e;
+      if(e===selEmoji)b.className='sel';
+      b.addEventListener('click',function(){
+        selEmoji=e;
+        Array.prototype.forEach.call(row.children,function(c){c.className='';});
+        b.className='sel';
+      });
+      row.appendChild(b);
+    });
+  })();
+
+  // build category picker
+  (function(){
+    var row=document.getElementById('catRow');
+    CAT_ORDER.forEach(function(k){
+      var b=document.createElement('button');
+      b.type='button';b.textContent=CATS[k].label;b.setAttribute('data-cat',k);
+      if(k===selCat){b.className='sel';b.style.background=CATS[k].color;}
+      b.addEventListener('click',function(){
+        selCat=k;
+        Array.prototype.forEach.call(row.children,function(c){c.className='';c.style.background='#fff';});
+        b.className='sel';b.style.background=CATS[k].color;
+      });
+      row.appendChild(b);
+    });
+  })();
+
+  function load(){
+    try{ return JSON.parse(localStorage.getItem(KEY)||'[]'); }catch(e){ return []; }
+  }
+  function save(list){
+    try{ localStorage.setItem(KEY,JSON.stringify(list)); }catch(e){}
+  }
+  function loadAffirm(){
+    try{ return localStorage.getItem(KEY+'_affirm')||''; }catch(e){ return ''; }
+  }
+  function saveAffirm(v){
+    try{ localStorage.setItem(KEY+'_affirm',v); }catch(e){}
+  }
+
+  function esc(s){ return (s||'').replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];}); }
+
+  function render(){
+    var list=load();
+    var board=document.getElementById('board');
+    var count=document.getElementById('count');
+    var resetCard=document.getElementById('resetCard');
+    board.innerHTML='';
+
+    if(!list.length){
+      board.innerHTML='<div class="empty"><span class="big">🌸</span>Your board is a blank canvas, lovely.<br />Add your first dream above — even a tiny one counts. Big sister tip: write it like it\'s already happening. 💛</div>';
+      count.textContent='';
+      resetCard.style.display='none';
+      return;
+    }
+
+    count.textContent=list.length+' dream'+(list.length>1?'s':'')+' pinned ✨';
+    resetCard.style.display='block';
+
+    list.forEach(function(item){
+      var cat=CATS[item.cat]||CATS.business;
+      var card=document.createElement('div');
+      card.className='vcard';
+      card.style.borderTopColor=cat.color;
+      card.innerHTML=
+        '<span class="pin"></span>'+
+        '<button class="remove" title="Remove" data-id="'+item.id+'">&times;</button>'+
+        '<div class="vemoji">'+esc(item.emoji)+'</div>'+
+        '<span class="vcat" style="background:'+cat.color+'">'+cat.label+'</span>'+
+        '<div class="vgoal">'+esc(item.goal)+'</div>'+
+        '<div class="action"><div class="lbl">One action toward this</div>'+
+        '<textarea data-action="'+item.id+'" placeholder="'+esc(ACTION_HINTS[item.cat]||ACTION_HINTS.business)+'">'+esc(item.action||'')+'</textarea></div>';
+      board.appendChild(card);
+    });
+
+    // wire remove buttons
+    Array.prototype.forEach.call(board.querySelectorAll('.remove'),function(b){
+      b.addEventListener('click',function(){
+        var id=b.getAttribute('data-id');
+        var l=load().filter(function(x){return String(x.id)!==String(id);});
+        save(l);render();
+      });
+    });
+    // wire action textareas (save on the fly)
+    Array.prototype.forEach.call(board.querySelectorAll('textarea[data-action]'),function(t){
+      t.addEventListener('input',function(){
+        var id=t.getAttribute('data-action');
+        var l=load();
+        for(var i=0;i<l.length;i++){ if(String(l[i].id)===String(id)){ l[i].action=t.value; break; } }
+        save(l);
+      });
+    });
+  }
+
+  function addCard(){
+    var goalEl=document.getElementById('goal');
+    var goal=goalEl.value.trim();
+    if(!goal){ goalEl.focus(); goalEl.style.borderColor=getComputedStyle(document.documentElement).getPropertyValue('--blush'); return; }
+    var list=load();
+    list.push({id:Date.now()+''+Math.floor(Math.random()*1000),goal:goal,emoji:selEmoji,cat:selCat,action:''});
+    save(list);
+    goalEl.value='';goalEl.style.borderColor='';
+    render();
+  }
+
+  document.getElementById('add').addEventListener('click',addCard);
+  document.getElementById('goal').addEventListener('keydown',function(e){ if(e.key==='Enter'){ e.preventDefault(); addCard(); } });
+
+  var aff=document.getElementById('affirm');
+  aff.value=loadAffirm();
+  aff.addEventListener('input',function(){ saveAffirm(aff.value); });
+
+  document.getElementById('reset').addEventListener('click',function(){
+    if(confirm('Clear every dream on your board? This can\'t be undone, lovely.')){
+      save([]);render();
+    }
+  });
+
+  render();
+</script>
+</body>
+</html>

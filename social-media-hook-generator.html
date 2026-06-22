@@ -1,0 +1,284 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Social Media Hook Generator — Just Start Creators Club</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;600;700&family=Lora:ital,wght@0,400;0,500;1,400&family=Quicksand:wght@400;500;600;700&display=swap" rel="stylesheet" />
+<style>
+  :root{
+    --blush:#E3A9A1;--blush-soft:#F4DAD6;--cream:#FBF6EF;--mint:#B9DDC9;
+    --lilac:#CDB9DE;--taupe:#BCA890;--gold:#C9A53D;--charcoal:#403B38;
+    --serif:'Playfair Display',Georgia,serif;--serif-body:'Lora',Georgia,serif;
+    --sans:'Quicksand',-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;
+    --radius:16px;--radius-lg:20px;
+    --shadow:0 6px 20px rgba(64,59,56,.08);--shadow-lg:0 12px 32px rgba(64,59,56,.12);
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{font-family:var(--sans);color:var(--charcoal);background:var(--cream);line-height:1.6;-webkit-font-smoothing:antialiased}
+  .wrap{max-width:620px;margin:0 auto;padding:20px 18px 56px}
+  .app-header{background:linear-gradient(135deg,var(--blush-soft) 0%,var(--lilac) 55%,var(--blush) 100%);border-radius:var(--radius-lg);padding:24px 22px;box-shadow:var(--shadow);text-align:center;position:relative;overflow:hidden}
+  .app-header::after{content:"";position:absolute;top:-40px;right:-40px;width:130px;height:130px;background:radial-gradient(circle,rgba(201,165,61,.35),transparent 70%)}
+  .wordmark{font-weight:700;letter-spacing:.12em;text-transform:uppercase;font-size:.68rem;color:var(--charcoal);opacity:.75}
+  .app-header h1{font-family:var(--serif);font-weight:700;font-size:1.7rem;margin:6px 0 2px}
+  .app-header .sub{font-family:var(--serif-body);font-style:italic;opacity:.82;font-size:.98rem}
+  .desc{text-align:center;font-family:var(--serif-body);opacity:.85;margin:18px 4px 8px}
+  .card{background:#fff;border-radius:var(--radius);padding:22px;box-shadow:var(--shadow);border:1px solid rgba(188,168,144,.18);margin-top:20px}
+  label{display:block;font-weight:600;font-size:.9rem;margin:12px 0 6px}
+  select,input{width:100%;font-family:var(--sans);font-size:1rem;color:var(--charcoal);padding:13px 15px;border:1.5px solid rgba(188,168,144,.45);border-radius:12px;background:#fff}
+  select:focus,input:focus{outline:none;border-color:var(--blush);box-shadow:0 0 0 3px var(--blush-soft)}
+  .btn{font-family:var(--sans);font-weight:600;font-size:1rem;border:none;cursor:pointer;padding:14px 24px;border-radius:999px;transition:transform .15s,box-shadow .15s;box-shadow:var(--shadow);width:100%}
+  .btn:hover{transform:translateY(-2px);box-shadow:var(--shadow-lg)}
+  .btn:active{transform:translateY(0)}
+  .btn-primary{background:var(--gold);color:#fff;margin-top:18px}
+  .btn-ghost{background:transparent;border:2px solid var(--taupe);color:var(--charcoal);box-shadow:none;margin-top:10px}
+  .row{display:flex;gap:10px;margin-top:10px}
+  .row .btn{margin-top:0}
+  .empty{font-family:var(--serif-body);font-style:italic;opacity:.8;text-align:center;padding:8px 0}
+  .hooks{margin-top:6px}
+  .hook{background:linear-gradient(135deg,var(--cream),var(--blush-soft));border-radius:var(--radius);padding:16px 18px;border:1px solid rgba(188,168,144,.25);margin-top:14px;display:flex;align-items:flex-start;gap:12px}
+  .hook .num{flex:0 0 auto;width:26px;height:26px;border-radius:999px;background:var(--gold);color:#fff;font-weight:700;font-size:.78rem;display:flex;align-items:center;justify-content:center;margin-top:2px}
+  .hook .text{flex:1;font-family:var(--serif-body);font-size:1.02rem;line-height:1.5}
+  .hook .copy{flex:0 0 auto;font-family:var(--sans);font-weight:600;font-size:.78rem;border:1.5px solid var(--taupe);background:#fff;color:var(--charcoal);padding:7px 12px;border-radius:999px;cursor:pointer;transition:all .15s;white-space:nowrap;margin-top:1px}
+  .hook .copy:hover{border-color:var(--gold);color:var(--gold)}
+  .hook .copy.done{background:var(--mint);border-color:var(--mint);color:var(--charcoal)}
+  .count{text-align:center;margin-top:18px;font-size:.88rem;font-weight:600;opacity:.75}
+  .app-footer{margin-top:38px;text-align:center;font-family:var(--serif-body);font-style:italic;opacity:.8;border-top:1px solid rgba(188,168,144,.3);padding-top:20px;font-size:.92rem}
+  .app-footer a{color:var(--gold);font-family:var(--sans);font-style:normal;font-weight:600;text-decoration:none}
+  @media (max-width:520px){.app-header h1{font-size:1.45rem}.row{flex-direction:column}.row .btn{width:100%}}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header class="app-header">
+    <div class="wordmark">Just Start Creators Club</div>
+    <h1>Social Media Hook Generator</h1>
+    <div class="sub">Write scroll-stopping first lines</div>
+  </header>
+
+  <p class="desc">Tell me what you're posting about and I'll hand you a fresh batch of opening lines that make people stop scrolling. Pick a favourite, copy it, post it. 💛</p>
+
+  <div class="card">
+    <label for="topic">What's your post about?</label>
+    <input id="topic" type="text" placeholder="e.g. starting a candle business, morning routines, faith &amp; money" />
+
+    <label for="style">Hook style (optional)</label>
+    <select id="style">
+      <option value="any">Surprise me — mix it up</option>
+      <option value="curiosity">Curiosity — make them need to know</option>
+      <option value="bold">Bold statement — say it loud</option>
+      <option value="question">Question — pull them in</option>
+      <option value="story">Story — open a loop</option>
+      <option value="list">List — promise quick value</option>
+      <option value="mistake">Mistake / Myth — bust a belief</option>
+    </select>
+
+    <button class="btn btn-primary" id="go">Generate My Hooks</button>
+    <div class="row">
+      <button class="btn btn-ghost" id="more" style="display:none">Generate More</button>
+      <button class="btn btn-ghost" id="reset" style="display:none">Reset</button>
+    </div>
+
+    <div id="out" class="empty" style="margin-top:18px">Pop in a topic above and let's find the line that stops the scroll. You've got something worth saying. 💛</div>
+  </div>
+
+  <footer class="app-footer">
+    Just Start. Perfect Not Required. 💛<br />
+    Just Start Creators Club
+  </footer>
+
+</div>
+
+<script>
+  /* Each formula is a function of the topic so the line reads naturally.
+     Banks are organised by style. */
+  var FORMULAS = {
+    curiosity:[
+      function(t){return "The one thing nobody tells you about "+t+"…";},
+      function(t){return "I wasn't going to share this about "+t+", but here goes.";},
+      function(t){return "There's a quiet little secret to "+t+" that changed everything for me.";},
+      function(t){return "Most people get "+t+" completely backwards. Here's what actually works.";},
+      function(t){return "What if everything you believed about "+t+" was holding you back?";},
+      function(t){return "This took me way too long to figure out about "+t+".";},
+      function(t){return "Save this if you've ever felt stuck with "+t+".";},
+      function(t){return "The thing about "+t+" that finally made it click for me…";},
+      function(t){return "Read this before you spend another dollar on "+t+".";},
+      function(t){return "Nobody warned me about this part of "+t+".";}
+    ],
+    bold:[
+      function(t){return "You don't need to be an expert to start with "+t+".";},
+      function(t){return ""+cap(t)+" doesn't have to be complicated. Let me prove it.";},
+      function(t){return "Stop overthinking "+t+". Here's the simple version.";},
+      function(t){return "Perfect is the enemy of "+t+". Just start.";},
+      function(t){return "Your "+t+" is allowed to be a beautiful work in progress.";},
+      function(t){return "You are closer to figuring out "+t+" than you think.";},
+      function(t){return "Unpopular opinion: "+t+" is easier than they made it sound.";},
+      function(t){return "If I can do "+t+", so can you. No special gift required.";},
+      function(t){return "The hard part of "+t+" isn't the skill. It's starting.";},
+      function(t){return "It's not too late to figure out "+t+". It really isn't.";}
+    ],
+    question:[
+      function(t){return "Ever feel like everyone gets "+t+" except you?";},
+      function(t){return "What's really stopping you from starting with "+t+"?";},
+      function(t){return "Can I be honest about "+t+" for a second?";},
+      function(t){return "Why does "+t+" feel so much harder than it should?";},
+      function(t){return "What would change if you finally got "+t+" handled?";},
+      function(t){return "Have you been putting off "+t+" too? Same.";},
+      function(t){return "Want the beginner-friendly version of "+t+"?";},
+      function(t){return "What if "+t+" only took 10 minutes a day?";},
+      function(t){return "Are you making "+t+" way harder than it needs to be?";},
+      function(t){return "Quick question: where are you really stuck with "+t+"?";}
+    ],
+    story:[
+      function(t){return "A year ago I knew nothing about "+t+". Here's where I am now.";},
+      function(t){return "I almost gave up on "+t+"… then this happened.";},
+      function(t){return "The day I stopped fearing "+t+" everything shifted.";},
+      function(t){return "Let me tell you how I really started with "+t+".";},
+      function(t){return "I used to scroll past posts about "+t+" wishing it was me.";},
+      function(t){return "My first try at "+t+" was a mess. I'm so glad I kept going.";},
+      function(t){return "Nobody saw the messy middle of my "+t+" journey. Here it is.";},
+      function(t){return "This is your sign to begin "+t+" — here's how mine started.";},
+      function(t){return "I prayed about "+t+" for months before I finally moved. Then it clicked.";},
+      function(t){return "Three months into "+t+" and I almost quit. Here's what kept me going.";}
+    ],
+    list:[
+      function(t){return "3 things I wish I knew before starting "+t+".";},
+      function(t){return "5 beginner mistakes to skip with "+t+".";},
+      function(t){return "4 simple steps to start "+t+" today.";},
+      function(t){return "3 tiny habits that made "+t+" so much easier.";},
+      function(t){return "5 signs you're ready to start "+t+".";},
+      function(t){return "The only 3 tools you need for "+t+".";},
+      function(t){return "7 things I'd tell a beginner about "+t+".";},
+      function(t){return "3 myths about "+t+" you can let go of today.";},
+      function(t){return "4 questions to ask before you start "+t+".";},
+      function(t){return "5 little wins that prove you're getting "+t+" right.";}
+    ],
+    mistake:[
+      function(t){return "I wish I knew this before I started "+t+".";},
+      function(t){return "3 mistakes I made with "+t+" so you don't have to.";},
+      function(t){return "The biggest myth about "+t+"? You need to be perfect first.";},
+      function(t){return "Stop believing you're 'not the type' for "+t+".";},
+      function(t){return "The "+t+" mistake almost every beginner makes (I did too).";},
+      function(t){return "You're not bad at "+t+" — you were just taught the hard way.";},
+      function(t){return "I wasted months on "+t+" doing this one thing wrong.";},
+      function(t){return "Let's bust the biggest lie about "+t+" right now.";},
+      function(t){return "If "+t+" feels impossible, you've probably been told a myth.";},
+      function(t){return "The 'rule' about "+t+" that you can safely ignore.";}
+    ]
+  };
+
+  function cap(s){ return s.charAt(0).toUpperCase()+s.slice(1); }
+
+  function gatherPool(style){
+    var pool=[];
+    if(style==='any'){
+      for(var k in FORMULAS){ if(FORMULAS.hasOwnProperty(k)) pool=pool.concat(FORMULAS[k]); }
+    } else {
+      pool=FORMULAS[style].slice();
+    }
+    return pool;
+  }
+
+  function shuffle(arr){
+    var a=arr.slice();
+    for(var i=a.length-1;i>0;i--){
+      var j=Math.floor(Math.random()*(i+1));
+      var tmp=a[i];a[i]=a[j];a[j]=tmp;
+    }
+    return a;
+  }
+
+  function generate(){
+    var topic=document.getElementById('topic').value.trim();
+    var style=document.getElementById('style').value;
+    var out=document.getElementById('out');
+
+    if(!topic){
+      out.className='empty';
+      out.innerHTML="Pop a topic in first, lovely — even one or two words works. Then I'll get to work. 💛";
+      document.getElementById('more').style.display='none';
+      document.getElementById('reset').style.display='none';
+      document.getElementById('topic').focus();
+      return;
+    }
+
+    /* clean up topic so it slots in naturally */
+    var t=topic.replace(/[.!?]+$/,'').toLowerCase();
+
+    var pool=shuffle(gatherPool(style));
+    var howMany=Math.min(pool.length, 8+Math.floor(Math.random()*5)); /* 8-12 */
+    var chosen=pool.slice(0,howMany);
+
+    var html='<div class="hooks">';
+    for(var i=0;i<chosen.length;i++){
+      var line=chosen[i](t);
+      var safe=line.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+      var attr=safe.replace(/"/g,'&quot;');
+      html+='<div class="hook"><div class="num">'+(i+1)+'</div>'+
+            '<div class="text">'+safe+'</div>'+
+            '<button class="copy" data-line="'+attr+'">Copy</button></div>';
+    }
+    html+='</div><div class="count">'+chosen.length+' fresh hooks, ready to go. Tap Generate More for a new batch. 💛</div>';
+
+    out.className='';
+    out.innerHTML=html;
+    document.getElementById('more').style.display='block';
+    document.getElementById('reset').style.display='block';
+    wireCopies();
+  }
+
+  function wireCopies(){
+    var btns=document.querySelectorAll('.copy');
+    for(var i=0;i<btns.length;i++){
+      btns[i].addEventListener('click',function(){
+        var btn=this;
+        var text=btn.getAttribute('data-line').replace(/&quot;/g,'"').replace(/&amp;/g,'&').replace(/&lt;/g,'<').replace(/&gt;/g,'>');
+        copyText(text,function(){
+          var original=btn.textContent;
+          btn.textContent='Copied! 💛';
+          btn.classList.add('done');
+          setTimeout(function(){ btn.textContent='Copy'; btn.classList.remove('done'); },1600);
+        });
+      });
+    }
+  }
+
+  function copyText(text,cb){
+    if(navigator.clipboard && navigator.clipboard.writeText){
+      navigator.clipboard.writeText(text).then(cb,function(){ fallbackCopy(text,cb); });
+    } else {
+      fallbackCopy(text,cb);
+    }
+  }
+  function fallbackCopy(text,cb){
+    try{
+      var ta=document.createElement('textarea');
+      ta.value=text;ta.style.position='fixed';ta.style.opacity='0';
+      document.body.appendChild(ta);ta.focus();ta.select();
+      document.execCommand('copy');
+      document.body.removeChild(ta);
+      cb();
+    }catch(e){}
+  }
+
+  function reset(){
+    document.getElementById('topic').value='';
+    document.getElementById('style').value='any';
+    var out=document.getElementById('out');
+    out.className='empty';
+    out.innerHTML="Fresh start. Pop in a topic and let's find your next scroll-stopper. 💛";
+    document.getElementById('more').style.display='none';
+    document.getElementById('reset').style.display='none';
+    document.getElementById('topic').focus();
+  }
+
+  document.getElementById('go').addEventListener('click',generate);
+  document.getElementById('more').addEventListener('click',generate);
+  document.getElementById('reset').addEventListener('click',reset);
+  document.getElementById('topic').addEventListener('keydown',function(e){ if(e.key==='Enter'){ generate(); } });
+</script>
+</body>
+</html>

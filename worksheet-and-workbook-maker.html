@@ -1,0 +1,338 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Worksheet &amp; Workbook Maker — Just Start Creators Club</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;600;700&family=Lora:ital,wght@0,400;0,500;1,400&family=Quicksand:wght@400;500;600;700&display=swap" rel="stylesheet" />
+<style>
+  :root{
+    --blush:#E3A9A1;--blush-soft:#F4DAD6;--cream:#FBF6EF;--mint:#B9DDC9;
+    --lilac:#CDB9DE;--taupe:#BCA890;--gold:#C9A53D;--charcoal:#403B38;
+    --serif:'Playfair Display',Georgia,serif;--serif-body:'Lora',Georgia,serif;
+    --sans:'Quicksand',-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;
+    --radius:16px;--radius-lg:20px;
+    --shadow:0 6px 20px rgba(64,59,56,.08);--shadow-lg:0 12px 32px rgba(64,59,56,.12);
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{font-family:var(--sans);color:var(--charcoal);background:var(--cream);line-height:1.6;-webkit-font-smoothing:antialiased}
+  .wrap{max-width:620px;margin:0 auto;padding:20px 18px 56px}
+  .app-header{background:linear-gradient(135deg,var(--blush-soft) 0%,var(--lilac) 55%,var(--blush) 100%);border-radius:var(--radius-lg);padding:24px 22px;box-shadow:var(--shadow);text-align:center;position:relative;overflow:hidden}
+  .app-header::after{content:"";position:absolute;top:-40px;right:-40px;width:130px;height:130px;background:radial-gradient(circle,rgba(201,165,61,.35),transparent 70%)}
+  .wordmark{font-weight:700;letter-spacing:.12em;text-transform:uppercase;font-size:.68rem;color:var(--charcoal);opacity:.75}
+  .app-header h1{font-family:var(--serif);font-weight:700;font-size:1.7rem;margin:6px 0 2px}
+  .app-header .sub{font-family:var(--serif-body);font-style:italic;opacity:.82;font-size:.98rem}
+  .desc{text-align:center;font-family:var(--serif-body);opacity:.85;margin:18px 4px 8px}
+  .card{background:#fff;border-radius:var(--radius);padding:22px;box-shadow:var(--shadow);border:1px solid rgba(188,168,144,.18);margin-top:20px}
+  label{display:block;font-weight:600;font-size:.9rem;margin:12px 0 6px}
+  select,input,textarea{width:100%;font-family:var(--sans);font-size:1rem;color:var(--charcoal);padding:13px 15px;border:1.5px solid rgba(188,168,144,.45);border-radius:12px;background:#fff;resize:vertical}
+  select:focus,input:focus,textarea:focus{outline:none;border-color:var(--blush);box-shadow:0 0 0 3px var(--blush-soft)}
+  .elements{margin-top:14px}
+  .elements .hint{font-size:.82rem;font-family:var(--serif-body);font-style:italic;opacity:.75;margin-bottom:8px}
+  .checks{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+  .check{display:flex;align-items:flex-start;gap:9px;background:var(--cream);border:1.5px solid rgba(188,168,144,.3);border-radius:12px;padding:11px 12px;cursor:pointer;transition:border-color .15s,background .15s}
+  .check:hover{border-color:var(--blush)}
+  .check input{width:auto;flex:0 0 auto;margin-top:3px;accent-color:var(--gold)}
+  .check span{font-size:.88rem;font-weight:600;line-height:1.3}
+  .check.on{background:var(--blush-soft);border-color:var(--blush)}
+  .btn{font-family:var(--sans);font-weight:600;font-size:1rem;border:none;cursor:pointer;padding:14px 24px;border-radius:999px;transition:transform .15s,box-shadow .15s;box-shadow:var(--shadow);width:100%}
+  .btn:hover{transform:translateY(-2px);box-shadow:var(--shadow-lg)}
+  .btn:active{transform:translateY(0)}
+  .btn-primary{background:var(--gold);color:#fff;margin-top:18px}
+  .btn-ghost{background:transparent;border:2px solid var(--taupe);color:var(--charcoal);box-shadow:none;margin-top:10px}
+  .btn-row{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+  .btn-row .btn{margin-top:10px}
+  .empty{font-family:var(--serif-body);font-style:italic;opacity:.8;text-align:center;padding:8px 0}
+
+  /* ---- worksheet preview ---- */
+  .preview-zone{margin-top:22px}
+  .preview-tag{display:inline-block;background:var(--gold);color:#fff;font-weight:600;font-size:.72rem;letter-spacing:.08em;text-transform:uppercase;padding:5px 13px;border-radius:999px;margin-bottom:12px}
+  .sheet{background:#fff;border:1px solid rgba(188,168,144,.4);border-radius:var(--radius);padding:28px 26px;box-shadow:var(--shadow)}
+  .sheet-brand{font-weight:700;letter-spacing:.12em;text-transform:uppercase;font-size:.6rem;color:var(--taupe);text-align:center;margin-bottom:6px}
+  .sheet h2{font-family:var(--serif);font-size:1.5rem;text-align:center;line-height:1.25}
+  .sheet .purpose{font-family:var(--serif-body);font-style:italic;text-align:center;opacity:.82;margin:6px 0 2px;font-size:.95rem}
+  .sheet .rule{height:3px;width:64px;background:var(--gold);border-radius:2px;margin:14px auto 6px}
+  .ws-sec{margin-top:22px}
+  .ws-sec h3{font-family:var(--serif);font-size:1.08rem;margin-bottom:8px;display:flex;align-items:center;gap:8px}
+  .ws-sec h3 .dot{width:10px;height:10px;border-radius:50%;background:var(--blush);flex:0 0 auto}
+  .ws-q{font-family:var(--serif-body);margin:0 0 4px;font-size:.95rem}
+  .write-line{border-bottom:1.5px dashed rgba(188,168,144,.7);height:26px;margin:0 0 8px}
+  .ws-checklist .ws-item{display:flex;align-items:center;gap:10px;margin-bottom:9px}
+  .ws-box{width:18px;height:18px;border:2px solid var(--charcoal);border-radius:5px;flex:0 0 auto}
+  .ws-item .ws-line{flex:1;border-bottom:1.5px dashed rgba(188,168,144,.7);height:20px}
+  .ws-rating{margin-bottom:10px}
+  .ws-rating .ws-q{margin-bottom:6px}
+  .scale{display:flex;gap:8px}
+  .scale .num{width:34px;height:34px;border:2px solid var(--taupe);border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:600;font-size:.85rem}
+  .ws-notes{border:1.5px solid rgba(188,168,144,.55);border-radius:12px;height:96px;background:repeating-linear-gradient(transparent,transparent 23px,rgba(188,168,144,.3) 24px)}
+  .ws-goal{background:var(--blush-soft);border-radius:12px;padding:14px 16px}
+  .ws-goal .glabel{font-weight:600;font-size:.85rem;margin-bottom:6px}
+  .sheet-foot{margin-top:24px;text-align:center;font-family:var(--serif-body);font-style:italic;font-size:.78rem;opacity:.6;border-top:1px solid rgba(188,168,144,.3);padding-top:10px}
+
+  /* ---- build spec ---- */
+  .spec{margin-top:18px;background:linear-gradient(135deg,var(--cream),var(--mint));border-radius:var(--radius);padding:20px 22px;border:1px solid rgba(188,168,144,.3)}
+  .spec h3{font-family:var(--serif);font-size:1.15rem;margin-bottom:4px}
+  .spec .spec-sub{font-family:var(--serif-body);font-style:italic;font-size:.86rem;opacity:.82;margin-bottom:10px}
+  .spec pre{white-space:pre-wrap;font-family:var(--serif-body);font-size:.86rem;line-height:1.5;background:rgba(255,255,255,.65);border-radius:12px;padding:14px 16px}
+  .copied{display:inline-block;margin-left:8px;color:var(--gold);font-weight:600;font-size:.82rem}
+
+  .app-footer{margin-top:38px;text-align:center;font-family:var(--serif-body);font-style:italic;opacity:.8;border-top:1px solid rgba(188,168,144,.3);padding-top:20px;font-size:.92rem}
+  .app-footer a{color:var(--gold);font-family:var(--sans);font-style:normal;font-weight:600;text-decoration:none}
+  @media (max-width:520px){.app-header h1{font-size:1.45rem}.checks{grid-template-columns:1fr}}
+
+  /* ---- print: only the worksheet ---- */
+  @media print{
+    body{background:#fff}
+    .wrap{max-width:100%;padding:0}
+    .app-header,.desc,.card,.app-footer,.preview-tag,.spec,#printBtn,#copyBtn,.btn{display:none !important}
+    .preview-zone{margin:0}
+    .sheet{box-shadow:none;border:none;padding:18px 8px;border-radius:0}
+    .write-line,.ws-item .ws-line,.ws-notes{page-break-inside:avoid}
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header class="app-header">
+    <div class="wordmark">Just Start Creators Club</div>
+    <h1>Worksheet &amp; Workbook Maker</h1>
+    <div class="sub">Create printable worksheet layouts from a prompt</div>
+  </header>
+
+  <p class="desc">Tell me your topic, pick a few pieces, and I'll lay out a clean worksheet you can print today or rebuild in Canva. Done beats perfect. 💛</p>
+
+  <div class="card">
+    <label for="topic">What's your worksheet about?</label>
+    <input id="topic" type="text" placeholder="e.g. Morning Routine Reset" />
+
+    <label for="purpose">What should it help someone do?</label>
+    <input id="purpose" type="text" placeholder="e.g. plan a calmer, more focused start to the day" />
+
+    <div class="elements">
+      <label style="margin-bottom:2px">Which pieces do you want? (pick any)</label>
+      <div class="hint">Choose at least one — mix and match like a Craft Diva.</div>
+      <div class="checks" id="checks">
+        <label class="check"><input type="checkbox" value="prompts" checked /><span>Prompts &amp; reflection questions</span></label>
+        <label class="check"><input type="checkbox" value="fill" /><span>Fill-in-the-blank lines</span></label>
+        <label class="check"><input type="checkbox" value="checklist" /><span>Checklist</span></label>
+        <label class="check"><input type="checkbox" value="rating" /><span>Rating scale</span></label>
+        <label class="check"><input type="checkbox" value="goal" /><span>Goal section</span></label>
+        <label class="check"><input type="checkbox" value="notes" /><span>Notes area</span></label>
+      </div>
+    </div>
+
+    <button class="btn btn-primary" id="go">Build My Worksheet</button>
+    <button class="btn btn-ghost" id="reset" style="display:none">Start Over</button>
+
+    <div id="emptyState" class="empty" style="margin-top:18px">A blank page is just the beginning of something good. Fill it in and tap build. 💛</div>
+  </div>
+
+  <div id="output" class="preview-zone" style="display:none">
+    <span class="preview-tag">Your Worksheet Preview</span>
+    <div class="sheet" id="sheet"></div>
+
+    <div class="spec">
+      <h3>Canva Build Spec</h3>
+      <div class="spec-sub">Copy this, open Canva, and recreate it block by block. You've got this.</div>
+      <pre id="specText"></pre>
+    </div>
+
+    <div class="btn-row">
+      <button class="btn btn-primary" id="printBtn" style="margin-top:14px">🖨️ Print / Save as PDF</button>
+      <button class="btn btn-ghost" id="copyBtn" style="margin-top:14px">Copy build spec</button>
+    </div>
+  </div>
+
+  <footer class="app-footer">
+    Just Start. Perfect Not Required. 💛<br />
+    Just Start Creators Club
+  </footer>
+
+</div>
+
+<script>
+  /* keep checkbox cards visually in sync */
+  Array.prototype.forEach.call(document.querySelectorAll('.check'),function(c){
+    var cb=c.querySelector('input');
+    function sync(){ c.className='check'+(cb.checked?' on':''); }
+    cb.addEventListener('change',sync); sync();
+  });
+
+  var ELEMENT_LABELS={
+    prompts:'Prompts & reflection questions',
+    fill:'Fill-in-the-blank lines',
+    checklist:'Checklist',
+    rating:'Rating scale',
+    goal:'Goal section',
+    notes:'Notes area'
+  };
+
+  function selected(){
+    return Array.prototype.filter.call(document.querySelectorAll('.check input'),function(i){return i.checked;})
+      .map(function(i){return i.value;});
+  }
+
+  function line(){ return '<div class="write-line"></div>'; }
+
+  function sectionHTML(type,topic){
+    if(type==='prompts'){
+      var qs=[
+        'What does “'+topic+'” mean to you right now?',
+        'What is one small win you could aim for this week?',
+        'What usually gets in the way — and what might help?'
+      ];
+      var h='<div class="ws-sec"><h3><span class="dot"></span>Reflect</h3>';
+      qs.forEach(function(q){ h+='<p class="ws-q">'+q+'</p>'+line()+line(); });
+      return h+'</div>';
+    }
+    if(type==='fill'){
+      var prompts=['Today my focus is _______________________________.',
+                   'The most important thing about '+topic+' is _______________.',
+                   'I will start by _______________________________.'];
+      var h='<div class="ws-sec"><h3><span class="dot"></span>Fill It In</h3>';
+      prompts.forEach(function(p){ h+='<p class="ws-q">'+p+'</p>'+line(); });
+      return h+'</div>';
+    }
+    if(type==='checklist'){
+      var h='<div class="ws-sec ws-checklist"><h3><span class="dot"></span>Checklist</h3>';
+      for(var i=0;i<5;i++){ h+='<div class="ws-item"><div class="ws-box"></div><div class="ws-line"></div></div>'; }
+      return h+'</div>';
+    }
+    if(type==='rating'){
+      var rows=['How confident do I feel about '+topic+'?','How much progress did I make?','How proud am I of today?'];
+      var h='<div class="ws-sec"><h3><span class="dot"></span>Rate It (1 = low, 5 = high)</h3>';
+      rows.forEach(function(r){
+        h+='<div class="ws-rating"><p class="ws-q">'+r+'</p><div class="scale">';
+        for(var n=1;n<=5;n++){ h+='<div class="num">'+n+'</div>'; }
+        h+='</div></div>';
+      });
+      return h+'</div>';
+    }
+    if(type==='goal'){
+      return '<div class="ws-sec"><h3><span class="dot"></span>My Goal</h3>'+
+             '<div class="ws-goal"><div class="glabel">My goal for '+topic+':</div>'+line()+
+             '<div class="glabel" style="margin-top:10px">One step I\'ll take first:</div>'+line()+'</div></div>';
+    }
+    if(type==='notes'){
+      return '<div class="ws-sec"><h3><span class="dot"></span>Notes</h3><div class="ws-notes"></div></div>';
+    }
+    return '';
+  }
+
+  function build(){
+    var topic=document.getElementById('topic').value.trim();
+    var purpose=document.getElementById('purpose').value.trim();
+    var picks=selected();
+
+    if(!topic){ alert('Give your worksheet a topic first — even a rough one is perfect. 💛'); return; }
+    if(picks.length===0){ alert('Pick at least one piece to include. 💛'); return; }
+
+    var safeTopic=topic.replace(/</g,'&lt;');
+    var purposeText=purpose?purpose.replace(/</g,'&lt;'):'';
+
+    /* ---- render preview ---- */
+    var html='<div class="sheet-brand">Just Start Creators Club</div>';
+    html+='<h2>'+safeTopic+'</h2>';
+    if(purposeText){ html+='<div class="purpose">'+purposeText+'</div>'; }
+    html+='<div class="rule"></div>';
+    html+='<div class="ws-sec"><p class="ws-q" style="opacity:.75;font-style:italic;text-align:center">Name: ________________   Date: __________</p></div>';
+    picks.forEach(function(p){ html+=sectionHTML(p,safeTopic); });
+    html+='<div class="sheet-foot">Just Start. Perfect Not Required. 💛</div>';
+    document.getElementById('sheet').innerHTML=html;
+
+    /* ---- build spec ---- */
+    document.getElementById('specText').textContent=buildSpec(topic,purpose,picks);
+
+    document.getElementById('emptyState').style.display='none';
+    document.getElementById('reset').style.display='block';
+    document.getElementById('output').style.display='block';
+    document.getElementById('output').scrollIntoView({behavior:'smooth',block:'start'});
+  }
+
+  function buildSpec(topic,purpose,picks){
+    var L=[];
+    L.push('WORKSHEET BUILD SPEC — for Canva');
+    L.push('===================================');
+    L.push('Title: '+topic);
+    if(purpose) L.push('Purpose: '+purpose);
+    L.push('');
+    L.push('PAGE SETUP');
+    L.push('- Size: A4 / US Letter (portrait)');
+    L.push('- Margins: ~1.5 cm all sides');
+    L.push('- Background: white (#FFFFFF)');
+    L.push('');
+    L.push('BRAND COLOURS');
+    L.push('- Headings / accents: gold #C9A53D');
+    L.push('- Highlight blocks: blush soft #F4DAD6');
+    L.push('- Lines / borders: taupe #BCA890');
+    L.push('- Body text: charcoal #403B38');
+    L.push('');
+    L.push('FONTS');
+    L.push('- Headings: Playfair Display (serif)');
+    L.push('- Body / questions: Lora (serif)');
+    L.push('');
+    L.push('LAYOUT — top to bottom');
+    L.push('1. Small caps brand line: "JUST START CREATORS CLUB" (taupe, centered)');
+    L.push('2. Title: "'+topic+'" (Playfair, ~32pt, centered)');
+    if(purpose) L.push('3. Italic subtitle: "'+purpose+'"');
+    L.push((purpose?'4':'3')+'. Gold divider bar (~64px wide), centered');
+    L.push((purpose?'5':'4')+'. Name / Date line');
+    var n=(purpose?6:5);
+    picks.forEach(function(p){
+      L.push(n+'. '+ELEMENT_LABELS[p]+' — '+specBlock(p,topic));
+      n++;
+    });
+    L.push('');
+    L.push('FOOTER: italic "Just Start. Perfect Not Required. 💛" (centered, light grey)');
+    L.push('');
+    L.push('TIP: Build it once as a Canva template, then duplicate for every new topic. 💛');
+    return L.join('\n');
+  }
+
+  function specBlock(type,topic){
+    switch(type){
+      case 'prompts': return 'gold-dot heading "Reflect" + 3 reflection questions, each with 2 dashed answer lines.';
+      case 'fill': return 'gold-dot heading "Fill It In" + 3 sentences with blanks, one dashed line under each.';
+      case 'checklist': return 'gold-dot heading "Checklist" + 5 rows, each = square checkbox + dashed line.';
+      case 'rating': return 'gold-dot heading "Rate It (1-5)" + 3 statements, each with a row of 5 numbered circles.';
+      case 'goal': return 'gold-dot heading "My Goal" + blush-soft box holding 2 labelled lines (goal + first step).';
+      case 'notes': return 'gold-dot heading "Notes" + ruled box (~100px tall) with faint horizontal lines.';
+      default: return '';
+    }
+  }
+
+  function reset(){
+    document.getElementById('topic').value='';
+    document.getElementById('purpose').value='';
+    Array.prototype.forEach.call(document.querySelectorAll('.check input'),function(i,idx){
+      i.checked=(idx===0); i.dispatchEvent(new Event('change'));
+    });
+    document.getElementById('output').style.display='none';
+    document.getElementById('reset').style.display='none';
+    document.getElementById('emptyState').style.display='block';
+    window.scrollTo({top:0,behavior:'smooth'});
+  }
+
+  function copySpec(){
+    var text=document.getElementById('specText').textContent;
+    var btn=document.getElementById('copyBtn');
+    function done(){ var o=btn.textContent; btn.textContent='Copied! 💛'; setTimeout(function(){btn.textContent=o;},1600); }
+    if(navigator.clipboard&&navigator.clipboard.writeText){
+      navigator.clipboard.writeText(text).then(done,fallback);
+    } else { fallback(); }
+    function fallback(){
+      var ta=document.createElement('textarea'); ta.value=text; document.body.appendChild(ta);
+      ta.select(); try{document.execCommand('copy');done();}catch(e){} document.body.removeChild(ta);
+    }
+  }
+
+  document.getElementById('go').addEventListener('click',build);
+  document.getElementById('reset').addEventListener('click',reset);
+  document.getElementById('printBtn').addEventListener('click',function(){window.print();});
+  document.getElementById('copyBtn').addEventListener('click',copySpec);
+</script>
+</body>
+</html>

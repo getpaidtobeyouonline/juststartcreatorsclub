@@ -1,0 +1,280 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Opt-In Page Copy Writer — Just Start Creators Club</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;600;700&family=Lora:ital,wght@0,400;0,500;1,400&family=Quicksand:wght@400;500;600;700&display=swap" rel="stylesheet" />
+<style>
+  :root{
+    --blush:#E3A9A1;--blush-soft:#F4DAD6;--cream:#FBF6EF;--mint:#B9DDC9;
+    --lilac:#CDB9DE;--taupe:#BCA890;--gold:#C9A53D;--charcoal:#403B38;
+    --serif:'Playfair Display',Georgia,serif;--serif-body:'Lora',Georgia,serif;
+    --sans:'Quicksand',-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;
+    --radius:16px;--radius-lg:20px;
+    --shadow:0 6px 20px rgba(64,59,56,.08);--shadow-lg:0 12px 32px rgba(64,59,56,.12);
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{font-family:var(--sans);color:var(--charcoal);background:var(--cream);line-height:1.6;-webkit-font-smoothing:antialiased}
+  .wrap{max-width:620px;margin:0 auto;padding:20px 18px 56px}
+  .app-header{background:linear-gradient(135deg,var(--blush-soft) 0%,var(--lilac) 55%,var(--blush) 100%);border-radius:var(--radius-lg);padding:24px 22px;box-shadow:var(--shadow);text-align:center;position:relative;overflow:hidden}
+  .app-header::after{content:"";position:absolute;top:-40px;right:-40px;width:130px;height:130px;background:radial-gradient(circle,rgba(201,165,61,.35),transparent 70%)}
+  .wordmark{font-weight:700;letter-spacing:.12em;text-transform:uppercase;font-size:.68rem;color:var(--charcoal);opacity:.75}
+  .app-header h1{font-family:var(--serif);font-weight:700;font-size:1.7rem;margin:6px 0 2px}
+  .app-header .sub{font-family:var(--serif-body);font-style:italic;opacity:.82;font-size:.98rem}
+  .desc{text-align:center;font-family:var(--serif-body);opacity:.85;margin:18px 4px 8px}
+  .card{background:#fff;border-radius:var(--radius);padding:22px;box-shadow:var(--shadow);border:1px solid rgba(188,168,144,.18);margin-top:20px}
+  label{display:block;font-weight:600;font-size:.9rem;margin:12px 0 6px}
+  select,input{width:100%;font-family:var(--sans);font-size:1rem;color:var(--charcoal);padding:13px 15px;border:1.5px solid rgba(188,168,144,.45);border-radius:12px;background:#fff}
+  select:focus,input:focus{outline:none;border-color:var(--blush);box-shadow:0 0 0 3px var(--blush-soft)}
+  .hint{font-size:.78rem;font-family:var(--serif-body);font-style:italic;opacity:.7;margin-top:4px}
+  .btn{font-family:var(--sans);font-weight:600;font-size:1rem;border:none;cursor:pointer;padding:14px 24px;border-radius:999px;transition:transform .15s,box-shadow .15s;box-shadow:var(--shadow);width:100%}
+  .btn:hover{transform:translateY(-2px);box-shadow:var(--shadow-lg)}
+  .btn:active{transform:translateY(0)}
+  .btn-primary{background:var(--gold);color:#fff;margin-top:18px}
+  .btn-ghost{background:transparent;border:2px solid var(--taupe);color:var(--charcoal);box-shadow:none;margin-top:10px}
+  .btn-row{display:flex;gap:10px;margin-top:10px}
+  .btn-row .btn{margin-top:0}
+  .empty{font-family:var(--serif-body);font-style:italic;opacity:.8;text-align:center;padding:8px 0}
+
+  /* preview */
+  .preview{margin-top:22px;background:linear-gradient(160deg,var(--cream) 0%,var(--blush-soft) 100%);border-radius:var(--radius-lg);padding:30px 24px;text-align:center;border:1px solid rgba(188,168,144,.25);box-shadow:var(--shadow)}
+  .preview .badge{display:inline-block;background:var(--mint);color:var(--charcoal);font-weight:600;font-size:.68rem;letter-spacing:.08em;text-transform:uppercase;padding:5px 13px;border-radius:999px;margin-bottom:16px}
+  .preview h2{font-family:var(--serif);font-size:1.55rem;line-height:1.25;margin-bottom:10px}
+  .preview .subhead{font-family:var(--serif-body);font-size:1.02rem;opacity:.9;margin-bottom:18px}
+  .preview ul{list-style:none;text-align:left;max-width:380px;margin:0 auto 18px;display:inline-block}
+  .preview li{font-family:var(--serif-body);padding:7px 0 7px 30px;position:relative;font-size:.98rem}
+  .preview li::before{content:"💛";position:absolute;left:0;top:6px;font-size:.95rem}
+  .preview .cta{display:inline-block;background:var(--gold);color:#fff;font-family:var(--sans);font-weight:700;padding:14px 34px;border-radius:999px;box-shadow:var(--shadow);font-size:1rem}
+  .preview .reassure{display:block;margin-top:12px;font-size:.85rem;font-family:var(--serif-body);font-style:italic;opacity:.78}
+
+  /* copy sections */
+  .sections{margin-top:22px}
+  .sec{background:#fff;border:1px solid rgba(188,168,144,.22);border-radius:14px;padding:14px 16px;margin-bottom:12px}
+  .sec .lab{font-weight:700;font-size:.7rem;letter-spacing:.07em;text-transform:uppercase;color:var(--taupe);display:flex;justify-content:space-between;align-items:center;margin-bottom:6px}
+  .sec .txt{font-family:var(--serif-body);font-size:.98rem;white-space:pre-line}
+  .sec .txt .alt{display:block;opacity:.85;margin-top:4px;font-style:italic}
+  .copybtn{font-family:var(--sans);font-weight:600;font-size:.72rem;border:none;cursor:pointer;background:var(--blush-soft);color:var(--charcoal);padding:5px 12px;border-radius:999px;transition:background .15s}
+  .copybtn:hover{background:var(--blush)}
+  .copybtn.done{background:var(--mint)}
+
+  .app-footer{margin-top:38px;text-align:center;font-family:var(--serif-body);font-style:italic;opacity:.8;border-top:1px solid rgba(188,168,144,.3);padding-top:20px;font-size:.92rem}
+  .app-footer a{color:var(--gold);font-family:var(--sans);font-style:normal;font-weight:600;text-decoration:none}
+  @media (max-width:520px){.app-header h1{font-size:1.45rem}.preview h2{font-size:1.35rem}}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header class="app-header">
+    <div class="wordmark">Just Start Creators Club</div>
+    <h1>Opt-In Page Copy Writer</h1>
+    <div class="sub">Copy that gets sign-ups</div>
+  </header>
+
+  <p class="desc">Tell me about your freebie and I'll write your whole opt-in page — headline, bullets, button and all. Then just copy and paste. 💛</p>
+
+  <div class="card">
+    <label for="freebie">What's your freebie?</label>
+    <input id="freebie" type="text" placeholder="e.g. 5-day Canva starter guide" />
+    <div class="hint">The thing they get for free when they sign up.</div>
+
+    <label for="who">Who's it for?</label>
+    <input id="who" type="text" placeholder="e.g. busy mums starting a side hustle" />
+    <div class="hint">Be specific — speak to one person.</div>
+
+    <label for="benefit">What's the main benefit?</label>
+    <input id="benefit" type="text" placeholder="e.g. design pretty graphics without overwhelm" />
+    <div class="hint">The big result or feeling they'll walk away with.</div>
+
+    <button class="btn btn-primary" id="go">Write My Opt-In Copy</button>
+
+    <div id="out" class="empty" style="margin-top:18px">Your freebie deserves a page that says "yes, this is for me!" Fill in the blanks and let's write it together. 💛</div>
+
+    <div id="actions" style="display:none">
+      <div class="btn-row">
+        <button class="btn btn-ghost" id="regen">Regenerate 🔁</button>
+        <button class="btn btn-ghost" id="reset">Reset</button>
+      </div>
+      <button class="btn btn-primary" id="copyall" style="margin-top:10px">Copy All Copy 💛</button>
+    </div>
+  </div>
+
+  <footer class="app-footer">
+    Just Start. Perfect Not Required. 💛<br />
+    Just Start Creators Club
+  </footer>
+
+</div>
+
+<script>
+  var HEADLINES = [
+    function(f,w,b){ return "Finally — "+cap(b)+", Even If You're Just Starting Out"; },
+    function(f,w,b){ return "The Free "+title(f)+" That Helps You "+cap(b)+""; },
+    function(f,w,b){ return "Ready to "+cap(b)+"? Grab Your Free "+title(f)+""; },
+    function(f,w,b){ return cap(b)+" — Without the Overwhelm"; },
+    function(f,w,b){ return "Your Shortcut to "+cap(b)+", Free Inside"; },
+    function(f,w,b){ return "Steal My "+title(f)+" and "+cap(b)+" This Week"; }
+  ];
+
+  var SUBHEADS = [
+    function(f,w,b){ return "Made for "+w+" who want to "+lc(b)+" — no fancy tools or tech overwhelm needed."; },
+    function(f,w,b){ return "Drop your email and I'll send you the "+lc(f)+" straight away. Simple, doable, and totally free."; },
+    function(f,w,b){ return "If you're a "+oneOf(w)+" tired of feeling stuck, this free "+lc(f)+" is your gentle next step."; },
+    function(f,w,b){ return "Everything you need to "+lc(b)+", in one easy-to-follow "+lc(f)+". Yours free today."; }
+  ];
+
+  var BULLETS = [
+    function(f,w,b){ return "The simple steps to "+lc(b)+" — explained like a friend would"; },
+    function(f,w,b){ return "What to do first (so you skip the guesswork and overwhelm)"; },
+    function(f,w,b){ return "My go-to shortcuts that save you hours every single week"; },
+    function(f,w,b){ return "The exact "+lc(f)+" I wish I'd had when I was just starting"; },
+    function(f,w,b){ return "Bite-sized actions you can do today — even on a busy day"; },
+    function(f,w,b){ return "How to "+lc(b)+" without expensive tools or a big audience"; },
+    function(f,w,b){ return "A clear, calm plan made just for "+w; },
+    function(f,w,b){ return "The mindset shift that makes starting feel easy, not scary"; }
+  ];
+
+  var REASSURE = [
+    "Free, friendly, and no spam — ever. Unsubscribe anytime. 💛",
+    "100% free. Just real help for women who are ready to start. 💛",
+    "No tech skills, no big budget, no pressure. Just press start. 💛",
+    "Your email's safe with me — and you can leave whenever you like. 💛"
+  ];
+
+  var BUTTONS = [
+    function(f){ return "Send Me the Free "+title(f); },
+    function(f){ return "Yes, I Want This!"; },
+    function(f){ return "Grab My Free "+title(f); },
+    function(f){ return "Get Instant Access 💛"; },
+    function(f){ return "Send It to My Inbox"; }
+  ];
+
+  function cap(s){ s=(s||"").trim(); return s ? s.charAt(0).toUpperCase()+s.slice(1) : s; }
+  function lc(s){ return (s||"").trim().toLowerCase(); }
+  function title(s){ s=(s||"").trim(); return s.replace(/\b\w/g,function(c){return c.toUpperCase();}); }
+  function oneOf(w){
+    // turn "busy mums" into "busy mum" feel for "if you're a ___"
+    w=(w||"").trim();
+    return w.replace(/s\b/,"");
+  }
+  function shuf(arr){ return arr.slice().sort(function(){return Math.random()-0.5;}); }
+
+  var current=null;
+
+  function generate(){
+    var f=document.getElementById('freebie').value.trim();
+    var w=document.getElementById('who').value.trim();
+    var b=document.getElementById('benefit').value.trim();
+
+    if(!f || !w || !b){
+      var out=document.getElementById('out');
+      out.className='empty';
+      out.innerHTML="Just fill in all three boxes above and I'll write your page. You've got this. 💛";
+      document.getElementById('actions').style.display='none';
+      return;
+    }
+
+    var hOrder=shuf(HEADLINES);
+    var headA=hOrder[0](f,w,b);
+    var headB=hOrder[1](f,w,b);
+    var sub=shuf(SUBHEADS)[0](f,w,b);
+    var bl=shuf(BULLETS).slice(0,3).map(function(fn){return fn(f,w,b);});
+    var rea=shuf(REASSURE)[0];
+    var btn=shuf(BUTTONS)[0](f);
+
+    current={head:headA,headAlt:headB,sub:sub,bullets:bl,reassure:rea,button:btn};
+    render();
+  }
+
+  function render(){
+    var c=current;
+    var liHtml=c.bullets.map(function(x){return '<li>'+esc(x)+'</li>';}).join('');
+
+    var html=''+
+      '<div class="preview">'+
+        '<div class="badge">Your Opt-In Page</div>'+
+        '<h2>'+esc(c.head)+'</h2>'+
+        '<div class="subhead">'+esc(c.sub)+'</div>'+
+        '<ul>'+liHtml+'</ul>'+
+        '<span class="cta">'+esc(c.button)+'</span>'+
+        '<span class="reassure">'+esc(c.reassure)+'</span>'+
+      '</div>'+
+      '<div class="sections">'+
+        sec('Headline', esc(c.head)+'<span class="alt">Variation: '+esc(c.headAlt)+'</span>', 'h', c.head+'\n\nVariation: '+c.headAlt)+
+        sec('Subheadline', esc(c.sub), 's', c.sub)+
+        sec('What They\'ll Get', c.bullets.map(function(x){return '• '+esc(x);}).join('<br>'), 'b', c.bullets.map(function(x){return '• '+x;}).join('\n'))+
+        sec('Reassurance Line', esc(c.reassure), 'r', c.reassure)+
+        sec('Button Label', esc(c.button), 't', c.button)+
+      '</div>';
+
+    var out=document.getElementById('out');
+    out.className='';
+    out.innerHTML=html;
+    document.getElementById('actions').style.display='block';
+    bindCopies();
+  }
+
+  function sec(label, displayHtml, key, raw){
+    return '<div class="sec">'+
+      '<div class="lab">'+label+'<button class="copybtn" data-raw="'+esc(raw)+'">Copy</button></div>'+
+      '<div class="txt">'+displayHtml+'</div>'+
+    '</div>';
+  }
+
+  function esc(s){ return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;'); }
+
+  function copyText(t, btn){
+    var done=function(){ if(btn){ var o=btn.textContent; btn.textContent='Copied! 💛'; btn.classList.add('done'); setTimeout(function(){btn.textContent=o;btn.classList.remove('done');},1600); } };
+    if(navigator.clipboard && navigator.clipboard.writeText){
+      navigator.clipboard.writeText(t).then(done, function(){ fallback(t); done(); });
+    } else { fallback(t); done(); }
+  }
+  function fallback(t){
+    var ta=document.createElement('textarea'); ta.value=t; ta.style.position='fixed'; ta.style.opacity='0';
+    document.body.appendChild(ta); ta.select();
+    try{ document.execCommand('copy'); }catch(e){}
+    document.body.removeChild(ta);
+  }
+
+  function bindCopies(){
+    var btns=document.querySelectorAll('.copybtn');
+    for(var i=0;i<btns.length;i++){
+      btns[i].addEventListener('click',function(){
+        var raw=this.getAttribute('data-raw');
+        var tmp=document.createElement('textarea'); tmp.innerHTML=raw; // un-escape
+        copyText(tmp.value, this);
+      });
+    }
+  }
+
+  function allCopy(){
+    var c=current;
+    return ''+
+      'HEADLINE:\n'+c.head+'\n'+
+      'Variation: '+c.headAlt+'\n\n'+
+      'SUBHEADLINE:\n'+c.sub+'\n\n'+
+      'WHAT THEY\'LL GET:\n'+c.bullets.map(function(x){return '• '+x;}).join('\n')+'\n\n'+
+      'REASSURANCE LINE:\n'+c.reassure+'\n\n'+
+      'BUTTON LABEL:\n'+c.button;
+  }
+
+  document.getElementById('go').addEventListener('click',generate);
+  document.getElementById('regen').addEventListener('click',generate);
+  document.getElementById('copyall').addEventListener('click',function(){ if(current) copyText(allCopy(), this); });
+  document.getElementById('reset').addEventListener('click',function(){
+    document.getElementById('freebie').value='';
+    document.getElementById('who').value='';
+    document.getElementById('benefit').value='';
+    current=null;
+    var out=document.getElementById('out');
+    out.className='empty';
+    out.innerHTML="Your freebie deserves a page that says \"yes, this is for me!\" Fill in the blanks and let's write it together. 💛";
+    document.getElementById('actions').style.display='none';
+    document.getElementById('freebie').focus();
+  });
+</script>
+</body>
+</html>

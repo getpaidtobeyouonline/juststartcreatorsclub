@@ -1,0 +1,278 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Digital Product Idea Vault — Just Start Creators Club</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;600;700&family=Lora:ital,wght@0,400;0,500;1,400&family=Quicksand:wght@400;500;600;700&display=swap" rel="stylesheet" />
+<style>
+  :root{
+    --blush:#E3A9A1;--blush-soft:#F4DAD6;--cream:#FBF6EF;--mint:#B9DDC9;
+    --lilac:#CDB9DE;--taupe:#BCA890;--gold:#C9A53D;--charcoal:#403B38;
+    --serif:'Playfair Display',Georgia,serif;--serif-body:'Lora',Georgia,serif;
+    --sans:'Quicksand',-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;
+    --radius:16px;--radius-lg:20px;
+    --shadow:0 6px 20px rgba(64,59,56,.08);--shadow-lg:0 12px 32px rgba(64,59,56,.12);
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{font-family:var(--sans);color:var(--charcoal);background:var(--cream);line-height:1.6;-webkit-font-smoothing:antialiased}
+  .wrap{max-width:760px;margin:0 auto;padding:20px 18px 56px}
+  .app-header{background:linear-gradient(135deg,var(--blush-soft) 0%,var(--lilac) 55%,var(--blush) 100%);border-radius:var(--radius-lg);padding:24px 22px;box-shadow:var(--shadow);text-align:center;position:relative;overflow:hidden}
+  .app-header::after{content:"";position:absolute;top:-40px;right:-40px;width:130px;height:130px;background:radial-gradient(circle,rgba(201,165,61,.35),transparent 70%)}
+  .wordmark{font-weight:700;letter-spacing:.12em;text-transform:uppercase;font-size:.68rem;color:var(--charcoal);opacity:.75}
+  .app-header h1{font-family:var(--serif);font-weight:700;font-size:1.7rem;margin:6px 0 2px}
+  .app-header .sub{font-family:var(--serif-body);font-style:italic;opacity:.82;font-size:.98rem}
+  .desc{text-align:center;font-family:var(--serif-body);opacity:.85;margin:18px 4px 8px}
+  .card{background:#fff;border-radius:var(--radius);padding:22px;box-shadow:var(--shadow);border:1px solid rgba(188,168,144,.18);margin-top:20px}
+  label{display:block;font-weight:600;font-size:.9rem;margin:12px 0 6px}
+  select,input{width:100%;font-family:var(--sans);font-size:1rem;color:var(--charcoal);padding:13px 15px;border:1.5px solid rgba(188,168,144,.45);border-radius:12px;background:#fff}
+  select:focus,input:focus{outline:none;border-color:var(--blush);box-shadow:0 0 0 3px var(--blush-soft)}
+  .controls{display:flex;flex-direction:column;gap:0}
+  .search-wrap{position:relative}
+  .search-wrap input{padding-left:42px}
+  .search-wrap::before{content:"🔍";position:absolute;left:14px;top:50%;transform:translateY(-50%);font-size:.95rem;opacity:.6;pointer-events:none}
+  .pills{display:flex;flex-wrap:wrap;gap:8px;margin-top:6px}
+  .pill{font-family:var(--sans);font-weight:600;font-size:.82rem;cursor:pointer;padding:8px 15px;border-radius:999px;border:1.5px solid rgba(188,168,144,.45);background:#fff;color:var(--charcoal);transition:transform .12s,box-shadow .12s,background .15s,color .15s,border-color .15s}
+  .pill:hover{transform:translateY(-1px)}
+  .pill.active{background:var(--gold);color:#fff;border-color:var(--gold);box-shadow:var(--shadow)}
+  .pill.fav-pill.active{background:var(--blush);border-color:var(--blush)}
+  .meta-row{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin-top:16px}
+  .count{font-family:var(--serif-body);font-style:italic;opacity:.8;font-size:.9rem}
+  .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:14px;margin-top:16px}
+  .idea{background:linear-gradient(135deg,#fff,var(--cream));border-radius:var(--radius);padding:18px;box-shadow:var(--shadow);border:1px solid rgba(188,168,144,.2);position:relative;display:flex;flex-direction:column;transition:transform .15s,box-shadow .15s}
+  .idea:hover{transform:translateY(-3px);box-shadow:var(--shadow-lg)}
+  .idea h3{font-family:var(--serif);font-size:1.12rem;font-weight:600;margin-bottom:6px;padding-right:34px;line-height:1.3}
+  .idea p{font-family:var(--serif-body);font-size:.92rem;opacity:.88;margin-bottom:14px;flex:1}
+  .badges{display:flex;flex-wrap:wrap;gap:6px;margin-top:auto}
+  .tag{display:inline-block;font-weight:600;font-size:.68rem;letter-spacing:.05em;text-transform:uppercase;padding:4px 11px;border-radius:999px;color:#fff}
+  .tag-cat{background:var(--lilac);color:var(--charcoal)}
+  .tag-eff{color:var(--charcoal)}
+  .eff-easy{background:var(--mint)}
+  .eff-medium{background:var(--blush-soft)}
+  .eff-bigger{background:rgba(201,165,61,.35)}
+  .heart{position:absolute;top:14px;right:14px;font-size:1.25rem;cursor:pointer;line-height:1;background:none;border:none;padding:2px;opacity:.5;transition:transform .15s,opacity .15s;filter:grayscale(1)}
+  .heart:hover{transform:scale(1.18)}
+  .heart.on{opacity:1;filter:none}
+  .empty{font-family:var(--serif-body);font-style:italic;opacity:.85;text-align:center;padding:36px 16px;grid-column:1/-1}
+  .empty .big{font-size:1.8rem;display:block;margin-bottom:8px}
+  .app-footer{margin-top:38px;text-align:center;font-family:var(--serif-body);font-style:italic;opacity:.8;border-top:1px solid rgba(188,168,144,.3);padding-top:20px;font-size:.92rem}
+  .app-footer a{color:var(--gold);font-family:var(--sans);font-style:normal;font-weight:600;text-decoration:none}
+  @media (max-width:520px){.app-header h1{font-size:1.45rem}.grid{grid-template-columns:1fr 1fr;gap:10px}.idea{padding:15px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header class="app-header">
+    <div class="wordmark">Just Start Creators Club</div>
+    <h1>Digital Product Idea Vault</h1>
+    <div class="sub">A browsable bank of proven beginner product ideas</div>
+  </header>
+
+  <p class="desc">Stuck on what to make? Search, filter, and heart the ideas that light you up. No perfect plan needed — just pick one and start. 💛</p>
+
+  <div class="card">
+    <div class="controls">
+      <label for="search">Search ideas</label>
+      <div class="search-wrap">
+        <input type="text" id="search" placeholder="Try 'planner', 'faith', 'wedding'..." autocomplete="off" />
+      </div>
+
+      <label>Filter by category</label>
+      <div class="pills" id="pills"></div>
+    </div>
+
+    <div class="meta-row">
+      <div class="count" id="count"></div>
+    </div>
+
+    <div class="grid" id="grid"></div>
+  </div>
+
+  <footer class="app-footer">
+    Just Start. Perfect Not Required. 💛<br />
+    Just Start Creators Club
+  </footer>
+
+</div>
+
+<script>
+  var IDEAS = [
+    {n:"Daily Gratitude Printable",d:"A one-page sheet for noting 3 things she's thankful for each day.",c:"Printables",e:"easy"},
+    {n:"Habit Tracker Sheet",d:"A simple grid to check off daily habits for a whole month.",c:"Printables",e:"easy"},
+    {n:"Meal Planning Pad",d:"A weekly menu + grocery list she can print and stick on the fridge.",c:"Printables",e:"easy"},
+    {n:"Kids' Chore Chart",d:"A colorful reward chart that makes chores feel like a game.",c:"Printables",e:"easy"},
+    {n:"Wall Art Quotes Set",d:"A bundle of pretty printable quotes for framing at home.",c:"Printables",e:"easy"},
+    {n:"Coloring Pages Pack",d:"Hand-drawn or AI-made pages for kids or stressed-out grown-ups.",c:"Printables",e:"medium"},
+    {n:"Budget Worksheet",d:"A fill-in money tracker for income, bills, and savings goals.",c:"Printables",e:"easy"},
+
+    {n:"Undated Weekly Planner",d:"A reusable layout she can print again and again, no dates required.",c:"Planners",e:"medium"},
+    {n:"90-Day Goal Planner",d:"A focused quarter-by-quarter workbook to chase one big goal.",c:"Planners",e:"medium"},
+    {n:"Self-Care Planner",d:"Pages for mood, rest, water, and gentle daily wins.",c:"Planners",e:"easy"},
+    {n:"Wedding Planning Binder",d:"Checklists, budgets, and timelines for the big day.",c:"Planners",e:"bigger"},
+    {n:"Digital iPad Planner",d:"A hyperlinked GoodNotes-style planner for tablet lovers.",c:"Planners",e:"bigger"},
+    {n:"Small Business Planner",d:"A workbook for content, sales, and weekly business tasks.",c:"Planners",e:"medium"},
+    {n:"Cleaning Schedule Planner",d:"Daily, weekly, and seasonal cleaning routines made simple.",c:"Planners",e:"easy"},
+
+    {n:"Instagram Caption Templates",d:"Fill-in-the-blank captions for any niche or mood.",c:"Templates",e:"easy"},
+    {n:"Canva Story Templates",d:"Editable Insta/Facebook story designs for busy creators.",c:"Templates",e:"medium"},
+    {n:"Email Newsletter Template",d:"A ready-to-edit layout so she never stares at a blank page.",c:"Templates",e:"medium"},
+    {n:"Resume & Cover Letter Kit",d:"Clean, editable docs to help someone land the job.",c:"Templates",e:"medium"},
+    {n:"Pinterest Pin Templates",d:"Scroll-stopping pin designs she can recolor in minutes.",c:"Templates",e:"easy"},
+    {n:"Invoice Template Pack",d:"Simple, pretty invoices for freelancers and side hustlers.",c:"Templates",e:"easy"},
+    {n:"Notion Dashboard Template",d:"An all-in-one life or biz hub people can duplicate instantly.",c:"Templates",e:"bigger"},
+
+    {n:"Beginner's Side Hustle Guide",d:"A short ebook walking readers through their first $100 online.",c:"Guides/Ebooks",e:"medium"},
+    {n:"Meal Prep Recipe Ebook",d:"A week of easy, healthy recipes with a shopping list.",c:"Guides/Ebooks",e:"medium"},
+    {n:"Etsy Starter Guide",d:"A step-by-step ebook for opening a first shop.",c:"Guides/Ebooks",e:"medium"},
+    {n:"Capsule Wardrobe Guide",d:"How to build outfits from a handful of pieces.",c:"Guides/Ebooks",e:"easy"},
+    {n:"Self-Publishing Checklist Ebook",d:"Everything needed to publish a first book on Amazon.",c:"Guides/Ebooks",e:"medium"},
+    {n:"Houseplant Care Guide",d:"A friendly handbook for keeping plants alive and thriving.",c:"Guides/Ebooks",e:"easy"},
+
+    {n:"Mini Email Course",d:"A 5-day lesson series delivered straight to the inbox.",c:"Courses",e:"medium"},
+    {n:"Canva Basics Video Course",d:"Short videos teaching beginners to design with confidence.",c:"Courses",e:"bigger"},
+    {n:"Beginner Photography Course",d:"Phone-photo lessons for makers who want better product pics.",c:"Courses",e:"bigger"},
+    {n:"Meditation Audio Series",d:"Recorded calming sessions for sleep, stress, and focus.",c:"Courses",e:"medium"},
+    {n:"Workbook + Worksheets Course",d:"A guided PDF course she can sell without filming a thing.",c:"Courses",e:"medium"},
+
+    {n:"Scripture Journaling Pages",d:"Verse-mapping printables for daily quiet time.",c:"Faith",e:"easy"},
+    {n:"Prayer Journal",d:"A guided book for prayers, praises, and answered ones.",c:"Faith",e:"medium"},
+    {n:"Bible Study Workbook",d:"A topical or book-by-book study with reflection prompts.",c:"Faith",e:"medium"},
+    {n:"Daily Devotional Ebook",d:"30 short devotions with a verse and a takeaway.",c:"Faith",e:"medium"},
+    {n:"Faith Affirmation Cards",d:"Printable cards pairing scripture with encouragement.",c:"Faith",e:"easy"},
+    {n:"Christian Wall Art Set",d:"Verse-based printables for framing around the home.",c:"Faith",e:"easy"},
+
+    {n:"Print-on-Demand Mugs",d:"Faith or funny quote mugs sold with zero inventory.",c:"Crafts/POD",e:"medium"},
+    {n:"Quote T-Shirt Designs",d:"Simple text-based shirts uploaded to a POD shop.",c:"Crafts/POD",e:"medium"},
+    {n:"Tote Bag Designs",d:"Cute, sayable totes for everyday carriers.",c:"Crafts/POD",e:"medium"},
+    {n:"Sticker Sheet Pack",d:"Hand-drawn or AI stickers for planners and laptops.",c:"Crafts/POD",e:"easy"},
+    {n:"Greeting Card Bundle",d:"Printable cards for birthdays, thanks, and holidays.",c:"Crafts/POD",e:"easy"},
+    {n:"Cricut SVG Cut Files",d:"Ready-to-cut designs for the crafting crowd.",c:"Crafts/POD",e:"medium"},
+
+    {n:"ChatGPT Prompt Pack",d:"A curated set of prompts for moms, makers, or marketers.",c:"AI/Prompts",e:"easy"},
+    {n:"Midjourney Style Prompts",d:"Copy-paste prompts for stunning AI art looks.",c:"AI/Prompts",e:"medium"},
+    {n:"AI Social Caption Prompts",d:"Prompts that spit out a month of captions in minutes.",c:"AI/Prompts",e:"easy"},
+    {n:"Faith-Based Prompt Library",d:"Prompts for devotionals, study notes, and encouragement.",c:"AI/Prompts",e:"medium"},
+    {n:"Small Biz AI Toolkit",d:"Prompts for emails, sales pages, and customer replies.",c:"AI/Prompts",e:"medium"}
+  ];
+
+  var CATEGORIES = ["All","Printables","Planners","Templates","Guides/Ebooks","Courses","Faith","Crafts/POD","AI/Prompts"];
+  var EFF_LABEL = {easy:"Easy Start",medium:"A Little Effort",bigger:"Bigger Project"};
+
+  var STORE_KEY = "jscc_idea_vault_favs";
+  var activeCat = "All";
+  var showFavsOnly = false;
+  var searchTerm = "";
+
+  function loadFavs(){
+    try{ return JSON.parse(localStorage.getItem(STORE_KEY)||"{}"); }
+    catch(e){ return {}; }
+  }
+  function saveFavs(f){
+    try{ localStorage.setItem(STORE_KEY,JSON.stringify(f)); }
+    catch(e){}
+  }
+  function favCount(){
+    var f=loadFavs(), n=0;
+    for(var k in f){ if(f[k]) n++; }
+    return n;
+  }
+
+  function buildPills(){
+    var box=document.getElementById('pills');
+    box.innerHTML="";
+    CATEGORIES.forEach(function(cat){
+      var b=document.createElement('button');
+      b.className="pill"+(activeCat===cat&&!showFavsOnly?" active":"");
+      b.textContent=cat;
+      b.addEventListener('click',function(){
+        activeCat=cat; showFavsOnly=false; render();
+      });
+      box.appendChild(b);
+    });
+    var fav=document.createElement('button');
+    fav.className="pill fav-pill"+(showFavsOnly?" active":"");
+    fav.textContent="♡ Favorites";
+    fav.addEventListener('click',function(){
+      showFavsOnly=!showFavsOnly; render();
+    });
+    box.appendChild(fav);
+  }
+
+  function render(){
+    buildPills();
+    var favs=loadFavs();
+    var grid=document.getElementById('grid');
+    var term=searchTerm.trim().toLowerCase();
+
+    var list=IDEAS.filter(function(it){
+      if(showFavsOnly && !favs[it.n]) return false;
+      if(!showFavsOnly && activeCat!=="All" && it.c!==activeCat) return false;
+      if(term){
+        var hay=(it.n+" "+it.d+" "+it.c).toLowerCase();
+        if(hay.indexOf(term)===-1) return false;
+      }
+      return true;
+    });
+
+    var count=document.getElementById('count');
+    if(list.length){
+      count.textContent=list.length+" idea"+(list.length>1?"s":"")+" to explore"+(favCount()?" · "+favCount()+" loved":"");
+    }else{
+      count.textContent="";
+    }
+
+    grid.innerHTML="";
+
+    if(!list.length){
+      var msg, sub;
+      if(showFavsOnly){
+        msg="No favorites yet";
+        sub="Tap the little heart on any idea that sparks something, and it'll be waiting right here. 💛";
+      }else if(term){
+        msg="Nothing matched that — yet";
+        sub="Try a softer search, sweet thing, or clear it and browse by category. The right idea is in here.";
+      }else{
+        msg="Nothing here right now";
+        sub="Pick a different category and let's keep looking. 💛";
+      }
+      grid.innerHTML='<div class="empty"><span class="big">🤍</span><strong>'+msg+'</strong><br>'+sub+'</div>';
+      return;
+    }
+
+    list.forEach(function(it){
+      var on=!!favs[it.n];
+      var el=document.createElement('div');
+      el.className="idea";
+      el.innerHTML=
+        '<button class="heart'+(on?" on":"")+'" title="Save to favorites" aria-label="Favorite">'+(on?"❤️":"🤍")+'</button>'+
+        '<h3>'+esc(it.n)+'</h3>'+
+        '<p>'+esc(it.d)+'</p>'+
+        '<div class="badges">'+
+          '<span class="tag tag-cat">'+esc(it.c)+'</span>'+
+          '<span class="tag tag-eff eff-'+it.e+'">'+EFF_LABEL[it.e]+'</span>'+
+        '</div>';
+      el.querySelector('.heart').addEventListener('click',function(){
+        var f=loadFavs();
+        f[it.n]=!f[it.n];
+        saveFavs(f);
+        render();
+      });
+      grid.appendChild(el);
+    });
+  }
+
+  function esc(s){
+    return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;");
+  }
+
+  document.getElementById('search').addEventListener('input',function(e){
+    searchTerm=e.target.value; render();
+  });
+
+  render();
+</script>
+</body>
+</html>

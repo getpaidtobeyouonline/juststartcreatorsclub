@@ -1,0 +1,328 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Ask AI For Me — Just Start Creators Club</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;600;700&family=Lora:ital,wght@0,400;0,500;1,400&family=Quicksand:wght@400;500;600;700&display=swap" rel="stylesheet" />
+<style>
+  :root{
+    --blush:#E3A9A1;--blush-soft:#F4DAD6;--cream:#FBF6EF;--mint:#B9DDC9;
+    --lilac:#CDB9DE;--taupe:#BCA890;--gold:#C9A53D;--charcoal:#403B38;
+    --serif:'Playfair Display',Georgia,serif;--serif-body:'Lora',Georgia,serif;
+    --sans:'Quicksand',-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;
+    --radius:16px;--radius-lg:20px;
+    --shadow:0 6px 20px rgba(64,59,56,.08);--shadow-lg:0 12px 32px rgba(64,59,56,.12);
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{font-family:var(--sans);color:var(--charcoal);background:var(--cream);line-height:1.6;-webkit-font-smoothing:antialiased}
+  .wrap{max-width:620px;margin:0 auto;padding:20px 18px 56px}
+  .app-header{background:linear-gradient(135deg,var(--blush-soft) 0%,var(--lilac) 55%,var(--blush) 100%);border-radius:var(--radius-lg);padding:24px 22px;box-shadow:var(--shadow);text-align:center;position:relative;overflow:hidden}
+  .app-header::after{content:"";position:absolute;top:-40px;right:-40px;width:130px;height:130px;background:radial-gradient(circle,rgba(201,165,61,.35),transparent 70%)}
+  .wordmark{font-weight:700;letter-spacing:.12em;text-transform:uppercase;font-size:.68rem;color:var(--charcoal);opacity:.75}
+  .app-header h1{font-family:var(--serif);font-weight:700;font-size:1.7rem;margin:6px 0 2px}
+  .app-header .sub{font-family:var(--serif-body);font-style:italic;opacity:.82;font-size:.98rem}
+  .desc{text-align:center;font-family:var(--serif-body);opacity:.85;margin:18px 4px 8px}
+  .card{background:#fff;border-radius:var(--radius);padding:22px;box-shadow:var(--shadow);border:1px solid rgba(188,168,144,.18);margin-top:20px}
+  label{display:block;font-weight:600;font-size:.9rem;margin:12px 0 6px}
+  select,input,textarea{width:100%;font-family:var(--sans);font-size:1rem;color:var(--charcoal);padding:13px 15px;border:1.5px solid rgba(188,168,144,.45);border-radius:12px;background:#fff}
+  textarea{resize:vertical;min-height:84px;line-height:1.5}
+  select:focus,input:focus,textarea:focus{outline:none;border-color:var(--blush);box-shadow:0 0 0 3px var(--blush-soft)}
+  .btn{font-family:var(--sans);font-weight:600;font-size:1rem;border:none;cursor:pointer;padding:14px 24px;border-radius:999px;transition:transform .15s,box-shadow .15s;box-shadow:var(--shadow);width:100%}
+  .btn:hover{transform:translateY(-2px);box-shadow:var(--shadow-lg)}
+  .btn:active{transform:translateY(0)}
+  .btn-primary{background:var(--gold);color:#fff;margin-top:18px}
+  .btn-ghost{background:transparent;border:2px solid var(--taupe);color:var(--charcoal);box-shadow:none;margin-top:10px}
+  .results{margin-top:6px}
+  .prompt-card{margin-top:18px;background:linear-gradient(135deg,var(--cream),var(--blush-soft));border-radius:var(--radius);padding:20px;border:1px solid rgba(188,168,144,.25);text-align:left}
+  .prompt-card .tag{display:inline-block;background:var(--gold);color:#fff;font-weight:600;font-size:.72rem;letter-spacing:.08em;text-transform:uppercase;padding:5px 13px;border-radius:999px;margin-bottom:12px}
+  .prompt-text{font-family:var(--serif-body);background:#fff;border:1px solid rgba(188,168,144,.3);border-radius:12px;padding:14px 16px;font-size:.98rem;line-height:1.55;color:var(--charcoal);white-space:pre-wrap}
+  .why{margin-top:12px;font-size:.9rem;font-style:italic;opacity:.85}
+  .why b{font-style:normal;font-weight:600}
+  .copy-btn{margin-top:14px;background:#fff;border:2px solid var(--gold);color:var(--gold);font-family:var(--sans);font-weight:600;font-size:.92rem;cursor:pointer;padding:11px 20px;border-radius:999px;transition:transform .15s,background .15s,color .15s;width:100%}
+  .copy-btn:hover{transform:translateY(-2px)}
+  .copy-btn.copied{background:var(--mint);border-color:var(--mint);color:var(--charcoal)}
+  .empty{font-family:var(--serif-body);font-style:italic;opacity:.8;text-align:center;padding:8px 0}
+  .helper{font-family:var(--serif-body);font-style:italic;opacity:.7;font-size:.85rem;margin-top:6px}
+  .app-footer{margin-top:38px;text-align:center;font-family:var(--serif-body);font-style:italic;opacity:.8;border-top:1px solid rgba(188,168,144,.3);padding-top:20px;font-size:.92rem}
+  .app-footer a{color:var(--gold);font-family:var(--sans);font-style:normal;font-weight:600;text-decoration:none}
+  @media (max-width:520px){.app-header h1{font-size:1.45rem}}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header class="app-header">
+    <div class="wordmark">Just Start Creators Club</div>
+    <h1>Ask AI For Me</h1>
+    <div class="sub">Not sure what to ask AI? We'll tell you exactly what to type.</div>
+  </header>
+
+  <p class="desc">Tell me where you're stuck and I'll hand you the exact words to paste into ChatGPT or Claude. No tech talk, promise. 💛</p>
+
+  <div class="card">
+    <label for="situation">Pick what's tripping you up</label>
+    <select id="situation">
+      <option value="">— Choose a common stuck spot —</option>
+      <option value="post">I don't know what to post</option>
+      <option value="price">I can't price my product</option>
+      <option value="offer">I'm stuck on my offer</option>
+      <option value="ideas">I need product ideas</option>
+      <option value="email">I don't know how to start an email</option>
+      <option value="caption">I can't write a caption</option>
+      <option value="bio">My bio / about section feels flat</option>
+      <option value="start">I don't even know where to start</option>
+    </select>
+
+    <label for="describe">Or tell me in your own words (optional)</label>
+    <textarea id="describe" placeholder="e.g. I make printable planners but I freeze every time I sit down to write a post about them..."></textarea>
+    <div class="helper">Add details if you like — the prompts will mention your exact thing.</div>
+
+    <button class="btn btn-primary" id="go">Tell Me What To Type</button>
+    <button class="btn btn-ghost" id="again" style="display:none">Show Me Another Way To Ask</button>
+    <button class="btn btn-ghost" id="reset" style="display:none">Start Over</button>
+
+    <div id="out" class="empty" style="margin-top:18px">Take a breath — you don't need the perfect question. That's literally my job. Pick a spot above and let's go. 💛</div>
+  </div>
+
+  <footer class="app-footer">
+    Just Start. Perfect Not Required. 💛<br />
+    Just Start Creators Club
+  </footer>
+
+</div>
+
+<script>
+  /* Each situation has multiple prompt sets. A "set" is 1–3 prompts so we can
+     reshuffle to a whole new way of asking. {subject} is swapped for her words. */
+  var SUBJECT_FALLBACK = {
+    post:"my product",
+    price:"my product",
+    offer:"my offer",
+    ideas:"my skills and what I love doing",
+    email:"my audience",
+    caption:"my latest post",
+    bio:"me and what I do",
+    start:"my idea",
+    generic:"my thing"
+  };
+
+  var PROMPTS = {
+    post:[
+      [
+        {p:"I'm a beginner creator and I freeze when it's time to post. Act like a friendly social media coach. Based on this — {subject} — give me 5 simple post ideas I can write today. For each one, give me a hook (first line) and 2 bullet points to fill in. Keep it warm and beginner-friendly.",
+         why:"Hands you five ready-to-go posts so you never stare at a blank screen again."}
+      ],
+      [
+        {p:"Pretend you're my supportive marketing friend. Here's what I offer: {subject}. Give me one short, casual post I can publish today to start a conversation with my audience. Make it sound like a real person, not a brand. Then ask me one question to make it even better.",
+         why:"Gives you ONE post you can paste and publish in minutes — done beats perfect."}
+      ],
+      [
+        {p:"I want to show up consistently but I run out of ideas. Based on {subject}, create a 7-day mini content plan. For each day give me: the theme, a one-line hook, and what to talk about. Keep each one tiny and doable for a beginner.",
+         why:"A full week of posts planned, so 'what do I post?' stops being a daily panic."}
+      ]
+    ],
+    price:[
+      [
+        {p:"Act like a pricing coach for new creators who undercharge. I'm pricing this: {subject}. Ask me 4 quick questions about my costs, time, and the value it gives. Then suggest a price range (low / fair / brave) and explain why each one makes sense. Keep it kind and clear.",
+         why:"Walks you to a confident price instead of guessing — including a slightly brave one."}
+      ],
+      [
+        {p:"I always price too low because I'm scared. Here's my product: {subject}. Talk me out of underpricing. Give me 3 reasons my work is worth more, and 1 simple sentence I can use to feel confident saying my price out loud.",
+         why:"Quiets the 'I'm not worth it' voice and gives you a price you can say without flinching."}
+      ],
+      [
+        {p:"Be a friendly business mentor. For this product — {subject} — give me 3 pricing options (a starter, a main, and a premium version) so customers can choose. Briefly explain what to put in each tier. Keep it beginner-simple.",
+         why:"Turns one price into a tidy menu so more people can say yes."}
+      ]
+    ],
+    offer:[
+      [
+        {p:"Act like an offer strategist for beginners. I'm stuck on my offer. Here's what I do: {subject}. Help me finish this sentence: 'I help ___ do ___ so they can ___.' Give me 3 polished versions to choose from, then tell me which is strongest and why.",
+         why:"Turns the fog in your head into one clear sentence people instantly understand."}
+      ],
+      [
+        {p:"I have an idea but my offer feels messy. Here it is: {subject}. Ask me 5 simple questions to get clear, then write a clean offer description: who it's for, what they get, and the result. Keep it warm and free of jargon.",
+         why:"Coaches the mess out of your offer until it sounds clear and sellable."}
+      ],
+      [
+        {p:"Pretend you're my mentor. Based on {subject}, brainstorm 3 different ways I could package this as an offer (a quick win, a bigger transformation, and a low-cost intro). For each, give me a name and one sentence describing it.",
+         why:"Shows you three ways to sell the same skill — pick the one that feels right."}
+      ]
+    ],
+    ideas:[
+      [
+        {p:"Act like a creative product coach. Here's what I'm good at and enjoy: {subject}. Give me 10 simple digital or physical product ideas a beginner could realistically make. For each, add one line on who would buy it. Keep them low-effort to start.",
+         why:"Gives you a list of doable ideas instead of waiting for one big lightning bolt."}
+      ],
+      [
+        {p:"I want product ideas that actually sell. Based on {subject}, suggest 5 product ideas where there's already proven demand, plus my own twist on each. Rank them from easiest to hardest to create.",
+         why:"Points you at ideas people already want, so you're not guessing in the dark."}
+      ],
+      [
+        {p:"Be my brainstorm buddy. Here's me: {subject}. Ask me 3 questions about what people come to me for, then turn my answers into 5 product ideas. End by telling me which ONE to start with this week and why.",
+         why:"Helps you commit to the single idea to start with — the hardest part."}
+      ]
+    ],
+    email:[
+      [
+        {p:"Act like a friendly email copywriter for beginners. I need to email my audience about {subject} but I don't know how to start. Write me one short, warm email: a subject line, a casual opening line, the main message, and a gentle call to action. Sound like a real person.",
+         why:"Hands you a complete email you can paste, tweak, and send today."}
+      ],
+      [
+        {p:"I freeze on the first line of every email. Give me 5 different opening lines I could use to email my audience about {subject}. Make them warm and natural — not salesy. Then tell me which one to use if I'm nervous.",
+         why:"Kills the blank-page panic by handing you five ways to begin."}
+      ],
+      [
+        {p:"Pretend you're my email coach. I want to send a simple 'welcome' email to new subscribers. Here's what I do: {subject}. Write it for me in a warm, beginner-friendly voice, around 120 words, ending with one easy next step for them.",
+         why:"Sets up the welcome email that makes new people feel they picked the right person."}
+      ]
+    ],
+    caption:[
+      [
+        {p:"Act like a caption writer for creators. Here's my post / photo: {subject}. Write me 3 caption options — one heartfelt, one fun, one helpful. Each should have a hook, a short middle, and a simple call to action. Keep them sounding human.",
+         why:"Three captions in three moods so you can pick the vibe and post."}
+      ],
+      [
+        {p:"I never know how to caption my posts. Based on {subject}, give me a caption that starts with a scroll-stopping first line, shares one tiny lesson, and ends with a question to spark comments. Keep it warm and real.",
+         why:"Gives you a caption built to actually get replies, not crickets."}
+      ]
+    ],
+    bio:[
+      [
+        {p:"Act like a personal branding coach. Here's me and what I do: {subject}. Write me 3 short, warm bio options (under 150 characters each) for my social profile. Make them clear about who I help and feel like me, not a robot.",
+         why:"Turns 'um, what do I even say?' into three bios you'd be proud to use."}
+      ],
+      [
+        {p:"My about section feels flat. Based on {subject}, write me a friendly 'about me' paragraph (4–5 sentences) that shares what I do, who it's for, and a touch of personality. Beginner-friendly, no buzzwords.",
+         why:"Gives your about section warmth and a clear point — so people stay."}
+      ]
+    ],
+    start:[
+      [
+        {p:"I'm a beginner and I don't know where to start with {subject}. Act like a calm, encouraging coach. Break it into the 5 smallest possible first steps, in order. Make step 1 something I could finish in 10 minutes today.",
+         why:"Shrinks the scary mountain into a tiny first step you can do right now."}
+      ],
+      [
+        {p:"Be my supportive mentor. Here's my situation: {subject}. Ask me 3 questions to understand where I'm at, then give me a simple 1-week starter plan — one small action per day. Keep it gentle and beginner-friendly.",
+         why:"Trades overwhelm for a gentle one-action-a-day plan you can actually follow."}
+      ],
+      [
+        {p:"I keep getting stuck before I begin. Here's what I want to do: {subject}. Tell me the ONE thing I should do first, why it matters most, and exactly how to do it. Then cheer me on. Keep it short.",
+         why:"Cuts through the noise and names the single first move — plus a little pep talk."}
+      ]
+    ]
+  };
+
+  /* If she only typed free text and picked no situation, route by keywords. */
+  function detectFromText(txt){
+    var t=txt.toLowerCase();
+    if(/price|charge|cost|how much|worth/.test(t)) return 'price';
+    if(/offer|package|service|what i sell|what i do/.test(t)) return 'offer';
+    if(/idea|what to make|what to create|product to/.test(t)) return 'ideas';
+    if(/email|newsletter|subscriber|inbox/.test(t)) return 'email';
+    if(/caption|reel|instagram|photo/.test(t)) return 'caption';
+    if(/bio|about me|profile|about section/.test(t)) return 'bio';
+    if(/post|content|what to say|share/.test(t)) return 'post';
+    return 'start';
+  }
+
+  var lastKey='', lastSet=-1;
+
+  function build(){
+    var sit=document.getElementById('situation').value;
+    var desc=document.getElementById('describe').value.trim();
+
+    if(!sit && !desc){
+      var out=document.getElementById('out');
+      out.className='empty';
+      out.innerHTML="No rush — just pick a stuck spot above, or tell me what's on your mind. I'll handle the rest. 💛";
+      return;
+    }
+
+    var key = sit || detectFromText(desc);
+    var sets = PROMPTS[key] || PROMPTS.start;
+
+    /* choose a set, avoiding immediate repeat for the same situation */
+    var i=Math.floor(Math.random()*sets.length);
+    if(sets.length>1 && key===lastKey){ while(i===lastSet){ i=Math.floor(Math.random()*sets.length); } }
+    lastKey=key; lastSet=i;
+
+    var subject = desc || SUBJECT_FALLBACK[key] || SUBJECT_FALLBACK.generic;
+    var chosen = sets[i];
+
+    var html='<div class="results">';
+    for(var j=0;j<chosen.length;j++){
+      var prompt = chosen[j].p.replace(/\{subject\}/g, subject);
+      var why = chosen[j].why;
+      var label = chosen.length>1 ? ('Prompt '+(j+1)+' of '+chosen.length) : 'Copy This Prompt';
+      html+='<div class="prompt-card">'
+          + '<span class="tag">'+label+'</span>'
+          + '<div class="prompt-text" id="pt'+j+'"></div>'
+          + '<p class="why"><b>What this does for you:</b> '+why+'</p>'
+          + '<button class="copy-btn" data-i="'+j+'">📋 Copy this prompt</button>'
+          + '</div>';
+    }
+    html+='</div>';
+
+    var out=document.getElementById('out');
+    out.className='';
+    out.innerHTML=html;
+
+    /* set text via textContent so quotes/symbols stay safe & paste-clean */
+    for(var k=0;k<chosen.length;k++){
+      document.getElementById('pt'+k).textContent = chosen[k].p.replace(/\{subject\}/g, subject);
+    }
+
+    /* wire copy buttons */
+    var btns=out.querySelectorAll('.copy-btn');
+    for(var b=0;b<btns.length;b++){
+      btns[b].addEventListener('click',function(){
+        var idx=this.getAttribute('data-i');
+        var text=document.getElementById('pt'+idx).textContent;
+        var self=this;
+        copyText(text,function(){
+          self.classList.add('copied');
+          self.innerHTML='Copied! 💛';
+          setTimeout(function(){ self.classList.remove('copied'); self.innerHTML='📋 Copy this prompt'; },1900);
+        });
+      });
+    }
+
+    document.getElementById('again').style.display='block';
+    document.getElementById('reset').style.display='block';
+  }
+
+  function copyText(text,done){
+    if(navigator.clipboard && navigator.clipboard.writeText){
+      navigator.clipboard.writeText(text).then(done,function(){ fallbackCopy(text,done); });
+    } else { fallbackCopy(text,done); }
+  }
+  function fallbackCopy(text,done){
+    try{
+      var ta=document.createElement('textarea');
+      ta.value=text; ta.style.position='fixed'; ta.style.opacity='0';
+      document.body.appendChild(ta); ta.focus(); ta.select();
+      document.execCommand('copy'); document.body.removeChild(ta); done();
+    }catch(e){ done(); }
+  }
+
+  function reset(){
+    document.getElementById('situation').value='';
+    document.getElementById('describe').value='';
+    lastKey=''; lastSet=-1;
+    var out=document.getElementById('out');
+    out.className='empty';
+    out.innerHTML="Fresh start. 💛 Pick a stuck spot or tell me what's going on, and I'll give you the exact words to type.";
+    document.getElementById('again').style.display='none';
+    document.getElementById('reset').style.display='none';
+  }
+
+  document.getElementById('go').addEventListener('click',build);
+  document.getElementById('again').addEventListener('click',build);
+  document.getElementById('reset').addEventListener('click',reset);
+</script>
+</body>
+</html>

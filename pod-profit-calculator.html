@@ -1,0 +1,263 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>POD Profit Calculator — Just Start Creators Club</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;600;700&family=Lora:ital,wght@0,400;0,500;1,400&family=Quicksand:wght@400;500;600;700&display=swap" rel="stylesheet" />
+<style>
+  :root{
+    --blush:#E3A9A1;--blush-soft:#F4DAD6;--cream:#FBF6EF;--mint:#B9DDC9;
+    --lilac:#CDB9DE;--taupe:#BCA890;--gold:#C9A53D;--charcoal:#403B38;
+    --serif:'Playfair Display',Georgia,serif;--serif-body:'Lora',Georgia,serif;
+    --sans:'Quicksand',-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;
+    --radius:16px;--radius-lg:20px;
+    --shadow:0 6px 20px rgba(64,59,56,.08);--shadow-lg:0 12px 32px rgba(64,59,56,.12);
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{font-family:var(--sans);color:var(--charcoal);background:var(--cream);line-height:1.6;-webkit-font-smoothing:antialiased}
+  .wrap{max-width:620px;margin:0 auto;padding:20px 18px 56px}
+  .app-header{background:linear-gradient(135deg,var(--blush-soft) 0%,var(--lilac) 55%,var(--blush) 100%);border-radius:var(--radius-lg);padding:24px 22px;box-shadow:var(--shadow);text-align:center;position:relative;overflow:hidden}
+  .app-header::after{content:"";position:absolute;top:-40px;right:-40px;width:130px;height:130px;background:radial-gradient(circle,rgba(201,165,61,.35),transparent 70%)}
+  .wordmark{font-weight:700;letter-spacing:.12em;text-transform:uppercase;font-size:.68rem;color:var(--charcoal);opacity:.75}
+  .app-header h1{font-family:var(--serif);font-weight:700;font-size:1.7rem;margin:6px 0 2px}
+  .app-header .sub{font-family:var(--serif-body);font-style:italic;opacity:.82;font-size:.98rem}
+  .desc{text-align:center;font-family:var(--serif-body);opacity:.85;margin:18px 4px 8px}
+  .card{background:#fff;border-radius:var(--radius);padding:22px;box-shadow:var(--shadow);border:1px solid rgba(188,168,144,.18);margin-top:20px}
+  label{display:block;font-weight:600;font-size:.9rem;margin:12px 0 6px}
+  .hint{font-weight:400;font-size:.78rem;opacity:.65;font-family:var(--serif-body);font-style:italic}
+  select,input{width:100%;font-family:var(--sans);font-size:1rem;color:var(--charcoal);padding:13px 15px;border:1.5px solid rgba(188,168,144,.45);border-radius:12px;background:#fff}
+  select:focus,input:focus{outline:none;border-color:var(--blush);box-shadow:0 0 0 3px var(--blush-soft)}
+  .row{display:flex;gap:12px}
+  .row > div{flex:1}
+  .field-prefix{position:relative}
+  .field-prefix .sym{position:absolute;left:14px;top:50%;transform:translateY(-50%);opacity:.55;font-weight:600;pointer-events:none}
+  .field-prefix input{padding-left:28px}
+  .split{display:flex;gap:10px}
+  .split > div{flex:1}
+  .btn{font-family:var(--sans);font-weight:600;font-size:1rem;border:none;cursor:pointer;padding:14px 24px;border-radius:999px;transition:transform .15s,box-shadow .15s;box-shadow:var(--shadow);width:100%}
+  .btn:hover{transform:translateY(-2px);box-shadow:var(--shadow-lg)}
+  .btn:active{transform:translateY(0)}
+  .btn-ghost{background:transparent;border:2px solid var(--taupe);color:var(--charcoal);box-shadow:none;margin-top:18px}
+  .result{margin-top:20px;background:linear-gradient(135deg,var(--cream),var(--blush-soft));border-radius:var(--radius);padding:24px;text-align:center;border:1px solid rgba(188,168,144,.25)}
+  .result .tag{display:inline-block;background:var(--gold);color:#fff;font-weight:600;font-size:.72rem;letter-spacing:.08em;text-transform:uppercase;padding:5px 13px;border-radius:999px;margin-bottom:12px}
+  .result h2{font-family:var(--serif);font-size:2.1rem;margin-bottom:2px}
+  .result h2.loss{color:var(--blush)}
+  .result .margin{font-family:var(--serif-body);font-size:1rem;opacity:.9;margin-bottom:4px}
+  .result .why{margin-top:12px;font-size:.9rem;font-style:italic;opacity:.85;font-family:var(--serif-body)}
+  .bd{margin-top:18px;text-align:left;background:#fff;border-radius:14px;padding:16px 18px;border:1px solid rgba(188,168,144,.22)}
+  .bd-title{font-weight:700;font-size:.72rem;letter-spacing:.08em;text-transform:uppercase;opacity:.7;margin-bottom:10px}
+  .bd-line{display:flex;justify-content:space-between;padding:6px 0;font-size:.95rem;border-bottom:1px dashed rgba(188,168,144,.3)}
+  .bd-line:last-child{border-bottom:none}
+  .bd-line .lbl{opacity:.8}
+  .bd-line .val{font-weight:600}
+  .bd-line.minus .val{color:var(--blush)}
+  .bd-line.total{margin-top:6px;border-top:2px solid rgba(188,168,144,.4);padding-top:10px;font-family:var(--serif);font-size:1.05rem}
+  .bd-line.total .val{color:var(--gold)}
+  .proj{margin-top:20px;background:#fff;border-radius:14px;padding:18px;border:1px solid rgba(188,168,144,.22)}
+  .proj .slider-row{display:flex;align-items:center;justify-content:space-between;margin-bottom:8px}
+  .proj .qty{font-family:var(--serif);font-weight:700;color:var(--gold);font-size:1.15rem}
+  input[type=range]{-webkit-appearance:none;appearance:none;height:8px;border-radius:999px;background:var(--blush-soft);padding:0;border:none}
+  input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:24px;height:24px;border-radius:50%;background:var(--gold);cursor:pointer;box-shadow:var(--shadow)}
+  input[type=range]::-moz-range-thumb{width:24px;height:24px;border:none;border-radius:50%;background:var(--gold);cursor:pointer;box-shadow:var(--shadow)}
+  .proj .big{font-family:var(--serif);font-size:1.8rem;margin-top:10px;text-align:center;color:var(--charcoal)}
+  .proj .big span{color:var(--gold)}
+  .proj .sub{text-align:center;font-family:var(--serif-body);font-style:italic;opacity:.8;font-size:.88rem;margin-top:2px}
+  .empty{font-family:var(--serif-body);font-style:italic;opacity:.8;text-align:center;padding:8px 0}
+  .app-footer{margin-top:38px;text-align:center;font-family:var(--serif-body);font-style:italic;opacity:.8;border-top:1px solid rgba(188,168,144,.3);padding-top:20px;font-size:.92rem}
+  .app-footer a{color:var(--gold);font-family:var(--sans);font-style:normal;font-weight:600;text-decoration:none}
+  @media (max-width:520px){.app-header h1{font-size:1.45rem}.result h2{font-size:1.8rem}}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header class="app-header">
+    <div class="wordmark">Just Start Creators Club</div>
+    <h1>POD Profit Calculator</h1>
+    <div class="sub">See your real profit per print-on-demand sale after fees</div>
+  </header>
+
+  <p class="desc">Pop in your numbers and watch your true profit appear — no spreadsheet, no guessing. Knowing your numbers is how you price with confidence. 💛</p>
+
+  <div class="card">
+    <label for="price">Selling price <span class="hint">— what your customer pays</span></label>
+    <div class="field-prefix"><span class="sym">$</span><input type="number" id="price" inputmode="decimal" min="0" step="0.01" value="24.99" /></div>
+
+    <label for="base">Base / production cost <span class="hint">— what the printer charges you</span></label>
+    <div class="field-prefix"><span class="sym">$</span><input type="number" id="base" inputmode="decimal" min="0" step="0.01" value="11.50" /></div>
+
+    <label for="platform">Platform fee % <span class="hint">— marketplace listing/transaction fee</span></label>
+    <input type="number" id="platform" inputmode="decimal" min="0" step="0.01" value="6.5" />
+
+    <label>Payment processing fee</label>
+    <div class="split">
+      <div>
+        <input type="number" id="procpct" inputmode="decimal" min="0" step="0.01" value="3" />
+        <div class="hint" style="text-align:center;margin-top:4px">percent %</div>
+      </div>
+      <div class="field-prefix">
+        <span class="sym">$</span><input type="number" id="procflat" inputmode="decimal" min="0" step="0.01" value="0.30" />
+        <div class="hint" style="text-align:center;margin-top:4px">flat fee</div>
+      </div>
+    </div>
+
+    <label for="ship">Shipping cost per sale <span class="hint">— optional, if you cover it</span></label>
+    <div class="field-prefix"><span class="sym">$</span><input type="number" id="ship" inputmode="decimal" min="0" step="0.01" value="0" /></div>
+
+    <label for="ad">Ad cost per sale <span class="hint">— optional, if you run ads</span></label>
+    <div class="field-prefix"><span class="sym">$</span><input type="number" id="ad" inputmode="decimal" min="0" step="0.01" value="0" /></div>
+
+    <div id="out">
+      <div class="empty">Your numbers will turn into real profit right here as you type. 💛</div>
+    </div>
+
+    <div class="proj" id="proj" style="display:none">
+      <div class="slider-row">
+        <span style="font-weight:600;font-size:.9rem">If you sell this many a month…</span>
+        <span class="qty" id="qtyLabel">30</span>
+      </div>
+      <input type="range" id="qty" min="1" max="300" step="1" value="30" style="width:100%" />
+      <div class="big" id="projOut"></div>
+      <div class="sub" id="projSub"></div>
+    </div>
+
+    <button class="btn btn-ghost" id="reset">Reset to Defaults</button>
+  </div>
+
+  <footer class="app-footer">
+    Just Start. Perfect Not Required. 💛<br />
+    Just Start Creators Club
+  </footer>
+
+</div>
+
+<script>
+  var KEY='jscc_pod_profit';
+  var DEFAULTS={price:'24.99',base:'11.50',platform:'6.5',procpct:'3',procflat:'0.30',ship:'0',ad:'0',qty:'30'};
+  var IDS=['price','base','platform','procpct','procflat','ship','ad'];
+
+  function num(id){
+    var v=parseFloat(document.getElementById(id).value);
+    return isNaN(v)?0:v;
+  }
+  function money(n){
+    var neg=n<0; n=Math.abs(n);
+    return (neg?'-$':'$')+n.toFixed(2);
+  }
+
+  function compute(){
+    var price=num('price'), base=num('base'), platform=num('platform'),
+        procpct=num('procpct'), procflat=num('procflat'), ship=num('ship'), ad=num('ad');
+
+    var platformFee = price*(platform/100);
+    var procFee = price*(procpct/100) + (price>0?procflat:0);
+    var totalCosts = base + platformFee + procFee + ship + ad;
+    var profit = price - totalCosts;
+    var margin = price>0 ? (profit/price)*100 : 0;
+    return {price:price,base:base,platformFee:platformFee,procFee:procFee,ship:ship,ad:ad,profit:profit,margin:margin};
+  }
+
+  function note(r){
+    if(r.price<=0) return "Add a selling price above and your profit will appear. You've got this. 💛";
+    if(r.profit<0) return "You're in the red on this one — let's nudge that price up or trim a cost. Charging fairly isn't greedy, it's sustainable. 💛";
+    if(r.margin<15) return "Thin margin, but a real start. Even a small raise in price makes a big difference — price like your work is worth it (because it is). 💛";
+    if(r.margin<35) return "Solid, healthy profit on every sale! You're pricing like a pro. Keep going. 💛";
+    return "Beautiful margin — your work is paying you well! Sell with confidence, gorgeous. 💛";
+  }
+
+  function render(){
+    var r=compute();
+    var out=document.getElementById('out');
+    var proj=document.getElementById('proj');
+
+    if(r.price<=0){
+      out.innerHTML='<div class="empty">'+note(r)+'</div>';
+      proj.style.display='none';
+      save();
+      return;
+    }
+
+    var profitClass = r.profit<0 ? ' class="loss"' : '';
+    var line=function(lbl,val,minus){
+      return '<div class="bd-line'+(minus?' minus':'')+'"><span class="lbl">'+lbl+'</span><span class="val">'+(minus?'– ':'')+money(val)+'</span></div>';
+    };
+
+    var bd='<div class="bd"><div class="bd-title">Where every dollar goes</div>';
+    bd+='<div class="bd-line"><span class="lbl">Revenue (sale price)</span><span class="val">'+money(r.price)+'</span></div>';
+    bd+=line('Base / production cost',r.base,true);
+    bd+=line('Platform fee',r.platformFee,true);
+    bd+=line('Payment processing',r.procFee,true);
+    if(r.ship>0) bd+=line('Shipping',r.ship,true);
+    if(r.ad>0) bd+=line('Ad cost',r.ad,true);
+    bd+='<div class="bd-line total"><span class="lbl">Your profit</span><span class="val">'+money(r.profit)+'</span></div>';
+    bd+='</div>';
+
+    out.innerHTML=
+      '<div class="result">'+
+        '<span class="tag">Profit Per Sale</span>'+
+        '<h2'+profitClass+'>'+money(r.profit)+'</h2>'+
+        '<div class="margin">'+r.margin.toFixed(1)+'% profit margin</div>'+
+        '<p class="why">'+note(r)+'</p>'+
+        bd+
+      '</div>';
+
+    proj.style.display='block';
+    renderProj(r.profit);
+    save();
+  }
+
+  function renderProj(profitPer){
+    var qty=parseInt(document.getElementById('qty').value,10)||0;
+    document.getElementById('qtyLabel').textContent=qty;
+    var monthly=profitPer*qty;
+    var yearly=monthly*12;
+    document.getElementById('projOut').innerHTML='<span>'+money(monthly)+'</span> / month';
+    var sub;
+    if(profitPer<0) sub="That's the monthly impact at your current numbers — let's get this into the green together.";
+    else sub="That's about "+money(yearly)+" a year. Look at that — your creativity adds up. 💛";
+    document.getElementById('projSub').textContent=sub;
+  }
+
+  function save(){
+    try{
+      var d={};
+      IDS.forEach(function(id){ d[id]=document.getElementById(id).value; });
+      d.qty=document.getElementById('qty').value;
+      localStorage.setItem(KEY,JSON.stringify(d));
+    }catch(e){}
+  }
+
+  function load(){
+    try{
+      var raw=localStorage.getItem(KEY);
+      if(!raw) return;
+      var d=JSON.parse(raw);
+      IDS.forEach(function(id){ if(d[id]!==undefined) document.getElementById(id).value=d[id]; });
+      if(d.qty!==undefined) document.getElementById('qty').value=d.qty;
+    }catch(e){}
+  }
+
+  function reset(){
+    IDS.forEach(function(id){ document.getElementById(id).value=DEFAULTS[id]; });
+    document.getElementById('qty').value=DEFAULTS.qty;
+    render();
+  }
+
+  IDS.forEach(function(id){
+    document.getElementById(id).addEventListener('input',render);
+  });
+  document.getElementById('qty').addEventListener('input',function(){
+    var r=compute();
+    renderProj(r.profit);
+    save();
+  });
+  document.getElementById('reset').addEventListener('click',reset);
+
+  load();
+  render();
+</script>
+</body>
+</html>

@@ -1,0 +1,289 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Monthly Reset Planner — Just Start Creators Club</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;600;700&family=Lora:ital,wght@0,400;0,500;1,400&family=Quicksand:wght@400;500;600;700&display=swap" rel="stylesheet" />
+<style>
+  :root{
+    --blush:#E3A9A1;--blush-soft:#F4DAD6;--cream:#FBF6EF;--mint:#B9DDC9;
+    --lilac:#CDB9DE;--taupe:#BCA890;--gold:#C9A53D;--charcoal:#403B38;
+    --serif:'Playfair Display',Georgia,serif;--serif-body:'Lora',Georgia,serif;
+    --sans:'Quicksand',-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;
+    --radius:16px;--radius-lg:20px;
+    --shadow:0 6px 20px rgba(64,59,56,.08);--shadow-lg:0 12px 32px rgba(64,59,56,.12);
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{font-family:var(--sans);color:var(--charcoal);background:var(--cream);line-height:1.6;-webkit-font-smoothing:antialiased}
+  .wrap{max-width:620px;margin:0 auto;padding:20px 18px 56px}
+  .app-header{background:linear-gradient(135deg,var(--blush-soft) 0%,var(--lilac) 55%,var(--blush) 100%);border-radius:var(--radius-lg);padding:24px 22px;box-shadow:var(--shadow);text-align:center;position:relative;overflow:hidden}
+  .app-header::after{content:"";position:absolute;top:-40px;right:-40px;width:130px;height:130px;background:radial-gradient(circle,rgba(201,165,61,.35),transparent 70%)}
+  .wordmark{font-weight:700;letter-spacing:.12em;text-transform:uppercase;font-size:.68rem;color:var(--charcoal);opacity:.75}
+  .app-header h1{font-family:var(--serif);font-weight:700;font-size:1.7rem;margin:6px 0 2px}
+  .app-header .sub{font-family:var(--serif-body);font-style:italic;opacity:.82;font-size:.98rem}
+  .desc{text-align:center;font-family:var(--serif-body);opacity:.85;margin:18px 4px 8px}
+  .card{background:#fff;border-radius:var(--radius);padding:22px;box-shadow:var(--shadow);border:1px solid rgba(188,168,144,.18);margin-top:20px}
+  .section-label{font-family:var(--serif);font-size:1.05rem;font-weight:600;margin:20px 0 2px;display:flex;align-items:center;gap:8px}
+  .section-label:first-of-type{margin-top:4px}
+  .hint{font-family:var(--serif-body);font-style:italic;font-size:.86rem;opacity:.72;margin-bottom:8px}
+  label{display:block;font-weight:600;font-size:.9rem;margin:12px 0 6px}
+  select,input,textarea{width:100%;font-family:var(--sans);font-size:1rem;color:var(--charcoal);padding:13px 15px;border:1.5px solid rgba(188,168,144,.45);border-radius:12px;background:#fff;resize:vertical}
+  textarea{min-height:64px;line-height:1.5}
+  select:focus,input:focus,textarea:focus{outline:none;border-color:var(--blush);box-shadow:0 0 0 3px var(--blush-soft)}
+  .divider{height:1px;background:rgba(188,168,144,.25);margin:22px 0 4px}
+  .btn{font-family:var(--sans);font-weight:600;font-size:1rem;border:none;cursor:pointer;padding:14px 24px;border-radius:999px;transition:transform .15s,box-shadow .15s;box-shadow:var(--shadow);width:100%}
+  .btn:hover{transform:translateY(-2px);box-shadow:var(--shadow-lg)}
+  .btn:active{transform:translateY(0)}
+  .btn-primary{background:var(--gold);color:#fff;margin-top:18px}
+  .btn-ghost{background:transparent;border:2px solid var(--taupe);color:var(--charcoal);box-shadow:none;margin-top:10px}
+  .result{margin-top:20px;background:linear-gradient(135deg,var(--cream),var(--blush-soft));border-radius:var(--radius);padding:24px;border:1px solid rgba(188,168,144,.25)}
+  .result .tag{display:inline-block;background:var(--gold);color:#fff;font-weight:600;font-size:.72rem;letter-spacing:.08em;text-transform:uppercase;padding:5px 13px;border-radius:999px;margin-bottom:12px}
+  .result h2{font-family:var(--serif);font-size:1.45rem;margin-bottom:4px;text-align:center}
+  .result .month-sub{font-family:var(--serif-body);font-style:italic;text-align:center;opacity:.8;margin-bottom:6px}
+  .result .word{text-align:center;font-family:var(--serif);font-size:1.6rem;color:var(--gold);margin:10px 0 18px;letter-spacing:.02em}
+  .plan-block{margin-top:16px}
+  .plan-block .ph{font-weight:700;font-size:.74rem;letter-spacing:.08em;text-transform:uppercase;opacity:.7;margin-bottom:5px}
+  .plan-block .pv{font-family:var(--serif-body);font-size:1rem}
+  .plan-block ul{list-style:none;padding:0}
+  .plan-block li{font-family:var(--serif-body);padding:4px 0 4px 22px;position:relative}
+  .plan-block li::before{content:"🌿";position:absolute;left:0;font-size:.85rem}
+  .big-priority{background:#fff;border:1px solid rgba(201,165,61,.4);border-radius:12px;padding:14px 16px;margin-top:16px}
+  .big-priority .ph{color:var(--gold)}
+  .empty{font-family:var(--serif-body);font-style:italic;opacity:.8;text-align:center;padding:18px 6px}
+  .toast{text-align:center;margin-top:12px;font-weight:600;color:var(--gold);height:1.2em;font-size:.92rem}
+  .app-footer{margin-top:38px;text-align:center;font-family:var(--serif-body);font-style:italic;opacity:.8;border-top:1px solid rgba(188,168,144,.3);padding-top:20px;font-size:.92rem}
+  .app-footer a{color:var(--gold);font-family:var(--sans);font-style:normal;font-weight:600;text-decoration:none}
+  @media (max-width:520px){.app-header h1{font-size:1.45rem}}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header class="app-header">
+    <div class="wordmark">Just Start Creators Club</div>
+    <h1>Monthly Reset Planner</h1>
+    <div class="sub">Plan a fresh, focused month</div>
+  </header>
+
+  <p class="desc">A clean page and a clear plan. Reflect a little, choose your focus, and step into the month ahead with purpose. 💛</p>
+
+  <div class="card">
+
+    <div class="section-label">🌅 Look back gently</div>
+    <p class="hint">No judgment here — just notice what last month taught you.</p>
+    <label for="win">One win from last month</label>
+    <input id="win" type="text" placeholder="Even a tiny one counts…" />
+    <label for="lesson">One lesson you're taking with you</label>
+    <input id="lesson" type="text" placeholder="What would you do differently?" />
+
+    <div class="divider"></div>
+
+    <div class="section-label">✨ Your word for the month</div>
+    <p class="hint">A theme to anchor you. Brave. Steady. Bloom. Begin.</p>
+    <label for="word">Monthly theme / word</label>
+    <input id="word" type="text" placeholder="One word that feels right…" />
+
+    <div class="divider"></div>
+
+    <div class="section-label">🎯 Three things to focus on</div>
+    <p class="hint">Keep it simple, sister — three is plenty.</p>
+    <label for="g1">Focus goal 1</label>
+    <input id="g1" type="text" placeholder="Something doable this month…" />
+    <label for="g2">Focus goal 2</label>
+    <input id="g2" type="text" placeholder="Another small step forward…" />
+    <label for="g3">Focus goal 3</label>
+    <input id="g3" type="text" placeholder="One more that matters to you…" />
+
+    <div class="divider"></div>
+
+    <div class="section-label">💛 Your ONE big priority</div>
+    <p class="hint">If only one thing happens this month, let it be this.</p>
+    <label for="big">My one big priority</label>
+    <input id="big" type="text" placeholder="The thing that moves the needle…" />
+
+    <div class="divider"></div>
+
+    <div class="section-label">🌸 Self-care intention</div>
+    <p class="hint">You can't pour from an empty cup. How will you refill?</p>
+    <label for="care">My self-care intention</label>
+    <textarea id="care" placeholder="Rest, walks, a real lunch break, saying no…"></textarea>
+
+    <button class="btn btn-primary" id="build">Build My Month Plan</button>
+    <button class="btn btn-ghost" id="reset">Start a New Month (clear)</button>
+
+    <div id="out" class="empty">Your fresh-start plan will appear here. Take your time — this is your month. 💛</div>
+    <div class="toast" id="toast"></div>
+
+  </div>
+
+  <footer class="app-footer">
+    Just Start. Perfect Not Required. 💛<br />
+    Just Start Creators Club
+  </footer>
+
+</div>
+
+<script>
+  var KEY='jscc_monthly_reset';
+  var ids=['win','lesson','word','g1','g2','g3','big','care'];
+
+  function esc(s){
+    return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+  }
+  function monthName(){
+    try{ return new Date().toLocaleDateString('en-US',{month:'long',year:'numeric'}); }
+    catch(e){ return 'The Month Ahead'; }
+  }
+
+  function save(){
+    try{
+      var data={};
+      ids.forEach(function(id){ data[id]=document.getElementById(id).value; });
+      localStorage.setItem(KEY,JSON.stringify(data));
+    }catch(e){}
+  }
+  function load(){
+    try{
+      var data=JSON.parse(localStorage.getItem(KEY)||'{}');
+      ids.forEach(function(id){ if(data[id]!=null) document.getElementById(id).value=data[id]; });
+      if(data.win||data.word||data.big||data.g1) build(true);
+    }catch(e){}
+  }
+
+  function val(id){ return document.getElementById(id).value.trim(); }
+
+  function build(silent){
+    save();
+    var win=val('win'),lesson=val('lesson'),word=val('word'),
+        g1=val('g1'),g2=val('g2'),g3=val('g3'),big=val('big'),care=val('care');
+
+    var goals=[g1,g2,g3].filter(function(g){return g;});
+
+    if(!win&&!lesson&&!word&&!goals.length&&!big&&!care){
+      document.getElementById('out').className='empty';
+      document.getElementById('out').textContent='Fill in a few sections above, then tap the button to see your beautiful month plan. 💛';
+      return;
+    }
+
+    var html='<div class="result">';
+    html+='<span class="tag" style="display:block;width:fit-content;margin:0 auto 12px">My Month Ahead</span>';
+    html+='<h2>'+monthName()+'</h2>';
+    html+='<div class="month-sub">A fresh, focused month — perfect not required.</div>';
+
+    if(word) html+='<div class="word">“'+esc(word)+'”</div>';
+
+    if(win||lesson){
+      html+='<div class="plan-block"><div class="ph">Carrying forward</div>';
+      if(win) html+='<div class="pv">🌟 Win: '+esc(win)+'</div>';
+      if(lesson) html+='<div class="pv">📖 Lesson: '+esc(lesson)+'</div>';
+      html+='</div>';
+    }
+
+    if(goals.length){
+      html+='<div class="plan-block"><div class="ph">My 3 focus goals</div><ul>';
+      goals.forEach(function(g){ html+='<li>'+esc(g)+'</li>'; });
+      html+='</ul></div>';
+    }
+
+    if(big){
+      html+='<div class="big-priority"><div class="ph">💛 My ONE big priority</div><div class="pv">'+esc(big)+'</div></div>';
+    }
+
+    if(care){
+      html+='<div class="plan-block"><div class="ph">Self-care intention</div><div class="pv">🌸 '+esc(care)+'</div></div>';
+    }
+
+    html+='</div>';
+
+    document.getElementById('out').className='';
+    document.getElementById('out').innerHTML=html;
+
+    document.getElementById('build').textContent='Update My Month Plan';
+
+    if(!silent){
+      var copyBtn=document.createElement('button');
+      copyBtn.className='btn btn-ghost';
+      copyBtn.textContent='Copy My Month Plan';
+      copyBtn.id='copybtn';
+      var existing=document.getElementById('copybtn');
+      if(existing) existing.remove();
+      document.getElementById('out').appendChild(copyBtn);
+      copyBtn.addEventListener('click',copyPlan);
+    } else {
+      var copyBtn2=document.createElement('button');
+      copyBtn2.className='btn btn-ghost';
+      copyBtn2.textContent='Copy My Month Plan';
+      copyBtn2.id='copybtn';
+      copyBtn2.addEventListener('click',copyPlan);
+      document.getElementById('out').appendChild(copyBtn2);
+    }
+  }
+
+  function planText(){
+    var win=val('win'),lesson=val('lesson'),word=val('word'),
+        g1=val('g1'),g2=val('g2'),g3=val('g3'),big=val('big'),care=val('care');
+    var goals=[g1,g2,g3].filter(function(g){return g;});
+    var lines=[];
+    lines.push('🌸 MY MONTH AHEAD — '+monthName());
+    lines.push('A fresh, focused month. Just start. Perfect not required. 💛');
+    lines.push('');
+    if(word) lines.push('✨ Word for the month: '+word);
+    if(win) lines.push('🌟 Win I\'m carrying forward: '+win);
+    if(lesson) lines.push('📖 Lesson I\'m carrying forward: '+lesson);
+    if(goals.length){
+      lines.push('');
+      lines.push('🎯 My 3 focus goals:');
+      goals.forEach(function(g,i){ lines.push('   '+(i+1)+'. '+g); });
+    }
+    if(big){ lines.push(''); lines.push('💛 My ONE big priority: '+big); }
+    if(care){ lines.push(''); lines.push('🌿 Self-care intention: '+care); }
+    lines.push('');
+    lines.push('— Just Start Creators Club');
+    return lines.join('\n');
+  }
+
+  function toast(msg){
+    var t=document.getElementById('toast');
+    t.textContent=msg;
+    setTimeout(function(){ t.textContent=''; },2600);
+  }
+
+  function copyPlan(){
+    var text=planText();
+    function ok(){ toast('Copied! 💛'); }
+    function fallback(){
+      try{
+        var ta=document.createElement('textarea');
+        ta.value=text;ta.style.position='fixed';ta.style.opacity='0';
+        document.body.appendChild(ta);ta.focus();ta.select();
+        document.execCommand('copy');document.body.removeChild(ta);
+        ok();
+      }catch(e){ toast('Couldn\'t copy — but it\'s saved. 💛'); }
+    }
+    try{
+      if(navigator.clipboard&&navigator.clipboard.writeText){
+        navigator.clipboard.writeText(text).then(ok,fallback);
+      } else { fallback(); }
+    }catch(e){ fallback(); }
+  }
+
+  function resetMonth(){
+    if(!confirm('Start a fresh month? This clears your current plan.')) return;
+    try{ localStorage.removeItem(KEY); }catch(e){}
+    ids.forEach(function(id){ document.getElementById(id).value=''; });
+    document.getElementById('out').className='empty';
+    document.getElementById('out').textContent='A clean page. New month, new beginning. Fill it in when you\'re ready. 💛';
+    document.getElementById('build').textContent='Build My Month Plan';
+    toast('Fresh start ready! 🌱');
+  }
+
+  ids.forEach(function(id){ document.getElementById(id).addEventListener('input',save); });
+  document.getElementById('build').addEventListener('click',function(){ build(false); });
+  document.getElementById('reset').addEventListener('click',resetMonth);
+  load();
+</script>
+</body>
+</html>

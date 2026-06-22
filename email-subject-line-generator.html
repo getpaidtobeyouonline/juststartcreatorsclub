@@ -1,0 +1,307 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Email Subject Line Generator — Just Start Creators Club</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;600;700&family=Lora:ital,wght@0,400;0,500;1,400&family=Quicksand:wght@400;500;600;700&display=swap" rel="stylesheet" />
+<style>
+  :root{
+    --blush:#E3A9A1;--blush-soft:#F4DAD6;--cream:#FBF6EF;--mint:#B9DDC9;
+    --lilac:#CDB9DE;--taupe:#BCA890;--gold:#C9A53D;--charcoal:#403B38;
+    --serif:'Playfair Display',Georgia,serif;--serif-body:'Lora',Georgia,serif;
+    --sans:'Quicksand',-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;
+    --radius:16px;--radius-lg:20px;
+    --shadow:0 6px 20px rgba(64,59,56,.08);--shadow-lg:0 12px 32px rgba(64,59,56,.12);
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{font-family:var(--sans);color:var(--charcoal);background:var(--cream);line-height:1.6;-webkit-font-smoothing:antialiased}
+  .wrap{max-width:620px;margin:0 auto;padding:20px 18px 56px}
+  .app-header{background:linear-gradient(135deg,var(--blush-soft) 0%,var(--lilac) 55%,var(--blush) 100%);border-radius:var(--radius-lg);padding:24px 22px;box-shadow:var(--shadow);text-align:center;position:relative;overflow:hidden}
+  .app-header::after{content:"";position:absolute;top:-40px;right:-40px;width:130px;height:130px;background:radial-gradient(circle,rgba(201,165,61,.35),transparent 70%)}
+  .wordmark{font-weight:700;letter-spacing:.12em;text-transform:uppercase;font-size:.68rem;color:var(--charcoal);opacity:.75}
+  .app-header h1{font-family:var(--serif);font-weight:700;font-size:1.7rem;margin:6px 0 2px}
+  .app-header .sub{font-family:var(--serif-body);font-style:italic;opacity:.82;font-size:.98rem}
+  .desc{text-align:center;font-family:var(--serif-body);opacity:.85;margin:18px 4px 8px}
+  .card{background:#fff;border-radius:var(--radius);padding:22px;box-shadow:var(--shadow);border:1px solid rgba(188,168,144,.18);margin-top:20px}
+  label{display:block;font-weight:600;font-size:.9rem;margin:12px 0 6px}
+  select,input{width:100%;font-family:var(--sans);font-size:1rem;color:var(--charcoal);padding:13px 15px;border:1.5px solid rgba(188,168,144,.45);border-radius:12px;background:#fff}
+  select:focus,input:focus{outline:none;border-color:var(--blush);box-shadow:0 0 0 3px var(--blush-soft)}
+  .btn{font-family:var(--sans);font-weight:600;font-size:1rem;border:none;cursor:pointer;padding:14px 24px;border-radius:999px;transition:transform .15s,box-shadow .15s;box-shadow:var(--shadow);width:100%}
+  .btn:hover{transform:translateY(-2px);box-shadow:var(--shadow-lg)}
+  .btn:active{transform:translateY(0)}
+  .btn-primary{background:var(--gold);color:#fff;margin-top:18px}
+  .btn-ghost{background:transparent;border:2px solid var(--taupe);color:var(--charcoal);box-shadow:none;margin-top:10px}
+  .empty{font-family:var(--serif-body);font-style:italic;opacity:.8;text-align:center;padding:8px 0}
+  .tip{margin-top:16px;background:linear-gradient(135deg,var(--cream),var(--mint));border-radius:var(--radius);padding:14px 16px;font-family:var(--serif-body);font-size:.9rem;opacity:.92;border:1px solid rgba(188,168,144,.25)}
+  .tip strong{font-family:var(--sans);font-weight:600}
+  .results{margin-top:6px}
+  .line{display:flex;align-items:center;gap:10px;background:linear-gradient(135deg,var(--cream),var(--blush-soft));border-radius:14px;padding:13px 14px;margin-top:12px;border:1px solid rgba(188,168,144,.25)}
+  .line .body{flex:1;min-width:0}
+  .line .subj{font-family:var(--serif-body);font-size:1rem;line-height:1.4;word-wrap:break-word}
+  .line .meta{margin-top:5px;display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+  .pill{display:inline-block;font-size:.66rem;font-weight:600;letter-spacing:.05em;text-transform:uppercase;padding:3px 9px;border-radius:999px;background:var(--lilac);color:var(--charcoal);opacity:.9}
+  .chars{font-size:.74rem;opacity:.7;font-weight:600}
+  .chars.long{color:var(--blush)}
+  .copy{flex-shrink:0;font-family:var(--sans);font-weight:600;font-size:.78rem;border:none;cursor:pointer;padding:9px 13px;border-radius:999px;background:var(--gold);color:#fff;transition:transform .15s,background .2s;white-space:nowrap}
+  .copy:hover{transform:translateY(-1px)}
+  .copy.done{background:var(--mint);color:var(--charcoal)}
+  .count-note{text-align:center;margin-top:14px;font-size:.85rem;font-weight:600;opacity:.75}
+  .app-footer{margin-top:38px;text-align:center;font-family:var(--serif-body);font-style:italic;opacity:.8;border-top:1px solid rgba(188,168,144,.3);padding-top:20px;font-size:.92rem}
+  .app-footer a{color:var(--gold);font-family:var(--sans);font-style:normal;font-weight:600;text-decoration:none}
+  @media (max-width:520px){.app-header h1{font-size:1.45rem}}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header class="app-header">
+    <div class="wordmark">Just Start Creators Club</div>
+    <h1>Email Subject Line Generator</h1>
+    <div class="sub">Open-worthy subject lines in seconds</div>
+  </header>
+
+  <p class="desc">Tell me what your email is about, pick the vibe, and I'll write you a batch of subject lines that get opened. Pick your faves and go. 💛</p>
+
+  <div class="card">
+    <label for="topic">What's your email about?</label>
+    <input id="topic" type="text" placeholder="e.g. my new digital planner, a weekend sale, a free guide…" maxlength="80" />
+
+    <label for="goal">What do you want this email to do?</label>
+    <select id="goal">
+      <option value="open">Just get opened (curiosity)</option>
+      <option value="sale">Make a sale (urgency)</option>
+      <option value="value">Deliver value (free gift / tips)</option>
+      <option value="story">Connect personally (story)</option>
+    </select>
+
+    <button class="btn btn-primary" id="go">Generate Subject Lines</button>
+    <button class="btn btn-ghost" id="more" style="display:none">Generate More</button>
+    <button class="btn btn-ghost" id="reset" style="display:none">Start Over</button>
+
+    <div id="out" class="empty" style="margin-top:18px">Pop in your topic above — even "newsletter" works. There's no wrong start here. 💛</div>
+
+    <div class="tip"><strong>💡 Big sister tip:</strong> Keep it under ~45 characters so it doesn't get cut off on phones. Short, curious, and human beats clever every time.</div>
+  </div>
+
+  <footer class="app-footer">
+    Just Start. Perfect Not Required. 💛<br />
+    Just Start Creators Club
+  </footer>
+
+</div>
+
+<script>
+  /* ---- Formula banks. {t} = topic. Each entry: [formula label, template] ---- */
+  var BANKS = {
+    open:[
+      ["Curiosity","Wait til you see this {t}…"],
+      ["Curiosity","I almost didn't share this {t}"],
+      ["Curiosity","The {t} thing nobody talks about"],
+      ["Curiosity","Okay, this {t} surprised even me"],
+      ["Question","Have you tried this with your {t}?"],
+      ["Question","Is your {t} actually working?"],
+      ["Open loop","About that {t}…"],
+      ["Open loop","So here's what happened with the {t}"],
+      ["Number","3 little things to know about {t}"],
+      ["Number","5 minutes, one {t}, big difference"],
+      ["Personal","Can I be honest about my {t}?"],
+      ["Personal","Quick one about the {t}"],
+      ["Intrigue","You're going to want this {t}"],
+      ["Intrigue","Don't open this {t} email yet"],
+      ["Curiosity","The {t} I wish I'd found sooner"]
+    ],
+    sale:[
+      ["Urgency","Last chance for the {t}"],
+      ["Urgency","Ends tonight: your {t}"],
+      ["Urgency","Closing soon — grab the {t}"],
+      ["Scarcity","Only a few {t} left"],
+      ["Scarcity","Almost gone: the {t}"],
+      ["Benefit","Your {t}, finally made simple"],
+      ["Benefit","Get the {t} (without the overwhelm)"],
+      ["Number","48 hours to get your {t}"],
+      ["Number","Save big on the {t} — today only"],
+      ["Direct","The {t} is here 🎉"],
+      ["Direct","It's live: the {t}"],
+      ["FOMO","Don't miss the {t} deal"],
+      ["FOMO","Everyone's grabbing this {t}"],
+      ["Question","Ready for your {t}?"],
+      ["Urgency","Doors close on the {t} soon"]
+    ],
+    value:[
+      ["Benefit","Your free {t} is inside 🎁"],
+      ["Benefit","The easy way to handle {t}"],
+      ["Number","3 quick wins for your {t}"],
+      ["Number","5 ways to use your {t} today"],
+      ["How-to","How to get started with {t}"],
+      ["How-to","The simple {t} routine that works"],
+      ["Question","Struggling with your {t}?"],
+      ["Question","Want help with {t}? Read this"],
+      ["Gift","A little {t} gift for you 💛"],
+      ["Gift","Free {t} — just because"],
+      ["Value","Steal my {t} (it's yours)"],
+      ["Value","This {t} tip changed everything"],
+      ["Curiosity","The {t} shortcut I love"],
+      ["How-to","Your {t}, step by step"],
+      ["Benefit","Make {t} feel easy again"]
+    ],
+    story:[
+      ["Personal","The day my {t} fell apart"],
+      ["Personal","I never told anyone this about {t}"],
+      ["Story","A little story about my {t}"],
+      ["Story","What my {t} taught me"],
+      ["Vulnerable","I almost gave up on the {t}"],
+      ["Vulnerable","My honest {t} confession"],
+      ["Relatable","If your {t} feels hard, read this"],
+      ["Relatable","For anyone starting their {t}"],
+      ["Behind-scenes","Behind the scenes of my {t}"],
+      ["Behind-scenes","What really goes into a {t}"],
+      ["Question","Remember your first {t}?"],
+      ["Question","Does your {t} ever feel like this?"],
+      ["Personal","Just me and my {t} today"],
+      ["Story","From zero to my first {t}"],
+      ["Vulnerable","The {t} mistake I keep making"]
+    ]
+  };
+
+  var EMOJIS = {
+    open:["👀","✨","🤫","💭","🙊"],
+    sale:["⏰","🔥","🎉","💛","🛍️"],
+    value:["🎁","💡","✨","💛","📌"],
+    story:["💛","🤍","☕","🕊️","🌷"]
+  };
+
+  function tidy(s){ return s.replace(/\s+/g,' ').trim(); }
+
+  function fillTemplate(tpl, topic){
+    var t = topic;
+    var s = tpl.replace(/\{t\}/g, t);
+    // light grammar tidy: collapse "my my", "the the"
+    s = s.replace(/\b(my|the|your|a)\s+\1\b/gi, '$1');
+    return tidy(s);
+  }
+
+  function shuffle(arr){
+    var a = arr.slice();
+    for(var i=a.length-1;i>0;i--){
+      var j=Math.floor(Math.random()*(i+1));
+      var tmp=a[i];a[i]=a[j];a[j]=tmp;
+    }
+    return a;
+  }
+
+  function escapeHtml(s){
+    return s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+  }
+
+  function render(){
+    var topicRaw = document.getElementById('topic').value;
+    var topic = tidy(topicRaw);
+    if(!topic){
+      var out0=document.getElementById('out');
+      out0.className='empty';
+      out0.style.marginTop='18px';
+      out0.innerHTML="Tell me what your email's about first — one word is plenty, gorgeous. 💛";
+      return;
+    }
+    var goal = document.getElementById('goal').value;
+    var bank = BANKS[goal] || BANKS.open;
+    var emojis = EMOJIS[goal] || EMOJIS.open;
+
+    var picks = shuffle(bank).slice(0, 12);
+    var html = '<div class="results">';
+
+    picks.forEach(function(entry, idx){
+      var label = entry[0];
+      var plain = fillTemplate(entry[1], topic);
+      // emoji variation on roughly every other line
+      var useEmoji = (idx % 2 === 0);
+      var subj = plain;
+      if(useEmoji){
+        var e = emojis[Math.floor(Math.random()*emojis.length)];
+        // don't double-up if template already ends in an emoji
+        if(!/[\u{1F000}-\u{1FAFF}☀-➿]\s*$/u.test(plain)){
+          subj = plain + ' ' + e;
+        }
+      }
+      var len = subj.length;
+      var longCls = len > 45 ? ' long' : '';
+      var emojiTag = useEmoji ? '<span class="pill" style="background:var(--blush-soft)">+ emoji</span>' : '<span class="pill" style="background:var(--mint)">clean</span>';
+      html += '<div class="line">'
+        + '<div class="body">'
+        + '<div class="subj">' + escapeHtml(subj) + '</div>'
+        + '<div class="meta"><span class="pill">' + escapeHtml(label) + '</span>'
+        + emojiTag
+        + '<span class="chars' + longCls + '">' + len + ' chars</span></div>'
+        + '</div>'
+        + '<button class="copy" data-subj="' + escapeHtml(subj) + '">Copy</button>'
+        + '</div>';
+    });
+
+    html += '</div>';
+    html += '<div class="count-note">' + picks.length + ' fresh subject lines — tap Copy on the ones that make you go "ooh." 💛</div>';
+
+    var out=document.getElementById('out');
+    out.className='';
+    out.style.marginTop='6px';
+    out.innerHTML = html;
+
+    document.getElementById('more').style.display='block';
+    document.getElementById('reset').style.display='block';
+
+    bindCopy();
+  }
+
+  function bindCopy(){
+    var btns = document.querySelectorAll('.copy');
+    btns.forEach(function(b){
+      b.addEventListener('click', function(){
+        var text = b.getAttribute('data-subj');
+        var done = function(){
+          var orig = 'Copy';
+          b.textContent = 'Copied! 💛';
+          b.classList.add('done');
+          setTimeout(function(){ b.textContent = orig; b.classList.remove('done'); }, 1600);
+        };
+        if(navigator.clipboard && navigator.clipboard.writeText){
+          navigator.clipboard.writeText(text).then(done, function(){ fallbackCopy(text); done(); });
+        } else {
+          fallbackCopy(text); done();
+        }
+      });
+    });
+  }
+
+  function fallbackCopy(text){
+    try{
+      var ta=document.createElement('textarea');
+      ta.value=text; ta.style.position='fixed'; ta.style.opacity='0';
+      document.body.appendChild(ta); ta.focus(); ta.select();
+      document.execCommand('copy');
+      document.body.removeChild(ta);
+    }catch(e){}
+  }
+
+  function resetAll(){
+    document.getElementById('topic').value='';
+    document.getElementById('goal').value='open';
+    var out=document.getElementById('out');
+    out.className='empty';
+    out.style.marginTop='18px';
+    out.innerHTML="Pop in your topic above — even \"newsletter\" works. There's no wrong start here. 💛";
+    document.getElementById('more').style.display='none';
+    document.getElementById('reset').style.display='none';
+    document.getElementById('topic').focus();
+  }
+
+  document.getElementById('go').addEventListener('click', render);
+  document.getElementById('more').addEventListener('click', render);
+  document.getElementById('reset').addEventListener('click', resetAll);
+  document.getElementById('topic').addEventListener('keydown', function(e){
+    if(e.key==='Enter'){ render(); }
+  });
+</script>
+</body>
+</html>

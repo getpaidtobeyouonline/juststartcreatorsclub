@@ -1,0 +1,311 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Freebie-to-Offer Connector — Just Start Creators Club</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;600;700&family=Lora:ital,wght@0,400;0,500;1,400&family=Quicksand:wght@400;500;600;700&display=swap" rel="stylesheet" />
+<style>
+  :root{
+    --blush:#E3A9A1;--blush-soft:#F4DAD6;--cream:#FBF6EF;--mint:#B9DDC9;
+    --lilac:#CDB9DE;--taupe:#BCA890;--gold:#C9A53D;--charcoal:#403B38;
+    --serif:'Playfair Display',Georgia,serif;--serif-body:'Lora',Georgia,serif;
+    --sans:'Quicksand',-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;
+    --radius:16px;--radius-lg:20px;
+    --shadow:0 6px 20px rgba(64,59,56,.08);--shadow-lg:0 12px 32px rgba(64,59,56,.12);
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{font-family:var(--sans);color:var(--charcoal);background:var(--cream);line-height:1.6;-webkit-font-smoothing:antialiased}
+  .wrap{max-width:620px;margin:0 auto;padding:20px 18px 56px}
+  .app-header{background:linear-gradient(135deg,var(--blush-soft) 0%,var(--lilac) 55%,var(--blush) 100%);border-radius:var(--radius-lg);padding:24px 22px;box-shadow:var(--shadow);text-align:center;position:relative;overflow:hidden}
+  .app-header::after{content:"";position:absolute;top:-40px;right:-40px;width:130px;height:130px;background:radial-gradient(circle,rgba(201,165,61,.35),transparent 70%)}
+  .wordmark{font-weight:700;letter-spacing:.12em;text-transform:uppercase;font-size:.68rem;color:var(--charcoal);opacity:.75}
+  .app-header h1{font-family:var(--serif);font-weight:700;font-size:1.7rem;margin:6px 0 2px}
+  .app-header .sub{font-family:var(--serif-body);font-style:italic;opacity:.82;font-size:.98rem}
+  .desc{text-align:center;font-family:var(--serif-body);opacity:.85;margin:18px 4px 8px}
+  .card{background:#fff;border-radius:var(--radius);padding:22px;box-shadow:var(--shadow);border:1px solid rgba(188,168,144,.18);margin-top:20px}
+  label{display:block;font-weight:600;font-size:.9rem;margin:12px 0 6px}
+  select,input,textarea{width:100%;font-family:var(--sans);font-size:1rem;color:var(--charcoal);padding:13px 15px;border:1.5px solid rgba(188,168,144,.45);border-radius:12px;background:#fff}
+  textarea{resize:vertical;min-height:62px;line-height:1.5}
+  .hint{font-family:var(--serif-body);font-style:italic;font-size:.82rem;opacity:.7;margin:4px 2px 0}
+  select:focus,input:focus,textarea:focus{outline:none;border-color:var(--blush);box-shadow:0 0 0 3px var(--blush-soft)}
+  .btn{font-family:var(--sans);font-weight:600;font-size:1rem;border:none;cursor:pointer;padding:14px 24px;border-radius:999px;transition:transform .15s,box-shadow .15s;box-shadow:var(--shadow);width:100%}
+  .btn:hover{transform:translateY(-2px);box-shadow:var(--shadow-lg)}
+  .btn:active{transform:translateY(0)}
+  .btn-primary{background:var(--gold);color:#fff;margin-top:18px}
+  .btn-ghost{background:transparent;border:2px solid var(--taupe);color:var(--charcoal);box-shadow:none;margin-top:10px}
+  .result{margin-top:20px;background:linear-gradient(135deg,var(--cream),var(--blush-soft));border-radius:var(--radius);padding:24px;border:1px solid rgba(188,168,144,.25)}
+  .result .tag{display:inline-block;background:var(--gold);color:#fff;font-weight:600;font-size:.72rem;letter-spacing:.08em;text-transform:uppercase;padding:5px 13px;border-radius:999px;margin-bottom:12px}
+  .result h2{font-family:var(--serif);font-size:1.4rem;margin-bottom:6px;text-align:center}
+  .result .lead{font-family:var(--serif-body);opacity:.9;text-align:center;margin-bottom:6px}
+  .bridge-score{text-align:center;font-size:.9rem;font-weight:600;margin:10px 0 4px}
+  .bridge-score span{color:var(--gold)}
+  .block{background:#fff;border-radius:12px;padding:16px 18px;margin-top:14px;border:1px solid rgba(188,168,144,.22);box-shadow:0 3px 10px rgba(64,59,56,.05)}
+  .block h3{font-family:var(--sans);font-weight:700;font-size:.78rem;letter-spacing:.06em;text-transform:uppercase;color:var(--taupe);margin-bottom:8px;display:flex;align-items:center;gap:7px}
+  .block h3 .ic{font-size:1rem}
+  .block p{font-family:var(--serif-body);font-size:.95rem}
+  .block .where-item{font-family:var(--serif-body);font-size:.93rem;margin-top:7px;padding-left:18px;position:relative}
+  .block .where-item:before{content:"💛";position:absolute;left:0;font-size:.8rem;top:1px}
+  .lines .line{background:var(--blush-soft);border-radius:10px;padding:12px 14px;margin-top:9px;font-family:var(--serif-body);font-style:italic;font-size:.94rem;border-left:3px solid var(--gold)}
+  .nudge{background:linear-gradient(135deg,var(--mint),var(--cream));border-radius:12px;padding:16px 18px;margin-top:14px;border:1px solid rgba(185,221,201,.6)}
+  .nudge h3{font-family:var(--sans);font-weight:700;font-size:.78rem;letter-spacing:.06em;text-transform:uppercase;color:var(--charcoal);opacity:.7;margin-bottom:7px}
+  .nudge p{font-family:var(--serif-body);font-size:.94rem}
+  .nudge .idea{font-weight:600;font-style:normal;color:var(--charcoal)}
+  .empty{font-family:var(--serif-body);font-style:italic;opacity:.8;text-align:center;padding:8px 0}
+  .copied{text-align:center;margin-top:14px;font-size:.9rem;font-weight:600;color:var(--gold);min-height:20px}
+  .app-footer{margin-top:38px;text-align:center;font-family:var(--serif-body);font-style:italic;opacity:.8;border-top:1px solid rgba(188,168,144,.3);padding-top:20px;font-size:.92rem}
+  .app-footer a{color:var(--gold);font-family:var(--sans);font-style:normal;font-weight:600;text-decoration:none}
+  @media (max-width:520px){.app-header h1{font-size:1.45rem}}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header class="app-header">
+    <div class="wordmark">Just Start Creators Club</div>
+    <h1>Freebie-to-Offer Connector</h1>
+    <div class="sub">Link your free lead magnet to a paid offer that flows naturally</div>
+  </header>
+
+  <p class="desc">Tell me your freebie and your paid offer. I'll show you the natural bridge between them — and exactly how to connect the two. No pushy selling, promise. 💛</p>
+
+  <div class="card">
+    <label for="freebie">What's your freebie? (your free lead magnet)</label>
+    <input id="freebie" type="text" placeholder="e.g. 5-Day Canva Starter Checklist" />
+    <p class="hint">The free thing people get when they join your list or community.</p>
+
+    <label for="offer">What's your paid offer?</label>
+    <input id="offer" type="text" placeholder="e.g. Canva Templates Pack ($27)" />
+    <p class="hint">The thing you'd love them to buy next.</p>
+
+    <label for="audience">Who is this for? (optional)</label>
+    <input id="audience" type="text" placeholder="e.g. brand-new women creators" />
+
+    <button class="btn btn-primary" id="go">Build My Connection Plan</button>
+    <button class="btn btn-ghost" id="copy" style="display:none">Copy My Connection Plan</button>
+    <button class="btn btn-ghost" id="reset" style="display:none">Reset</button>
+
+    <div id="out" class="empty" style="margin-top:18px">Every freebie is a little doorway. Let's make sure it opens toward your offer. 💛</div>
+    <div class="copied" id="copied"></div>
+  </div>
+
+  <footer class="app-footer">
+    Just Start. Perfect Not Required. 💛<br />
+    Just Start Creators Club
+  </footer>
+
+</div>
+
+<script>
+  var $ = function(id){ return document.getElementById(id); };
+  var lastPlanText = "";
+
+  /* Topic keyword buckets — used to detect a "natural bridge". */
+  var TOPICS = {
+    canva:["canva","template","graphic","design","brand kit","logo","carousel"],
+    content:["content","caption","post","reel","instagram","social","calendar","hashtag","tiktok"],
+    email:["email","newsletter","list","subscriber","welcome sequence","opt-in"],
+    etsy:["etsy","shop","listing","printable","print on demand","pod","sticker","planner"],
+    money:["money","budget","finance","save","debt","wealth","income","pricing","price"],
+    faith:["faith","prayer","devotional","scripture","bible","god","christian","worship"],
+    food:["recipe","meal","food","cook","nutrition","diet","snack"],
+    fitness:["workout","fitness","exercise","yoga","movement","wellness","habit"],
+    biz:["business","launch","offer","sell","funnel","client","coaching","strategy","plan"],
+    writing:["journal","prompt","write","writing","story","book","ebook","course"]
+  };
+
+  function detectTopics(text){
+    text = (text||"").toLowerCase();
+    var hits = [];
+    for(var key in TOPICS){
+      var words = TOPICS[key];
+      for(var i=0;i<words.length;i++){
+        if(text.indexOf(words[i]) !== -1){ hits.push(key); break; }
+      }
+    }
+    return hits;
+  }
+
+  function overlap(a,b){
+    var n=0;
+    for(var i=0;i<a.length;i++){ if(b.indexOf(a[i])!==-1) n++; }
+    return n;
+  }
+
+  /* Gentle "better-aligned freebie" ideas keyed to the OFFER's topic. */
+  var BETTER_FREEBIE = {
+    canva:"a free 1-page Canva Quick-Start Checklist (the exact steps before someone needs your templates)",
+    content:"a free 7-Day Content Starter Calendar (warms people up for your bigger content offer)",
+    email:"a free Welcome Email Swipe File (a taste of the system inside your paid offer)",
+    etsy:"a free Etsy Listing Checklist (the natural step before your paid shop product)",
+    money:"a free 1-Page Money Reset Worksheet (the gentle first win before your paid program)",
+    faith:"a free 5-Day Devotional or Prayer Prompt set (heart-opening, then your deeper paid offer)",
+    food:"a free 3-Recipe Sampler or Meal-Plan Starter (a taste before your full paid plan)",
+    fitness:"a free 5-Minute Daily Movement Guide (the easy on-ramp to your paid program)",
+    biz:"a free 1-Page Quick-Win Worksheet from inside your method (proof your paid offer works)",
+    writing:"a free 10 Journal Prompts or a sample chapter (a true preview of your paid product)"
+  };
+
+  function titleCaseTopic(t){
+    var names={canva:"Canva & design",content:"content & social",email:"email & list",etsy:"Etsy & shop",money:"money & finance",faith:"faith",food:"food & recipes",fitness:"fitness & wellness",biz:"business & offers",writing:"writing & journaling"};
+    return names[t]||t;
+  }
+
+  function build(){
+    var freebie = $("freebie").value.trim();
+    var offer = $("offer").value.trim();
+    var audience = $("audience").value.trim();
+
+    if(!freebie || !offer){
+      $("out").className="empty";
+      $("out").innerHTML="Pop in both your freebie and your paid offer above, then tap the button. I've got you. 💛";
+      $("copy").style.display="none";
+      $("reset").style.display="none";
+      $("copied").textContent="";
+      return;
+    }
+
+    var who = audience || "your people";
+    var fTopics = detectTopics(freebie);
+    var oTopics = detectTopics(offer);
+    var shared = overlap(fTopics,oTopics);
+
+    /* Decide how strong the natural bridge is. */
+    var strength, scoreLabel, bridgeMsg, connects;
+    if(shared >= 1){
+      connects = true;
+      strength = "Strong & natural";
+      scoreLabel = "These flow together beautifully";
+      bridgeMsg = "Your freebie gives "+who+" a real first win with <strong>"+freebie+"</strong> — and the very next thing they'll want is the deeper help inside <strong>"+offer+"</strong>. Same world, next step up. That's the bridge.";
+    } else if(fTopics.length===0 || oTopics.length===0){
+      connects = true;
+      strength = "Probably fine";
+      scoreLabel = "Likely connected — just make the link clear";
+      bridgeMsg = "I couldn't fully 'read' the theme of one of these, so I'll trust you. If <strong>"+freebie+"</strong> solves the small first problem and <strong>"+offer+"</strong> solves the bigger next one for "+who+", you're golden. Just spell the link out for them.";
+    } else {
+      connects = false;
+      strength = "A little disconnected";
+      scoreLabel = "Different worlds — let's tighten the bridge";
+      bridgeMsg = "Right now <strong>"+freebie+"</strong> and <strong>"+offer+"</strong> feel like they're solving different problems for "+who+". That's okay! A freebie should be the FIRST step toward the exact thing your offer sells — so the move into buying feels obvious, not jarring.";
+    }
+
+    /* Transition lines she can copy. */
+    var lines = [
+      "“Loved "+freebie+"? It's just the first step. When you're ready to go deeper, "+offer+" picks up right where this leaves off.”",
+      "“You've got the starting point. "+offer+" is the shortcut to actually finishing — built for "+who+".”",
+      "“This freebie gives you the what. "+offer+" hands you the how (and saves you the guesswork).”"
+    ];
+
+    /* Where to mention the offer. */
+    var wheres = [
+      "<strong>On the freebie itself</strong> — add one soft line on the last page: “Want the next step? Here's "+offer+". ”",
+      "<strong>On the thank-you / confirmation page</strong> — right after they grab the freebie, while they're most excited: a friendly “while you're here” nudge to "+offer+".",
+      "<strong>In your emails</strong> — by email 2 or 3 of your welcome sequence, once you've delivered value, mention "+offer+" as the natural next step."
+    ];
+
+    var nudgeHTML = "";
+    if(!connects){
+      var idea = BETTER_FREEBIE[oTopics[0]] || "a free quick-win that's a true preview of your paid offer (so the next step feels obvious)";
+      nudgeHTML =
+        '<div class="nudge"><h3>💡 A gentler-aligned freebie idea</h3>'+
+        '<p>Since your offer is in the <span class="idea">'+titleCaseTopic(oTopics[0])+'</span> world, try '+
+        '<span class="idea">'+idea+'</span>. Keep your current freebie if you love it — just consider this one for warmer, ready-to-buy leads. 💛</p></div>';
+    }
+
+    var html =
+      '<div class="result">'+
+        '<span class="tag">Your Connection Plan</span>'+
+        '<h2>'+freebie+' &rarr; '+offer+'</h2>'+
+        '<p class="lead">Here’s how to connect them so buying feels like the natural next breath.</p>'+
+        '<div class="bridge-score">Bridge strength: <span>'+strength+'</span> &middot; '+scoreLabel+'</div>'+
+
+        '<div class="block"><h3><span class="ic">🌉</span> The bridge message</h3><p>'+bridgeMsg+'</p></div>'+
+
+        '<div class="block"><h3><span class="ic">📍</span> Where to mention your offer</h3>'+
+          '<div class="where-item">'+wheres[0]+'</div>'+
+          '<div class="where-item">'+wheres[1]+'</div>'+
+          '<div class="where-item">'+wheres[2]+'</div>'+
+        '</div>'+
+
+        '<div class="block lines"><h3><span class="ic">✍️</span> Copy-and-paste transition lines</h3>'+
+          '<div class="line">'+lines[0]+'</div>'+
+          '<div class="line">'+lines[1]+'</div>'+
+          '<div class="line">'+lines[2]+'</div>'+
+        '</div>'+
+
+        nudgeHTML+
+      '</div>';
+
+    $("out").className="";
+    $("out").innerHTML=html;
+    $("copy").style.display="block";
+    $("reset").style.display="block";
+    $("copied").textContent="";
+
+    /* Plain-text version for the clipboard. */
+    var plain = [];
+    plain.push("MY CONNECTION PLAN — Just Start Creators Club");
+    plain.push(freebie+" -> "+offer);
+    plain.push("");
+    plain.push("BRIDGE STRENGTH: "+strength+" ("+scoreLabel+")");
+    plain.push("");
+    plain.push("THE BRIDGE MESSAGE:");
+    plain.push(stripTags(bridgeMsg));
+    plain.push("");
+    plain.push("WHERE TO MENTION YOUR OFFER:");
+    plain.push("1. "+stripTags(wheres[0]));
+    plain.push("2. "+stripTags(wheres[1]));
+    plain.push("3. "+stripTags(wheres[2]));
+    plain.push("");
+    plain.push("TRANSITION LINES TO COPY:");
+    plain.push("- "+lines[0]);
+    plain.push("- "+lines[1]);
+    plain.push("- "+lines[2]);
+    if(!connects){
+      var idea2 = BETTER_FREEBIE[oTopics[0]] || "a free quick-win that's a true preview of your paid offer";
+      plain.push("");
+      plain.push("GENTLER-ALIGNED FREEBIE IDEA:");
+      plain.push("Try "+idea2+".");
+    }
+    plain.push("");
+    plain.push("Just Start. Perfect Not Required. 💛");
+    lastPlanText = plain.join("\n");
+  }
+
+  function stripTags(s){ return s.replace(/<[^>]+>/g,""); }
+
+  function copyPlan(){
+    if(!lastPlanText) return;
+    var done=function(){ $("copied").textContent="Copied! 💛"; };
+    if(navigator.clipboard && navigator.clipboard.writeText){
+      navigator.clipboard.writeText(lastPlanText).then(done,fallbackCopy);
+    } else { fallbackCopy(); }
+  }
+  function fallbackCopy(){
+    try{
+      var ta=document.createElement("textarea");
+      ta.value=lastPlanText; document.body.appendChild(ta); ta.select();
+      document.execCommand("copy"); document.body.removeChild(ta);
+      $("copied").textContent="Copied! 💛";
+    }catch(e){ $("copied").textContent="Press and hold to copy 💛"; }
+  }
+
+  function reset(){
+    $("freebie").value=""; $("offer").value=""; $("audience").value="";
+    lastPlanText="";
+    $("out").className="empty";
+    $("out").innerHTML="Every freebie is a little doorway. Let's make sure it opens toward your offer. 💛";
+    $("copy").style.display="none";
+    $("reset").style.display="none";
+    $("copied").textContent="";
+    $("freebie").focus();
+  }
+
+  $("go").addEventListener("click",build);
+  $("copy").addEventListener("click",copyPlan);
+  $("reset").addEventListener("click",reset);
+</script>
+</body>
+</html>

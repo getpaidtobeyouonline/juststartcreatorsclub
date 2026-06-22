@@ -1,0 +1,275 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>30-Day Content Idea Generator — Just Start Creators Club</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;600;700&family=Lora:ital,wght@0,400;0,500;1,400&family=Quicksand:wght@400;500;600;700&display=swap" rel="stylesheet" />
+<style>
+  :root{
+    --blush:#E3A9A1;--blush-soft:#F4DAD6;--cream:#FBF6EF;--mint:#B9DDC9;
+    --lilac:#CDB9DE;--taupe:#BCA890;--gold:#C9A53D;--charcoal:#403B38;
+    --serif:'Playfair Display',Georgia,serif;--serif-body:'Lora',Georgia,serif;
+    --sans:'Quicksand',-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;
+    --radius:16px;--radius-lg:20px;
+    --shadow:0 6px 20px rgba(64,59,56,.08);--shadow-lg:0 12px 32px rgba(64,59,56,.12);
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{font-family:var(--sans);color:var(--charcoal);background:var(--cream);line-height:1.6;-webkit-font-smoothing:antialiased}
+  .wrap{max-width:620px;margin:0 auto;padding:20px 18px 56px}
+  .app-header{background:linear-gradient(135deg,var(--blush-soft) 0%,var(--lilac) 55%,var(--blush) 100%);border-radius:var(--radius-lg);padding:24px 22px;box-shadow:var(--shadow);text-align:center;position:relative;overflow:hidden}
+  .app-header::after{content:"";position:absolute;top:-40px;right:-40px;width:130px;height:130px;background:radial-gradient(circle,rgba(201,165,61,.35),transparent 70%)}
+  .wordmark{font-weight:700;letter-spacing:.12em;text-transform:uppercase;font-size:.68rem;color:var(--charcoal);opacity:.75}
+  .app-header h1{font-family:var(--serif);font-weight:700;font-size:1.7rem;margin:6px 0 2px}
+  .app-header .sub{font-family:var(--serif-body);font-style:italic;opacity:.82;font-size:.98rem}
+  .desc{text-align:center;font-family:var(--serif-body);opacity:.85;margin:18px 4px 8px}
+  .card{background:#fff;border-radius:var(--radius);padding:22px;box-shadow:var(--shadow);border:1px solid rgba(188,168,144,.18);margin-top:20px}
+  label{display:block;font-weight:600;font-size:.9rem;margin:12px 0 6px}
+  select,input{width:100%;font-family:var(--sans);font-size:1rem;color:var(--charcoal);padding:13px 15px;border:1.5px solid rgba(188,168,144,.45);border-radius:12px;background:#fff}
+  select:focus,input:focus{outline:none;border-color:var(--blush);box-shadow:0 0 0 3px var(--blush-soft)}
+  .btn{font-family:var(--sans);font-weight:600;font-size:1rem;border:none;cursor:pointer;padding:14px 24px;border-radius:999px;transition:transform .15s,box-shadow .15s;box-shadow:var(--shadow);width:100%}
+  .btn:hover{transform:translateY(-2px);box-shadow:var(--shadow-lg)}
+  .btn:active{transform:translateY(0)}
+  .btn-primary{background:var(--gold);color:#fff;margin-top:18px}
+  .btn-ghost{background:transparent;border:2px solid var(--taupe);color:var(--charcoal);box-shadow:none;margin-top:10px}
+  .empty{font-family:var(--serif-body);font-style:italic;opacity:.8;text-align:center;padding:8px 0}
+  .plan-head{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:24px;flex-wrap:wrap}
+  .plan-head h2{font-family:var(--serif);font-size:1.3rem}
+  .progress{font-size:.85rem;font-weight:600;color:var(--charcoal);opacity:.85}
+  .progress span{color:var(--gold)}
+  .day{display:flex;gap:12px;align-items:flex-start;background:linear-gradient(135deg,var(--cream),#fff);border:1px solid rgba(188,168,144,.25);border-radius:14px;padding:14px 14px;margin-top:12px;cursor:pointer;transition:transform .12s,box-shadow .12s,opacity .2s}
+  .day:hover{transform:translateY(-2px);box-shadow:var(--shadow)}
+  .day.posted{opacity:.62;background:linear-gradient(135deg,var(--mint),#fff)}
+  .day.posted .daynum{background:var(--mint);color:var(--charcoal)}
+  .daynum{flex:0 0 auto;width:42px;height:42px;border-radius:12px;background:var(--blush-soft);color:var(--charcoal);font-weight:700;font-family:var(--serif);font-size:.78rem;display:flex;flex-direction:column;align-items:center;justify-content:center;line-height:1}
+  .daynum small{font-weight:600;font-size:.55rem;letter-spacing:.05em;text-transform:uppercase;opacity:.7;font-family:var(--sans)}
+  .daybody{flex:1;min-width:0}
+  .ctype{display:inline-block;font-weight:600;font-size:.64rem;letter-spacing:.07em;text-transform:uppercase;padding:3px 10px;border-radius:999px;margin-bottom:6px;color:#fff}
+  .daybody p{font-family:var(--serif-body);font-size:.97rem;line-height:1.5}
+  .check{flex:0 0 auto;font-size:1.1rem;color:var(--mint);align-self:center;width:20px;text-align:center}
+  .day:not(.posted) .check{opacity:.25;color:var(--taupe)}
+  .toast{position:fixed;left:50%;bottom:26px;transform:translateX(-50%) translateY(20px);background:var(--charcoal);color:#fff;padding:12px 22px;border-radius:999px;font-weight:600;font-size:.92rem;box-shadow:var(--shadow-lg);opacity:0;pointer-events:none;transition:opacity .25s,transform .25s;z-index:50}
+  .toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+  .hint{font-family:var(--serif-body);font-style:italic;font-size:.85rem;opacity:.75;text-align:center;margin-top:14px}
+  .app-footer{margin-top:38px;text-align:center;font-family:var(--serif-body);font-style:italic;opacity:.8;border-top:1px solid rgba(188,168,144,.3);padding-top:20px;font-size:.92rem}
+  .app-footer a{color:var(--gold);font-family:var(--sans);font-style:normal;font-weight:600;text-decoration:none}
+  @media (max-width:520px){.app-header h1{font-size:1.45rem}}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header class="app-header">
+    <div class="wordmark">Just Start Creators Club</div>
+    <h1>30-Day Content Idea Generator</h1>
+    <div class="sub">A whole month of post ideas from one product or topic</div>
+  </header>
+
+  <p class="desc">Tell me what you create. I'll hand you 30 ready-to-post ideas — a warm mix of teaching, story, connection, and gentle selling. No more blank-page panic. 💛</p>
+
+  <div class="card">
+    <label for="topic">What's your product, topic, or niche?</label>
+    <input id="topic" type="text" placeholder="e.g. budget-friendly meal planning, faith journals, handmade candles" />
+
+    <label for="cta">Your offer or product name (optional)</label>
+    <input id="cta" type="text" placeholder="e.g. my $17 Meal Plan Mini-Kit" />
+
+    <button class="btn btn-primary" id="go">Generate My 30-Day Plan</button>
+    <button class="btn btn-ghost" id="copy" style="display:none">Copy 30-Day Plan</button>
+    <button class="btn btn-ghost" id="reset" style="display:none">Reset</button>
+
+    <div id="out" class="empty" style="margin-top:18px">A whole month of content is hiding inside your one good idea. Let's pull it out. 💛</div>
+  </div>
+
+  <footer class="app-footer">
+    Just Start. Perfect Not Required. 💛<br />
+    Just Start Creators Club
+  </footer>
+
+</div>
+
+<div class="toast" id="toast">Copied! 💛</div>
+
+<script>
+  /* Content-type templates. Each: type label, pill color, and an array of
+     prompt builders that take (topic, offer) and return a personalized line.
+     A rich rotation keeps the educate / inspire / connect / sell mix varied. */
+  var COLORS={
+    tip:'#C9A53D', story:'#E3A9A1', bts:'#CDB9DE', testimonial:'#B9DDC9',
+    question:'#BCA890', promo:'#403B38', myth:'#E3A9A1', list:'#C9A53D',
+    inspire:'#CDB9DE', howto:'#B9DDC9', relatable:'#BCA890', value:'#C9A53D'
+  };
+
+  var TEMPLATES=[
+    {type:'Tip', key:'tip', f:function(t,o){return 'Share one quick beginner tip about '+t+' that you wish you knew when you started.';}},
+    {type:'Story', key:'story', f:function(t,o){return 'Tell the story of WHY you got into '+t+'. What lit the spark?';}},
+    {type:'Question', key:'question', f:function(t,o){return 'Ask your audience: "What’s your biggest struggle with '+t+' right now?" and invite replies.';}},
+    {type:'Behind the Scenes', key:'bts', f:function(t,o){return 'Show a behind-the-scenes peek of you working on '+t+' — messy desk and all.';}},
+    {type:'How-To', key:'howto', f:function(t,o){return 'Walk through 3 simple steps to get started with '+t+'. Keep it doable.';}},
+    {type:'Myth-Bust', key:'myth', f:function(t,o){return 'Bust a common myth people believe about '+t+'. Then share the truth.';}},
+    {type:'Testimonial', key:'testimonial', f:function(t,o){return 'Share a kind word, win, or thank-you you received about '+(o?o:t)+'. Screenshots welcome.';}},
+    {type:'List', key:'list', f:function(t,o){return 'Post a "5 things" list — 5 tools, mistakes, or must-haves for '+t+'.';}},
+    {type:'Inspire', key:'inspire', f:function(t,o){return 'Share an encouraging reminder for anyone feeling stuck with '+t+'. Lead with heart.';}},
+    {type:'Relatable', key:'relatable', f:function(t,o){return 'Post a "tell me you do '+t+' without telling me" relatable moment your people will laugh at.';}},
+    {type:'Value', key:'value', f:function(t,o){return 'Give away one free, genuinely useful resource or hack about '+t+'.';}},
+    {type:'Tip', key:'tip', f:function(t,o){return 'Share a tiny time-saver that makes '+t+' easier for busy women.';}},
+    {type:'Story', key:'story', f:function(t,o){return 'Share a mistake you made with '+t+' and the lesson it taught you.';}},
+    {type:'Promo', key:'promo', f:function(t,o){return 'Gently introduce '+(o?o:'your offer')+' and who it’s perfect for. No pushiness — just an invitation.';}},
+    {type:'Question', key:'question', f:function(t,o){return 'Run a "this or that" poll about '+t+' to spark easy engagement.';}},
+    {type:'How-To', key:'howto', f:function(t,o){return 'Answer the #1 question beginners ask about '+t+' in plain language.';}},
+    {type:'Behind the Scenes', key:'bts', f:function(t,o){return 'Share your real "before vs. now" journey with '+t+'.';}},
+    {type:'Inspire', key:'inspire', f:function(t,o){return 'Post a short faith-led or mindset note about starting before you feel ready — tied to '+t+'.';}},
+    {type:'Value', key:'value', f:function(t,o){return 'Share a checklist your audience can save and use for '+t+'.';}},
+    {type:'Testimonial', key:'testimonial', f:function(t,o){return 'Reshare a result, transformation, or progress moment from someone you helped with '+t+'.';}},
+    {type:'List', key:'list', f:function(t,o){return 'Post "3 mistakes to avoid" when getting started with '+t+'.';}},
+    {type:'Relatable', key:'relatable', f:function(t,o){return 'Share the moment in '+t+' that always makes you smile (or sigh). Let people feel seen.';}},
+    {type:'Story', key:'story', f:function(t,o){return 'Take your audience inside a typical day creating '+t+'. Real and unfiltered.';}},
+    {type:'Tip', key:'tip', f:function(t,o){return 'Share your favorite free tool or app for '+t+' and how you use it.';}},
+    {type:'Question', key:'question', f:function(t,o){return 'Ask: "If you could fix ONE thing about '+t+' instantly, what would it be?"';}},
+    {type:'Promo', key:'promo', f:function(t,o){return 'Share a quick demo or sneak peek of '+(o?o:'what you offer')+' in action.';}},
+    {type:'How-To', key:'howto', f:function(t,o){return 'Teach a "do this, not that" comparison for '+t+'.';}},
+    {type:'Inspire', key:'inspire', f:function(t,o){return 'Celebrate how far you’ve come with '+t+' — and remind others their start counts too.';}},
+    {type:'Value', key:'value', f:function(t,o){return 'Bundle your best '+t+' tips into one "save this for later" post.';}},
+    {type:'Promo', key:'promo', f:function(t,o){return 'Make a warm, clear invitation: tell your people exactly how to get '+(o?o:'your offer')+' today.';}}
+  ];
+
+  var current=[];      // current plan: {day, type, key, text}
+  var currentKey='';   // localStorage key tied to topic
+
+  function cap(s){return s? s.charAt(0).toUpperCase()+s.slice(1):s;}
+
+  function buildPlan(topic, offer){
+    var plan=[];
+    for(var i=0;i<30;i++){
+      var tpl=TEMPLATES[i % TEMPLATES.length];
+      plan.push({day:i+1, type:tpl.type, key:tpl.key, text:tpl.f(topic, offer)});
+    }
+    return plan;
+  }
+
+  function storageKey(topic){
+    var safe=topic.toLowerCase().replace(/[^a-z0-9]+/g,'_').slice(0,40);
+    return 'jscc_content30_'+safe;
+  }
+
+  function loadPosted(){
+    try{ return JSON.parse(localStorage.getItem(currentKey)||'{}'); }catch(e){ return {}; }
+  }
+  function savePosted(map){
+    try{ localStorage.setItem(currentKey, JSON.stringify(map)); }catch(e){}
+  }
+
+  function render(){
+    var posted=loadPosted();
+    var done=0, html='';
+    for(var i=0;i<current.length;i++){ if(posted[current[i].day]) done++; }
+
+    html+='<div class="plan-head"><h2>Your 30-Day Plan</h2>'+
+          '<div class="progress"><span id="doneCount">'+done+'</span>/30 posted</div></div>';
+
+    for(var j=0;j<current.length;j++){
+      var d=current[j];
+      var isPosted=posted[d.day]?' posted':'';
+      var color=COLORS[d.key]||'#C9A53D';
+      html+='<div class="day'+isPosted+'" data-day="'+d.day+'">'+
+              '<div class="daynum">Day<br>'+d.day+'</div>'+
+              '<div class="daybody">'+
+                '<span class="ctype" style="background:'+color+'">'+d.type+'</span>'+
+                '<p>'+d.text+'</p>'+
+              '</div>'+
+              '<div class="check">'+(posted[d.day]?'✓':'○')+'</div>'+
+            '</div>';
+    }
+    html+='<p class="hint">Tap any day to mark it "posted" — your progress saves on this device. 💛</p>';
+
+    var out=document.getElementById('out');
+    out.className='';
+    out.innerHTML=html;
+
+    var days=out.querySelectorAll('.day');
+    for(var k=0;k<days.length;k++){ days[k].addEventListener('click', togglePosted); }
+
+    document.getElementById('copy').style.display='block';
+    document.getElementById('reset').style.display='block';
+  }
+
+  function togglePosted(){
+    var day=this.getAttribute('data-day');
+    var posted=loadPosted();
+    if(posted[day]){ delete posted[day]; } else { posted[day]=true; }
+    savePosted(posted);
+    render();
+  }
+
+  function generate(){
+    var topic=(document.getElementById('topic').value||'').trim();
+    var offer=(document.getElementById('cta').value||'').trim();
+    if(!topic){
+      var out=document.getElementById('out');
+      out.className='empty';
+      out.innerHTML='Pop in your topic above first, lovely — even one or two words is plenty. 💛';
+      return;
+    }
+    currentKey=storageKey(topic);
+    current=buildPlan(topic, offer);
+    render();
+  }
+
+  function planToText(){
+    var topic=(document.getElementById('topic').value||'').trim();
+    var lines=['30-Day Content Plan — '+cap(topic), 'Just Start Creators Club 💛', ''];
+    for(var i=0;i<current.length;i++){
+      var d=current[i];
+      lines.push('Day '+d.day+' ['+d.type+']: '+d.text);
+    }
+    lines.push('', 'Just Start. Perfect Not Required. 💛');
+    return lines.join('\n');
+  }
+
+  function showToast(){
+    var t=document.getElementById('toast');
+    t.classList.add('show');
+    setTimeout(function(){ t.classList.remove('show'); }, 1600);
+  }
+
+  function copyPlan(){
+    if(!current.length) return;
+    var text=planToText();
+    if(navigator.clipboard && navigator.clipboard.writeText){
+      navigator.clipboard.writeText(text).then(showToast, fallbackCopy.bind(null,text));
+    } else {
+      fallbackCopy(text);
+    }
+  }
+  function fallbackCopy(text){
+    try{
+      var ta=document.createElement('textarea');
+      ta.value=text; ta.style.position='fixed'; ta.style.opacity='0';
+      document.body.appendChild(ta); ta.focus(); ta.select();
+      document.execCommand('copy');
+      document.body.removeChild(ta);
+      showToast();
+    }catch(e){}
+  }
+
+  function resetAll(){
+    current=[]; currentKey='';
+    document.getElementById('topic').value='';
+    document.getElementById('cta').value='';
+    var out=document.getElementById('out');
+    out.className='empty';
+    out.innerHTML='Fresh start! Drop in a new topic and let’s make another month of magic. 💛';
+    document.getElementById('copy').style.display='none';
+    document.getElementById('reset').style.display='none';
+    document.getElementById('topic').focus();
+  }
+
+  document.getElementById('go').addEventListener('click', generate);
+  document.getElementById('copy').addEventListener('click', copyPlan);
+  document.getElementById('reset').addEventListener('click', resetAll);
+  document.getElementById('topic').addEventListener('keydown', function(e){ if(e.key==='Enter'){ generate(); } });
+</script>
+</body>
+</html>

@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Simple Pricing Calculator — Just Start Creators Club</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;600;700&family=Lora:ital,wght@0,400;0,500;1,400&family=Quicksand:wght@400;500;600;700&display=swap" rel="stylesheet" />
+<style>
+  :root{
+    --blush:#E3A9A1;--blush-soft:#F4DAD6;--cream:#FBF6EF;--mint:#B9DDC9;
+    --lilac:#CDB9DE;--taupe:#BCA890;--gold:#C9A53D;--charcoal:#403B38;
+    --serif:'Playfair Display',Georgia,serif;--serif-body:'Lora',Georgia,serif;
+    --sans:'Quicksand',-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;
+    --radius:16px;--radius-lg:20px;
+    --shadow:0 6px 20px rgba(64,59,56,.08);--shadow-lg:0 12px 32px rgba(64,59,56,.12);
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{font-family:var(--sans);color:var(--charcoal);background:var(--cream);line-height:1.6;-webkit-font-smoothing:antialiased}
+  .wrap{max-width:620px;margin:0 auto;padding:20px 18px 56px}
+  .app-header{background:linear-gradient(135deg,var(--blush-soft) 0%,var(--lilac) 55%,var(--blush) 100%);border-radius:var(--radius-lg);padding:24px 22px;box-shadow:var(--shadow);text-align:center;position:relative;overflow:hidden}
+  .app-header::after{content:"";position:absolute;top:-40px;right:-40px;width:130px;height:130px;background:radial-gradient(circle,rgba(201,165,61,.35),transparent 70%)}
+  .wordmark{font-weight:700;letter-spacing:.12em;text-transform:uppercase;font-size:.68rem;color:var(--charcoal);opacity:.75}
+  .app-header h1{font-family:var(--serif);font-weight:700;font-size:1.7rem;margin:6px 0 2px}
+  .app-header .sub{font-family:var(--serif-body);font-style:italic;opacity:.82;font-size:.98rem}
+  .desc{text-align:center;font-family:var(--serif-body);opacity:.85;margin:18px 4px 8px}
+  .card{background:#fff;border-radius:var(--radius);padding:22px;box-shadow:var(--shadow);border:1px solid rgba(188,168,144,.18);margin-top:20px}
+  label{display:block;font-weight:600;font-size:.9rem;margin:18px 0 6px}
+  label:first-of-type{margin-top:4px}
+  .hint{font-family:var(--serif-body);font-style:italic;font-size:.82rem;opacity:.7;margin:-2px 0 10px}
+  .slider-row{display:flex;align-items:center;gap:14px}
+  input[type=range]{-webkit-appearance:none;appearance:none;flex:1;height:8px;border-radius:999px;background:linear-gradient(90deg,var(--blush-soft),var(--lilac));outline:none;padding:0;border:none}
+  input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;appearance:none;width:28px;height:28px;border-radius:50%;background:var(--gold);box-shadow:var(--shadow);cursor:pointer;border:3px solid #fff}
+  input[type=range]::-moz-range-thumb{width:28px;height:28px;border-radius:50%;background:var(--gold);box-shadow:var(--shadow);cursor:pointer;border:3px solid #fff}
+  .pill{min-width:96px;text-align:center;font-family:var(--sans);font-weight:600;font-size:.82rem;background:var(--cream);border:1.5px solid rgba(188,168,144,.45);border-radius:999px;padding:7px 10px;color:var(--charcoal)}
+  .btn{font-family:var(--sans);font-weight:600;font-size:1rem;border:none;cursor:pointer;padding:14px 24px;border-radius:999px;transition:transform .15s,box-shadow .15s;box-shadow:var(--shadow);width:100%}
+  .btn:hover{transform:translateY(-2px);box-shadow:var(--shadow-lg)}
+  .btn:active{transform:translateY(0)}
+  .btn-primary{background:var(--gold);color:#fff;margin-top:22px}
+  .btn-ghost{background:transparent;border:2px solid var(--taupe);color:var(--charcoal);box-shadow:none;margin-top:10px}
+  .result{margin-top:20px;background:linear-gradient(135deg,var(--cream),var(--blush-soft));border-radius:var(--radius);padding:26px 22px;text-align:center;border:1px solid rgba(188,168,144,.25)}
+  .result .tag{display:inline-block;background:var(--gold);color:#fff;font-weight:600;font-size:.72rem;letter-spacing:.08em;text-transform:uppercase;padding:5px 13px;border-radius:999px;margin-bottom:12px}
+  .result .price{font-family:var(--serif);font-weight:700;font-size:3rem;line-height:1.05;color:var(--charcoal);margin:4px 0 2px}
+  .result .range{font-family:var(--sans);font-weight:600;font-size:.9rem;opacity:.7;margin-bottom:10px}
+  .result p{font-family:var(--serif-body);opacity:.92}
+  .result .why{margin-top:12px;font-size:.92rem;font-style:italic;opacity:.85}
+  .empty{font-family:var(--serif-body);font-style:italic;opacity:.8;text-align:center;padding:14px 6px}
+  .app-footer{margin-top:38px;text-align:center;font-family:var(--serif-body);font-style:italic;opacity:.8;border-top:1px solid rgba(188,168,144,.3);padding-top:20px;font-size:.92rem}
+  .app-footer a{color:var(--gold);font-family:var(--sans);font-style:normal;font-weight:600;text-decoration:none}
+  @media (max-width:520px){.app-header h1{font-size:1.45rem}.result .price{font-size:2.5rem}}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header class="app-header">
+    <div class="wordmark">Just Start Creators Club</div>
+    <h1>Simple Pricing Calculator</h1>
+    <div class="sub">Price it now — the quick, no-overwhelm way</div>
+  </header>
+
+  <p class="desc">Three little sliders, one big button. No spreadsheets, no second-guessing — just a price you can start with today. 💛</p>
+
+  <div class="card">
+    <label for="value">How much does this help someone? <span class="hint" style="font-style:normal;opacity:.6">(1–5)</span></label>
+    <div class="hint">A little tip, a quick win = lower. A real transformation = higher.</div>
+    <div class="slider-row">
+      <input type="range" id="value" min="1" max="5" step="1" value="3" />
+      <span class="pill" id="valueOut">A solid help</span>
+    </div>
+
+    <label for="time">How long did it take you to make?</label>
+    <div class="hint">Your time and care count — they're part of the price.</div>
+    <div class="slider-row">
+      <input type="range" id="time" min="1" max="5" step="1" value="2" />
+      <span class="pill" id="timeOut">A few hours</span>
+    </div>
+
+    <label for="fair">What feels fair to you?</label>
+    <div class="hint">Trust your gut here. Most beginners aim a touch too low.</div>
+    <div class="slider-row">
+      <input type="range" id="fair" min="1" max="5" step="1" value="3" />
+      <span class="pill" id="fairOut">Feels right</span>
+    </div>
+
+    <button class="btn btn-primary" id="go">Suggest My Price</button>
+    <button class="btn btn-ghost" id="reset" style="display:none">Start Over</button>
+
+    <div id="out" class="empty">Slide, breathe, and tap the button. There's no wrong answer — only a starting point. 💛</div>
+  </div>
+
+  <footer class="app-footer">
+    Just Start. Perfect Not Required. 💛<br />
+    Just Start Creators Club
+  </footer>
+
+</div>
+
+<script>
+  var VALUE_LABELS={1:"A tiny tip",2:"A nice little help",3:"A solid help",4:"A real difference",5:"Life-changing"};
+  var TIME_LABELS={1:"Under an hour",2:"A few hours",3:"A full day",4:"Several days",5:"Weeks of work"};
+  var FAIR_LABELS={1:"Keep it gentle",2:"On the low side",3:"Feels right",4:"A brave price",5:"I know my worth"};
+
+  function syncLabels(){
+    document.getElementById('valueOut').textContent=VALUE_LABELS[document.getElementById('value').value];
+    document.getElementById('timeOut').textContent=TIME_LABELS[document.getElementById('time').value];
+    document.getElementById('fairOut').textContent=FAIR_LABELS[document.getElementById('fair').value];
+  }
+
+  var REASSURE=[
+    "This is a starting point, not a forever number. You can always adjust. 💛",
+    "It's priced to sell AND to honour your effort. That's the sweet spot.",
+    "If it feels a tiny bit scary, that usually means it's about right.",
+    "Someone out there needs exactly this. Let them pay you for it.",
+    "Done and priced beats perfect and free. Go share it!"
+  ];
+
+  function suggest(){
+    var v=+document.getElementById('value').value;
+    var t=+document.getElementById('time').value;
+    var f=+document.getElementById('fair').value;
+
+    // Simple, friendly formula -> one clear price.
+    // Base scales with value, nudged by time and "what feels fair".
+    var score=(v*3.2)+(t*1.6)+(f*1.4); // ~6.2 to 30.8
+    var raw=4+(score*2.4);             // ~$19 to ~$78
+
+    // Round to a warm, confident number ending in 7 or 9.
+    var price=Math.round(raw);
+    if(price<9) price=9;
+    var ending=price%10;
+    if(ending<=2){ price=price-ending+7; }
+    else if(ending<=6){ price=price-ending+7; }
+    else { price=price-ending+9; }
+    if(price<7) price=7;
+
+    var low=Math.max(5,price-Math.round(price*0.25));
+    var high=price+Math.round(price*0.30);
+
+    var why=REASSURE[Math.floor(Math.random()*REASSURE.length)];
+
+    document.getElementById('out').className='';
+    document.getElementById('out').innerHTML=
+      '<div class="result">'+
+        '<span class="tag">Your Suggested Price</span>'+
+        '<div class="price">$'+price+'</div>'+
+        '<div class="range">A comfy range: $'+low+' – $'+high+'</div>'+
+        '<p>This price respects your work <em>and</em> stays easy to say yes to.</p>'+
+        '<p class="why">'+why+'</p>'+
+      '</div>';
+    document.getElementById('reset').style.display='block';
+  }
+
+  function reset(){
+    document.getElementById('value').value=3;
+    document.getElementById('time').value=2;
+    document.getElementById('fair').value=3;
+    syncLabels();
+    var out=document.getElementById('out');
+    out.className='empty';
+    out.textContent="Slide, breathe, and tap the button. There's no wrong answer — only a starting point. 💛";
+    document.getElementById('reset').style.display='none';
+  }
+
+  document.getElementById('value').addEventListener('input',syncLabels);
+  document.getElementById('time').addEventListener('input',syncLabels);
+  document.getElementById('fair').addEventListener('input',syncLabels);
+  document.getElementById('go').addEventListener('click',suggest);
+  document.getElementById('reset').addEventListener('click',reset);
+  syncLabels();
+</script>
+</body>
+</html>

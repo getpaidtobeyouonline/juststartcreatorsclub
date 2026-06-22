@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Project Finisher — Just Start Creators Club</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;600;700&family=Lora:ital,wght@0,400;0,500;1,400&family=Quicksand:wght@400;500;600;700&display=swap" rel="stylesheet" />
+<style>
+  :root{
+    --blush:#E3A9A1;--blush-soft:#F4DAD6;--cream:#FBF6EF;--mint:#B9DDC9;
+    --lilac:#CDB9DE;--taupe:#BCA890;--gold:#C9A53D;--charcoal:#403B38;
+    --serif:'Playfair Display',Georgia,serif;--serif-body:'Lora',Georgia,serif;
+    --sans:'Quicksand',-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;
+    --radius:16px;--radius-lg:20px;
+    --shadow:0 6px 20px rgba(64,59,56,.08);--shadow-lg:0 12px 32px rgba(64,59,56,.12);
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{font-family:var(--sans);color:var(--charcoal);background:var(--cream);line-height:1.6;-webkit-font-smoothing:antialiased}
+  .wrap{max-width:620px;margin:0 auto;padding:20px 18px 56px}
+  .app-header{background:linear-gradient(135deg,var(--blush-soft) 0%,var(--lilac) 55%,var(--blush) 100%);border-radius:var(--radius-lg);padding:24px 22px;box-shadow:var(--shadow);text-align:center;position:relative;overflow:hidden}
+  .app-header::after{content:"";position:absolute;top:-40px;right:-40px;width:130px;height:130px;background:radial-gradient(circle,rgba(201,165,61,.35),transparent 70%)}
+  .wordmark{font-weight:700;letter-spacing:.12em;text-transform:uppercase;font-size:.68rem;color:var(--charcoal);opacity:.75}
+  .app-header h1{font-family:var(--serif);font-weight:700;font-size:1.7rem;margin:6px 0 2px}
+  .app-header .sub{font-family:var(--serif-body);font-style:italic;opacity:.82;font-size:.98rem}
+  .desc{text-align:center;font-family:var(--serif-body);opacity:.85;margin:18px 4px 8px}
+  .card{background:#fff;border-radius:var(--radius);padding:22px;box-shadow:var(--shadow);border:1px solid rgba(188,168,144,.18);margin-top:20px}
+  label{display:block;font-weight:600;font-size:.9rem;margin:12px 0 6px}
+  select,input,textarea{width:100%;font-family:var(--sans);font-size:1rem;color:var(--charcoal);padding:13px 15px;border:1.5px solid rgba(188,168,144,.45);border-radius:12px;background:#fff}
+  textarea{resize:vertical;min-height:96px;line-height:1.5}
+  select:focus,input:focus,textarea:focus{outline:none;border-color:var(--blush);box-shadow:0 0 0 3px var(--blush-soft)}
+  .hint{font-family:var(--serif-body);font-style:italic;font-size:.85rem;opacity:.75;margin-top:6px}
+  .btn{font-family:var(--sans);font-weight:600;font-size:1rem;border:none;cursor:pointer;padding:14px 24px;border-radius:999px;transition:transform .15s,box-shadow .15s;box-shadow:var(--shadow);width:100%}
+  .btn:hover{transform:translateY(-2px);box-shadow:var(--shadow-lg)}
+  .btn:active{transform:translateY(0)}
+  .btn-primary{background:var(--gold);color:#fff;margin-top:18px}
+  .btn-ghost{background:transparent;border:2px solid var(--taupe);color:var(--charcoal);box-shadow:none;margin-top:10px}
+  .btn-small{width:auto;padding:10px 18px;font-size:.88rem}
+  .empty{font-family:var(--serif-body);font-style:italic;opacity:.8;text-align:center;padding:8px 0}
+
+  /* project board */
+  .proj-name{font-family:var(--serif);font-size:1.3rem;text-align:center;margin-bottom:2px}
+  .proj-stuck{font-family:var(--serif-body);font-style:italic;font-size:.9rem;opacity:.8;text-align:center;margin-bottom:16px}
+
+  /* progress bar */
+  .progress-wrap{margin:6px 0 18px}
+  .progress-track{height:14px;background:var(--blush-soft);border-radius:999px;overflow:hidden}
+  .progress-fill{height:100%;width:0;background:linear-gradient(90deg,var(--mint),var(--gold));border-radius:999px;transition:width .4s ease}
+  .progress-label{text-align:center;font-size:.85rem;font-weight:600;margin-top:8px;opacity:.85}
+  .progress-label span{color:var(--gold)}
+
+  /* smallest next step spotlight */
+  .spotlight{background:linear-gradient(135deg,var(--cream),var(--mint));border-radius:var(--radius);padding:18px 18px;text-align:center;border:1px solid rgba(188,168,144,.25);margin-bottom:18px}
+  .spotlight .tag{display:inline-block;background:var(--gold);color:#fff;font-weight:600;font-size:.7rem;letter-spacing:.08em;text-transform:uppercase;padding:5px 13px;border-radius:999px;margin-bottom:10px}
+  .spotlight h3{font-family:var(--serif);font-size:1.15rem;margin-bottom:4px}
+  .spotlight p{font-family:var(--serif-body);font-size:.86rem;opacity:.8}
+
+  /* checklist */
+  .steps{list-style:none;margin:4px 0 6px}
+  .step{display:flex;align-items:flex-start;gap:12px;background:#fff;border:1.5px solid rgba(188,168,144,.3);border-radius:12px;padding:13px 14px;margin-bottom:9px;cursor:pointer;transition:background .15s,border-color .15s}
+  .step:hover{border-color:var(--blush)}
+  .step .box{flex:0 0 24px;width:24px;height:24px;border-radius:7px;border:2px solid var(--taupe);display:flex;align-items:center;justify-content:center;font-size:.9rem;color:#fff;transition:background .15s,border-color .15s;margin-top:1px}
+  .step .txt{flex:1;font-size:.96rem}
+  .step.done{background:var(--blush-soft);border-color:var(--mint)}
+  .step.done .box{background:var(--mint);border-color:var(--mint)}
+  .step.done .txt{text-decoration:line-through;opacity:.6}
+  .step .num{font-weight:700;color:var(--gold);margin-right:6px}
+
+  /* celebration */
+  .celebrate{background:linear-gradient(135deg,var(--blush-soft),var(--lilac));border-radius:var(--radius);padding:24px;text-align:center;border:1px solid rgba(188,168,144,.25);margin-bottom:18px}
+  .celebrate .big{font-size:2rem}
+  .celebrate h3{font-family:var(--serif);font-size:1.4rem;margin:6px 0 4px}
+  .celebrate p{font-family:var(--serif-body);opacity:.9}
+
+  .app-footer{margin-top:38px;text-align:center;font-family:var(--serif-body);font-style:italic;opacity:.8;border-top:1px solid rgba(188,168,144,.3);padding-top:20px;font-size:.92rem}
+  .app-footer a{color:var(--gold);font-family:var(--sans);font-style:normal;font-weight:600;text-decoration:none}
+  @media (max-width:520px){.app-header h1{font-size:1.45rem}}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header class="app-header">
+    <div class="wordmark">Just Start Creators Club</div>
+    <h1>Project Finisher</h1>
+    <div class="sub">Break a stalled project into finishable steps</div>
+  </header>
+
+  <p class="desc">That thing you started but never finished? Let's gently get it across the line — one tiny step at a time. 💛</p>
+
+  <!-- SETUP -->
+  <div class="card" id="setup-card">
+    <label for="proj">What's the project you want to finish?</label>
+    <input id="proj" type="text" placeholder="e.g. My first digital planner" />
+
+    <label for="stuck">Where are you stuck right now? (optional)</label>
+    <input id="stuck" type="text" placeholder="e.g. I haven't designed the cover" />
+
+    <label for="steps-in">What's left to do? One step per line.</label>
+    <textarea id="steps-in" placeholder="Design the cover&#10;Write the intro page&#10;Export as PDF&#10;Upload to my shop"></textarea>
+    <p class="hint">Not sure? Just answer one question: what's the very next physical action you could take? Type that. We'll build from there. 💛</p>
+
+    <button class="btn btn-primary" id="build">Build My Finish Line</button>
+  </div>
+
+  <!-- BOARD -->
+  <div class="card" id="board-card" style="display:none">
+    <div class="proj-name" id="board-name"></div>
+    <div class="proj-stuck" id="board-stuck"></div>
+
+    <div class="progress-wrap">
+      <div class="progress-track"><div class="progress-fill" id="fill"></div></div>
+      <div class="progress-label" id="plabel"></div>
+    </div>
+
+    <div id="spotlight-slot"></div>
+
+    <ol class="steps" id="steps"></ol>
+
+    <button class="btn btn-ghost btn-small" id="addmore" style="margin-top:6px">+ Add another step</button>
+    <button class="btn btn-ghost" id="reset">Start a New Project</button>
+  </div>
+
+  <footer class="app-footer">
+    Just Start. Perfect Not Required. 💛<br />
+    Just Start Creators Club
+  </footer>
+
+</div>
+
+<script>
+  var KEY='jscc_project_finisher';
+  var state={name:'',stuck:'',steps:[]}; // steps: [{text, done}]
+
+  function save(){
+    try{ localStorage.setItem(KEY,JSON.stringify(state)); }catch(e){}
+  }
+  function load(){
+    try{
+      var d=JSON.parse(localStorage.getItem(KEY)||'null');
+      if(d&&d.steps&&d.steps.length){ state=d; return true; }
+    }catch(e){}
+    return false;
+  }
+
+  function $(id){ return document.getElementById(id); }
+
+  function build(){
+    var name=$('proj').value.trim();
+    var stuck=$('stuck').value.trim();
+    var lines=$('steps-in').value.split('\n').map(function(s){return s.trim();}).filter(function(s){return s;});
+    if(!name){ $('proj').focus(); $('proj').style.borderColor='var(--blush)'; return; }
+    if(!lines.length){ $('steps-in').focus(); $('steps-in').style.borderColor='var(--blush)'; return; }
+    state={name:name,stuck:stuck,steps:lines.map(function(t){return {text:t,done:false};})};
+    save();
+    render();
+  }
+
+  function toggle(i){
+    state.steps[i].done=!state.steps[i].done;
+    save();
+    render();
+  }
+
+  function addMore(){
+    var t=prompt("What's the next small step you want to add?");
+    if(t&&t.trim()){
+      state.steps.push({text:t.trim(),done:false});
+      save();
+      render();
+    }
+  }
+
+  function reset(){
+    state={name:'',stuck:'',steps:[]};
+    try{ localStorage.removeItem(KEY); }catch(e){}
+    $('proj').value=''; $('stuck').value=''; $('steps-in').value='';
+    $('proj').style.borderColor=''; $('steps-in').style.borderColor='';
+    $('board-card').style.display='none';
+    $('setup-card').style.display='block';
+    window.scrollTo({top:0,behavior:'smooth'});
+  }
+
+  function nextUnchecked(){
+    for(var i=0;i<state.steps.length;i++){ if(!state.steps[i].done) return i; }
+    return -1;
+  }
+
+  function render(){
+    $('setup-card').style.display='none';
+    $('board-card').style.display='block';
+    $('board-name').textContent=state.name;
+    $('board-stuck').textContent=state.stuck?('Was stuck on: '+state.stuck):'';
+    $('board-stuck').style.display=state.stuck?'block':'none';
+
+    var total=state.steps.length;
+    var done=state.steps.filter(function(s){return s.done;}).length;
+    var pct=total?Math.round(done/total*100):0;
+    $('fill').style.width=pct+'%';
+    $('plabel').innerHTML='<span>'+done+' of '+total+'</span> steps finished · '+pct+'%';
+
+    // spotlight or celebration
+    var nxt=nextUnchecked();
+    var slot=$('spotlight-slot');
+    if(nxt===-1&&total>0){
+      slot.innerHTML='<div class="celebrate"><div class="big">🎉</div><h3>You finished it!</h3>'+
+        '<p>You actually crossed the finish line on <strong>'+esc(state.name)+'</strong>. Perfect was never required — you just kept going. So proud of you. 💛</p></div>';
+    }else if(nxt>-1){
+      slot.innerHTML='<div class="spotlight"><span class="tag">Smallest Next Step</span>'+
+        '<h3>'+esc(state.steps[nxt].text)+'</h3>'+
+        '<p>Forget the rest for a second. Just do this one thing. That\'s all. 💛</p></div>';
+    }else{
+      slot.innerHTML='';
+    }
+
+    // checklist
+    var html='';
+    state.steps.forEach(function(s,i){
+      html+='<li class="step'+(s.done?' done':'')+'" data-i="'+i+'">'+
+        '<span class="box">'+(s.done?'✓':'')+'</span>'+
+        '<span class="txt"><span class="num">'+(i+1)+'.</span>'+esc(s.text)+'</span></li>';
+    });
+    $('steps').innerHTML=html;
+    Array.prototype.forEach.call(document.querySelectorAll('.step'),function(el){
+      el.addEventListener('click',function(){ toggle(parseInt(el.getAttribute('data-i'),10)); });
+    });
+  }
+
+  function esc(s){
+    return String(s).replace(/[&<>"]/g,function(c){
+      return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];
+    });
+  }
+
+  $('build').addEventListener('click',build);
+  $('addmore').addEventListener('click',addMore);
+  $('reset').addEventListener('click',reset);
+
+  if(load()){ render(); }
+</script>
+</body>
+</html>

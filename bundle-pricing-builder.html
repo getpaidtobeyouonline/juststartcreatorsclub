@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Bundle Pricing Builder — Just Start Creators Club</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;600;700&family=Lora:ital,wght@0,400;0,500;1,400&family=Quicksand:wght@400;500;600;700&display=swap" rel="stylesheet" />
+<style>
+  :root{
+    --blush:#E3A9A1;--blush-soft:#F4DAD6;--cream:#FBF6EF;--mint:#B9DDC9;
+    --lilac:#CDB9DE;--taupe:#BCA890;--gold:#C9A53D;--charcoal:#403B38;
+    --serif:'Playfair Display',Georgia,serif;--serif-body:'Lora',Georgia,serif;
+    --sans:'Quicksand',-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;
+    --radius:16px;--radius-lg:20px;
+    --shadow:0 6px 20px rgba(64,59,56,.08);--shadow-lg:0 12px 32px rgba(64,59,56,.12);
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{font-family:var(--sans);color:var(--charcoal);background:var(--cream);line-height:1.6;-webkit-font-smoothing:antialiased}
+  .wrap{max-width:620px;margin:0 auto;padding:20px 18px 56px}
+  .app-header{background:linear-gradient(135deg,var(--blush-soft) 0%,var(--lilac) 55%,var(--blush) 100%);border-radius:var(--radius-lg);padding:24px 22px;box-shadow:var(--shadow);text-align:center;position:relative;overflow:hidden}
+  .app-header::after{content:"";position:absolute;top:-40px;right:-40px;width:130px;height:130px;background:radial-gradient(circle,rgba(201,165,61,.35),transparent 70%)}
+  .wordmark{font-weight:700;letter-spacing:.12em;text-transform:uppercase;font-size:.68rem;color:var(--charcoal);opacity:.75}
+  .app-header h1{font-family:var(--serif);font-weight:700;font-size:1.7rem;margin:6px 0 2px}
+  .app-header .sub{font-family:var(--serif-body);font-style:italic;opacity:.82;font-size:.98rem}
+  .desc{text-align:center;font-family:var(--serif-body);opacity:.85;margin:18px 4px 8px}
+  .card{background:#fff;border-radius:var(--radius);padding:22px;box-shadow:var(--shadow);border:1px solid rgba(188,168,144,.18);margin-top:20px}
+  label{display:block;font-weight:600;font-size:.9rem;margin:12px 0 6px}
+  select,input{width:100%;font-family:var(--sans);font-size:1rem;color:var(--charcoal);padding:13px 15px;border:1.5px solid rgba(188,168,144,.45);border-radius:12px;background:#fff}
+  select:focus,input:focus{outline:none;border-color:var(--blush);box-shadow:0 0 0 3px var(--blush-soft)}
+  .btn{font-family:var(--sans);font-weight:600;font-size:1rem;border:none;cursor:pointer;padding:14px 24px;border-radius:999px;transition:transform .15s,box-shadow .15s;box-shadow:var(--shadow);width:100%}
+  .btn:hover{transform:translateY(-2px);box-shadow:var(--shadow-lg)}
+  .btn:active{transform:translateY(0)}
+  .btn-primary{background:var(--gold);color:#fff;margin-top:18px}
+  .btn-ghost{background:transparent;border:2px solid var(--taupe);color:var(--charcoal);box-shadow:none;margin-top:10px}
+  .result{margin-top:20px;background:linear-gradient(135deg,var(--cream),var(--blush-soft));border-radius:var(--radius);padding:24px;text-align:center;border:1px solid rgba(188,168,144,.25)}
+  .result .tag{display:inline-block;background:var(--gold);color:#fff;font-weight:600;font-size:.72rem;letter-spacing:.08em;text-transform:uppercase;padding:5px 13px;border-radius:999px;margin-bottom:12px}
+  .result h2{font-family:var(--serif);font-size:1.45rem;margin-bottom:8px}
+  .result p{font-family:var(--serif-body);opacity:.9}
+  .result .why{margin-top:12px;font-size:.9rem;font-style:italic;opacity:.8}
+  .empty{font-family:var(--serif-body);font-style:italic;opacity:.8;text-align:center;padding:8px 0}
+  .app-footer{margin-top:38px;text-align:center;font-family:var(--serif-body);font-style:italic;opacity:.8;border-top:1px solid rgba(188,168,144,.3);padding-top:20px;font-size:.92rem}
+  .app-footer a{color:var(--gold);font-family:var(--sans);font-style:normal;font-weight:600;text-decoration:none}
+  /* app-specific */
+  .add-row{display:flex;gap:10px;align-items:flex-end}
+  .add-row .name-field{flex:1 1 auto}
+  .add-row .price-field{flex:0 0 110px}
+  .add-row label{margin-top:0}
+  .add-row .add-btn{flex:0 0 auto;width:auto;margin:0;padding:13px 20px;background:var(--mint);color:var(--charcoal);font-size:1.4rem;line-height:1;box-shadow:var(--shadow)}
+  .items{list-style:none;margin-top:18px}
+  .items li{display:flex;align-items:center;justify-content:space-between;gap:10px;background:var(--cream);border:1px solid rgba(188,168,144,.25);border-radius:12px;padding:11px 14px;margin-bottom:9px}
+  .items .it-name{font-weight:600;font-size:.95rem;flex:1 1 auto;word-break:break-word}
+  .items .it-price{font-family:var(--serif);font-size:1.05rem;color:var(--charcoal)}
+  .items .it-x{flex:0 0 auto;background:var(--blush-soft);color:var(--charcoal);border:none;cursor:pointer;width:30px;height:30px;border-radius:50%;font-size:1rem;font-weight:700;line-height:1;transition:background .15s}
+  .items .it-x:hover{background:var(--blush);color:#fff}
+  .slider-card{margin-top:22px}
+  .slider-card .sl-top{display:flex;justify-content:space-between;align-items:baseline}
+  .slider-card .sl-val{font-family:var(--serif);font-size:1.3rem;color:var(--gold);font-weight:700}
+  input[type=range]{width:100%;margin-top:10px;-webkit-appearance:none;appearance:none;height:8px;border-radius:999px;background:var(--blush-soft);padding:0;border:none}
+  input[type=range]:focus{box-shadow:none}
+  input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;appearance:none;width:24px;height:24px;border-radius:50%;background:var(--gold);cursor:pointer;box-shadow:var(--shadow)}
+  input[type=range]::-moz-range-thumb{width:24px;height:24px;border:none;border-radius:50%;background:var(--gold);cursor:pointer;box-shadow:var(--shadow)}
+  .totals{margin-top:8px;display:flex;justify-content:space-between;font-size:.9rem;opacity:.75}
+  .price-big{font-family:var(--serif);font-size:2.3rem;font-weight:700;color:var(--charcoal);margin:4px 0 2px}
+  .strike{font-family:var(--serif-body);text-decoration:line-through;opacity:.6;font-size:1.05rem}
+  .save-pill{display:inline-block;background:var(--mint);color:var(--charcoal);font-weight:600;font-size:.85rem;padding:6px 15px;border-radius:999px;margin-top:10px}
+  @media (max-width:520px){.app-header h1{font-size:1.45rem}.add-row{flex-wrap:wrap}.add-row .name-field,.add-row .price-field{flex:1 1 100%}.add-row .add-btn{flex:1 1 100%;width:100%;border-radius:999px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header class="app-header">
+    <div class="wordmark">Just Start Creators Club</div>
+    <h1>Bundle Pricing Builder</h1>
+    <div class="sub">Price a product bundle for max value and profit</div>
+  </header>
+
+  <p class="desc">Add your products, set a feel-good discount, and watch the value stack up. Your buyer wins — and so do you. 💛</p>
+
+  <div class="card">
+    <div class="add-row">
+      <div class="name-field">
+        <label for="pname">Product name</label>
+        <input id="pname" type="text" placeholder="e.g. Canva Template Pack" maxlength="60" />
+      </div>
+      <div class="price-field">
+        <label for="pprice">Price ($)</label>
+        <input id="pprice" type="number" min="0" step="0.01" inputmode="decimal" placeholder="27" />
+      </div>
+      <button class="btn add-btn" id="add" title="Add to bundle">+</button>
+    </div>
+
+    <ul class="items" id="items"></ul>
+    <div id="empty" class="empty">Your bundle is empty — add your first product above. Even one is a start. 💛</div>
+  </div>
+
+  <div class="card slider-card" id="builder" style="display:none">
+    <div class="sl-top">
+      <label for="disc" style="margin:0">Bundle discount</label>
+      <span class="sl-val" id="discVal">30%</span>
+    </div>
+    <input id="disc" type="range" min="0" max="70" step="5" value="30" />
+    <div class="totals">
+      <span>Gentle</span><span>Generous</span>
+    </div>
+
+    <div class="result">
+      <span class="tag">Your Bundle Price</span>
+      <p class="strike">Worth <span id="totalVal">$0</span> if bought separately</p>
+      <div class="price-big" id="bundlePrice">$0</div>
+      <p id="frame">Sell it all together for less than the pieces.</p>
+      <div class="save-pill" id="savePill">They save $0</div>
+      <p class="why" id="why">Anchoring the full value first makes your bundle price feel like a gift — that's smart pricing, not a discount you're ashamed of. 💛</p>
+    </div>
+
+    <button class="btn btn-ghost" id="reset">Clear &amp; Start Over</button>
+  </div>
+
+  <footer class="app-footer">
+    Just Start. Perfect Not Required. 💛<br />
+    Just Start Creators Club
+  </footer>
+
+</div>
+
+<script>
+  var KEY='jscc_bundle_pricing';
+  var items=[];
+  var discount=30;
+
+  function load(){
+    try{
+      var raw=localStorage.getItem(KEY);
+      if(raw){
+        var d=JSON.parse(raw);
+        if(d&&Array.isArray(d.items)){ items=d.items; }
+        if(d&&typeof d.discount==='number'){ discount=d.discount; }
+      }
+    }catch(e){ items=[]; discount=30; }
+  }
+  function save(){
+    try{ localStorage.setItem(KEY,JSON.stringify({items:items,discount:discount})); }catch(e){}
+  }
+
+  function money(n){
+    var rounded=Math.round(n*100)/100;
+    if(rounded%1===0){ return '$'+rounded.toLocaleString('en-US'); }
+    return '$'+rounded.toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2});
+  }
+  function esc(s){
+    return String(s).replace(/[&<>"']/g,function(c){
+      return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];
+    });
+  }
+
+  function frameLine(saved){
+    if(saved<=0){ return 'No discount yet — sometimes the full stack is the value.'; }
+    if(discount<=15){ return 'A gentle nudge — the value still does most of the talking.'; }
+    if(discount<=40){ return 'A sweet spot: irresistible to them, still profitable for you.'; }
+    return 'A bold, generous offer — make sure it still pays you well.';
+  }
+
+  function render(){
+    var list=document.getElementById('items');
+    var empty=document.getElementById('empty');
+    var builder=document.getElementById('builder');
+    list.innerHTML='';
+
+    if(items.length===0){
+      empty.style.display='block';
+      builder.style.display='none';
+      save();
+      return;
+    }
+    empty.style.display='none';
+    builder.style.display='block';
+
+    var total=0;
+    for(var i=0;i<items.length;i++){
+      total+=Number(items[i].price)||0;
+      var li=document.createElement('li');
+      li.innerHTML='<span class="it-name">'+esc(items[i].name)+'</span>'+
+                   '<span class="it-price">'+money(Number(items[i].price)||0)+'</span>'+
+                   '<button class="it-x" data-i="'+i+'" aria-label="Remove">&times;</button>';
+      list.appendChild(li);
+    }
+
+    var bundle=total*(1-discount/100);
+    var saved=total-bundle;
+
+    document.getElementById('discVal').textContent=discount+'%';
+    document.getElementById('disc').value=discount;
+    document.getElementById('totalVal').textContent=money(total);
+    document.getElementById('bundlePrice').textContent=money(bundle);
+    document.getElementById('savePill').textContent='They save '+money(saved)+(discount>0?' ('+discount+'% off)':'');
+    document.getElementById('frame').textContent=frameLine(saved);
+
+    save();
+  }
+
+  function addItem(){
+    var nameEl=document.getElementById('pname');
+    var priceEl=document.getElementById('pprice');
+    var name=nameEl.value.trim();
+    var price=parseFloat(priceEl.value);
+    if(!name){ nameEl.focus(); return; }
+    if(isNaN(price)||price<0){ priceEl.focus(); return; }
+    items.push({name:name,price:price});
+    nameEl.value='';
+    priceEl.value='';
+    nameEl.focus();
+    render();
+  }
+
+  document.getElementById('add').addEventListener('click',addItem);
+  document.getElementById('pname').addEventListener('keydown',function(e){ if(e.key==='Enter'){ document.getElementById('pprice').focus(); } });
+  document.getElementById('pprice').addEventListener('keydown',function(e){ if(e.key==='Enter'){ addItem(); } });
+
+  document.getElementById('items').addEventListener('click',function(e){
+    var b=e.target.closest('.it-x');
+    if(b){ items.splice(Number(b.getAttribute('data-i')),1); render(); }
+  });
+
+  document.getElementById('disc').addEventListener('input',function(e){
+    discount=Number(e.target.value);
+    render();
+  });
+
+  document.getElementById('reset').addEventListener('click',function(){
+    items=[]; discount=30;
+    document.getElementById('disc').value=30;
+    try{ localStorage.removeItem(KEY); }catch(e){}
+    render();
+  });
+
+  load();
+  render();
+</script>
+</body>
+</html>

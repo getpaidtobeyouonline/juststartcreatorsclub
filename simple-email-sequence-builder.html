@@ -1,0 +1,300 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Simple Email Sequence Builder — Just Start Creators Club</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;600;700&family=Lora:ital,wght@0,400;0,500;1,400&family=Quicksand:wght@400;500;600;700&display=swap" rel="stylesheet" />
+<style>
+  :root{
+    --blush:#E3A9A1;--blush-soft:#F4DAD6;--cream:#FBF6EF;--mint:#B9DDC9;
+    --lilac:#CDB9DE;--taupe:#BCA890;--gold:#C9A53D;--charcoal:#403B38;
+    --serif:'Playfair Display',Georgia,serif;--serif-body:'Lora',Georgia,serif;
+    --sans:'Quicksand',-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;
+    --radius:16px;--radius-lg:20px;
+    --shadow:0 6px 20px rgba(64,59,56,.08);--shadow-lg:0 12px 32px rgba(64,59,56,.12);
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{font-family:var(--sans);color:var(--charcoal);background:var(--cream);line-height:1.6;-webkit-font-smoothing:antialiased}
+  .wrap{max-width:620px;margin:0 auto;padding:20px 18px 56px}
+  .app-header{background:linear-gradient(135deg,var(--blush-soft) 0%,var(--lilac) 55%,var(--blush) 100%);border-radius:var(--radius-lg);padding:24px 22px;box-shadow:var(--shadow);text-align:center;position:relative;overflow:hidden}
+  .app-header::after{content:"";position:absolute;top:-40px;right:-40px;width:130px;height:130px;background:radial-gradient(circle,rgba(201,165,61,.35),transparent 70%)}
+  .wordmark{font-weight:700;letter-spacing:.12em;text-transform:uppercase;font-size:.68rem;color:var(--charcoal);opacity:.75}
+  .app-header h1{font-family:var(--serif);font-weight:700;font-size:1.7rem;margin:6px 0 2px}
+  .app-header .sub{font-family:var(--serif-body);font-style:italic;opacity:.82;font-size:.98rem}
+  .desc{text-align:center;font-family:var(--serif-body);opacity:.85;margin:18px 4px 8px}
+  .card{background:#fff;border-radius:var(--radius);padding:22px;box-shadow:var(--shadow);border:1px solid rgba(188,168,144,.18);margin-top:20px}
+  label{display:block;font-weight:600;font-size:.9rem;margin:12px 0 6px}
+  select,input{width:100%;font-family:var(--sans);font-size:1rem;color:var(--charcoal);padding:13px 15px;border:1.5px solid rgba(188,168,144,.45);border-radius:12px;background:#fff}
+  select:focus,input:focus{outline:none;border-color:var(--blush);box-shadow:0 0 0 3px var(--blush-soft)}
+  .btn{font-family:var(--sans);font-weight:600;font-size:1rem;border:none;cursor:pointer;padding:14px 24px;border-radius:999px;transition:transform .15s,box-shadow .15s;box-shadow:var(--shadow);width:100%}
+  .btn:hover{transform:translateY(-2px);box-shadow:var(--shadow-lg)}
+  .btn:active{transform:translateY(0)}
+  .btn-primary{background:var(--gold);color:#fff;margin-top:18px}
+  .btn-ghost{background:transparent;border:2px solid var(--taupe);color:var(--charcoal);box-shadow:none;margin-top:10px}
+  .btn-row{display:flex;gap:10px;margin-top:18px}
+  .btn-row .btn{margin-top:0}
+  .empty{font-family:var(--serif-body);font-style:italic;opacity:.8;text-align:center;padding:8px 0}
+  /* sequence list */
+  .seq-head{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:6px}
+  .seq-head h2{font-family:var(--serif);font-size:1.35rem}
+  .seq-head .copyall{width:auto;padding:10px 18px;font-size:.85rem;margin:0}
+  .email{border:1px solid rgba(188,168,144,.3);border-radius:var(--radius);margin-top:14px;overflow:hidden;background:linear-gradient(135deg,#fff,var(--cream))}
+  .email-top{display:flex;align-items:center;gap:12px;padding:15px 16px;cursor:pointer;user-select:none}
+  .num{flex:none;width:34px;height:34px;border-radius:999px;background:var(--gold);color:#fff;font-weight:700;display:flex;align-items:center;justify-content:center;font-size:.95rem}
+  .email-top .meta{flex:1;min-width:0}
+  .email-top .purpose{display:inline-block;background:var(--lilac);color:var(--charcoal);font-weight:600;font-size:.66rem;letter-spacing:.06em;text-transform:uppercase;padding:3px 10px;border-radius:999px}
+  .email-top .subj{font-family:var(--serif-body);margin-top:4px;font-size:.98rem}
+  .chev{flex:none;transition:transform .2s;opacity:.6;font-size:.8rem}
+  .email.open .chev{transform:rotate(180deg)}
+  .email-body{display:none;padding:0 16px 16px 16px}
+  .email.open .email-body{display:block}
+  .field{margin-top:10px}
+  .field .lbl{font-size:.7rem;letter-spacing:.07em;text-transform:uppercase;font-weight:700;opacity:.6}
+  .field .val{font-family:var(--serif-body);white-space:pre-wrap;margin-top:2px}
+  .copy1{width:auto;padding:9px 16px;font-size:.82rem;margin-top:14px;background:var(--mint);color:var(--charcoal);box-shadow:none}
+  .app-footer{margin-top:38px;text-align:center;font-family:var(--serif-body);font-style:italic;opacity:.8;border-top:1px solid rgba(188,168,144,.3);padding-top:20px;font-size:.92rem}
+  .app-footer a{color:var(--gold);font-family:var(--sans);font-style:normal;font-weight:600;text-decoration:none}
+  @media (max-width:520px){.app-header h1{font-size:1.45rem}.btn-row{flex-direction:column}}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header class="app-header">
+    <div class="wordmark">Just Start Creators Club</div>
+    <h1>Simple Email Sequence Builder</h1>
+    <div class="sub">Draft a beginner-friendly welcome series</div>
+  </header>
+
+  <p class="desc">Tell me about your freebie and your offer, and I'll draft a warm 5-email welcome series you can tweak and send. No tech overwhelm. 💛</p>
+
+  <div class="card">
+    <label for="freebie">What's your free gift (freebie)?</label>
+    <input id="freebie" type="text" placeholder="e.g. my Canva Quick-Start Checklist" />
+
+    <label for="offer">What do you eventually want to offer them?</label>
+    <input id="offer" type="text" placeholder="e.g. my $27 Digital Product Starter Kit" />
+
+    <label for="audience">Who is this for?</label>
+    <input id="audience" type="text" placeholder="e.g. busy mums starting a side hustle" />
+
+    <label for="name">Your name (for the sign-off, optional)</label>
+    <input id="name" type="text" placeholder="e.g. Lillie" />
+
+    <button class="btn btn-primary" id="go">Build My Welcome Series</button>
+
+    <div class="btn-row" id="actionRow" style="display:none">
+      <button class="btn btn-ghost" id="regen">🔀 Regenerate</button>
+      <button class="btn btn-ghost" id="reset">Start Over</button>
+    </div>
+
+    <div id="out" class="empty" style="margin-top:18px">Your welcome series will appear here — one gentle email at a time. You've got this. 💛</div>
+  </div>
+
+  <footer class="app-footer">
+    Just Start. Perfect Not Required. 💛<br />
+    Just Start Creators Club
+  </footer>
+
+</div>
+
+<script>
+  var $ = function(id){ return document.getElementById(id); };
+
+  /* subject line options per email type — body templates use placeholders */
+  var TEMPLATES = [
+    {
+      purpose:'Welcome / Deliver',
+      subjects:[
+        'Here it is — your {freebie} 💛',
+        'Yay! Your {freebie} is inside',
+        'Welcome! Let’s get you started',
+        'Your {freebie} just landed'
+      ],
+      body:function(v){return 'Hi friend,\n\nWelcome aboard — I’m so glad you’re here! As promised, here’s your {freebie}. Go ahead and grab it now while it’s fresh.\n\nI made this for {audience} like you, because starting can feel like the hardest part. This will give you a simple first step.\n\nOpen it up, have a little look, and reply to this email if you have any questions — I read every one.\n\nCheering you on,\n{name}';}
+    },
+    {
+      purpose:'Story / Connect',
+      subjects:[
+        'The messy start nobody talks about',
+        'Can I tell you something honest?',
+        'I almost didn’t start either',
+        'My "perfect not required" moment'
+      ],
+      body:function(v){return 'Hi friend,\n\nDid you get a chance to look at your {freebie}? No rush — I just wanted to check in.\n\nI want you to know: I started messy too. I waited far too long for things to feel "ready." If you’re a {audience}, you probably know that feeling well.\n\nHere’s what changed everything for me — I just started. Imperfect, small, but real. That one decision is why I get to email you today.\n\nYou’re more ready than you think.\n\nWith you,\n{name}';}
+    },
+    {
+      purpose:'Value / Teach',
+      subjects:[
+        'One tiny tip to make this easier',
+        'The 10-minute win for {audience}',
+        'Try this today (it really helps)',
+        'A simple step you can take now'
+      ],
+      body:function(v){return 'Hi friend,\n\nLet’s make progress today — even just 10 minutes’ worth.\n\nHere’s a quick tip I share with {audience} all the time: pick ONE thing from your {freebie} and actually do it today. Not all of it. Just one.\n\nProgress beats perfection every single time. Tiny steps stack up faster than you’d believe.\n\nReply and tell me which step you’re taking — I’d love to cheer you on.\n\nRooting for you,\n{name}';}
+    },
+    {
+      purpose:'Offer Intro',
+      subjects:[
+        'Ready for the next step?',
+        'If you want a little more help...',
+        'What comes after the {freebie}',
+        'I built this for exactly this moment'
+      ],
+      body:function(v){return 'Hi friend,\n\nBy now you’ve got your {freebie} and hopefully taken a step or two. So proud of you!\n\nIf you’re thinking "okay, what’s next?" — I’ve got you. I created {offer} for {audience} who are ready to go a little deeper without the overwhelm.\n\nIt picks up right where your free gift leaves off, so you never feel stuck.\n\nTomorrow I’ll share exactly how to grab it. For now, just know the next step is simpler than you think.\n\nWarmly,\n{name}';}
+    },
+    {
+      purpose:'Soft Pitch',
+      subjects:[
+        'Your gentle next step 💛',
+        'Here’s how to get {offer}',
+        'No pressure — just an invitation',
+        'Whenever you’re ready, I’m here'
+      ],
+      body:function(v){return 'Hi friend,\n\nThis is a gentle invitation, not a hard sell. 💛\n\nIf {offer} feels like the right next step for you, I’d be honoured to support you with it. It was made for {audience} who want clear, doable guidance — no fluff, no overwhelm.\n\nAnd if now isn’t the time? That’s completely okay. Your {freebie} is yours to keep, and I’ll keep showing up in your inbox with encouragement either way.\n\nWhenever you’re ready, the door is open.\n\nWith love & belief in you,\n{name}';}
+    }
+  ];
+
+  var seq = [];      // generated sequence
+  var pickIdx = [];  // chosen subject index per email (for regenerate)
+
+  function fill(str, v){
+    return str
+      .replace(/\{freebie\}/g, v.freebie)
+      .replace(/\{offer\}/g, v.offer)
+      .replace(/\{audience\}/g, v.audience)
+      .replace(/\{name\}/g, v.name);
+  }
+
+  function getInputs(){
+    var name = $('name').value.trim();
+    return {
+      freebie:  $('freebie').value.trim()  || 'free guide',
+      offer:    $('offer').value.trim()    || 'paid offer',
+      audience: $('audience').value.trim() || 'creators just starting out',
+      name:     name || 'your name here'
+    };
+  }
+
+  function build(reshuffle){
+    var v = getInputs();
+    seq = TEMPLATES.map(function(t, i){
+      var n;
+      if(reshuffle || pickIdx[i] === undefined){
+        n = Math.floor(Math.random()*t.subjects.length);
+        if(reshuffle && t.subjects.length>1){
+          while(n === pickIdx[i]){ n = Math.floor(Math.random()*t.subjects.length); }
+        }
+        pickIdx[i] = n;
+      } else {
+        n = pickIdx[i];
+      }
+      return {
+        purpose: t.purpose,
+        subject: fill(t.subjects[n], v),
+        body:    fill(t.body(v), v)
+      };
+    });
+    render();
+  }
+
+  function esc(s){ return s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;'); }
+
+  function render(){
+    var html = '<div class="seq-head"><h2>Your 5-Email Welcome Series</h2>'
+      + '<button class="btn copyall" id="copyAll">📋 Copy Whole Sequence</button></div>';
+    seq.forEach(function(e, i){
+      var open = i===0 ? ' open' : '';
+      html += '<div class="email'+open+'" data-i="'+i+'">'
+        + '<div class="email-top" data-toggle="'+i+'">'
+        +   '<div class="num">'+(i+1)+'</div>'
+        +   '<div class="meta"><span class="purpose">'+esc(e.purpose)+'</span>'
+        +     '<div class="subj">'+esc(e.subject)+'</div></div>'
+        +   '<div class="chev">▼</div>'
+        + '</div>'
+        + '<div class="email-body">'
+        +   '<div class="field"><div class="lbl">Subject line</div><div class="val">'+esc(e.subject)+'</div></div>'
+        +   '<div class="field"><div class="lbl">Body draft</div><div class="val">'+esc(e.body)+'</div></div>'
+        +   '<button class="btn copy1" data-copy="'+i+'">📋 Copy this email</button>'
+        + '</div>'
+      + '</div>';
+    });
+    var out = $('out');
+    out.className = '';
+    out.innerHTML = html;
+    $('actionRow').style.display = 'flex';
+
+    // toggle expand
+    Array.prototype.forEach.call(out.querySelectorAll('.email-top'), function(el){
+      el.addEventListener('click', function(){
+        el.parentNode.classList.toggle('open');
+      });
+    });
+    // copy single
+    Array.prototype.forEach.call(out.querySelectorAll('[data-copy]'), function(btn){
+      btn.addEventListener('click', function(ev){
+        ev.stopPropagation();
+        var i = +btn.getAttribute('data-copy');
+        copyText(emailToText(seq[i], i), btn, '📋 Copy this email');
+      });
+    });
+    // copy all
+    $('copyAll').addEventListener('click', function(){
+      copyText(allToText(), $('copyAll'), '📋 Copy Whole Sequence');
+    });
+  }
+
+  function emailToText(e, i){
+    return 'EMAIL '+(i+1)+' — '+e.purpose+'\n'
+      + 'Subject: '+e.subject+'\n\n'
+      + e.body;
+  }
+  function allToText(){
+    var v = getInputs();
+    var head = 'WELCOME SERIES\nFreebie: '+v.freebie+'\nOffer: '+v.offer+'\nAudience: '+v.audience+'\n'
+      + '====================================\n\n';
+    return head + seq.map(emailToText).join('\n\n------------------------------------\n\n');
+  }
+
+  function copyText(text, btn, original){
+    var done = function(){
+      var old = btn.innerHTML;
+      btn.innerHTML = 'Copied! 💛';
+      setTimeout(function(){ btn.innerHTML = original || old; }, 1600);
+    };
+    if(navigator.clipboard && navigator.clipboard.writeText){
+      navigator.clipboard.writeText(text).then(done, function(){ fallbackCopy(text); done(); });
+    } else {
+      fallbackCopy(text); done();
+    }
+  }
+  function fallbackCopy(text){
+    try{
+      var ta = document.createElement('textarea');
+      ta.value = text; ta.style.position='fixed'; ta.style.opacity='0';
+      document.body.appendChild(ta); ta.select();
+      document.execCommand('copy');
+      document.body.removeChild(ta);
+    }catch(e){}
+  }
+
+  function reset(){
+    $('freebie').value=''; $('offer').value=''; $('audience').value=''; $('name').value='';
+    seq=[]; pickIdx=[];
+    var out=$('out');
+    out.className='empty';
+    out.style.marginTop='18px';
+    out.innerHTML='Your welcome series will appear here — one gentle email at a time. You’ve got this. 💛';
+    $('actionRow').style.display='none';
+    $('freebie').focus();
+  }
+
+  $('go').addEventListener('click', function(){ build(false); });
+  $('regen').addEventListener('click', function(){ build(true); });
+  $('reset').addEventListener('click', reset);
+</script>
+</body>
+</html>

@@ -1,0 +1,309 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Faith &amp; Confidence Affirmation App — Just Start Creators Club</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;600;700&family=Lora:ital,wght@0,400;0,500;1,400&family=Quicksand:wght@400;500;600;700&display=swap" rel="stylesheet" />
+<style>
+  :root{
+    --blush:#E3A9A1;--blush-soft:#F4DAD6;--cream:#FBF6EF;--mint:#B9DDC9;
+    --lilac:#CDB9DE;--taupe:#BCA890;--gold:#C9A53D;--charcoal:#403B38;
+    --serif:'Playfair Display',Georgia,serif;--serif-body:'Lora',Georgia,serif;
+    --sans:'Quicksand',-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;
+    --radius:16px;--radius-lg:20px;
+    --shadow:0 6px 20px rgba(64,59,56,.08);--shadow-lg:0 12px 32px rgba(64,59,56,.12);
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{font-family:var(--sans);color:var(--charcoal);background:var(--cream);line-height:1.6;-webkit-font-smoothing:antialiased}
+  .wrap{max-width:620px;margin:0 auto;padding:20px 18px 56px}
+  .app-header{background:linear-gradient(135deg,var(--blush-soft) 0%,var(--lilac) 55%,var(--blush) 100%);border-radius:var(--radius-lg);padding:24px 22px;box-shadow:var(--shadow);text-align:center;position:relative;overflow:hidden}
+  .app-header::after{content:"";position:absolute;top:-40px;right:-40px;width:130px;height:130px;background:radial-gradient(circle,rgba(201,165,61,.35),transparent 70%)}
+  .wordmark{font-weight:700;letter-spacing:.12em;text-transform:uppercase;font-size:.68rem;color:var(--charcoal);opacity:.75}
+  .app-header h1{font-family:var(--serif);font-weight:700;font-size:1.7rem;margin:6px 0 2px}
+  .app-header .sub{font-family:var(--serif-body);font-style:italic;opacity:.82;font-size:.98rem}
+  .desc{text-align:center;font-family:var(--serif-body);opacity:.85;margin:18px 4px 8px}
+  .card{background:#fff;border-radius:var(--radius);padding:22px;box-shadow:var(--shadow);border:1px solid rgba(188,168,144,.18);margin-top:20px}
+  .btn{font-family:var(--sans);font-weight:600;font-size:1rem;border:none;cursor:pointer;padding:14px 24px;border-radius:999px;transition:transform .15s,box-shadow .15s;box-shadow:var(--shadow);width:100%}
+  .btn:hover{transform:translateY(-2px);box-shadow:var(--shadow-lg)}
+  .btn:active{transform:translateY(0)}
+  .btn-primary{background:var(--gold);color:#fff;margin-top:18px}
+  .btn-ghost{background:transparent;border:2px solid var(--taupe);color:var(--charcoal);box-shadow:none;margin-top:10px}
+  .affirm{margin-top:6px;background:linear-gradient(135deg,var(--cream),var(--blush-soft));border-radius:var(--radius);padding:30px 24px;text-align:center;border:1px solid rgba(188,168,144,.25);position:relative}
+  .affirm .tag{display:inline-block;background:var(--gold);color:#fff;font-weight:600;font-size:.72rem;letter-spacing:.08em;text-transform:uppercase;padding:5px 13px;border-radius:999px;margin-bottom:16px}
+  .affirm p{font-family:var(--serif);font-size:1.5rem;line-height:1.45;font-weight:600}
+  @media (max-width:520px){.affirm p{font-size:1.28rem}}
+  .actions{display:flex;gap:10px;margin-top:16px}
+  .actions .btn{margin-top:0}
+  .icon-btn{flex:0 0 auto;width:54px;height:54px;border-radius:50%;border:2px solid var(--taupe);background:#fff;cursor:pointer;font-size:1.4rem;line-height:1;display:flex;align-items:center;justify-content:center;transition:transform .15s,background .15s,border-color .15s;box-shadow:var(--shadow)}
+  .icon-btn:hover{transform:translateY(-2px)}
+  .icon-btn:active{transform:translateY(0)}
+  .icon-btn.saved{background:var(--blush-soft);border-color:var(--blush)}
+  .toast{text-align:center;font-family:var(--serif-body);font-style:italic;color:var(--gold);font-weight:600;min-height:22px;margin-top:14px;opacity:0;transition:opacity .25s}
+  .toast.show{opacity:1}
+  .tabs{display:flex;gap:8px;margin-top:24px;justify-content:center}
+  .tab{flex:1;font-family:var(--sans);font-weight:600;font-size:.92rem;cursor:pointer;padding:11px 14px;border-radius:999px;border:1.5px solid rgba(188,168,144,.45);background:#fff;color:var(--charcoal);transition:background .15s,color .15s,border-color .15s}
+  .tab.active{background:var(--lilac);border-color:var(--lilac);color:var(--charcoal)}
+  .fav-list{margin-top:6px;list-style:none}
+  .fav-list li{background:linear-gradient(135deg,var(--cream),var(--mint));border:1px solid rgba(188,168,144,.25);border-radius:var(--radius);padding:16px 18px;margin-bottom:12px;font-family:var(--serif-body);display:flex;gap:12px;align-items:flex-start;justify-content:space-between}
+  .fav-list li span{flex:1}
+  .fav-list .rm{flex:0 0 auto;background:transparent;border:none;cursor:pointer;font-size:1.1rem;opacity:.6;color:var(--charcoal)}
+  .fav-list .rm:hover{opacity:1}
+  .empty{font-family:var(--serif-body);font-style:italic;opacity:.8;text-align:center;padding:18px 0}
+  .app-footer{margin-top:38px;text-align:center;font-family:var(--serif-body);font-style:italic;opacity:.8;border-top:1px solid rgba(188,168,144,.3);padding-top:20px;font-size:.92rem}
+  .app-footer a{color:var(--gold);font-family:var(--sans);font-style:normal;font-weight:600;text-decoration:none}
+  @media (max-width:520px){.app-header h1{font-size:1.45rem}}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header class="app-header">
+    <div class="wordmark">Just Start Creators Club</div>
+    <h1>Faith &amp; Confidence Affirmation App</h1>
+    <div class="sub">Daily faith-led affirmations for creators</div>
+  </header>
+
+  <p class="desc">Breathe in. You were made for this. Here's your word for today. 💛</p>
+
+  <div class="tabs">
+    <button class="tab active" id="tab-today">Today's Word</button>
+    <button class="tab" id="tab-favs">My Favorites</button>
+  </div>
+
+  <!-- TODAY VIEW -->
+  <div class="card" id="view-today">
+    <div class="affirm">
+      <span class="tag" id="tag">Today's Affirmation</span>
+      <p id="affirmText">Loading your word…</p>
+    </div>
+
+    <div class="actions">
+      <button class="icon-btn" id="copyBtn" title="Copy">📋</button>
+      <button class="icon-btn" id="saveBtn" title="Save to favorites">🤍</button>
+      <button class="btn btn-primary" id="again" style="margin:0">Give Me Another</button>
+    </div>
+
+    <div class="toast" id="toast"></div>
+  </div>
+
+  <!-- FAVORITES VIEW -->
+  <div class="card" id="view-favs" style="display:none">
+    <ul class="fav-list" id="favList"></ul>
+    <div class="empty" id="favEmpty">No favorites yet. Tap the heart on a word you love. 💛</div>
+    <button class="btn btn-ghost" id="resetFavs" style="display:none">Clear All Favorites</button>
+  </div>
+
+  <footer class="app-footer">
+    Just Start. Perfect Not Required. 💛<br />
+    Just Start Creators Club
+  </footer>
+
+</div>
+
+<script>
+  var AFFIRMATIONS = [
+    "I am fearfully and wonderfully made, and my work reflects that beauty.",
+    "God planted this dream in me on purpose — I get to bring it to life.",
+    "I don't have to be perfect to be used. I just have to start.",
+    "Grace covers my learning curve. I'm allowed to grow.",
+    "My creativity is a gift, and sharing it is a kind of worship.",
+    "I release the need to compare. My path is mine, blessed and unhurried.",
+    "Where God guides, He provides. I trust the next small step.",
+    "I am capable, called, and quietly courageous.",
+    "Fear doesn't get the final word over my dreams — faith does.",
+    "I create from a place of love, not pressure.",
+    "Today I show up with an open heart and willing hands.",
+    "My worth was settled long before my work began. I create from full, not empty.",
+    "I am exactly the right person to share this gift with the world.",
+    "Small, faithful steps build beautiful, lasting things.",
+    "I trade overthinking for trust, and trust for action.",
+    "The same strength that holds the stars holds me steady today.",
+    "I am brave enough to begin before I feel ready.",
+    "My voice matters, and someone out there needs to hear it.",
+    "Peace, not panic, leads my work today.",
+    "I plant seeds today and trust the harvest to its right season.",
+    "Rejection is redirection. I am being led, not left behind.",
+    "I am rooted in purpose and growing in confidence.",
+    "Done in faith is better than perfect in fear.",
+    "I have everything I need for the step right in front of me.",
+    "My imperfections make my work honest and my story relatable.",
+    "I was made to create, and the world is waiting for my offering.",
+    "I let go of who I think I should be and embrace who I'm becoming.",
+    "Confidence is a choice I make again each morning — and I choose it.",
+    "I am surrounded by grace, even on my messy, in-progress days.",
+    "My dream is too important to let doubt run the show.",
+    "I am a faithful steward of the talents entrusted to me.",
+    "Comparison steals my joy, so today I keep my eyes on my own lane.",
+    "I move forward in courage, knowing I am never doing this alone.",
+    "Every 'no' is clearing the way for a better 'yes.'",
+    "I am worthy of the success I'm building.",
+    "My hands were made for good work, and I begin it today.",
+    "I speak life over my business and kindness over myself.",
+    "I trust the timing of my life, even the slow and quiet parts.",
+    "I am stronger than my excuses and bolder than my fears.",
+    "Today I celebrate progress, not perfection.",
+    "I am held, I am helped, and I am moving forward.",
+    "My light is meant to shine, not to shrink.",
+    "I give myself permission to take up space and share my gifts.",
+    "Provision is already on its way to meet my obedience.",
+    "I am building something meaningful, one faithful day at a time.",
+    "My past does not disqualify me — it prepared me.",
+    "I create with joy and release the results with trust.",
+    "I am enough, and what I offer is enough, right now.",
+    "Courage grows every time I choose to start anyway.",
+    "I am led by purpose, fueled by faith, and steadied by grace.",
+    "Today I water my dream with hope instead of drowning it in doubt.",
+    "I am a woman of vision, and I follow through with love.",
+    "My confidence comes from Whose I am, not just what I do.",
+    "I welcome this new day as a gift and a fresh beginning.",
+    "I am becoming braver, wiser, and more myself every day.",
+    "What feels like a delay is often a divine setup. I keep going.",
+    "I honor my dream by showing up for it, especially when it's hard.",
+    "I am chosen, equipped, and on purpose.",
+    "Grace gives me room to try, fail, learn, and rise again."
+  ];
+
+  var KEY = 'jscc_faith_affirm_favs';
+
+  // ---- date-seeded daily affirmation ----
+  function dailySeed(){
+    var d = new Date();
+    return d.getFullYear()*10000 + (d.getMonth()+1)*100 + d.getDate();
+  }
+  var dailyIndex = dailySeed() % AFFIRMATIONS.length;
+  var currentIndex = dailyIndex;
+  var isDaily = true;
+  var lastIdx = -1;
+
+  // ---- favorites storage (try/catch safe) ----
+  function loadFavs(){
+    try{ return JSON.parse(localStorage.getItem(KEY) || '[]'); }
+    catch(e){ return []; }
+  }
+  function saveFavs(arr){
+    try{ localStorage.setItem(KEY, JSON.stringify(arr)); }
+    catch(e){}
+  }
+
+  // ---- toast ----
+  var toastTimer;
+  function toast(msg){
+    var t = document.getElementById('toast');
+    t.textContent = msg;
+    t.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function(){ t.classList.remove('show'); }, 1800);
+  }
+
+  // ---- render current affirmation ----
+  function render(){
+    var text = AFFIRMATIONS[currentIndex];
+    document.getElementById('affirmText').textContent = text;
+    document.getElementById('tag').textContent = isDaily ? "Today's Affirmation" : "A Fresh Word";
+    var favs = loadFavs();
+    var saved = favs.indexOf(text) !== -1;
+    var sb = document.getElementById('saveBtn');
+    sb.textContent = saved ? '💛' : '🤍';
+    sb.classList.toggle('saved', saved);
+    sb.title = saved ? 'Saved to favorites' : 'Save to favorites';
+  }
+
+  function another(){
+    var i = Math.floor(Math.random() * AFFIRMATIONS.length);
+    if(AFFIRMATIONS.length > 1){
+      while(i === currentIndex || i === lastIdx){ i = Math.floor(Math.random() * AFFIRMATIONS.length); }
+    }
+    lastIdx = currentIndex;
+    currentIndex = i;
+    isDaily = false;
+    render();
+  }
+
+  function copyCurrent(){
+    var text = AFFIRMATIONS[currentIndex];
+    function done(){ toast('Copied! 💛'); }
+    if(navigator.clipboard && navigator.clipboard.writeText){
+      navigator.clipboard.writeText(text).then(done).catch(function(){ legacyCopy(text); done(); });
+    } else { legacyCopy(text); done(); }
+  }
+  function legacyCopy(text){
+    try{
+      var ta = document.createElement('textarea');
+      ta.value = text; ta.style.position='fixed'; ta.style.opacity='0';
+      document.body.appendChild(ta); ta.select();
+      document.execCommand('copy'); document.body.removeChild(ta);
+    }catch(e){}
+  }
+
+  function toggleSave(){
+    var text = AFFIRMATIONS[currentIndex];
+    var favs = loadFavs();
+    var idx = favs.indexOf(text);
+    if(idx === -1){ favs.push(text); saveFavs(favs); toast('Saved to favorites 💛'); }
+    else { favs.splice(idx,1); saveFavs(favs); toast('Removed from favorites'); }
+    render();
+    renderFavs();
+  }
+
+  // ---- favorites view ----
+  function renderFavs(){
+    var favs = loadFavs();
+    var list = document.getElementById('favList');
+    var empty = document.getElementById('favEmpty');
+    var reset = document.getElementById('resetFavs');
+    list.innerHTML = '';
+    if(!favs.length){
+      empty.style.display = 'block';
+      reset.style.display = 'none';
+      return;
+    }
+    empty.style.display = 'none';
+    reset.style.display = 'block';
+    favs.forEach(function(text){
+      var li = document.createElement('li');
+      var span = document.createElement('span');
+      span.textContent = text;
+      var rm = document.createElement('button');
+      rm.className = 'rm'; rm.textContent = '✕'; rm.title = 'Remove';
+      rm.addEventListener('click', function(){
+        var arr = loadFavs();
+        var i = arr.indexOf(text);
+        if(i !== -1){ arr.splice(i,1); saveFavs(arr); }
+        renderFavs(); render();
+      });
+      li.appendChild(span); li.appendChild(rm);
+      list.appendChild(li);
+    });
+  }
+
+  function resetFavs(){
+    saveFavs([]);
+    renderFavs(); render();
+    toast('Favorites cleared');
+  }
+
+  // ---- tabs ----
+  function showTab(which){
+    var today = which === 'today';
+    document.getElementById('view-today').style.display = today ? 'block' : 'none';
+    document.getElementById('view-favs').style.display = today ? 'none' : 'block';
+    document.getElementById('tab-today').classList.toggle('active', today);
+    document.getElementById('tab-favs').classList.toggle('active', !today);
+    if(!today) renderFavs();
+  }
+
+  // ---- wire up ----
+  document.getElementById('again').addEventListener('click', another);
+  document.getElementById('copyBtn').addEventListener('click', copyCurrent);
+  document.getElementById('saveBtn').addEventListener('click', toggleSave);
+  document.getElementById('resetFavs').addEventListener('click', resetFavs);
+  document.getElementById('tab-today').addEventListener('click', function(){ showTab('today'); });
+  document.getElementById('tab-favs').addEventListener('click', function(){ showTab('favs'); });
+
+  render();
+</script>
+</body>
+</html>

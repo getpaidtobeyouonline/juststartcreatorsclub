@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Lead Magnet Idea Generator — Just Start Creators Club</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;600;700&family=Lora:ital,wght@0,400;0,500;1,400&family=Quicksand:wght@400;500;600;700&display=swap" rel="stylesheet" />
+<style>
+  :root{
+    --blush:#E3A9A1;--blush-soft:#F4DAD6;--cream:#FBF6EF;--mint:#B9DDC9;
+    --lilac:#CDB9DE;--taupe:#BCA890;--gold:#C9A53D;--charcoal:#403B38;
+    --serif:'Playfair Display',Georgia,serif;--serif-body:'Lora',Georgia,serif;
+    --sans:'Quicksand',-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;
+    --radius:16px;--radius-lg:20px;
+    --shadow:0 6px 20px rgba(64,59,56,.08);--shadow-lg:0 12px 32px rgba(64,59,56,.12);
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{font-family:var(--sans);color:var(--charcoal);background:var(--cream);line-height:1.6;-webkit-font-smoothing:antialiased}
+  .wrap{max-width:620px;margin:0 auto;padding:20px 18px 56px}
+  .app-header{background:linear-gradient(135deg,var(--blush-soft) 0%,var(--lilac) 55%,var(--blush) 100%);border-radius:var(--radius-lg);padding:24px 22px;box-shadow:var(--shadow);text-align:center;position:relative;overflow:hidden}
+  .app-header::after{content:"";position:absolute;top:-40px;right:-40px;width:130px;height:130px;background:radial-gradient(circle,rgba(201,165,61,.35),transparent 70%)}
+  .wordmark{font-weight:700;letter-spacing:.12em;text-transform:uppercase;font-size:.68rem;color:var(--charcoal);opacity:.75}
+  .app-header h1{font-family:var(--serif);font-weight:700;font-size:1.7rem;margin:6px 0 2px}
+  .app-header .sub{font-family:var(--serif-body);font-style:italic;opacity:.82;font-size:.98rem}
+  .desc{text-align:center;font-family:var(--serif-body);opacity:.85;margin:18px 4px 8px}
+  .card{background:#fff;border-radius:var(--radius);padding:22px;box-shadow:var(--shadow);border:1px solid rgba(188,168,144,.18);margin-top:20px}
+  label{display:block;font-weight:600;font-size:.9rem;margin:12px 0 6px}
+  select,input{width:100%;font-family:var(--sans);font-size:1rem;color:var(--charcoal);padding:13px 15px;border:1.5px solid rgba(188,168,144,.45);border-radius:12px;background:#fff}
+  select:focus,input:focus{outline:none;border-color:var(--blush);box-shadow:0 0 0 3px var(--blush-soft)}
+  .hint{font-size:.78rem;font-style:italic;opacity:.7;margin-top:5px}
+  .btn{font-family:var(--sans);font-weight:600;font-size:1rem;border:none;cursor:pointer;padding:14px 24px;border-radius:999px;transition:transform .15s,box-shadow .15s;box-shadow:var(--shadow);width:100%}
+  .btn:hover{transform:translateY(-2px);box-shadow:var(--shadow-lg)}
+  .btn:active{transform:translateY(0)}
+  .btn-primary{background:var(--gold);color:#fff;margin-top:18px}
+  .btn-ghost{background:transparent;border:2px solid var(--taupe);color:var(--charcoal);box-shadow:none;margin-top:10px}
+  .results{margin-top:6px}
+  .idea{margin-top:18px;background:linear-gradient(135deg,var(--cream),var(--blush-soft));border-radius:var(--radius);padding:20px;border:1px solid rgba(188,168,144,.25);position:relative}
+  .idea .tag{display:inline-block;background:var(--gold);color:#fff;font-weight:600;font-size:.7rem;letter-spacing:.07em;text-transform:uppercase;padding:5px 12px;border-radius:999px;margin-bottom:10px}
+  .idea h2{font-family:var(--serif);font-size:1.3rem;margin-bottom:6px;line-height:1.3}
+  .idea .line{font-family:var(--serif-body);font-size:.95rem;margin-top:8px}
+  .idea .line b{font-family:var(--sans);font-weight:600;font-size:.78rem;letter-spacing:.04em;text-transform:uppercase;color:var(--taupe);display:block;margin-bottom:1px}
+  .idea .copy{margin-top:14px;background:#fff;border:1.5px solid var(--blush);color:var(--charcoal);font-family:var(--sans);font-weight:600;font-size:.85rem;padding:8px 18px;border-radius:999px;cursor:pointer;transition:background .15s}
+  .idea .copy:hover{background:var(--blush-soft)}
+  .empty{font-family:var(--serif-body);font-style:italic;opacity:.8;text-align:center;padding:8px 0}
+  .app-footer{margin-top:38px;text-align:center;font-family:var(--serif-body);font-style:italic;opacity:.8;border-top:1px solid rgba(188,168,144,.3);padding-top:20px;font-size:.92rem}
+  .app-footer a{color:var(--gold);font-family:var(--sans);font-style:normal;font-weight:600;text-decoration:none}
+  @media (max-width:520px){.app-header h1{font-size:1.45rem}}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header class="app-header">
+    <div class="wordmark">Just Start Creators Club</div>
+    <h1>Lead Magnet Idea Generator</h1>
+    <div class="sub">Freebie ideas that grow your email list</div>
+  </header>
+
+  <p class="desc">Tell me your topic, tap the button, and I'll hand you freebie ideas your dream people will happily swap their email for. 💛</p>
+
+  <div class="card">
+    <label for="topic">What's your niche or topic?</label>
+    <input id="topic" type="text" placeholder="e.g. healthy meal planning, faith journaling, Canva design" />
+    <div class="hint">Keep it simple — what you help women with.</div>
+
+    <label for="offer">Your paid offer (optional)</label>
+    <input id="offer" type="text" placeholder="e.g. my $27 meal-plan templates" />
+    <div class="hint">So I can show you how each freebie leads to a sale.</div>
+
+    <button class="btn btn-primary" id="go">Generate My Freebie Ideas</button>
+    <button class="btn btn-ghost" id="more" style="display:none">Show Me More Ideas</button>
+    <button class="btn btn-ghost" id="reset" style="display:none">Reset</button>
+
+    <div id="out" class="results">
+      <div class="empty" id="empty">No pressure to be fancy — your first freebie just needs to be genuinely helpful. Let's brainstorm. 💛</div>
+    </div>
+  </div>
+
+  <footer class="app-footer">
+    Just Start. Perfect Not Required. 💛<br />
+    Just Start Creators Club
+  </footer>
+
+</div>
+
+<script>
+  /* Each item: name template, format, why it works, how it connects to a sale.
+     {T} = topic, {O} = offer phrase. */
+  var LIB = [
+    ["The {T} Quick-Start Checklist","Checklist (PDF / printable)",
+     "Checklists feel doable and finishable — she gets a fast win in minutes, which builds instant trust in you.",
+     "It shows her the steps; {O} is the shortcut that does those steps for her."],
+    ["The Ultimate {T} Cheat Sheet","One-page cheat sheet",
+     "A single page she can screenshot and keep forever — high value, zero overwhelm, very shareable.",
+     "Once she sees how much there is to remember, {O} becomes the easy 'done-for-you' upgrade."],
+    ["The Beginner's Mini Guide to {T}","Mini guide (5–10 page PDF)",
+     "Positions you as the warm expert and answers the questions she's already googling at midnight.",
+     "Each section can naturally point to {O} as the next step once she's ready to go deeper."],
+    ["My Plug-and-Play {T} Template","Template (Canva / Google Doc / Notion)",
+     "Templates save her hours and let her copy your proven format — she instantly sees your way works.",
+     "She tastes the result, then {O} gives her the full set or the advanced version."],
+    ["Which {T} Style Fits You? (Quiz)","Interactive quiz",
+     "Quizzes are fun, personal, and people LOVE finding out their 'type' — great for sharing.",
+     "Her result page recommends exactly the part of {O} made for her."],
+    ["The {T} Swipe File","Swipe file (copy-and-paste examples)",
+     "Removes the blank-page fear — she just swaps in her details and goes. Pure shortcut value.",
+     "Shows what's possible, and {O} delivers the rest so she never starts from scratch again."],
+    ["5-Day {T} Jumpstart (Email Course)","Mini email course",
+     "Lands in her inbox daily, builds the habit of opening your emails, and warms her up beautifully.",
+     "Day 5 is the perfect, natural moment to invite her into {O}."],
+    ["The Printable {T} Planner","Printable planner / worksheet",
+     "Pretty, practical, and she'll keep it on her desk — your brand stays in front of her every day.",
+     "When she's ready for more structure, {O} is the obvious next step."],
+    ["The {T} Mistakes to Avoid Guide","Short 'mistakes' guide (PDF)",
+     "We're wired to want to dodge mistakes — this hooks attention and makes you the trusted guide.",
+     "After 'here's what NOT to do,' {O} is your 'here's exactly what TO do instead.'"],
+    ["The {T} Starter Toolkit","Resource list / toolkit (PDF)",
+     "Saves her hours of research by handing over your favourite tools, links, and shortcuts.",
+     "It's the gentle on-ramp — {O} is where the real transformation happens."],
+    ["The 7-Day {T} Challenge","Challenge / habit tracker (printable)",
+     "A small commitment with a finish line — she gets momentum and credits YOU for the progress.",
+     "Finishing the challenge leaves her hungry for {O} to keep the results going."],
+    ["The {T} Workbook","Fill-in-the-blank workbook (PDF)",
+     "She does the thinking with your gentle prompts and feels a real sense of progress and clarity.",
+     "Once she's clear on what she wants, {O} is the path to actually get there."]
+  ];
+
+  var FALLBACK = "your topic";
+  var STATE = { order: [], shown: 0, topic: "", offer: "" };
+  var BATCH = 6; /* ideas per reveal, within 5–8 range */
+
+  function clean(s){ return (s||"").trim().replace(/\s+/g,' '); }
+
+  function offerPhrase(raw){
+    var o = clean(raw);
+    if(!o) return "your paid offer";
+    return o;
+  }
+
+  function shuffle(n){
+    var a = [];
+    for(var i=0;i<n;i++) a.push(i);
+    for(var j=a.length-1;j>0;j--){
+      var k=Math.floor(Math.random()*(j+1));
+      var t=a[j]; a[j]=a[k]; a[k]=t;
+    }
+    return a;
+  }
+
+  function fill(str){
+    return str.replace(/\{T\}/g, STATE.topic).replace(/\{O\}/g, STATE.offer);
+  }
+
+  function ideaCard(idx, n){
+    var d = LIB[idx];
+    var name = fill(d[0]);
+    var fmt = d[1];
+    var why = fill(d[2]);
+    var sale = fill(d[3]);
+    var copyText =
+      name + "\n" +
+      "Format: " + fmt + "\n" +
+      "Why it works: " + why + "\n" +
+      "How it leads to a sale: " + sale;
+    var el = document.createElement('div');
+    el.className = 'idea';
+    el.innerHTML =
+      '<span class="tag">Idea '+n+'</span>'+
+      '<h2></h2>'+
+      '<div class="line"><b>Format</b><span></span></div>'+
+      '<div class="line"><b>Why it works</b><span></span></div>'+
+      '<div class="line"><b>How it leads to a sale</b><span></span></div>'+
+      '<button class="copy">Copy this idea</button>';
+    el.querySelector('h2').textContent = name;
+    var spans = el.querySelectorAll('.line span');
+    spans[0].textContent = fmt;
+    spans[1].textContent = why;
+    spans[2].textContent = sale;
+    var btn = el.querySelector('.copy');
+    btn.addEventListener('click', function(){ copyIdea(copyText, btn); });
+    return el;
+  }
+
+  function copyIdea(text, btn){
+    var done = function(){
+      var orig = btn.textContent;
+      btn.textContent = "Copied! 💛";
+      setTimeout(function(){ btn.textContent = orig; }, 1600);
+    };
+    if(navigator.clipboard && navigator.clipboard.writeText){
+      navigator.clipboard.writeText(text).then(done, function(){ legacyCopy(text); done(); });
+    } else { legacyCopy(text); done(); }
+  }
+
+  function legacyCopy(text){
+    try{
+      var ta=document.createElement('textarea');
+      ta.value=text; ta.style.position='fixed'; ta.style.opacity='0';
+      document.body.appendChild(ta); ta.focus(); ta.select();
+      document.execCommand('copy'); document.body.removeChild(ta);
+    }catch(e){}
+  }
+
+  function render(){
+    var out = document.getElementById('out');
+    out.innerHTML = '';
+    var end = Math.min(STATE.shown, STATE.order.length);
+    for(var i=0;i<end;i++){
+      out.appendChild(ideaCard(STATE.order[i], i+1));
+    }
+    document.getElementById('more').style.display =
+      (STATE.shown < STATE.order.length) ? 'block' : 'none';
+    document.getElementById('reset').style.display = 'block';
+  }
+
+  function generate(){
+    var topicRaw = clean(document.getElementById('topic').value);
+    if(!topicRaw){
+      var out = document.getElementById('out');
+      out.innerHTML = '<div class="empty">Pop in your topic first, lovely — even one or two words is plenty. 💛</div>';
+      document.getElementById('topic').focus();
+      return;
+    }
+    STATE.topic = topicRaw;
+    STATE.offer = offerPhrase(document.getElementById('offer').value);
+    STATE.order = shuffle(LIB.length);
+    STATE.shown = Math.min(BATCH, LIB.length);
+    render();
+  }
+
+  function showMore(){
+    STATE.shown = Math.min(STATE.shown + BATCH, STATE.order.length);
+    render();
+  }
+
+  function reset(){
+    document.getElementById('topic').value = '';
+    document.getElementById('offer').value = '';
+    STATE = { order: [], shown: 0, topic: "", offer: "" };
+    document.getElementById('out').innerHTML =
+      '<div class="empty" id="empty">No pressure to be fancy — your first freebie just needs to be genuinely helpful. Let\'s brainstorm. 💛</div>';
+    document.getElementById('more').style.display = 'none';
+    document.getElementById('reset').style.display = 'none';
+    document.getElementById('topic').focus();
+  }
+
+  document.getElementById('go').addEventListener('click', generate);
+  document.getElementById('more').addEventListener('click', showMore);
+  document.getElementById('reset').addEventListener('click', reset);
+  document.getElementById('topic').addEventListener('keydown', function(e){
+    if(e.key === 'Enter'){ generate(); }
+  });
+  document.getElementById('offer').addEventListener('keydown', function(e){
+    if(e.key === 'Enter'){ generate(); }
+  });
+</script>
+</body>
+</html>

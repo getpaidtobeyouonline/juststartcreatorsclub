@@ -1,0 +1,279 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Checklist Creator — Just Start Creators Club</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;600;700&family=Lora:ital,wght@0,400;0,500;1,400&family=Quicksand:wght@400;500;600;700&display=swap" rel="stylesheet" />
+<style>
+  :root{
+    --blush:#E3A9A1;--blush-soft:#F4DAD6;--cream:#FBF6EF;--mint:#B9DDC9;
+    --lilac:#CDB9DE;--taupe:#BCA890;--gold:#C9A53D;--charcoal:#403B38;
+    --serif:'Playfair Display',Georgia,serif;--serif-body:'Lora',Georgia,serif;
+    --sans:'Quicksand',-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;
+    --radius:16px;--radius-lg:20px;
+    --shadow:0 6px 20px rgba(64,59,56,.08);--shadow-lg:0 12px 32px rgba(64,59,56,.12);
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{font-family:var(--sans);color:var(--charcoal);background:var(--cream);line-height:1.6;-webkit-font-smoothing:antialiased}
+  .wrap{max-width:620px;margin:0 auto;padding:20px 18px 56px}
+  .app-header{background:linear-gradient(135deg,var(--blush-soft) 0%,var(--lilac) 55%,var(--blush) 100%);border-radius:var(--radius-lg);padding:24px 22px;box-shadow:var(--shadow);text-align:center;position:relative;overflow:hidden}
+  .app-header::after{content:"";position:absolute;top:-40px;right:-40px;width:130px;height:130px;background:radial-gradient(circle,rgba(201,165,61,.35),transparent 70%)}
+  .wordmark{font-weight:700;letter-spacing:.12em;text-transform:uppercase;font-size:.68rem;color:var(--charcoal);opacity:.75}
+  .app-header h1{font-family:var(--serif);font-weight:700;font-size:1.7rem;margin:6px 0 2px}
+  .app-header .sub{font-family:var(--serif-body);font-style:italic;opacity:.82;font-size:.98rem}
+  .desc{text-align:center;font-family:var(--serif-body);opacity:.85;margin:18px 4px 8px}
+  .card{background:#fff;border-radius:var(--radius);padding:22px;box-shadow:var(--shadow);border:1px solid rgba(188,168,144,.18);margin-top:20px}
+  label{display:block;font-weight:600;font-size:.9rem;margin:12px 0 6px}
+  select,input{width:100%;font-family:var(--sans);font-size:1rem;color:var(--charcoal);padding:13px 15px;border:1.5px solid rgba(188,168,144,.45);border-radius:12px;background:#fff}
+  select:focus,input:focus{outline:none;border-color:var(--blush);box-shadow:0 0 0 3px var(--blush-soft)}
+  .btn{font-family:var(--sans);font-weight:600;font-size:1rem;border:none;cursor:pointer;padding:14px 24px;border-radius:999px;transition:transform .15s,box-shadow .15s;box-shadow:var(--shadow);width:100%}
+  .btn:hover{transform:translateY(-2px);box-shadow:var(--shadow-lg)}
+  .btn:active{transform:translateY(0)}
+  .btn-primary{background:var(--gold);color:#fff;margin-top:18px}
+  .btn-ghost{background:transparent;border:2px solid var(--taupe);color:var(--charcoal);box-shadow:none;margin-top:10px}
+  .add-row{display:flex;gap:8px;align-items:stretch;margin-top:6px}
+  .add-row input{flex:1}
+  .btn-add{width:auto;flex:0 0 auto;padding:0 20px;margin:0;background:var(--mint);color:var(--charcoal)}
+  .steps{list-style:none;margin-top:16px}
+  .steps li{display:flex;align-items:center;gap:10px;background:var(--cream);border:1px solid rgba(188,168,144,.25);border-radius:12px;padding:10px 12px;margin-bottom:8px}
+  .steps .num{flex:0 0 auto;width:24px;height:24px;border-radius:50%;background:var(--blush-soft);color:var(--charcoal);font-size:.78rem;font-weight:700;display:flex;align-items:center;justify-content:center}
+  .steps .txt{flex:1;border:none;background:transparent;font-family:var(--sans);font-size:.96rem;padding:4px 2px;border-radius:6px}
+  .steps .txt:focus{outline:none;background:#fff;box-shadow:0 0 0 2px var(--blush-soft)}
+  .steps .del{flex:0 0 auto;border:none;background:transparent;cursor:pointer;font-size:1.1rem;line-height:1;color:var(--taupe);padding:4px 6px;border-radius:8px}
+  .steps .del:hover{background:var(--blush-soft);color:var(--charcoal)}
+  .empty{font-family:var(--serif-body);font-style:italic;opacity:.8;text-align:center;padding:14px 6px}
+  .btn-row{display:flex;gap:10px;margin-top:18px}
+  .btn-row .btn{margin-top:0}
+  .preview{margin-top:20px;background:linear-gradient(135deg,var(--cream),var(--blush-soft));border-radius:var(--radius);padding:26px 24px;border:1px solid rgba(188,168,144,.25)}
+  .preview .tag{display:inline-block;background:var(--gold);color:#fff;font-weight:600;font-size:.72rem;letter-spacing:.08em;text-transform:uppercase;padding:5px 13px;border-radius:999px;margin-bottom:12px}
+  .preview h2{font-family:var(--serif);font-size:1.45rem;margin-bottom:4px}
+  .preview .pv-sub{font-family:var(--serif-body);font-style:italic;opacity:.82;font-size:.92rem;margin-bottom:16px}
+  .pv-list{list-style:none}
+  .pv-list li{display:flex;align-items:flex-start;gap:12px;padding:10px 0;border-bottom:1px dashed rgba(188,168,144,.4);font-family:var(--serif-body);font-size:1rem}
+  .pv-list li:last-child{border-bottom:none}
+  .pv-box{flex:0 0 auto;width:20px;height:20px;border:2px solid var(--gold);border-radius:6px;margin-top:2px}
+  .pv-box.dash{border-radius:50%;border-style:solid}
+  .pv-box.heart{border:none;width:auto;height:auto;color:var(--gold);font-size:1.05rem;line-height:1.2;margin-top:0}
+  .pv-foot{margin-top:18px;text-align:center;font-family:var(--serif-body);font-style:italic;font-size:.85rem;opacity:.7;border-top:1px solid rgba(188,168,144,.35);padding-top:12px}
+  .app-footer{margin-top:38px;text-align:center;font-family:var(--serif-body);font-style:italic;opacity:.8;border-top:1px solid rgba(188,168,144,.3);padding-top:20px;font-size:.92rem}
+  .app-footer a{color:var(--gold);font-family:var(--sans);font-style:normal;font-weight:600;text-decoration:none}
+  .toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%) translateY(20px);background:var(--charcoal);color:#fff;padding:11px 20px;border-radius:999px;font-size:.9rem;font-weight:600;opacity:0;pointer-events:none;transition:opacity .25s,transform .25s;z-index:50}
+  .toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+  @media (max-width:520px){.app-header h1{font-size:1.45rem}.btn-row{flex-direction:column}}
+
+  @media print{
+    body{background:#fff}
+    .wrap{max-width:100%;padding:0}
+    .app-header,.desc,.card,.app-footer,.toast{display:none !important}
+    #preview{display:block !important;margin:0;box-shadow:none;border:none;background:#fff;padding:0}
+    #preview .tag{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+    .pv-foot{opacity:1}
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header class="app-header">
+    <div class="wordmark">Just Start Creators Club</div>
+    <h1>Checklist Creator</h1>
+    <div class="sub">Turn any process into a sellable checklist product</div>
+  </header>
+
+  <p class="desc">Got a process living in your head? Let's get it out and make it sellable. Add your steps, pick a style, and you've got a polished little product. 💛</p>
+
+  <div class="card">
+    <label for="title">What's your checklist called?</label>
+    <input id="title" type="text" placeholder="e.g. The Stress-Free Launch Day Checklist" />
+
+    <label for="style">Pick a checklist style</label>
+    <select id="style">
+      <option value="box">☐ Classic checkboxes</option>
+      <option value="dash">● Round dots</option>
+      <option value="heart">💛 Little hearts</option>
+    </select>
+
+    <label for="step">Add a step</label>
+    <div class="add-row">
+      <input id="step" type="text" placeholder="Type one step, then tap Add" />
+      <button class="btn btn-add" id="add">Add</button>
+    </div>
+
+    <ul class="steps" id="steps"></ul>
+    <div id="emptySteps" class="empty">No steps yet — just start with one. You can always tidy it up later. 💛</div>
+
+    <button class="btn btn-primary" id="build">Build My Checklist</button>
+
+    <div class="btn-row">
+      <button class="btn btn-ghost" id="copy">Copy as Text</button>
+      <button class="btn btn-ghost" id="print">Print / Save PDF</button>
+    </div>
+    <button class="btn btn-ghost" id="reset">Clear &amp; Start Over</button>
+  </div>
+
+  <div id="preview"></div>
+
+  <footer class="app-footer">
+    Just Start. Perfect Not Required. 💛<br />
+    Just Start Creators Club
+  </footer>
+
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+  var KEY='jscc_checklist_creator';
+  var state={title:'',style:'box',steps:[]};
+
+  var elTitle=document.getElementById('title');
+  var elStyle=document.getElementById('style');
+  var elStep=document.getElementById('step');
+  var elSteps=document.getElementById('steps');
+  var elEmpty=document.getElementById('emptySteps');
+  var elPreview=document.getElementById('preview');
+
+  function save(){
+    try{ localStorage.setItem(KEY,JSON.stringify(state)); }catch(e){}
+  }
+  function load(){
+    try{
+      var raw=localStorage.getItem(KEY);
+      if(raw){ var d=JSON.parse(raw); if(d&&typeof d==='object'){
+        state.title=d.title||'';
+        state.style=d.style||'box';
+        state.steps=Array.isArray(d.steps)?d.steps:[];
+      }}
+    }catch(e){}
+  }
+
+  function toast(msg){
+    var t=document.getElementById('toast');
+    t.textContent=msg; t.classList.add('show');
+    clearTimeout(t._tmr); t._tmr=setTimeout(function(){ t.classList.remove('show'); },1800);
+  }
+
+  function renderSteps(){
+    elSteps.innerHTML='';
+    if(!state.steps.length){ elEmpty.style.display='block'; return; }
+    elEmpty.style.display='none';
+    state.steps.forEach(function(text,idx){
+      var li=document.createElement('li');
+
+      var num=document.createElement('span');
+      num.className='num'; num.textContent=(idx+1);
+
+      var inp=document.createElement('input');
+      inp.className='txt'; inp.type='text'; inp.value=text;
+      inp.addEventListener('input',function(){ state.steps[idx]=inp.value; save(); });
+
+      var del=document.createElement('button');
+      del.className='del'; del.title='Remove this step'; del.innerHTML='&times;';
+      del.addEventListener('click',function(){
+        state.steps.splice(idx,1); save(); renderSteps();
+      });
+
+      li.appendChild(num); li.appendChild(inp); li.appendChild(del);
+      elSteps.appendChild(li);
+    });
+  }
+
+  function addStep(){
+    var v=elStep.value.trim();
+    if(!v){ toast('Type a step first 💛'); elStep.focus(); return; }
+    state.steps.push(v); elStep.value=''; save(); renderSteps(); elStep.focus();
+  }
+
+  function bulletFor(style){
+    if(style==='heart'){ return '<span class="pv-box heart">💛</span>'; }
+    if(style==='dash'){ return '<span class="pv-box dash"></span>'; }
+    return '<span class="pv-box"></span>';
+  }
+
+  function buildPreview(){
+    if(!state.steps.length){ toast('Add at least one step first 💛'); elStep.focus(); return; }
+    renderPreview(); save();
+    elPreview.scrollIntoView({behavior:'smooth',block:'start'});
+  }
+
+  function renderPreview(){
+    var title=(state.title||'').trim()||'My Checklist';
+    var bullet=bulletFor(state.style);
+    var items=state.steps.map(function(s){
+      var txt=(s||'').trim(); if(!txt) return '';
+      return '<li>'+bullet+'<span>'+escapeHtml(txt)+'</span></li>';
+    }).join('');
+    if(!items){ elPreview.innerHTML=''; return; }
+    elPreview.innerHTML=
+      '<div class="preview">'+
+        '<span class="tag">Your Checklist</span>'+
+        '<h2>'+escapeHtml(title)+'</h2>'+
+        '<div class="pv-sub">A simple step-by-step you can sell, share, or keep for yourself.</div>'+
+        '<ul class="pv-list">'+items+'</ul>'+
+        '<div class="pv-foot">Made with the Just Start Creators Club 💛</div>'+
+      '</div>';
+  }
+
+  function escapeHtml(s){
+    return String(s).replace(/[&<>"']/g,function(c){
+      return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];
+    });
+  }
+
+  function copyText(){
+    if(!state.steps.length){ toast('Nothing to copy yet 💛'); return; }
+    var title=(state.title||'').trim()||'My Checklist';
+    var mark=state.style==='heart'?'💛':(state.style==='dash'?'•':'[ ]');
+    var lines=[title,''];
+    state.steps.forEach(function(s){ var t=(s||'').trim(); if(t){ lines.push(mark+' '+t); } });
+    lines.push('','Made with the Just Start Creators Club 💛');
+    var txt=lines.join('\n');
+    if(navigator.clipboard&&navigator.clipboard.writeText){
+      navigator.clipboard.writeText(txt).then(function(){ toast('Copied! Paste it anywhere 💛'); },function(){ fallbackCopy(txt); });
+    }else{ fallbackCopy(txt); }
+  }
+  function fallbackCopy(txt){
+    try{
+      var ta=document.createElement('textarea'); ta.value=txt;
+      ta.style.position='fixed'; ta.style.opacity='0'; document.body.appendChild(ta);
+      ta.select(); document.execCommand('copy'); document.body.removeChild(ta);
+      toast('Copied! Paste it anywhere 💛');
+    }catch(e){ toast('Copy not supported here'); }
+  }
+
+  function printChecklist(){
+    if(!state.steps.length){ toast('Build your checklist first 💛'); return; }
+    renderPreview();
+    setTimeout(function(){ window.print(); },120);
+  }
+
+  function resetAll(){
+    if(!confirm('Clear this checklist and start fresh?')) return;
+    state={title:'',style:'box',steps:[]};
+    elTitle.value=''; elStyle.value='box'; elStep.value='';
+    elPreview.innerHTML=''; save(); renderSteps();
+    toast('Fresh start. You\'ve got this 💛');
+  }
+
+  /* events */
+  document.getElementById('add').addEventListener('click',addStep);
+  elStep.addEventListener('keydown',function(e){ if(e.key==='Enter'){ e.preventDefault(); addStep(); } });
+  elTitle.addEventListener('input',function(){ state.title=elTitle.value; save(); });
+  elStyle.addEventListener('change',function(){ state.style=elStyle.value; save(); if(elPreview.innerHTML){ renderPreview(); } });
+  document.getElementById('build').addEventListener('click',buildPreview);
+  document.getElementById('copy').addEventListener('click',copyText);
+  document.getElementById('print').addEventListener('click',printChecklist);
+  document.getElementById('reset').addEventListener('click',resetAll);
+
+  /* init */
+  load();
+  elTitle.value=state.title;
+  elStyle.value=state.style;
+  renderSteps();
+  if(state.steps.length){ renderPreview(); }
+</script>
+</body>
+</html>

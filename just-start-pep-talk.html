@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Just Start Pep Talk — Just Start Creators Club</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;600;700&family=Lora:ital,wght@0,400;0,500;1,400&family=Quicksand:wght@400;500;600;700&display=swap" rel="stylesheet" />
+<style>
+  :root{
+    --blush:#E3A9A1;--blush-soft:#F4DAD6;--cream:#FBF6EF;--mint:#B9DDC9;
+    --lilac:#CDB9DE;--taupe:#BCA890;--gold:#C9A53D;--charcoal:#403B38;
+    --serif:'Playfair Display',Georgia,serif;--serif-body:'Lora',Georgia,serif;
+    --sans:'Quicksand',-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;
+    --radius:16px;--radius-lg:20px;
+    --shadow:0 6px 20px rgba(64,59,56,.08);--shadow-lg:0 12px 32px rgba(64,59,56,.12);
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{font-family:var(--sans);color:var(--charcoal);background:var(--cream);line-height:1.6;-webkit-font-smoothing:antialiased}
+  .wrap{max-width:620px;margin:0 auto;padding:20px 18px 56px}
+  .app-header{background:linear-gradient(135deg,var(--blush-soft) 0%,var(--lilac) 55%,var(--blush) 100%);border-radius:var(--radius-lg);padding:24px 22px;box-shadow:var(--shadow);text-align:center;position:relative;overflow:hidden}
+  .app-header::after{content:"";position:absolute;top:-40px;right:-40px;width:130px;height:130px;background:radial-gradient(circle,rgba(201,165,61,.35),transparent 70%)}
+  .wordmark{font-weight:700;letter-spacing:.12em;text-transform:uppercase;font-size:.68rem;color:var(--charcoal);opacity:.75}
+  .app-header h1{font-family:var(--serif);font-weight:700;font-size:1.7rem;margin:6px 0 2px}
+  .app-header .sub{font-family:var(--serif-body);font-style:italic;opacity:.82;font-size:.98rem}
+  .desc{text-align:center;font-family:var(--serif-body);opacity:.85;margin:18px 4px 8px}
+  .card{background:#fff;border-radius:var(--radius);padding:22px;box-shadow:var(--shadow);border:1px solid rgba(188,168,144,.18);margin-top:20px}
+  label{display:block;font-weight:600;font-size:.9rem;margin:12px 0 6px}
+  select{width:100%;font-family:var(--sans);font-size:1rem;color:var(--charcoal);padding:13px 15px;border:1.5px solid rgba(188,168,144,.45);border-radius:12px;background:#fff}
+  select:focus{outline:none;border-color:var(--blush);box-shadow:0 0 0 3px var(--blush-soft)}
+  .btn{font-family:var(--sans);font-weight:600;font-size:1rem;border:none;cursor:pointer;padding:14px 24px;border-radius:999px;transition:transform .15s,box-shadow .15s;box-shadow:var(--shadow);width:100%}
+  .btn:hover{transform:translateY(-2px);box-shadow:var(--shadow-lg)}
+  .btn:active{transform:translateY(0)}
+  .btn-primary{background:var(--gold);color:#fff;margin-top:18px;font-size:1.12rem;padding:18px 24px}
+  .btn-ghost{background:transparent;border:2px solid var(--taupe);color:var(--charcoal);box-shadow:none;margin-top:10px}
+  .btn-row{display:flex;gap:10px;margin-top:10px}
+  .btn-row .btn{margin-top:0}
+  .result{margin-top:20px;background:linear-gradient(135deg,var(--cream),var(--blush-soft));border-radius:var(--radius);padding:26px 24px;text-align:center;border:1px solid rgba(188,168,144,.25)}
+  .result .tag{display:inline-block;background:var(--gold);color:#fff;font-weight:600;font-size:.72rem;letter-spacing:.08em;text-transform:uppercase;padding:5px 13px;border-radius:999px;margin-bottom:14px}
+  .result p{font-family:var(--serif-body);font-size:1.2rem;line-height:1.7;opacity:.95}
+  .empty{font-family:var(--serif-body);font-style:italic;opacity:.8;text-align:center;padding:8px 0}
+  .toast{text-align:center;margin-top:14px;font-size:.9rem;font-weight:600;color:var(--gold);min-height:20px;opacity:0;transition:opacity .25s}
+  .toast.show{opacity:1}
+  @keyframes pepIn{0%{opacity:0;transform:translateY(14px) scale(.97)}100%{opacity:1;transform:translateY(0) scale(1)}}
+  .pep-anim{animation:pepIn .5s cubic-bezier(.2,.8,.3,1)}
+  .app-footer{margin-top:38px;text-align:center;font-family:var(--serif-body);font-style:italic;opacity:.8;border-top:1px solid rgba(188,168,144,.3);padding-top:20px;font-size:.92rem}
+  .app-footer a{color:var(--gold);font-family:var(--sans);font-style:normal;font-weight:600;text-decoration:none}
+  @media (max-width:520px){.app-header h1{font-size:1.45rem}.result p{font-size:1.1rem}}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header class="app-header">
+    <div class="wordmark">Just Start Creators Club</div>
+    <h1>Just Start Pep Talk</h1>
+    <div class="sub">One tap of encouragement when you want to quit</div>
+  </header>
+
+  <p class="desc">Some days you just need someone in your corner. Tap the button, sis — I've got you. 💛</p>
+
+  <div class="card">
+    <label for="mood">How are you feeling? (optional)</label>
+    <select id="mood">
+      <option value="any">Just give me something good</option>
+      <option value="discouraged">Discouraged</option>
+      <option value="overwhelmed">Overwhelmed</option>
+      <option value="doubting">Doubting myself</option>
+      <option value="tired">Tired &amp; running on empty</option>
+      <option value="quit">Ready to quit</option>
+    </select>
+
+    <button class="btn btn-primary" id="go">💛 I Need a Pep Talk</button>
+
+    <div id="out" class="empty" style="margin-top:18px">Take a breath. You don't have to feel ready — you just have to start. Tap up there whenever you need a little fire. 💛</div>
+    <div class="toast" id="toast"></div>
+
+    <div class="btn-row" id="actions" style="display:none">
+      <button class="btn btn-ghost" id="again">🔄 Give Me Another</button>
+      <button class="btn btn-ghost" id="copy">📋 Copy</button>
+    </div>
+    <button class="btn btn-ghost" id="reset" style="display:none">Reset</button>
+  </div>
+
+  <footer class="app-footer">
+    Just Start. Perfect Not Required. 💛<br />
+    Just Start Creators Club
+  </footer>
+
+</div>
+
+<script>
+  var PEP = {
+    discouraged:[
+      "Hey, listen to me — discouragement is not a sign you're failing, it's a sign you care deeply about this. That's a creator's heart. Wipe your face, take one tiny step, and let's keep going. 💛",
+      "The fact that it's hard doesn't mean you're not meant for it — it means you're building something real. Every woman you admire stood exactly where you're standing. Don't you dare give up on her.",
+      "You are not behind. You are exactly on time for your own story. God didn't put this dream in you to leave you stuck — He's still writing this. Take the next small step and trust it.",
+      "I know it doesn't feel like much right now, but progress in the dark still counts. Roots grow before flowers do. You're rooting. Keep watering it, sis.",
+      "Discouraged just means you've been brave for a while and you're tired. That's allowed. Rest if you need to — but don't quit on the runway. Your takeoff is closer than it looks.",
+      "You started this for a reason that matters. That reason hasn't changed just because today is heavy. Hold the vision, loosen your grip on the timeline, and take one more step."
+    ],
+    overwhelmed:[
+      "Breathe with me — in, and out. You do not have to do everything today. You only have to do the NEXT thing. Pick one, just one, and let the rest wait. You've got this.",
+      "Overwhelm usually means you're carrying tomorrow's load on today's back. Set it down, love. Today only needs ONE small win. What's the tiniest thing you can finish? Start there.",
+      "When it all feels like too much, shrink the goal until it feels almost silly. Five minutes. One sentence. One post. Momentum is built from crumbs, and crumbs are enough.",
+      "You're not disorganized, you're just trying to climb the whole mountain in one leap. Nobody can. One step. Then the next. The view comes later — the steps come now.",
+      "Take a moment and remember: you are a woman, not a machine. Grace over grind today. Do the smallest meaningful thing, then let yourself off the hook. That counts.",
+      "Cast the heavy stuff off your shoulders for a second — it'll keep. The only question that matters right now is: what's one doable thing? Do that. You'll be amazed how it lifts the fog."
+    ],
+    doubting:[
+      "That voice telling you you're not good enough? It's a liar, and it gets loud right before a breakthrough. You don't have to believe it. You just have to keep moving. Start anyway.",
+      "You were never meant to feel fully qualified before you began — that's not how callings work. You learn on the way. Imperfect and in motion beats perfect and frozen every time.",
+      "Comparison is stealing your joy and your minutes. There is room for YOUR voice, YOUR style, YOUR offer. Somebody out there is waiting for exactly the way you'd say it. Don't make them wait.",
+      "You are more capable than your fear is telling you. You've figured out hard things before — remember? This is just the next one. Trust the woman who got you this far.",
+      "Self-doubt is not a stop sign, it's a toll you pay on the road to growth. Pay it and keep driving. You don't need to be sure — you just need to be willing.",
+      "Sis, God doesn't call the equipped, He equips the called. The fact that you feel unready is not disqualifying — it's normal. Lean in, start small, and watch yourself rise to it."
+    ],
+    tired:[
+      "Tired is human, not failure. You're not lazy — you're running low, and that's a cue to refill, not to quit. Do one gentle thing today, then rest without guilt. The dream will still be here.",
+      "Some seasons you sprint, some seasons you just keep the candle lit. Today, keeping the candle lit is enough. One small flicker of effort still counts as showing up.",
+      "Rest is not the opposite of progress, it's part of it. Even soil lies fallow before a harvest. Take care of yourself, beautiful — a well you can pour from has to be refilled.",
+      "You don't have to do it big today. You just have to not disappear. One tiny touch on your work, and then go be a human. That's still building. That's still you, showing up.",
+      "When you're running on empty, lower the bar on purpose. Done badly beats not done. Get one small thing across the line, then go rest your weary, faithful self.",
+      "Listen — you've been strong for a long time and your body's asking for a breather. Honor that. A short rest now keeps you in the game far longer. The finish line isn't going anywhere."
+    ],
+    quit:[
+      "Don't you dare quit on a hard day — that's the worst time to decide anything. Sleep on it. Take a tiny step instead. The woman who quits and the woman who breaks through often look identical right before it happens. Be the one who stays.",
+      "If you're thinking about quitting, that tells me you've been pushing hard, and I'm proud of you for it. But quitting hands the win to the doubt. Don't give it that. Step back, breathe, then take ONE more swing.",
+      "Everyone who ever made it wanted to quit at least once — usually right before it clicked. This feeling is not the end of your story, it's the messy middle. Hang on, sis. Hang on.",
+      "You can rest. You can slow down. You can change the plan. But please don't quit — not today, not on the version of you who started this with such hope. She's counting on you. Keep going.",
+      "Quitting feels like relief for a day and regret for years. Don't trade your dream for one bad afternoon. Close the laptop, take a walk, come back tomorrow. The dream waits for the persistent.",
+      "Here's the truth: you're not failing, you're forging. Steel gets hammered hardest right before it becomes a blade. This pressure is making you. Don't tap out — you're SO close. 💛"
+    ]
+  };
+
+  var moodLabel = {
+    discouraged:"For the discouraged heart",
+    overwhelmed:"When it's all too much",
+    doubting:"For the doubting moments",
+    tired:"For the tired and weary",
+    quit:"Before you quit, read this",
+    any:"Your pep talk, sis"
+  };
+
+  var lastText = "";
+
+  function buildPool(mood){
+    if(mood === 'any'){
+      var all = [];
+      for(var k in PEP){ if(PEP.hasOwnProperty(k)){ all = all.concat(PEP[k]); } }
+      return all;
+    }
+    return PEP[mood] || PEP.discouraged;
+  }
+
+  function pick(){
+    var mood = document.getElementById('mood').value;
+    var pool = buildPool(mood);
+    var text = pool[Math.floor(Math.random()*pool.length)];
+    if(pool.length > 1){
+      while(text === lastText){ text = pool[Math.floor(Math.random()*pool.length)]; }
+    }
+    lastText = text;
+
+    var out = document.getElementById('out');
+    out.className = '';
+    out.innerHTML =
+      '<div class="result pep-anim"><span class="tag">'+moodLabel[mood]+'</span><p>'+text+'</p></div>';
+
+    document.getElementById('actions').style.display = 'flex';
+    document.getElementById('reset').style.display = 'block';
+  }
+
+  function copyText(){
+    var toast = document.getElementById('toast');
+    if(!lastText) return;
+    var done = function(){ toast.textContent = 'Copied! 💛'; toast.classList.add('show');
+      setTimeout(function(){ toast.classList.remove('show'); }, 1800); };
+    if(navigator.clipboard && navigator.clipboard.writeText){
+      navigator.clipboard.writeText(lastText).then(done, fallback);
+    } else { fallback(); }
+    function fallback(){
+      try{
+        var ta = document.createElement('textarea');
+        ta.value = lastText; ta.style.position='fixed'; ta.style.opacity='0';
+        document.body.appendChild(ta); ta.select();
+        document.execCommand('copy'); document.body.removeChild(ta); done();
+      }catch(e){ toast.textContent = 'Copy not supported — select & copy manually 💛'; toast.classList.add('show');
+        setTimeout(function(){ toast.classList.remove('show'); }, 2200); }
+    }
+  }
+
+  function reset(){
+    lastText = "";
+    document.getElementById('mood').value = 'any';
+    var out = document.getElementById('out');
+    out.className = 'empty';
+    out.innerHTML = "Take a breath. You don't have to feel ready — you just have to start. Tap up there whenever you need a little fire. 💛";
+    document.getElementById('actions').style.display = 'none';
+    document.getElementById('reset').style.display = 'none';
+    document.getElementById('toast').classList.remove('show');
+  }
+
+  document.getElementById('go').addEventListener('click', pick);
+  document.getElementById('again').addEventListener('click', pick);
+  document.getElementById('copy').addEventListener('click', copyText);
+  document.getElementById('reset').addEventListener('click', reset);
+</script>
+</body>
+</html>

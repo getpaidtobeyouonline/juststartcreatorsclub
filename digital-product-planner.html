@@ -1,0 +1,343 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Digital Product Planner — Just Start Creators Club</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;600;700&family=Lora:ital,wght@0,400;0,500;1,400&family=Quicksand:wght@400;500;600;700&display=swap" rel="stylesheet" />
+<style>
+  :root{
+    --blush:#E3A9A1;--blush-soft:#F4DAD6;--cream:#FBF6EF;--mint:#B9DDC9;
+    --lilac:#CDB9DE;--taupe:#BCA890;--gold:#C9A53D;--charcoal:#403B38;
+    --serif:'Playfair Display',Georgia,serif;--serif-body:'Lora',Georgia,serif;
+    --sans:'Quicksand',-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;
+    --radius:16px;--radius-lg:20px;
+    --shadow:0 6px 20px rgba(64,59,56,.08);--shadow-lg:0 12px 32px rgba(64,59,56,.12);
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{font-family:var(--sans);color:var(--charcoal);background:var(--cream);line-height:1.6;-webkit-font-smoothing:antialiased}
+  .wrap{max-width:620px;margin:0 auto;padding:20px 18px 56px}
+  .app-header{background:linear-gradient(135deg,var(--blush-soft) 0%,var(--lilac) 55%,var(--blush) 100%);border-radius:var(--radius-lg);padding:24px 22px;box-shadow:var(--shadow);text-align:center;position:relative;overflow:hidden}
+  .app-header::after{content:"";position:absolute;top:-40px;right:-40px;width:130px;height:130px;background:radial-gradient(circle,rgba(201,165,61,.35),transparent 70%)}
+  .wordmark{font-weight:700;letter-spacing:.12em;text-transform:uppercase;font-size:.68rem;color:var(--charcoal);opacity:.75}
+  .app-header h1{font-family:var(--serif);font-weight:700;font-size:1.7rem;margin:6px 0 2px}
+  .app-header .sub{font-family:var(--serif-body);font-style:italic;opacity:.82;font-size:.98rem}
+  .desc{text-align:center;font-family:var(--serif-body);opacity:.85;margin:18px 4px 8px}
+  .card{background:#fff;border-radius:var(--radius);padding:22px;box-shadow:var(--shadow);border:1px solid rgba(188,168,144,.18);margin-top:20px}
+  label{display:block;font-weight:600;font-size:.9rem;margin:12px 0 6px}
+  .hint{font-weight:400;font-style:italic;font-family:var(--serif-body);opacity:.7;font-size:.82rem}
+  select,input,textarea{width:100%;font-family:var(--sans);font-size:1rem;color:var(--charcoal);padding:13px 15px;border:1.5px solid rgba(188,168,144,.45);border-radius:12px;background:#fff;resize:vertical}
+  textarea{min-height:84px;line-height:1.5}
+  select:focus,input:focus,textarea:focus{outline:none;border-color:var(--blush);box-shadow:0 0 0 3px var(--blush-soft)}
+  .btn{font-family:var(--sans);font-weight:600;font-size:1rem;border:none;cursor:pointer;padding:14px 24px;border-radius:999px;transition:transform .15s,box-shadow .15s;box-shadow:var(--shadow);width:100%}
+  .btn:hover{transform:translateY(-2px);box-shadow:var(--shadow-lg)}
+  .btn:active{transform:translateY(0)}
+  .btn-primary{background:var(--gold);color:#fff;margin-top:18px}
+  .btn-ghost{background:transparent;border:2px solid var(--taupe);color:var(--charcoal);box-shadow:none;margin-top:10px}
+  .result{margin-top:20px;background:linear-gradient(135deg,var(--cream),var(--blush-soft));border-radius:var(--radius);padding:24px;border:1px solid rgba(188,168,144,.25)}
+  .result .tag{display:inline-block;background:var(--gold);color:#fff;font-weight:600;font-size:.72rem;letter-spacing:.08em;text-transform:uppercase;padding:5px 13px;border-radius:999px;margin-bottom:12px}
+  .result h2{font-family:var(--serif);font-size:1.45rem;margin-bottom:4px;text-align:center}
+  .result .type-line{text-align:center;font-family:var(--serif-body);font-style:italic;opacity:.85;margin-bottom:16px}
+  .plan-row{margin:14px 0;padding-bottom:14px;border-bottom:1px dashed rgba(188,168,144,.4)}
+  .plan-row:last-of-type{border-bottom:none}
+  .plan-row .k{font-size:.7rem;letter-spacing:.08em;text-transform:uppercase;font-weight:700;opacity:.6;display:block;margin-bottom:3px}
+  .plan-row .v{font-family:var(--serif-body);font-size:1.02rem}
+  .sections-list{margin:6px 0 0;padding-left:20px}
+  .sections-list li{font-family:var(--serif-body);font-size:1rem;margin:3px 0}
+  .checklist{margin-top:20px;background:#fff;border-radius:var(--radius);padding:18px 20px;border:1px solid rgba(185,221,201,.6)}
+  .checklist h3{font-family:var(--serif);font-size:1.1rem;margin-bottom:10px;text-align:center}
+  .checklist ul{list-style:none}
+  .checklist li{display:flex;align-items:flex-start;gap:10px;padding:9px 0;font-family:var(--serif-body);font-size:1rem;border-bottom:1px solid rgba(188,168,144,.18)}
+  .checklist li:last-child{border-bottom:none}
+  .checklist input[type=checkbox]{width:20px;height:20px;flex:0 0 auto;margin-top:3px;accent-color:var(--gold);cursor:pointer}
+  .checklist label{margin:0;font-weight:500;font-size:1rem;cursor:pointer;flex:1}
+  .checklist li.done label{opacity:.5;text-decoration:line-through}
+  .progress{text-align:center;margin-top:12px;font-size:.88rem;font-weight:600}
+  .progress span{color:var(--gold)}
+  .empty{font-family:var(--serif-body);font-style:italic;opacity:.8;text-align:center;padding:8px 0}
+  .toast{text-align:center;margin-top:12px;font-size:.9rem;font-weight:600;color:var(--gold);min-height:1.2em}
+  .app-footer{margin-top:38px;text-align:center;font-family:var(--serif-body);font-style:italic;opacity:.8;border-top:1px solid rgba(188,168,144,.3);padding-top:20px;font-size:.92rem}
+  .app-footer a{color:var(--gold);font-family:var(--sans);font-style:normal;font-weight:600;text-decoration:none}
+  @media (max-width:520px){.app-header h1{font-size:1.45rem}}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header class="app-header">
+    <div class="wordmark">Just Start Creators Club</div>
+    <h1>Digital Product Planner</h1>
+    <div class="sub">Map your product from concept to finished file</div>
+  </header>
+
+  <p class="desc">Fill in a little at a time, and watch your plan come together. No pressure to have it all figured out — just start. 💛</p>
+
+  <div class="card">
+    <label for="pname">What's your product called? <span class="hint">a working title is perfect</span></label>
+    <input id="pname" type="text" placeholder="e.g. The Calm Morning Reset" />
+
+    <label for="ptype">What kind of product is it?</label>
+    <select id="ptype">
+      <option value="">Choose a type…</option>
+      <option>Ebook / Guide</option>
+      <option>Printable / Workbook</option>
+      <option>Planner / Journal</option>
+      <option>Template Pack</option>
+      <option>Mini Course</option>
+      <option>Checklist / Cheat Sheet</option>
+      <option>Devotional / Faith Guide</option>
+      <option>Digital Art / Wallpapers</option>
+      <option>Something else</option>
+    </select>
+
+    <label for="paud">Who is it for? <span class="hint">picture one real person</span></label>
+    <input id="paud" type="text" placeholder="e.g. busy Christian moms starting a side hustle" />
+
+    <label for="ptransform">The transformation — where does it take her?</label>
+    <textarea id="ptransform" placeholder="e.g. From overwhelmed and scattered to calm, focused, and starting her day with peace."></textarea>
+
+    <label for="psections">What's inside? <span class="hint">one section per line</span></label>
+    <textarea id="psections" placeholder="Welcome &amp; how to use this&#10;7-day morning routine&#10;Printable tracker&#10;Bonus prayer prompts"></textarea>
+
+    <label for="ptool">What will you build it in?</label>
+    <select id="ptool">
+      <option value="">Choose a tool…</option>
+      <option>Canva</option>
+      <option>Google Docs</option>
+      <option>Google Slides</option>
+      <option>Microsoft Word</option>
+      <option>PowerPoint</option>
+      <option>Notion</option>
+      <option>ChatGPT + Canva</option>
+      <option>Other</option>
+    </select>
+
+    <label for="pdate">Launch date <span class="hint">a gentle deadline keeps you moving</span></label>
+    <input id="pdate" type="date" />
+
+    <button class="btn btn-primary" id="build">Build My Product Plan</button>
+    <button class="btn btn-ghost" id="copy">Copy My Plan</button>
+    <button class="btn btn-ghost" id="reset">Start Fresh</button>
+    <div class="toast" id="toast"></div>
+
+    <div id="out" class="empty" style="margin-top:18px">Your plan will appear here as you fill it in. Every big product started with one brave little step. 💛</div>
+  </div>
+
+  <footer class="app-footer">
+    Just Start. Perfect Not Required. 💛<br />
+    Just Start Creators Club
+  </footer>
+
+</div>
+
+<script>
+  var KEY='jscc_product_planner';
+  var CHECK_STEPS=[
+    'Outline it — list your sections',
+    'Draft the content (messy is fine!)',
+    'Design & make it pretty',
+    'Proofread — read it out loud',
+    'Export as a PDF or final file',
+    'List it for sale & tell one person'
+  ];
+
+  var ids=['pname','ptype','paud','ptransform','psections','ptool','pdate'];
+
+  function getData(){
+    var d={};
+    ids.forEach(function(id){ d[id]=document.getElementById(id).value; });
+    return d;
+  }
+
+  function esc(s){
+    return (s||'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+  }
+
+  function fmtDate(v){
+    if(!v) return '';
+    var p=v.split('-');
+    if(p.length!==3) return v;
+    var months=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+    return parseInt(p[2],10)+' '+months[parseInt(p[1],10)-1]+' '+p[0];
+  }
+
+  function sectionsArray(raw){
+    return (raw||'').split('\n').map(function(s){return s.trim();}).filter(function(s){return s;});
+  }
+
+  function hasAnything(d){
+    return ids.some(function(id){ return (d[id]||'').trim(); });
+  }
+
+  function render(){
+    var d=getData();
+    save(d);
+
+    if(!hasAnything(d)){
+      document.getElementById('out').className='empty';
+      document.getElementById('out').innerHTML='Your plan will appear here as you fill it in. Every big product started with one brave little step. 💛';
+      return;
+    }
+
+    var secs=sectionsArray(d.psections);
+    var secsHtml = secs.length
+      ? '<ul class="sections-list">'+secs.map(function(s){return '<li>'+esc(s)+'</li>';}).join('')+'</ul>'
+      : '<span class="v" style="opacity:.6;font-style:italic">Not mapped yet — jot down a few pieces.</span>';
+
+    var rows='';
+    rows+=row('Who it\'s for', d.paud);
+    rows+=row('The transformation', d.ptransform);
+    rows+='<div class="plan-row"><span class="k">What\'s inside</span>'+secsHtml+'</div>';
+    rows+=row('Built in', d.ptool);
+    rows+=row('Launch date', fmtDate(d.pdate));
+
+    var title=esc(d.pname)||'My New Product';
+    var typeLine = d.ptype ? esc(d.ptype) : 'A digital product in the making';
+
+    var html='<div class="result"><span class="tag">My Product Plan</span>'+
+      '<h2>'+title+'</h2>'+
+      '<div class="type-line">'+typeLine+'</div>'+
+      rows+'</div>';
+
+    html+=buildChecklist();
+
+    document.getElementById('out').className='';
+    document.getElementById('out').innerHTML=html;
+    bindChecklist();
+  }
+
+  function row(k,v){
+    if(!(v||'').trim()) return '';
+    return '<div class="plan-row"><span class="k">'+k+'</span><span class="v">'+esc(v)+'</span></div>';
+  }
+
+  function buildChecklist(){
+    var done=loadChecks();
+    var items=CHECK_STEPS.map(function(step,i){
+      var on=done[i]?' checked':'';
+      var cls=done[i]?' class="done"':'';
+      return '<li'+cls+'><input type="checkbox" id="ck'+i+'"'+on+' /><label for="ck'+i+'">'+esc(step)+'</label></li>';
+    }).join('');
+    var count=done.filter(Boolean).length;
+    var prog = count===CHECK_STEPS.length
+      ? '🎉 <span>Done!</span> Your product is ready — be proud.'
+      : 'You\'ve finished <span>'+count+' of '+CHECK_STEPS.length+'</span> steps. Keep going!';
+    return '<div class="checklist"><h3>Production Checklist</h3><ul>'+items+'</ul><div class="progress">'+prog+'</div></div>';
+  }
+
+  function bindChecklist(){
+    CHECK_STEPS.forEach(function(_,i){
+      var cb=document.getElementById('ck'+i);
+      if(cb){ cb.addEventListener('change',function(){
+        var done=loadChecks();
+        done[i]=cb.checked;
+        saveChecks(done);
+        render();
+      });}
+    });
+  }
+
+  function loadChecks(){
+    try{
+      var d=JSON.parse(localStorage.getItem(KEY)||'{}');
+      var c=d.checks||[];
+      var out=[];
+      for(var i=0;i<CHECK_STEPS.length;i++){ out[i]=!!c[i]; }
+      return out;
+    }catch(e){ return CHECK_STEPS.map(function(){return false;}); }
+  }
+  function saveChecks(checks){
+    try{
+      var d=JSON.parse(localStorage.getItem(KEY)||'{}');
+      d.checks=checks;
+      localStorage.setItem(KEY,JSON.stringify(d));
+    }catch(e){}
+  }
+
+  function save(data){
+    try{
+      var d=JSON.parse(localStorage.getItem(KEY)||'{}');
+      d.fields=data;
+      localStorage.setItem(KEY,JSON.stringify(d));
+    }catch(e){}
+  }
+
+  function load(){
+    try{
+      var d=JSON.parse(localStorage.getItem(KEY)||'{}');
+      var f=d.fields||{};
+      ids.forEach(function(id){ if(f[id]!=null) document.getElementById(id).value=f[id]; });
+    }catch(e){}
+  }
+
+  function toast(msg){
+    var t=document.getElementById('toast');
+    t.textContent=msg;
+    setTimeout(function(){ if(t.textContent===msg) t.textContent=''; },2600);
+  }
+
+  function plainPlan(){
+    var d=getData();
+    var secs=sectionsArray(d.psections);
+    var L=[];
+    L.push('MY PRODUCT PLAN — Just Start Creators Club');
+    L.push('');
+    if(d.pname) L.push('Product: '+d.pname);
+    if(d.ptype) L.push('Type: '+d.ptype);
+    if(d.paud) L.push('Who it\'s for: '+d.paud);
+    if(d.ptransform) L.push('The transformation: '+d.ptransform);
+    if(secs.length){
+      L.push('What\'s inside:');
+      secs.forEach(function(s){ L.push('  - '+s); });
+    }
+    if(d.ptool) L.push('Built in: '+d.ptool);
+    if(d.pdate) L.push('Launch date: '+fmtDate(d.pdate));
+    L.push('');
+    L.push('Production Checklist:');
+    var done=loadChecks();
+    CHECK_STEPS.forEach(function(step,i){ L.push('  ['+(done[i]?'x':' ')+'] '+step); });
+    L.push('');
+    L.push('Just Start. Perfect Not Required. 💛');
+    return L.join('\n');
+  }
+
+  function copyPlan(){
+    var text=plainPlan();
+    function ok(){ toast('Copied! 💛'); }
+    function fallback(){
+      try{
+        var ta=document.createElement('textarea');
+        ta.value=text; ta.style.position='fixed'; ta.style.opacity='0';
+        document.body.appendChild(ta); ta.select();
+        document.execCommand('copy');
+        document.body.removeChild(ta);
+        ok();
+      }catch(e){ toast('Couldn\'t copy — select & copy manually.'); }
+    }
+    if(navigator.clipboard && navigator.clipboard.writeText){
+      navigator.clipboard.writeText(text).then(ok).catch(fallback);
+    }else{ fallback(); }
+  }
+
+  function reset(){
+    try{ localStorage.removeItem(KEY); }catch(e){}
+    ids.forEach(function(id){ document.getElementById(id).value=''; });
+    render();
+    toast('Fresh start! 💛');
+  }
+
+  document.getElementById('build').addEventListener('click',render);
+  document.getElementById('copy').addEventListener('click',copyPlan);
+  document.getElementById('reset').addEventListener('click',reset);
+  ids.forEach(function(id){
+    document.getElementById(id).addEventListener('input',render);
+    document.getElementById(id).addEventListener('change',render);
+  });
+
+  load();
+  render();
+</script>
+</body>
+</html>

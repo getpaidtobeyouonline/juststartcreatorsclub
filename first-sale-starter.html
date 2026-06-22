@@ -1,0 +1,424 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>First Sale Starter — Just Start Creators Club</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;600;700&family=Lora:ital,wght@0,400;0,500;1,400&family=Quicksand:wght@400;500;600;700&display=swap" rel="stylesheet" />
+<style>
+  :root{
+    --blush:#E3A9A1;--blush-soft:#F4DAD6;--cream:#FBF6EF;--mint:#B9DDC9;
+    --lilac:#CDB9DE;--taupe:#BCA890;--gold:#C9A53D;--charcoal:#403B38;
+    --serif:'Playfair Display',Georgia,serif;--serif-body:'Lora',Georgia,serif;
+    --sans:'Quicksand',-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;
+    --radius:16px;--radius-lg:20px;
+    --shadow:0 6px 20px rgba(64,59,56,.08);--shadow-lg:0 12px 32px rgba(64,59,56,.12);
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{font-family:var(--sans);color:var(--charcoal);background:var(--cream);line-height:1.6;-webkit-font-smoothing:antialiased}
+  .wrap{max-width:620px;margin:0 auto;padding:20px 18px 56px}
+  .app-header{background:linear-gradient(135deg,var(--blush-soft) 0%,var(--lilac) 55%,var(--blush) 100%);border-radius:var(--radius-lg);padding:24px 22px;box-shadow:var(--shadow);text-align:center;position:relative;overflow:hidden}
+  .app-header::after{content:"";position:absolute;top:-40px;right:-40px;width:130px;height:130px;background:radial-gradient(circle,rgba(201,165,61,.35),transparent 70%)}
+  .wordmark{font-weight:700;letter-spacing:.12em;text-transform:uppercase;font-size:.68rem;color:var(--charcoal);opacity:.75}
+  .app-header h1{font-family:var(--serif);font-weight:700;font-size:1.7rem;margin:6px 0 2px}
+  .app-header .sub{font-family:var(--serif-body);font-style:italic;opacity:.82;font-size:.98rem}
+  .desc{text-align:center;font-family:var(--serif-body);opacity:.85;margin:18px 4px 8px}
+  .card{background:#fff;border-radius:var(--radius);padding:22px;box-shadow:var(--shadow);border:1px solid rgba(188,168,144,.18);margin-top:20px}
+  label{display:block;font-weight:600;font-size:.9rem;margin:12px 0 6px}
+  select,input,textarea{width:100%;font-family:var(--sans);font-size:1rem;color:var(--charcoal);padding:13px 15px;border:1.5px solid rgba(188,168,144,.45);border-radius:12px;background:#fff}
+  textarea{font-family:var(--serif-body);line-height:1.6;resize:vertical;min-height:90px}
+  select:focus,input:focus,textarea:focus{outline:none;border-color:var(--blush);box-shadow:0 0 0 3px var(--blush-soft)}
+  .btn{font-family:var(--sans);font-weight:600;font-size:1rem;border:none;cursor:pointer;padding:14px 24px;border-radius:999px;transition:transform .15s,box-shadow .15s;box-shadow:var(--shadow);width:100%}
+  .btn:hover{transform:translateY(-2px);box-shadow:var(--shadow-lg)}
+  .btn:active{transform:translateY(0)}
+  .btn-primary{background:var(--gold);color:#fff}
+  .btn-ghost{background:transparent;border:2px solid var(--taupe);color:var(--charcoal);box-shadow:none}
+  .btn-mint{background:var(--mint);color:var(--charcoal)}
+  .btn:disabled{opacity:.45;cursor:not-allowed;transform:none;box-shadow:none}
+
+  /* progress */
+  .progress-wrap{margin-top:20px}
+  .progress-meta{display:flex;justify-content:space-between;align-items:center;font-size:.82rem;font-weight:600;opacity:.8;margin-bottom:8px}
+  .progress-meta .pct{color:var(--gold)}
+  .bar{height:10px;background:var(--blush-soft);border-radius:999px;overflow:hidden}
+  .bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--gold),var(--blush));border-radius:999px;transition:width .4s ease}
+  .dots{display:flex;justify-content:center;gap:7px;margin-top:14px;flex-wrap:wrap}
+  .dots span{width:11px;height:11px;border-radius:50%;background:var(--blush-soft);transition:background .2s,transform .2s}
+  .dots span.active{background:var(--gold);transform:scale(1.25)}
+  .dots span.done{background:var(--mint)}
+
+  /* step */
+  .step-tag{display:inline-block;background:var(--lilac);color:var(--charcoal);font-weight:600;font-size:.7rem;letter-spacing:.08em;text-transform:uppercase;padding:5px 13px;border-radius:999px;margin-bottom:12px}
+  .step h2{font-family:var(--serif);font-size:1.42rem;margin-bottom:6px}
+  .step .lead{font-family:var(--serif-body);opacity:.9;margin-bottom:6px}
+  .step .nudge{font-family:var(--serif-body);font-style:italic;font-size:.92rem;opacity:.8;margin-top:10px}
+  .hint{font-size:.84rem;opacity:.72;margin-top:6px;font-family:var(--serif-body);font-style:italic}
+
+  /* nav */
+  .nav{display:flex;gap:12px;margin-top:22px}
+  .nav .btn{flex:1}
+
+  /* checklist */
+  .checklist{margin-top:10px;list-style:none}
+  .checklist li{display:flex;align-items:center;gap:12px;background:var(--cream);border:1px solid rgba(188,168,144,.25);border-radius:12px;padding:6px 8px;margin-top:10px}
+  .checklist input[type=text]{border:none;background:transparent;padding:10px 4px;box-shadow:none}
+  .checklist input[type=text]:focus{box-shadow:none;border:none}
+  .check{flex:0 0 auto;width:30px;height:30px;border-radius:50%;border:2px solid var(--taupe);background:#fff;cursor:pointer;display:flex;align-items:center;justify-content:center;font-size:1rem;color:#fff;transition:background .15s,border-color .15s}
+  .check.on{background:var(--mint);border-color:var(--mint)}
+  .check.on::after{content:"✓"}
+  .checklist li.done input{text-decoration:line-through;opacity:.6}
+  .tally{text-align:center;font-size:.86rem;font-weight:600;margin-top:14px;opacity:.85}
+  .tally span{color:var(--gold)}
+
+  /* template box */
+  .tmpl{margin-top:14px;background:linear-gradient(135deg,var(--cream),var(--blush-soft));border:1px solid rgba(188,168,144,.3);border-radius:var(--radius);padding:18px}
+  .tmpl pre{font-family:var(--serif-body);white-space:pre-wrap;word-break:break-word;font-size:.95rem;line-height:1.65}
+  .copy-btn{margin-top:14px;background:var(--blush);color:#fff;font-family:var(--sans);font-weight:600;border:none;cursor:pointer;padding:11px 20px;border-radius:999px;font-size:.92rem;box-shadow:var(--shadow);transition:transform .15s}
+  .copy-btn:hover{transform:translateY(-2px)}
+  .copy-btn.copied{background:var(--mint);color:var(--charcoal)}
+
+  /* finish */
+  .finish{text-align:center;padding:8px 0}
+  .finish .conf{font-size:3rem;line-height:1;margin-bottom:8px}
+  .finish h2{font-family:var(--serif);font-size:1.6rem;margin-bottom:8px}
+  .finish p{font-family:var(--serif-body);opacity:.9;margin-bottom:6px}
+
+  .reset-row{text-align:center;margin-top:16px}
+  .reset-row button{background:none;border:none;color:var(--taupe);font-family:var(--sans);font-weight:600;font-size:.84rem;cursor:pointer;text-decoration:underline;opacity:.8}
+
+  .app-footer{margin-top:38px;text-align:center;font-family:var(--serif-body);font-style:italic;opacity:.8;border-top:1px solid rgba(188,168,144,.3);padding-top:20px;font-size:.92rem}
+  .app-footer a{color:var(--gold);font-family:var(--sans);font-style:normal;font-weight:600;text-decoration:none}
+  @media (max-width:520px){.app-header h1{font-size:1.45rem}.nav{flex-direction:column}}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header class="app-header">
+    <div class="wordmark">Just Start Creators Club</div>
+    <h1>First Sale Starter</h1>
+    <div class="sub">Guided steps to land that very first sale</div>
+  </header>
+
+  <p class="desc">No fancy setup, no overwhelm. Just one gentle step at a time until you hear that first sweet "yes." 💛</p>
+
+  <div class="card">
+    <div class="progress-wrap">
+      <div class="progress-meta">
+        <span id="stepLabel">Step 1 of 7</span>
+        <span class="pct" id="pctLabel">0% there</span>
+      </div>
+      <div class="bar"><i id="barFill"></i></div>
+      <div class="dots" id="dots"></div>
+    </div>
+
+    <div id="stepBody" style="margin-top:22px"></div>
+
+    <div class="nav">
+      <button class="btn btn-ghost" id="backBtn">← Back</button>
+      <button class="btn btn-primary" id="nextBtn">Next →</button>
+    </div>
+
+    <div class="reset-row"><button id="resetBtn">Start over</button></div>
+  </div>
+
+  <footer class="app-footer">
+    Just Start. Perfect Not Required. 💛<br />
+    Just Start Creators Club
+  </footer>
+
+</div>
+
+<script>
+  var KEY='jscc_first_sale_starter';
+
+  /* ---- state ---- */
+  var state={
+    step:0,
+    hasProduct:'',
+    productName:'',
+    price:'',
+    where:'',
+    name:'',
+    benefit:'',
+    cta:'',
+    people:[{n:'',done:false},{n:'',done:false},{n:'',done:false},{n:'',done:false},{n:'',done:false}],
+    askDone:false
+  };
+
+  function load(){
+    try{
+      var raw=localStorage.getItem(KEY);
+      if(raw){ var s=JSON.parse(raw); for(var k in s){ if(s.hasOwnProperty(k)) state[k]=s[k]; } }
+    }catch(e){}
+  }
+  function save(){
+    try{ localStorage.setItem(KEY,JSON.stringify(state)); }catch(e){}
+  }
+
+  var TOTAL=7;
+
+  /* ---- step renderers (return HTML) ---- */
+  function stepHTML(i){
+    if(i===0){
+      return '<span class="step-tag">Step 1 · The thing</span>'+
+        '<div class="step"><h2>Do you have something to sell?</h2>'+
+        '<p class="lead">It does not need to be perfect, big, or fancy. A simple PDF, a template, a printable, a mini-guide, an hour of your help — that counts. 💛</p>'+
+        '<label for="hasProduct">Pick what feels true:</label>'+
+        '<select id="hasProduct">'+
+          '<option value="">— choose one —</option>'+
+          '<option value="yes">Yes, it is ready (or close enough)</option>'+
+          '<option value="almost">Almost — I just need to finish one small thing</option>'+
+          '<option value="no">Not yet, but I know what it could be</option>'+
+        '</select>'+
+        '<label for="productName">What is it? Give it a working name:</label>'+
+        '<input id="productName" type="text" placeholder="e.g. The 7-Day Reset Planner" />'+
+        '<p class="nudge">If you chose "almost" or "not yet" — that is okay. Name it here so it feels real, then keep going.</p></div>';
+    }
+    if(i===1){
+      return '<span class="step-tag">Step 2 · The price</span>'+
+        '<div class="step"><h2>Set a simple, brave price</h2>'+
+        '<p class="lead">Do not overthink this. Pick a round number that feels a tiny bit bold — you can always change it later.</p>'+
+        '<label for="price">Your price (in whatever your money is):</label>'+
+        '<input id="price" type="text" inputmode="decimal" placeholder="e.g. 17" />'+
+        '<p class="hint">Sweet spot for a first offer is often a small, friendly number like 7, 12, 17, or 27.</p>'+
+        '<p class="nudge">Underpricing does not help anyone. Your work has value — let the price say so.</p></div>';
+    }
+    if(i===2){
+      return '<span class="step-tag">Step 3 · The spot</span>'+
+        '<div class="step"><h2>Pick where to sell it</h2>'+
+        '<p class="lead">No website, no funnel, no tech overwhelm needed. Choose the easiest place you already have.</p>'+
+        '<label for="where">Where will you sell it?</label>'+
+        '<select id="where">'+
+          '<option value="">— choose one —</option>'+
+          '<option value="DM / direct message">A DM — just message people directly</option>'+
+          '<option value="my Skool community">My Skool community post</option>'+
+          '<option value="a simple Stan or Gumroad page">A simple Stan / Gumroad / Payhip link</option>'+
+          '<option value="Instagram or Facebook">An Instagram or Facebook post</option>'+
+          '<option value="a free Google Form + payment link">A Google Form + a payment link</option>'+
+        '</select>'+
+        '<p class="nudge">Whatever you pick is the right one. The goal today is one place, not the perfect place.</p></div>';
+    }
+    if(i===3){
+      return '<span class="step-tag">Step 4 · The announcement</span>'+
+        '<div class="step"><h2>Write your "it&rsquo;s here!" post</h2>'+
+        '<p class="lead">Fill these three little blanks and we will build your announcement for you. Then copy it with one tap.</p>'+
+        '<label for="name">What it is called:</label>'+
+        '<input id="name" type="text" placeholder="The 7-Day Reset Planner" />'+
+        '<label for="benefit">The ONE thing it helps with:</label>'+
+        '<input id="benefit" type="text" placeholder="finally stick to a morning routine" />'+
+        '<label for="cta">Where they get it / how to grab it:</label>'+
+        '<input id="cta" type="text" placeholder="comment YES or DM me the word RESET" />'+
+        '<div class="tmpl"><pre id="tmplText"></pre>'+
+          '<button class="copy-btn" id="copyBtn">Copy this announcement</button></div>'+
+        '<p class="nudge">Keep it warm and human. You are sharing something helpful, not "selling at" anyone.</p></div>';
+    }
+    if(i===4){
+      var rows='';
+      for(var p=0;p<5;p++){
+        rows+='<li data-i="'+p+'"><span class="check" data-check="'+p+'"></span>'+
+          '<input type="text" data-person="'+p+'" placeholder="Person '+(p+1)+'&apos;s name" /></li>';
+      }
+      return '<span class="step-tag">Step 5 · The 5 people</span>'+
+        '<div class="step"><h2>List 5 people to tell</h2>'+
+        '<p class="lead">Real names of real humans who might want this, or who cheer you on. Friends count. Tick each one once you have told them.</p>'+
+        '<ul class="checklist">'+rows+'</ul>'+
+        '<div class="tally" id="peopleTally"></div>'+
+        '<p class="nudge">You are not bothering them — you are giving them first dibs on something good. 💛</p></div>';
+    }
+    if(i===5){
+      return '<span class="step-tag">Step 6 · The ask</span>'+
+        '<div class="step"><h2>Make the ask</h2>'+
+        '<p class="lead">This is the brave bit, and you are ready. Post your announcement, or send it to those 5 people, and clearly invite them to buy.</p>'+
+        '<div class="tmpl"><pre id="askPreview"></pre></div>'+
+        '<label style="display:flex;align-items:center;gap:12px;margin-top:18px;cursor:pointer;font-weight:600">'+
+          '<span class="check" id="askCheck" style="width:30px;height:30px"></span>'+
+          'I have posted it / sent it. The ask is OUT in the world.</label>'+
+        '<p class="nudge">A "no" or a quiet day is not failure — it is data. You showed up and asked. That is the whole win today.</p></div>';
+    }
+    if(i===6){
+      return '<div class="step finish"><div class="conf">🎉</div>'+
+        '<h2>Look at you go!</h2>'+
+        '<p>You named it, priced it, chose your spot, wrote the words, told real people, and made the ask. That is exactly how first sales happen.</p>'+
+        '<p style="margin-top:10px"><strong>Your starter recap:</strong></p>'+
+        '<div class="tmpl" style="text-align:left"><pre id="recapText"></pre></div>'+
+        '<p class="nudge" style="margin-top:14px">Whether the yes comes today or next week, you are officially a creator who sells. Come share your win in the Club — we want to celebrate you! 💛</p></div>';
+    }
+    return '';
+  }
+
+  /* ---- wiring after each render ---- */
+  function wireStep(i){
+    if(i===0){
+      var hp=document.getElementById('hasProduct'), pn=document.getElementById('productName');
+      hp.value=state.hasProduct; pn.value=state.productName;
+      hp.addEventListener('change',function(){state.hasProduct=hp.value;save();updateNav();});
+      pn.addEventListener('input',function(){state.productName=pn.value;if(!state.name)state.name=pn.value;save();updateNav();});
+    }
+    if(i===1){
+      var pr=document.getElementById('price');
+      pr.value=state.price;
+      pr.addEventListener('input',function(){state.price=pr.value;save();updateNav();});
+    }
+    if(i===2){
+      var wh=document.getElementById('where');
+      wh.value=state.where;
+      wh.addEventListener('change',function(){state.where=wh.value;save();updateNav();});
+    }
+    if(i===3){
+      var n=document.getElementById('name'),b=document.getElementById('benefit'),c=document.getElementById('cta');
+      n.value=state.name||state.productName; b.value=state.benefit; c.value=state.cta;
+      function refresh(){state.name=n.value;state.benefit=b.value;state.cta=c.value;save();document.getElementById('tmplText').textContent=buildAnnouncement();updateNav();}
+      n.addEventListener('input',refresh); b.addEventListener('input',refresh); c.addEventListener('input',refresh);
+      document.getElementById('tmplText').textContent=buildAnnouncement();
+      document.getElementById('copyBtn').addEventListener('click',function(){
+        var btn=this; copyText(buildAnnouncement(),function(){
+          btn.textContent='Copied! 💛'; btn.classList.add('copied');
+          setTimeout(function(){btn.textContent='Copy this announcement';btn.classList.remove('copied');},2200);
+        });
+      });
+    }
+    if(i===4){
+      for(var p=0;p<5;p++){(function(idx){
+        var inp=document.querySelector('[data-person="'+idx+'"]');
+        var chk=document.querySelector('[data-check="'+idx+'"]');
+        inp.value=state.people[idx].n;
+        if(state.people[idx].done){chk.classList.add('on');inp.closest('li').classList.add('done');}
+        inp.addEventListener('input',function(){state.people[idx].n=inp.value;save();updatePeopleTally();updateNav();});
+        chk.addEventListener('click',function(){
+          state.people[idx].done=!state.people[idx].done;
+          chk.classList.toggle('on',state.people[idx].done);
+          inp.closest('li').classList.toggle('done',state.people[idx].done);
+          save();updatePeopleTally();updateNav();
+        });
+      })(p);}
+      updatePeopleTally();
+    }
+    if(i===5){
+      document.getElementById('askPreview').textContent=buildAnnouncement();
+      var ac=document.getElementById('askCheck');
+      if(state.askDone)ac.classList.add('on');
+      ac.addEventListener('click',function(){
+        state.askDone=!state.askDone; ac.classList.toggle('on',state.askDone); save();updateNav();
+      });
+    }
+    if(i===6){
+      document.getElementById('recapText').textContent=buildRecap();
+    }
+  }
+
+  /* ---- builders ---- */
+  function buildAnnouncement(){
+    var nm=(state.name||state.productName||'[your thing]').trim();
+    var bn=(state.benefit||'[the one thing it helps with]').trim();
+    var pc=(state.price||'[price]').toString().trim();
+    var ct=(state.cta||'comment YES or send me a message').trim();
+    return 'It’s here! 💛\n\n'+
+      'I made something I’m really proud of: '+nm+'.\n\n'+
+      'It helps you '+bn+' — without the overwhelm.\n\n'+
+      'It’s just '+pc+', and I’d love for you to be one of the first to have it.\n\n'+
+      'Want in? '+ct+' and I’ll get it to you. 😊';
+  }
+  function buildRecap(){
+    var told=0; for(var i=0;i<5;i++){if(state.people[i].done)told++;}
+    return 'Product: '+(state.name||state.productName||'—')+'\n'+
+      'Price: '+(state.price||'—')+'\n'+
+      'Selling at: '+(state.where||'—')+'\n'+
+      'People told: '+told+' of 5\n'+
+      'Ask made: '+(state.askDone?'Yes ✓':'almost — you’ve got this');
+  }
+
+  function copyText(txt,ok){
+    if(navigator.clipboard&&navigator.clipboard.writeText){
+      navigator.clipboard.writeText(txt).then(ok,function(){fallbackCopy(txt,ok);});
+    }else{fallbackCopy(txt,ok);}
+  }
+  function fallbackCopy(txt,ok){
+    try{
+      var ta=document.createElement('textarea');ta.value=txt;ta.style.position='fixed';ta.style.opacity='0';
+      document.body.appendChild(ta);ta.focus();ta.select();document.execCommand('copy');document.body.removeChild(ta);ok&&ok();
+    }catch(e){}
+  }
+
+  function updatePeopleTally(){
+    var el=document.getElementById('peopleTally'); if(!el)return;
+    var named=0,told=0;
+    for(var i=0;i<5;i++){if(state.people[i].n.trim())named++; if(state.people[i].done)told++;}
+    el.innerHTML='You’ve listed <span>'+named+'</span> and told <span>'+told+'</span> so far.';
+  }
+
+  /* ---- can advance? (gentle gating, never hard-blocking later steps) ---- */
+  function canAdvance(i){
+    if(i===0)return !!state.hasProduct && !!state.productName.trim();
+    if(i===1)return !!state.price.toString().trim();
+    if(i===2)return !!state.where;
+    if(i===3)return !!(state.name||state.productName).trim() && !!state.benefit.trim() && !!state.cta.trim();
+    if(i===4){var named=0;for(var k=0;k<5;k++){if(state.people[k].n.trim())named++;}return named>=1;}
+    if(i===5)return state.askDone;
+    return true;
+  }
+
+  /* ---- render shell ---- */
+  function render(){
+    var i=state.step;
+    document.getElementById('stepBody').innerHTML=stepHTML(i);
+    wireStep(i);
+    // progress: steps 0..5 are doing; 6 is celebration = 100%
+    var stepNum=Math.min(i+1,TOTAL);
+    document.getElementById('stepLabel').textContent= i===6 ? 'All 7 steps done!' : 'Step '+stepNum+' of '+TOTAL;
+    var pct=Math.round((i/(TOTAL-1))*100);
+    document.getElementById('barFill').style.width=pct+'%';
+    document.getElementById('pctLabel').textContent= i===6 ? 'Done! 🎉' : pct+'% there';
+    // dots
+    var d='';
+    for(var n=0;n<TOTAL;n++){
+      var cls= n<i?'done':(n===i?'active':'');
+      d+='<span class="'+cls+'"></span>';
+    }
+    document.getElementById('dots').innerHTML=d;
+    // nav buttons
+    var back=document.getElementById('backBtn'),next=document.getElementById('nextBtn');
+    back.style.display = i===0 ? 'none' : 'block';
+    if(i===6){
+      next.textContent='Start a new sale →';
+    }else if(i===5){
+      next.textContent='Celebrate! 🎉';
+    }else{
+      next.textContent='Next →';
+    }
+    updateNav();
+  }
+
+  function updateNav(){
+    var i=state.step, next=document.getElementById('nextBtn');
+    if(i===6){ next.disabled=false; return; }
+    next.disabled=!canAdvance(i);
+  }
+
+  document.getElementById('nextBtn').addEventListener('click',function(){
+    var i=state.step;
+    if(i===6){ doReset(); return; }
+    if(!canAdvance(i))return;
+    state.step=Math.min(i+1,TOTAL-1); save(); render();
+    window.scrollTo({top:0,behavior:'smooth'});
+  });
+  document.getElementById('backBtn').addEventListener('click',function(){
+    state.step=Math.max(state.step-1,0); save(); render();
+    window.scrollTo({top:0,behavior:'smooth'});
+  });
+  document.getElementById('resetBtn').addEventListener('click',function(){
+    if(confirm('Start over from step 1? Your current progress will be cleared.')) doReset();
+  });
+
+  function doReset(){
+    state={step:0,hasProduct:'',productName:'',price:'',where:'',name:'',benefit:'',cta:'',
+      people:[{n:'',done:false},{n:'',done:false},{n:'',done:false},{n:'',done:false},{n:'',done:false}],askDone:false};
+    save(); render(); window.scrollTo({top:0,behavior:'smooth'});
+  }
+
+  load(); render();
+</script>
+</body>
+</html>

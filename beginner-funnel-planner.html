@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Beginner Funnel Planner — Just Start Creators Club</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;600;700&family=Lora:ital,wght@0,400;0,500;1,400&family=Quicksand:wght@400;500;600;700&display=swap" rel="stylesheet" />
+<style>
+  :root{
+    --blush:#E3A9A1;--blush-soft:#F4DAD6;--cream:#FBF6EF;--mint:#B9DDC9;
+    --lilac:#CDB9DE;--taupe:#BCA890;--gold:#C9A53D;--charcoal:#403B38;
+    --serif:'Playfair Display',Georgia,serif;--serif-body:'Lora',Georgia,serif;
+    --sans:'Quicksand',-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;
+    --radius:16px;--radius-lg:20px;
+    --shadow:0 6px 20px rgba(64,59,56,.08);--shadow-lg:0 12px 32px rgba(64,59,56,.12);
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{font-family:var(--sans);color:var(--charcoal);background:var(--cream);line-height:1.6;-webkit-font-smoothing:antialiased}
+  .wrap{max-width:620px;margin:0 auto;padding:20px 18px 56px}
+  .app-header{background:linear-gradient(135deg,var(--blush-soft) 0%,var(--lilac) 55%,var(--blush) 100%);border-radius:var(--radius-lg);padding:24px 22px;box-shadow:var(--shadow);text-align:center;position:relative;overflow:hidden}
+  .app-header::after{content:"";position:absolute;top:-40px;right:-40px;width:130px;height:130px;background:radial-gradient(circle,rgba(201,165,61,.35),transparent 70%)}
+  .wordmark{font-weight:700;letter-spacing:.12em;text-transform:uppercase;font-size:.68rem;color:var(--charcoal);opacity:.75}
+  .app-header h1{font-family:var(--serif);font-weight:700;font-size:1.7rem;margin:6px 0 2px}
+  .app-header .sub{font-family:var(--serif-body);font-style:italic;opacity:.82;font-size:.98rem}
+  .desc{text-align:center;font-family:var(--serif-body);opacity:.85;margin:18px 4px 8px}
+  .card{background:#fff;border-radius:var(--radius);padding:22px;box-shadow:var(--shadow);border:1px solid rgba(188,168,144,.18);margin-top:20px}
+  label{display:block;font-weight:600;font-size:.9rem;margin:12px 0 6px}
+  .hint{font-weight:400;font-size:.8rem;opacity:.7;font-family:var(--serif-body);font-style:italic;display:block;margin:2px 0 6px}
+  select,input{width:100%;font-family:var(--sans);font-size:1rem;color:var(--charcoal);padding:13px 15px;border:1.5px solid rgba(188,168,144,.45);border-radius:12px;background:#fff}
+  select:focus,input:focus{outline:none;border-color:var(--blush);box-shadow:0 0 0 3px var(--blush-soft)}
+  .btn{font-family:var(--sans);font-weight:600;font-size:1rem;border:none;cursor:pointer;padding:14px 24px;border-radius:999px;transition:transform .15s,box-shadow .15s;box-shadow:var(--shadow);width:100%}
+  .btn:hover{transform:translateY(-2px);box-shadow:var(--shadow-lg)}
+  .btn:active{transform:translateY(0)}
+  .btn-primary{background:var(--gold);color:#fff;margin-top:18px}
+  .btn-ghost{background:transparent;border:2px solid var(--taupe);color:var(--charcoal);box-shadow:none;margin-top:10px}
+  .empty{font-family:var(--serif-body);font-style:italic;opacity:.8;text-align:center;padding:8px 0}
+  .funnel{margin-top:8px}
+  .funnel-head{text-align:center;margin-bottom:4px}
+  .funnel-head .tag{display:inline-block;background:var(--gold);color:#fff;font-weight:600;font-size:.72rem;letter-spacing:.08em;text-transform:uppercase;padding:5px 13px;border-radius:999px;margin-bottom:8px}
+  .funnel-head h2{font-family:var(--serif);font-size:1.4rem;margin-bottom:4px}
+  .funnel-head p{font-family:var(--serif-body);opacity:.85;font-size:.92rem}
+  .stage{position:relative;border-radius:var(--radius);padding:18px 18px 16px;margin-top:14px;border:1px solid rgba(188,168,144,.25);box-shadow:var(--shadow)}
+  .stage.s1{background:linear-gradient(135deg,var(--blush-soft),#fff)}
+  .stage.s2{background:linear-gradient(135deg,var(--lilac),#fff)}
+  .stage.s3{background:linear-gradient(135deg,var(--mint),#fff)}
+  .stage.s4{background:linear-gradient(135deg,#F1E2B8,#fff)}
+  .stage.s5{background:linear-gradient(135deg,var(--blush),var(--blush-soft))}
+  .stage .num{display:inline-flex;align-items:center;justify-content:center;width:28px;height:28px;border-radius:50%;background:var(--charcoal);color:#fff;font-weight:700;font-size:.85rem;margin-bottom:8px}
+  .stage .role{font-weight:700;font-size:.7rem;letter-spacing:.1em;text-transform:uppercase;opacity:.6;margin-left:8px}
+  .stage h3{font-family:var(--serif);font-size:1.2rem;margin:2px 0 6px;word-break:break-word}
+  .stage .what{font-family:var(--serif-body);font-size:.92rem;opacity:.9}
+  .stage .tip{margin-top:10px;font-size:.85rem;background:rgba(255,255,255,.6);border-left:3px solid var(--gold);padding:8px 12px;border-radius:8px}
+  .stage .tip b{color:var(--gold)}
+  .arrow{text-align:center;font-size:1.3rem;color:var(--taupe);margin:6px 0 0;line-height:1}
+  .app-footer{margin-top:38px;text-align:center;font-family:var(--serif-body);font-style:italic;opacity:.8;border-top:1px solid rgba(188,168,144,.3);padding-top:20px;font-size:.92rem}
+  .app-footer a{color:var(--gold);font-family:var(--sans);font-style:normal;font-weight:600;text-decoration:none}
+  .toast{position:fixed;left:50%;bottom:28px;transform:translateX(-50%) translateY(20px);background:var(--charcoal);color:#fff;padding:12px 22px;border-radius:999px;font-weight:600;font-size:.92rem;opacity:0;pointer-events:none;transition:opacity .25s,transform .25s;box-shadow:var(--shadow-lg);z-index:50}
+  .toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+  @media (max-width:520px){.app-header h1{font-size:1.45rem}}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header class="app-header">
+    <div class="wordmark">Just Start Creators Club</div>
+    <h1>Beginner Funnel Planner</h1>
+    <div class="sub">Map a simple sales funnel from start to finish</div>
+  </header>
+
+  <p class="desc">A "funnel" just means the gentle path that turns a curious stranger into a happy customer. Fill in your pieces and we'll draw it out for you. 💛</p>
+
+  <div class="card">
+    <label for="freebie">Your freebie / lead magnet</label>
+    <span class="hint">The free gift you offer in exchange for an email. e.g. "5 Canva templates"</span>
+    <input id="freebie" type="text" placeholder="My free thing is…" autocomplete="off" />
+
+    <label for="offer">Your main offer</label>
+    <span class="hint">The paid thing you actually sell. e.g. "Beginner Canva Course — $27"</span>
+    <input id="offer" type="text" placeholder="The thing I sell is…" autocomplete="off" />
+
+    <label for="upsell">Your upsell <span style="font-weight:400;opacity:.6">(optional)</span></label>
+    <span class="hint">A little "yes, and" offer for buyers who want more. Skip it if you're not ready.</span>
+    <input id="upsell" type="text" placeholder="My next-level offer is… (optional)" autocomplete="off" />
+
+    <button class="btn btn-primary" id="build">Draw My Funnel</button>
+    <button class="btn btn-ghost" id="copy" style="display:none">Copy My Funnel Plan</button>
+    <button class="btn btn-ghost" id="reset" style="display:none">Start Over</button>
+
+    <div id="out" class="empty" style="margin-top:18px">Pop in your freebie and your offer above, then watch your whole funnel appear. You've got this. 💛</div>
+  </div>
+
+  <footer class="app-footer">
+    Just Start. Perfect Not Required. 💛<br />
+    Just Start Creators Club
+  </footer>
+
+</div>
+
+<div class="toast" id="toast">Copied! 💛</div>
+
+<script>
+  var KEY='jscc_funnel_planner';
+  var $=function(id){return document.getElementById(id);};
+
+  function getVals(){
+    return {
+      freebie:$('freebie').value.trim(),
+      offer:$('offer').value.trim(),
+      upsell:$('upsell').value.trim()
+    };
+  }
+
+  function save(){
+    try{ localStorage.setItem(KEY,JSON.stringify(getVals())); }catch(e){}
+  }
+
+  function load(){
+    try{
+      var d=JSON.parse(localStorage.getItem(KEY)||'{}');
+      if(d.freebie) $('freebie').value=d.freebie;
+      if(d.offer) $('offer').value=d.offer;
+      if(d.upsell) $('upsell').value=d.upsell;
+      if(d.freebie||d.offer||d.upsell) build();
+    }catch(e){}
+  }
+
+  function buildStages(v){
+    var stages=[];
+    stages.push({
+      cls:'s1',role:'Step 1 · The hello',
+      title:v.freebie||'Your free gift',
+      what:'A stranger spots your free gift and thinks "ooh, I want that." This is how she first meets you — no pressure, just generosity.',
+      tip:'Make it solve ONE tiny problem fast. A quick win builds instant trust.'
+    });
+    stages.push({
+      cls:'s2',role:'Step 2 · The connection',
+      title:'Her email + your welcome notes',
+      what:'To get the freebie she gives you her email. Now you can show up in her inbox, be helpful, and let her get to know the real you.',
+      tip:'Send a warm "welcome, I\'m so glad you\'re here" email right away, then a few helpful ones before you ask for anything.'
+    });
+    stages.push({
+      cls:'s3',role:'Step 3 · The invitation',
+      title:v.offer||'Your main offer',
+      what:'Once she trusts you, you gently invite her to your paid offer — the thing that takes her further than the freebie could.',
+      tip:'Tell her clearly what she gets and the price. Confident and kind, not pushy. People buy clarity.'
+    });
+    if(v.upsell){
+      stages.push({
+        cls:'s4',role:'Step 4 · The "yes, and"',
+        title:v.upsell,
+        what:'Right after she buys, you offer one extra thing that makes her result even better. Buyers are the most likely people to buy again.',
+        tip:'Keep it a natural next step from the main offer — same dream, deeper help.'
+      });
+    }
+    stages.push({
+      cls:'s5',role:'The goal',
+      title:'A happy customer 💛',
+      what:'She got real results, feels cared for, and tells her friends. That\'s the whole point — a glad heart, not just a sale.',
+      tip:'Follow up and celebrate her win. Happy customers become your warmest fans.'
+    });
+    return stages;
+  }
+
+  function build(){
+    var v=getVals();
+    if(!v.freebie && !v.offer){
+      $('out').className='empty';
+      $('out').innerHTML='Just add your freebie and your main offer first — even rough drafts are perfect. Then I\'ll draw your funnel. 💛';
+      $('copy').style.display='none';
+      $('reset').style.display='none';
+      return;
+    }
+    save();
+    var stages=buildStages(v);
+    var html='<div class="funnel"><div class="funnel-head"><span class="tag">Your Funnel</span>'+
+             '<h2>From hello to happy customer</h2>'+
+             '<p>Read it top to bottom — that\'s the journey she takes with you.</p></div>';
+    for(var i=0;i<stages.length;i++){
+      var s=stages[i];
+      html+='<div class="stage '+s.cls+'">'+
+            '<span class="num">'+(i+1)+'</span><span class="role">'+s.role+'</span>'+
+            '<h3>'+esc(s.title)+'</h3>'+
+            '<p class="what">'+s.what+'</p>'+
+            '<div class="tip"><b>Tiny tip:</b> '+s.tip+'</div></div>';
+      if(i<stages.length-1){ html+='<div class="arrow">↓</div>'; }
+    }
+    html+='</div>';
+    $('out').className='';
+    $('out').innerHTML=html;
+    $('copy').style.display='block';
+    $('reset').style.display='block';
+  }
+
+  function esc(t){
+    return (t||'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+  }
+
+  function planText(){
+    var v=getVals();
+    var stages=buildStages(v);
+    var lines=['MY BEGINNER FUNNEL PLAN','(From hello to happy customer)',''];
+    for(var i=0;i<stages.length;i++){
+      var s=stages[i];
+      lines.push((i+1)+'. '+s.role.toUpperCase());
+      lines.push('   '+s.title);
+      lines.push('   What happens: '+s.what);
+      lines.push('   Tiny tip: '+s.tip);
+      lines.push('');
+    }
+    lines.push('Just Start. Perfect Not Required. 💛 — Just Start Creators Club');
+    return lines.join('\n');
+  }
+
+  function showToast(){
+    var t=$('toast');
+    t.classList.add('show');
+    setTimeout(function(){ t.classList.remove('show'); },1800);
+  }
+
+  function copyPlan(){
+    var text=planText();
+    if(navigator.clipboard && navigator.clipboard.writeText){
+      navigator.clipboard.writeText(text).then(showToast,fallbackCopy.bind(null,text));
+    }else{
+      fallbackCopy(text);
+    }
+  }
+  function fallbackCopy(text){
+    try{
+      var ta=document.createElement('textarea');
+      ta.value=text;ta.style.position='fixed';ta.style.opacity='0';
+      document.body.appendChild(ta);ta.focus();ta.select();
+      document.execCommand('copy');
+      document.body.removeChild(ta);
+      showToast();
+    }catch(e){}
+  }
+
+  function reset(){
+    $('freebie').value='';$('offer').value='';$('upsell').value='';
+    try{ localStorage.removeItem(KEY); }catch(e){}
+    $('out').className='empty';
+    $('out').innerHTML='Pop in your freebie and your offer above, then watch your whole funnel appear. You\'ve got this. 💛';
+    $('copy').style.display='none';
+    $('reset').style.display='none';
+    $('freebie').focus();
+  }
+
+  $('build').addEventListener('click',build);
+  $('copy').addEventListener('click',copyPlan);
+  $('reset').addEventListener('click',reset);
+  load();
+</script>
+</body>
+</html>

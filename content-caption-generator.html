@@ -1,0 +1,308 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Content Caption Generator — Just Start Creators Club</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;600;700&family=Lora:ital,wght@0,400;0,500;1,400&family=Quicksand:wght@400;500;600;700&display=swap" rel="stylesheet" />
+<style>
+  :root{
+    --blush:#E3A9A1;--blush-soft:#F4DAD6;--cream:#FBF6EF;--mint:#B9DDC9;
+    --lilac:#CDB9DE;--taupe:#BCA890;--gold:#C9A53D;--charcoal:#403B38;
+    --serif:'Playfair Display',Georgia,serif;--serif-body:'Lora',Georgia,serif;
+    --sans:'Quicksand',-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;
+    --radius:16px;--radius-lg:20px;
+    --shadow:0 6px 20px rgba(64,59,56,.08);--shadow-lg:0 12px 32px rgba(64,59,56,.12);
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{font-family:var(--sans);color:var(--charcoal);background:var(--cream);line-height:1.6;-webkit-font-smoothing:antialiased}
+  .wrap{max-width:620px;margin:0 auto;padding:20px 18px 56px}
+  .app-header{background:linear-gradient(135deg,var(--blush-soft) 0%,var(--lilac) 55%,var(--blush) 100%);border-radius:var(--radius-lg);padding:24px 22px;box-shadow:var(--shadow);text-align:center;position:relative;overflow:hidden}
+  .app-header::after{content:"";position:absolute;top:-40px;right:-40px;width:130px;height:130px;background:radial-gradient(circle,rgba(201,165,61,.35),transparent 70%)}
+  .wordmark{font-weight:700;letter-spacing:.12em;text-transform:uppercase;font-size:.68rem;color:var(--charcoal);opacity:.75}
+  .app-header h1{font-family:var(--serif);font-weight:700;font-size:1.7rem;margin:6px 0 2px}
+  .app-header .sub{font-family:var(--serif-body);font-style:italic;opacity:.82;font-size:.98rem}
+  .desc{text-align:center;font-family:var(--serif-body);opacity:.85;margin:18px 4px 8px}
+  .card{background:#fff;border-radius:var(--radius);padding:22px;box-shadow:var(--shadow);border:1px solid rgba(188,168,144,.18);margin-top:20px}
+  label{display:block;font-weight:600;font-size:.9rem;margin:12px 0 6px}
+  select,input{width:100%;font-family:var(--sans);font-size:1rem;color:var(--charcoal);padding:13px 15px;border:1.5px solid rgba(188,168,144,.45);border-radius:12px;background:#fff}
+  select:focus,input:focus{outline:none;border-color:var(--blush);box-shadow:0 0 0 3px var(--blush-soft)}
+  .row{display:flex;gap:12px}
+  .row>div{flex:1}
+  .btn{font-family:var(--sans);font-weight:600;font-size:1rem;border:none;cursor:pointer;padding:14px 24px;border-radius:999px;transition:transform .15s,box-shadow .15s;box-shadow:var(--shadow);width:100%}
+  .btn:hover{transform:translateY(-2px);box-shadow:var(--shadow-lg)}
+  .btn:active{transform:translateY(0)}
+  .btn-primary{background:var(--gold);color:#fff;margin-top:18px}
+  .btn-ghost{background:transparent;border:2px solid var(--taupe);color:var(--charcoal);box-shadow:none;margin-top:10px}
+  .results{margin-top:6px}
+  .cap{margin-top:18px;background:linear-gradient(135deg,var(--cream),var(--blush-soft));border-radius:var(--radius);padding:20px;border:1px solid rgba(188,168,144,.25);position:relative}
+  .cap .tag{display:inline-block;background:var(--gold);color:#fff;font-weight:600;font-size:.7rem;letter-spacing:.08em;text-transform:uppercase;padding:5px 13px;border-radius:999px;margin-bottom:12px}
+  .cap .body{font-family:var(--serif-body);white-space:pre-wrap;font-size:1rem;line-height:1.65}
+  .cap .tags{margin-top:12px;font-family:var(--sans);font-size:.85rem;font-weight:600;color:var(--taupe);word-spacing:.05em}
+  .cap .copy{font-family:var(--sans);font-weight:600;font-size:.85rem;cursor:pointer;border:2px solid var(--taupe);background:#fff;color:var(--charcoal);padding:8px 18px;border-radius:999px;margin-top:14px;transition:background .15s,color .15s,border-color .15s}
+  .cap .copy:hover{background:var(--taupe);color:#fff}
+  .cap .copy.done{background:var(--mint);border-color:var(--mint);color:var(--charcoal)}
+  .empty{font-family:var(--serif-body);font-style:italic;opacity:.8;text-align:center;padding:14px 4px}
+  .app-footer{margin-top:38px;text-align:center;font-family:var(--serif-body);font-style:italic;opacity:.8;border-top:1px solid rgba(188,168,144,.3);padding-top:20px;font-size:.92rem}
+  .app-footer a{color:var(--gold);font-family:var(--sans);font-style:normal;font-weight:600;text-decoration:none}
+  @media (max-width:520px){.app-header h1{font-size:1.45rem}.row{flex-direction:column;gap:0}}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header class="app-header">
+    <div class="wordmark">Just Start Creators Club</div>
+    <h1>Content Caption Generator</h1>
+    <div class="sub">Ready-to-post captions from a single topic</div>
+  </header>
+
+  <p class="desc">Tell me what you want to post about, pick your goal &amp; tone, and I'll write you a batch of captions you can copy straight to Instagram. 💛</p>
+
+  <div class="card">
+    <label for="topic">What's your post about?</label>
+    <input id="topic" type="text" placeholder="e.g. my new digital planner, morning routines, faith over fear" />
+
+    <div class="row">
+      <div>
+        <label for="goal">Your goal</label>
+        <select id="goal">
+          <option value="educate">Educate &amp; teach</option>
+          <option value="inspire">Inspire &amp; encourage</option>
+          <option value="sell">Sell &amp; make an offer</option>
+          <option value="connect">Connect &amp; relate</option>
+        </select>
+      </div>
+      <div>
+        <label for="tone">Your tone</label>
+        <select id="tone">
+          <option value="warm">Warm &amp; faith-led</option>
+          <option value="bold">Bold &amp; confident</option>
+          <option value="cozy">Cozy &amp; casual</option>
+          <option value="pro">Polished &amp; clear</option>
+        </select>
+      </div>
+    </div>
+
+    <button class="btn btn-primary" id="go">Write My Captions</button>
+    <button class="btn btn-ghost" id="more" style="display:none">Generate More 🔄</button>
+    <button class="btn btn-ghost" id="reset" style="display:none">Start Over</button>
+
+    <div id="out" class="results">
+      <div class="empty">No pressure, no perfect words needed — just type your topic and let's get you posting. 💛</div>
+    </div>
+  </div>
+
+  <footer class="app-footer">
+    Just Start. Perfect Not Required. 💛<br />
+    Just Start Creators Club
+  </footer>
+
+</div>
+
+<script>
+  /* Each template: {hook, value, cta} — {t} = topic, {T} = Capitalised topic */
+  var TEMPLATES = {
+    educate:{
+      warm:[
+        {hook:"Can I share something I've learned about {t}? 🤍",value:"For the longest time I thought I had to have it all figured out before I could speak on {t}. Turns out, the moment you start sharing what you DO know, it grows. Progress loves a willing heart.",cta:"Save this for the day you need the reminder — then come tell me one thing you've learned about {t}."},
+        {hook:"3 gentle truths about {t} I wish someone told me sooner 👇",value:"1. You don't need to be an expert to begin.\n2. Small, consistent steps beat one perfect leap.\n3. Your story IS the lesson someone is waiting for.\nGod doesn't waste a single season — including the messy middle of learning {t}.",cta:"Which one did you need today? Drop a 💛 in the comments."},
+        {hook:"Here's the simple way to think about {t} 🌿",value:"We make {t} so much harder than it has to be. Strip it back to the basics, do the next right thing, and let the rest unfold. Faith over fear, friend — one step at a time.",cta:"Want the next step? Comment 'YES' and I'll share more."}
+      ],
+      bold:[
+        {hook:"Stop overcomplicating {t}. Read this. 🔥",value:"You're not behind. You're not too late. You just haven't been given the simple version of {t} yet. Here it is: decide, start, adjust. That's the whole strategy. The women who win are the ones who refuse to wait for perfect.",cta:"Screenshot this. Then go do the thing. Tell me you're in. 👇"},
+        {hook:"The {t} mistake that's keeping you stuck 🚫",value:"You're waiting to feel ready. Ready is a myth. Confidence comes AFTER action, not before it. The fastest path through {t} is messy, imperfect, courageous doing.",cta:"Comment 'STARTING' if you're done waiting."},
+        {hook:"Let me make {t} stupidly simple for you. 💪",value:"Everyone's selling complicated. I'm telling you the truth: master one thing about {t} at a time and you'll outpace people who try to do it all. Focus is your superpower.",cta:"Save this and send it to a friend who needs to hear it."}
+      ],
+      cozy:[
+        {hook:"Okay let's talk about {t} for a sec ☕",value:"Grab your coffee, friend. Here's the thing nobody mentions about {t}: it doesn't have to be fancy to work. I started super scrappy and learned as I went — and honestly? That's the secret. Just begin where you are.",cta:"Tell me — where are you on your {t} journey? I'd love to know. 💛"},
+        {hook:"A little {t} tip from my notebook 📓",value:"I keep coming back to this: done is better than perfect. When I stopped fussing over {t} and just shipped my messy first try, everything changed. You've got more figured out than you think.",cta:"Comment if you needed this nudge today. 🙋‍♀️"},
+        {hook:"Real talk about {t} 🤍",value:"Nobody starts good at {t}. Not one person. We all begin clumsy and unsure. The difference is the ones who keep showing up. So show up today, however small.",cta:"What's one tiny step you can take with {t} this week?"}
+      ],
+      pro:[
+        {hook:"A clear framework for {t} 📌",value:"If {t} feels overwhelming, simplify it into three moves: 1) Get clear on the outcome you want. 2) Identify the single next action. 3) Take it before you feel ready. Repeat. Clarity creates momentum.",cta:"Save this framework — then comment which step you're on."},
+        {hook:"What most people get wrong about {t} 🎯",value:"They focus on volume instead of clarity. With {t}, one well-executed step beats ten scattered ones. Decide what matters most, then put your energy there.",cta:"Found this helpful? A 💛 lets me know to share more like this."},
+        {hook:"The {t} basics, made simple ✅",value:"Strip away the noise and {t} comes down to fundamentals done consistently. Master the basics, stay patient, and the results compound. Simple isn't easy — but it works.",cta:"Want a step-by-step? Comment 'GUIDE' below."}
+      ]
+    },
+    inspire:{
+      warm:[
+        {hook:"This is your sign about {t}. 🤍",value:"You've been praying about {t}, waiting on it, wondering if it's really for you. Sweet friend — it is. The dream in your heart was placed there on purpose. You don't have to see the whole staircase, just take the first step.",cta:"Tag a woman who needs this reminder today. 💛"},
+        {hook:"Don't give up on {t} yet. 🌿",value:"I know it feels slow. I know you're tired. But the season of unseen work is never wasted — it's where roots grow deep. Keep tending {t} with faith. Your harvest is coming.",cta:"Comment 'AMEN' if you needed to hear that today."},
+        {hook:"A gentle reminder about {t} 💫",value:"You are not too late, too small, or too ordinary for {t}. The God who started a good work in you will be faithful to complete it. Your only job? Keep showing up with an open heart.",cta:"Save this for a hard day. You'll be glad you did."}
+      ],
+      bold:[
+        {hook:"It's YOUR turn for {t}. 🔥",value:"Stop watching other women live the dream you're sitting on. {T} is not reserved for the lucky or the loud — it's for the willing. You were made for more than the sidelines. Step up.",cta:"Comment 'MY TURN' and claim it. 👇"},
+        {hook:"You are SO much closer to {t} than you think. 💪",value:"Everything you need to begin {t} is already in your hands. The talent, the story, the calling — it's there. Stop shrinking. Stop waiting for permission. Go.",cta:"Drop a 🔥 if you're ready to stop playing small."},
+        {hook:"Read this before you quit on {t}. ✨",value:"The breakthrough usually comes right after the moment you most want to give up. Don't let fear write the ending of your {t} story. You've come too far to fold now.",cta:"Share this with someone who needs the push today."}
+      ],
+      cozy:[
+        {hook:"Just a little encouragement about {t} 🤍",value:"Hey you — yes, you. I see you working quietly on {t} when no one's watching. It matters. You matter. Keep going, even on the soft, slow days.",cta:"Send this to a friend who's been working hard lately. 💛"},
+        {hook:"On the days {t} feels heavy... ☕",value:"Be gentle with yourself. You're growing something real, and real things take time. There's no rush in becoming. Rest if you need to, then rise and try again tomorrow.",cta:"Comment 💛 if you're giving yourself grace today."},
+        {hook:"A soft reminder for your {t} journey 🌸",value:"Comparison will steal your joy if you let it. Your pace with {t} is exactly right for you. Bloom where you're planted, friend. Your time is coming.",cta:"Tag someone who needs softness today."}
+      ],
+      pro:[
+        {hook:"The mindset shift that changes {t} 🎯",value:"Your relationship with {t} transforms the moment you trade 'I have to' for 'I get to.' Gratitude reframes the grind. Approach {t} as a privilege, and watch your energy change.",cta:"Save this and revisit it when motivation dips."},
+        {hook:"Why now is the right time for {t} ⏳",value:"You'll never feel fully ready for {t} — and waiting for ready costs you years. The best time to begin was earlier. The second best time is right now.",cta:"Comment 'NOW' if you're starting today."},
+        {hook:"A truth about {t} worth remembering 📌",value:"Consistency beats intensity every time. You don't need a dramatic transformation with {t} — you need small, repeatable actions sustained over time. That's how dreams get built.",cta:"Found this useful? A 💛 helps me know to share more."}
+      ]
+    },
+    sell:{
+      warm:[
+        {hook:"I made something to help you with {t} 🤍",value:"This came straight from my heart and my own journey. If {t} has felt overwhelming or out of reach, I created this to walk beside you — simple, doable, and made with so much love. I really believe it can help.",cta:"Comment 'ME' and I'll send you the link. 💛"},
+        {hook:"This is for the woman ready to start {t} 🌿",value:"No fluff, no overwhelm — just a gentle, faith-filled resource to help you finally move forward with {t}. I poured everything I wish I'd had into it. Your start matters, and you don't have to do it alone.",cta:"Link's in my bio. Or comment 'YES' for the details."},
+        {hook:"If {t} has been on your heart... 💫",value:"I created something just for this. It's the loving nudge and clear next step you've been needing with {t}. Affordable, simple, and made for beginners. Let this be your sign to finally begin.",cta:"Comment 'START' and let's get you going. 🤍"}
+      ],
+      bold:[
+        {hook:"Done struggling with {t}? This is your answer. 🔥",value:"I packaged everything that actually works for {t} into one no-nonsense resource. No more guessing, no more wasted time. Just the clear path from stuck to started — and it's ready for you right now.",cta:"Comment 'WANT IT' and I'll DM you the link. 👇"},
+        {hook:"Stop overthinking {t}. Grab this instead. 💪",value:"You could spend months figuring out {t} the hard way — or you could shortcut it with this. I built the exact thing I wish existed when I started. The price is a no-brainer for what you'll save.",cta:"Drop a 🔥 and I'll send you the link."},
+        {hook:"The {t} resource you've been waiting for is HERE. ✨",value:"No more excuses, friend. Everything you need to tackle {t} with confidence is in this. It's simple, it's powerful, and it's available today. The only thing left is your decision.",cta:"Link in bio — go get it before you talk yourself out of it."}
+      ],
+      cozy:[
+        {hook:"Okay, I have to tell you about this {t} thing ☕",value:"So I made a little something to help with {t} and honestly I'm so proud of it. It's simple, beginner-friendly, and won't break the bank. If you've been wanting to start {t}, this is the cozy little push you need.",cta:"Comment 'TELL ME' and I'll share all the details. 💛"},
+        {hook:"Made with love for your {t} journey 🤍",value:"This isn't some fancy complicated thing — it's a warm, practical resource for real women starting {t}. Grab your tea, take a look, and let's do this together.",cta:"Want it? Comment '🙋‍♀️' and I'll send the link your way."},
+        {hook:"Psst... a little help with {t} 🌸",value:"I quietly created this for women just like us who want to start {t} without the overwhelm. It's affordable, simple, and made with so much care. No pressure — just here if you want it.",cta:"Comment 'YES PLEASE' for the link. 💛"}
+      ],
+      pro:[
+        {hook:"A simple solution for {t} ✅",value:"I created a focused, beginner-friendly resource that takes the guesswork out of {t}. Clear steps, no overwhelm, and everything organized so you can act today. Designed for real results without the complexity.",cta:"Comment 'INFO' and I'll send the details."},
+        {hook:"Everything you need for {t}, in one place 📌",value:"Instead of piecing {t} together from a hundred sources, I've put the essentials into one streamlined resource. Save time, skip the confusion, and start with confidence. Available now.",cta:"Link in bio — or comment 'LINK' below."},
+        {hook:"Ready to get serious about {t}? 🎯",value:"This resource gives you a clear, proven path through {t} — built for beginners, priced to be accessible, and designed to actually get you moving. No fluff, just what works.",cta:"Comment 'READY' and I'll share how to get started."}
+      ]
+    },
+    connect:{
+      warm:[
+        {hook:"Can I be honest about {t}? 🤍",value:"There are days {t} feels like a lot — like maybe I'm not cut out for it. But then I remember I'm not doing this alone, and neither are you. We're figuring out {t} together, one honest day at a time.",cta:"Tell me — what's been hard about {t} for you lately? I'm listening. 💛"},
+        {hook:"The part of {t} no one talks about 🌿",value:"Behind the pretty posts, {t} can feel lonely and uncertain. I've cried over it, prayed over it, almost quit it. Sharing the real stuff because I know I'm not the only one. You're so not alone, friend.",cta:"Comment 💛 if {t} has tested you too."},
+        {hook:"A little vulnerable share about {t} 💫",value:"I used to hide the messy parts of {t} and only show the wins. Not anymore. The real journey — doubts and all — is what actually connects us. So here's mine, offered with an open heart.",cta:"What's something real about your {t} journey? Share below. 🤍"}
+      ],
+      bold:[
+        {hook:"Let's get real about {t}. 🔥",value:"Everyone's pretending {t} is easy. It's not. I've struggled, doubted, and wanted to throw in the towel. But I'm still here — and if you are too, that says something powerful about us. We don't quit.",cta:"Comment 'STILL HERE' if {t} hasn't been easy but you're not giving up. 👇"},
+        {hook:"Unpopular truth about {t} 🚫",value:"It's okay to admit {t} is hard. Pretending it's all sunshine helps no one. The strongest women I know are the ones brave enough to be honest. So let's drop the highlight reel and be real.",cta:"Drop a 🔥 if you're tired of the fake-perfect act."},
+        {hook:"This {t} thing is humbling. 💪",value:"No shame in saying it — {t} has stretched me in ways I didn't expect. But growth lives in the uncomfortable. If you're in the messy middle of {t}, you're in good company right here.",cta:"Comment your biggest {t} lesson so far. Let's learn together."}
+      ],
+      cozy:[
+        {hook:"Just thinking out loud about {t} ☕",value:"Some days {t} clicks and some days it absolutely doesn't, ha. Anyone else? It feels good to admit it out loud. We're all just doing our best with {t}, and that's more than enough.",cta:"Comment if {t} has been a rollercoaster for you too. 💛"},
+        {hook:"Pull up a chair, let's talk {t} 🤍",value:"No agenda today — just me being honest that {t} is a journey with ups and downs. The community we build along the way? That's the best part. So glad you're here.",cta:"How's {t} going for you, really? Tell me below. 🌸"},
+        {hook:"A cozy little confession about {t} 🌿",value:"I don't have {t} all figured out and I've made peace with that. Turns out the magic isn't in perfection — it's in showing up and sharing the road with women like you.",cta:"Tag a friend who's on the {t} journey with you. 💛"}
+      ],
+      pro:[
+        {hook:"Let's talk honestly about {t} 🎯",value:"Here's something I don't see discussed enough: {t} comes with real challenges, and that's normal. Naming them openly helps all of us navigate better. So let's have the honest conversation.",cta:"What's your experience with {t}? Share in the comments — I read every one."},
+        {hook:"The reality of {t} 📌",value:"Social media makes {t} look effortless. The truth is more nuanced — there are wins, setbacks, and a lot of learning in between. Sharing the full picture because authenticity matters here.",cta:"Comment 💛 if you appreciate the real talk."},
+        {hook:"A question about {t} for you 🤍",value:"I'm curious how others approach {t}, because none of us has it perfectly figured out. The best insights come from comparing notes. Your perspective could help someone reading this.",cta:"Drop your thoughts on {t} below — let's learn from each other."}
+      ]
+    }
+  };
+
+  var HASHTAGS = {
+    educate:["#tips","#learnsomethingnew","#howto","#beginnerfriendly","#simplemade"],
+    inspire:["#encouragement","#faithoverfear","#youcandoit","#dreambig","#keepgoing"],
+    sell:["#smallbusiness","#shopsmall","#womeninbusiness","#newlaunch","#supportwomen"],
+    connect:["#realtalk","#communityovercompetition","#behindthescenes","#authenticity","#weareinthistogether"]
+  };
+  var BASE_TAGS = ["#juststartcreatorsclub","#womencreators","#faithledbusiness","#perfectnotrequired"];
+
+  function clean(s){ return s.replace(/\s+/g,' ').trim(); }
+  function cap(s){ return s.charAt(0).toUpperCase()+s.slice(1); }
+  function fill(str,topic){
+    return str.replace(/\{t\}/g, topic).replace(/\{T\}/g, cap(topic));
+  }
+  function shuffle(arr){
+    var a=arr.slice();
+    for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1));var t=a[i];a[i]=a[j];a[j]=t;}
+    return a;
+  }
+  function pickTags(goal){
+    var t = shuffle(HASHTAGS[goal]).slice(0,3);
+    var b = shuffle(BASE_TAGS).slice(0,2);
+    return shuffle(t.concat(b));
+  }
+
+  function render(){
+    var topicRaw = document.getElementById('topic').value;
+    var topic = clean(topicRaw);
+    if(!topic){
+      document.getElementById('out').innerHTML='<div class="empty">Type your topic first, friend — even one word works. Then I’ll do the rest. 💛</div>';
+      document.getElementById('more').style.display='none';
+      document.getElementById('reset').style.display='none';
+      return;
+    }
+    var goal = document.getElementById('goal').value;
+    var tone = document.getElementById('tone').value;
+    var set = TEMPLATES[goal][tone];
+    var order = shuffle(set);
+    var count = Math.min(order.length, 4 + Math.floor(Math.random()*2)); // 4 to (up to 6)
+    if(count > order.length) count = order.length;
+
+    var html='';
+    for(var i=0;i<count;i++){
+      var tpl=order[i];
+      var body = fill(tpl.hook,topic) + "\n\n" + fill(tpl.value,topic) + "\n\n" + fill(tpl.cta,topic);
+      var tags = pickTags(goal).join(' ');
+      var full = body + "\n\n" + tags;
+      html += '<div class="cap">'
+        + '<span class="tag">Caption '+(i+1)+'</span>'
+        + '<div class="body">'+esc(body)+'</div>'
+        + '<div class="tags">'+esc(tags)+'</div>'
+        + '<button class="copy" data-copy="'+escAttr(full)+'">Copy caption</button>'
+        + '</div>';
+    }
+    document.getElementById('out').innerHTML=html;
+    document.getElementById('more').style.display='block';
+    document.getElementById('reset').style.display='block';
+    bindCopy();
+  }
+
+  function esc(s){
+    return s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+  }
+  function escAttr(s){
+    return s.replace(/&/g,'&amp;').replace(/"/g,'&quot;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+  }
+
+  function bindCopy(){
+    var btns=document.querySelectorAll('.copy');
+    btns.forEach(function(btn){
+      btn.addEventListener('click',function(){
+        var text=btn.getAttribute('data-copy');
+        var done=function(){
+          btn.textContent='Copied! 💛';
+          btn.classList.add('done');
+          setTimeout(function(){btn.textContent='Copy caption';btn.classList.remove('done');},1800);
+        };
+        if(navigator.clipboard && navigator.clipboard.writeText){
+          navigator.clipboard.writeText(text).then(done,function(){fallbackCopy(text,done);});
+        }else{
+          fallbackCopy(text,done);
+        }
+      });
+    });
+  }
+  function fallbackCopy(text,cb){
+    try{
+      var ta=document.createElement('textarea');
+      ta.value=text;ta.style.position='fixed';ta.style.opacity='0';
+      document.body.appendChild(ta);ta.focus();ta.select();
+      document.execCommand('copy');document.body.removeChild(ta);
+      cb();
+    }catch(e){}
+  }
+
+  function reset(){
+    document.getElementById('topic').value='';
+    document.getElementById('goal').selectedIndex=0;
+    document.getElementById('tone').selectedIndex=0;
+    document.getElementById('out').innerHTML='<div class="empty">No pressure, no perfect words needed — just type your topic and let’s get you posting. 💛</div>';
+    document.getElementById('more').style.display='none';
+    document.getElementById('reset').style.display='none';
+    document.getElementById('topic').focus();
+  }
+
+  document.getElementById('go').addEventListener('click',render);
+  document.getElementById('more').addEventListener('click',render);
+  document.getElementById('reset').addEventListener('click',reset);
+  document.getElementById('topic').addEventListener('keydown',function(e){if(e.key==='Enter'){render();}});
+</script>
+</body>
+</html>

@@ -1,0 +1,271 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Slogan &amp; Quote Generator — Just Start Creators Club</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;600;700&family=Lora:ital,wght@0,400;0,500;1,400&family=Quicksand:wght@400;500;600;700&display=swap" rel="stylesheet" />
+<style>
+  :root{
+    --blush:#E3A9A1;--blush-soft:#F4DAD6;--cream:#FBF6EF;--mint:#B9DDC9;
+    --lilac:#CDB9DE;--taupe:#BCA890;--gold:#C9A53D;--charcoal:#403B38;
+    --serif:'Playfair Display',Georgia,serif;--serif-body:'Lora',Georgia,serif;
+    --sans:'Quicksand',-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;
+    --radius:16px;--radius-lg:20px;
+    --shadow:0 6px 20px rgba(64,59,56,.08);--shadow-lg:0 12px 32px rgba(64,59,56,.12);
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{font-family:var(--sans);color:var(--charcoal);background:var(--cream);line-height:1.6;-webkit-font-smoothing:antialiased}
+  .wrap{max-width:620px;margin:0 auto;padding:20px 18px 56px}
+  .app-header{background:linear-gradient(135deg,var(--blush-soft) 0%,var(--lilac) 55%,var(--blush) 100%);border-radius:var(--radius-lg);padding:24px 22px;box-shadow:var(--shadow);text-align:center;position:relative;overflow:hidden}
+  .app-header::after{content:"";position:absolute;top:-40px;right:-40px;width:130px;height:130px;background:radial-gradient(circle,rgba(201,165,61,.35),transparent 70%)}
+  .wordmark{font-weight:700;letter-spacing:.12em;text-transform:uppercase;font-size:.68rem;color:var(--charcoal);opacity:.75}
+  .app-header h1{font-family:var(--serif);font-weight:700;font-size:1.7rem;margin:6px 0 2px}
+  .app-header .sub{font-family:var(--serif-body);font-style:italic;opacity:.82;font-size:.98rem}
+  .desc{text-align:center;font-family:var(--serif-body);opacity:.85;margin:18px 4px 8px}
+  .card{background:#fff;border-radius:var(--radius);padding:22px;box-shadow:var(--shadow);border:1px solid rgba(188,168,144,.18);margin-top:20px}
+  label{display:block;font-weight:600;font-size:.9rem;margin:12px 0 6px}
+  select,input{width:100%;font-family:var(--sans);font-size:1rem;color:var(--charcoal);padding:13px 15px;border:1.5px solid rgba(188,168,144,.45);border-radius:12px;background:#fff}
+  select:focus,input:focus{outline:none;border-color:var(--blush);box-shadow:0 0 0 3px var(--blush-soft)}
+  .hint{font-size:.78rem;font-family:var(--serif-body);font-style:italic;opacity:.7;margin-top:5px}
+  .btn{font-family:var(--sans);font-weight:600;font-size:1rem;border:none;cursor:pointer;padding:14px 24px;border-radius:999px;transition:transform .15s,box-shadow .15s;box-shadow:var(--shadow);width:100%}
+  .btn:hover{transform:translateY(-2px);box-shadow:var(--shadow-lg)}
+  .btn:active{transform:translateY(0)}
+  .btn-primary{background:var(--gold);color:#fff;margin-top:18px}
+  .btn-ghost{background:transparent;border:2px solid var(--taupe);color:var(--charcoal);box-shadow:none;margin-top:10px}
+  .empty{font-family:var(--serif-body);font-style:italic;opacity:.8;text-align:center;padding:18px 6px}
+  .count{text-align:center;font-size:.82rem;font-weight:600;letter-spacing:.04em;text-transform:uppercase;opacity:.7;margin:22px 0 4px}
+  .grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:8px}
+  .slogan{position:relative;background:linear-gradient(135deg,var(--cream),var(--blush-soft));border-radius:var(--radius);padding:20px 16px 48px;border:1px solid rgba(188,168,144,.25);box-shadow:var(--shadow);display:flex;align-items:center;justify-content:center;text-align:center;min-height:108px}
+  .slogan p{font-family:var(--serif);font-weight:600;font-size:1.06rem;line-height:1.35}
+  .copy{position:absolute;bottom:10px;left:50%;transform:translateX(-50%);font-family:var(--sans);font-weight:600;font-size:.74rem;letter-spacing:.04em;border:none;cursor:pointer;padding:7px 16px;border-radius:999px;background:#fff;color:var(--charcoal);box-shadow:0 2px 8px rgba(64,59,56,.12);transition:background .15s,color .15s,transform .15s}
+  .copy:hover{transform:translateX(-50%) translateY(-1px)}
+  .copy.done{background:var(--gold);color:#fff}
+  @media (max-width:520px){.app-header h1{font-size:1.45rem}.grid{grid-template-columns:1fr}.slogan p{font-size:1.12rem}}
+  .app-footer{margin-top:38px;text-align:center;font-family:var(--serif-body);font-style:italic;opacity:.8;border-top:1px solid rgba(188,168,144,.3);padding-top:20px;font-size:.92rem}
+  .app-footer a{color:var(--gold);font-family:var(--sans);font-style:normal;font-weight:600;text-decoration:none}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header class="app-header">
+    <div class="wordmark">Just Start Creators Club</div>
+    <h1>Slogan &amp; Quote Generator</h1>
+    <div class="sub">Create catchy, sellable phrases for apparel and prints</div>
+  </header>
+
+  <p class="desc">Pick a theme, add a word if you like, and I'll spin up a batch of sellable phrases for your tees, mugs &amp; wall art. 💛</p>
+
+  <div class="card">
+    <label for="theme">What's the vibe?</label>
+    <select id="theme">
+      <option value="faith">Faith &amp; Grace</option>
+      <option value="mom">Mom Life</option>
+      <option value="coffee">Coffee Love</option>
+      <option value="motivational">Motivational</option>
+      <option value="funny">Funny &amp; Sassy</option>
+      <option value="teacher">Teacher</option>
+      <option value="selflove">Self-Love</option>
+      <option value="fitness">Fitness</option>
+    </select>
+
+    <label for="keyword">Add a word to weave in (optional)</label>
+    <input id="keyword" type="text" maxlength="22" placeholder="e.g. coffee, Mama, faith, Friday…" autocomplete="off" />
+    <div class="hint">Leave it blank for a fresh mix — or drop a name, season or word to personalise.</div>
+
+    <button class="btn btn-primary" id="go">Generate Phrases</button>
+    <button class="btn btn-ghost" id="more" style="display:none">Generate More</button>
+    <button class="btn btn-ghost" id="reset" style="display:none">Reset</button>
+
+    <div id="out">
+      <div class="empty">Your phrase ideas will bloom right here. Ready when you are, friend. 💛</div>
+    </div>
+  </div>
+
+  <footer class="app-footer">
+    Just Start. Perfect Not Required. 💛<br />
+    Just Start Creators Club
+  </footer>
+
+</div>
+
+<script>
+  /* ===== Curated phrase banks (original / generic — no trademarked slogans) ===== */
+  var BANKS = {
+    faith:[
+      "Faith Over Fear","Grace Upon Grace","Blessed & Highly Caffeinated","She Is Clothed In Strength",
+      "Walk By Faith","Rooted & Grounded","Pray More, Worry Less","Held By Grace",
+      "Be Still & Know","Faith Like A Mustard Seed","His Grace Is Enough","Anchored In Hope",
+      "Saved By Grace","Trust The Plan, Praise Through It","Brave Because He Is","Hope Anchors The Soul",
+      "Daughter Of The King","Worship Your Way Through","Grace Made New Every Morning","Fearfully & Wonderfully Made"
+    ],
+    mom:[
+      "Mama Needs A Minute","Raising Tiny Humans","Tired But Trying","Mom Of The Year (Unofficially)",
+      "Snacks On Repeat","Coffee, Cuddles & Chaos","Boy Mom Energy","Girl Mom & Grateful",
+      "Hot Mess Loving Mama","Doing My Best Over Here","Mama Bear Mode","Blessed Mama, Wild Heart",
+      "One Tired Mama","Loud Kids, Full Heart","Surviving On Cold Coffee","Mom Life, Best Life",
+      "Mama Said There'd Be Days","Tiny Hands, Big Heart","Pour The Coffee, Hug The Kids","Mom By Day, Mom By Night"
+    ],
+    coffee:[
+      "But First, Coffee","Powered By Coffee & Grace","Espresso Yourself","Coffee Is My Love Language",
+      "Decaf Is Not An Option","Sip Happens","Rise & Grind & Refill","Coffee Before Talkie",
+      "Life Begins After Coffee","More Espresso, Less Depresso","Caffeine & Kindness","One More Cup Won't Hurt",
+      "Coffee, Then Conquer","Adulting Needs Coffee","Bless This Cup","Hold My Coffee & Watch Me Mom",
+      "Coffee: A Hug In A Mug","I Run On Faith & Coffee","Brew The Day","Fueled By Beans & Big Dreams"
+    ],
+    motivational:[
+      "Just Start","Done Is Better Than Perfect","Dream It, Then Do It","Progress Over Perfect",
+      "Bet On Yourself","Show Up Anyway","Small Steps, Big Faith","You Were Made For This",
+      "Stay Soft, Stay Strong","Bloom Where You're Planted","One Brave Step At A Time","Choose Courage Daily",
+      "Make It Happen","Trust Your Next Step","She Believed She Could","Slow Progress Is Still Progress",
+      "Be The Energy You Want","Start Messy, Start Now","Your Story Isn't Over","Keep Going, Glow Going"
+    ],
+    funny:[
+      "I'm Not Bossy, I'm The Boss","Sarcasm Loading…","Nap Queen","Probably Overthinking This",
+      "Allergic To Mornings","Running On Empty & Spite","Snack Dealer","Professional Overthinker",
+      "I Came, I Saw, I Forgot Why","Sweatpants Enthusiast","Hangry Is My Cardio","Plot Twist: I Was Right",
+      "Currently Avoiding Adulting","Drama? I Only Direct It","Low Battery, High Hopes","I Speak Fluent Sarcasm",
+      "Out Of Office In My Mind","Eat. Sleep. Overthink. Repeat.","My Diet Is A Joke (So Am I)","Chaos Coordinator On Duty"
+    ],
+    teacher:[
+      "Teach. Love. Inspire.","Teacher Mode: On","Sippin' & Shapin' Minds","Built Different, Teaches Daily",
+      "Coffee, Kids & Chaos","Teaching Is My Superpower","Planting Seeds Of Greatness","Best Teacher Ever (Self-Proclaimed)",
+      "Teach From The Heart","Powered By Lattes & Lesson Plans","Shaping The Future Daily","Class Act, Big Heart",
+      "Patience Level: Teacher","Sparking Curious Minds","Teach Brave, Teach Kind","Recess Is My Cardio",
+      "Grading Papers, Growing Hearts","Future-Builder At Work","Teacher By Day, Hero Always","Made To Teach"
+    ],
+    selflove:[
+      "You Are Enough","Soft & Strong","Be Your Own Reason To Smile","Worthy, Just As You Are",
+      "Glow From Within","Choose You Today","Self-Love Is Not Selfish","Made With Love (That's Me)",
+      "Gentle With Myself","I Am Becoming","Bloom For Yourself","My Heart, My Pace",
+      "Loved, Worthy, Whole","Rest Is Productive Too","Be Kind To The Girl In The Mirror","Stay Soft In A Hard World",
+      "Healing Out Loud","I Am My Own Safe Place","Pour Into Yourself First","Quietly Becoming Her"
+    ],
+    fitness:[
+      "Strong Is The New Pretty","Sweat Now, Shine Later","Stronger Every Day","Train Like A Lady, Lift Like A Boss",
+      "Faith & Fitness","Earned, Not Given","One More Rep","Push Past The Excuses",
+      "Sore Today, Strong Tomorrow","Show Up & Lift Up","Beast Mode (Politely)","Hustle For The Muscle",
+      "Grace, Grit & Gains","Be Stronger Than Your Excuses","Sweat Is Just Fat Crying","Move With Joy",
+      "Lift Heavy, Pray Hard","Progress, Not Perfection","Built By Discipline","Strong Body, Strong Faith"
+    ]
+  };
+
+  /* Light templates that weave the keyword in (cleaned up + cased) */
+  var TEMPLATES = [
+    function(k){return k+" Era";},
+    function(k){return "Powered By "+k;},
+    function(k){return k+" & Grace";},
+    function(k){return "But First, "+k;},
+    function(k){return "Just "+k;},
+    function(k){return k+" Vibes Only";},
+    function(k){return "Blessed & "+k;},
+    function(k){return "Pour The "+k+", Trust The Plan";},
+    function(k){return "Made For "+k;},
+    function(k){return "Life Is Better With "+k;},
+    function(k){return "All You Need Is A Little "+k;},
+    function(k){return k+", Coffee & A Prayer";}
+  ];
+
+  var BATCH = 12;
+
+  function titleCase(s){
+    return s.replace(/\w\S*/g,function(t){return t.charAt(0).toUpperCase()+t.slice(1);});
+  }
+  function shuffle(a){
+    a=a.slice();
+    for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1));var t=a[i];a[i]=a[j];a[j]=t;}
+    return a;
+  }
+
+  function buildPhrases(){
+    var theme=document.getElementById('theme').value;
+    var kwRaw=document.getElementById('keyword').value.trim();
+    var bank=shuffle(BANKS[theme]||[]);
+    var out=[],seen={};
+
+    if(kwRaw){
+      var k=titleCase(kwRaw);
+      var tpl=shuffle(TEMPLATES);
+      // weave in ~5 keyword phrases, rest from the curated bank
+      var kwCount=Math.min(5,tpl.length);
+      for(var t=0;t<kwCount;t++){
+        var phrase=tpl[t](k);
+        if(!seen[phrase.toLowerCase()]){seen[phrase.toLowerCase()]=1;out.push(phrase);}
+      }
+    }
+    for(var b=0;b<bank.length && out.length<BATCH;b++){
+      var p=bank[b];
+      if(!seen[p.toLowerCase()]){seen[p.toLowerCase()]=1;out.push(p);}
+    }
+    return shuffle(out).slice(0,BATCH);
+  }
+
+  function escapeHtml(s){
+    return s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+  }
+
+  function render(){
+    var phrases=buildPhrases();
+    var out=document.getElementById('out');
+    if(!phrases.length){
+      out.innerHTML='<div class="empty">Hmm, no phrases for that combo — try another theme. 💛</div>';
+      return;
+    }
+    var html='<div class="count">'+phrases.length+' phrases ready to copy 💛</div><div class="grid">';
+    for(var i=0;i<phrases.length;i++){
+      var safe=escapeHtml(phrases[i]);
+      var attr=phrases[i].replace(/"/g,'&quot;');
+      html+='<div class="slogan"><p>'+safe+'</p>'+
+            '<button class="copy" data-text="'+attr+'">Copy</button></div>';
+    }
+    html+='</div>';
+    out.innerHTML=html;
+
+    var btns=out.querySelectorAll('.copy');
+    for(var j=0;j<btns.length;j++){
+      btns[j].addEventListener('click',function(){copyText(this);});
+    }
+    document.getElementById('more').style.display='block';
+    document.getElementById('reset').style.display='block';
+  }
+
+  function copyText(btn){
+    var text=btn.getAttribute('data-text');
+    function ok(){
+      var orig=btn.textContent;
+      btn.textContent='Copied! 💛';
+      btn.classList.add('done');
+      setTimeout(function(){btn.textContent='Copy';btn.classList.remove('done');},1600);
+    }
+    if(navigator.clipboard && navigator.clipboard.writeText){
+      navigator.clipboard.writeText(text).then(ok).catch(function(){fallback(text,ok);});
+    }else{
+      fallback(text,ok);
+    }
+  }
+  function fallback(text,ok){
+    try{
+      var ta=document.createElement('textarea');
+      ta.value=text;ta.style.position='fixed';ta.style.opacity='0';
+      document.body.appendChild(ta);ta.focus();ta.select();
+      document.execCommand('copy');document.body.removeChild(ta);ok();
+    }catch(e){}
+  }
+
+  function reset(){
+    document.getElementById('keyword').value='';
+    document.getElementById('theme').selectedIndex=0;
+    document.getElementById('out').innerHTML='<div class="empty">Your phrase ideas will bloom right here. Ready when you are, friend. 💛</div>';
+    document.getElementById('more').style.display='none';
+    document.getElementById('reset').style.display='none';
+  }
+
+  document.getElementById('go').addEventListener('click',render);
+  document.getElementById('more').addEventListener('click',render);
+  document.getElementById('reset').addEventListener('click',reset);
+</script>
+</body>
+</html>

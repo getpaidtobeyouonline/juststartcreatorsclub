@@ -1,0 +1,285 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Re-Engagement Email Writer — Just Start Creators Club</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;600;700&family=Lora:ital,wght@0,400;0,500;1,400&family=Quicksand:wght@400;500;600;700&display=swap" rel="stylesheet" />
+<style>
+  :root{
+    --blush:#E3A9A1;--blush-soft:#F4DAD6;--cream:#FBF6EF;--mint:#B9DDC9;
+    --lilac:#CDB9DE;--taupe:#BCA890;--gold:#C9A53D;--charcoal:#403B38;
+    --serif:'Playfair Display',Georgia,serif;--serif-body:'Lora',Georgia,serif;
+    --sans:'Quicksand',-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;
+    --radius:16px;--radius-lg:20px;
+    --shadow:0 6px 20px rgba(64,59,56,.08);--shadow-lg:0 12px 32px rgba(64,59,56,.12);
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{font-family:var(--sans);color:var(--charcoal);background:var(--cream);line-height:1.6;-webkit-font-smoothing:antialiased}
+  .wrap{max-width:620px;margin:0 auto;padding:20px 18px 56px}
+  .app-header{background:linear-gradient(135deg,var(--blush-soft) 0%,var(--lilac) 55%,var(--blush) 100%);border-radius:var(--radius-lg);padding:24px 22px;box-shadow:var(--shadow);text-align:center;position:relative;overflow:hidden}
+  .app-header::after{content:"";position:absolute;top:-40px;right:-40px;width:130px;height:130px;background:radial-gradient(circle,rgba(201,165,61,.35),transparent 70%)}
+  .wordmark{font-weight:700;letter-spacing:.12em;text-transform:uppercase;font-size:.68rem;color:var(--charcoal);opacity:.75}
+  .app-header h1{font-family:var(--serif);font-weight:700;font-size:1.7rem;margin:6px 0 2px}
+  .app-header .sub{font-family:var(--serif-body);font-style:italic;opacity:.82;font-size:.98rem}
+  .desc{text-align:center;font-family:var(--serif-body);opacity:.85;margin:18px 4px 8px}
+  .card{background:#fff;border-radius:var(--radius);padding:22px;box-shadow:var(--shadow);border:1px solid rgba(188,168,144,.18);margin-top:20px}
+  label{display:block;font-weight:600;font-size:.9rem;margin:12px 0 6px}
+  select,input,textarea{width:100%;font-family:var(--sans);font-size:1rem;color:var(--charcoal);padding:13px 15px;border:1.5px solid rgba(188,168,144,.45);border-radius:12px;background:#fff}
+  textarea{resize:vertical;min-height:70px;line-height:1.5}
+  select:focus,input:focus,textarea:focus{outline:none;border-color:var(--blush);box-shadow:0 0 0 3px var(--blush-soft)}
+  .hint{font-size:.8rem;font-family:var(--serif-body);font-style:italic;opacity:.7;margin-top:5px}
+  .btn{font-family:var(--sans);font-weight:600;font-size:1rem;border:none;cursor:pointer;padding:14px 24px;border-radius:999px;transition:transform .15s,box-shadow .15s;box-shadow:var(--shadow);width:100%}
+  .btn:hover{transform:translateY(-2px);box-shadow:var(--shadow-lg)}
+  .btn:active{transform:translateY(0)}
+  .btn-primary{background:var(--gold);color:#fff;margin-top:18px}
+  .btn-ghost{background:transparent;border:2px solid var(--taupe);color:var(--charcoal);box-shadow:none;margin-top:10px}
+  .btn-row{display:flex;gap:10px;margin-top:10px}
+  .btn-row .btn{margin-top:0}
+  .tones{display:flex;gap:8px;flex-wrap:wrap;margin-top:6px}
+  .tone-chip{flex:1 1 auto;font-family:var(--sans);font-weight:600;font-size:.82rem;cursor:pointer;padding:10px 12px;border-radius:999px;border:1.5px solid rgba(188,168,144,.45);background:#fff;color:var(--charcoal);transition:all .15s;text-align:center;white-space:nowrap}
+  .tone-chip.active{background:var(--lilac);border-color:var(--lilac);color:var(--charcoal);box-shadow:var(--shadow)}
+  .result{margin-top:20px;background:linear-gradient(135deg,var(--cream),var(--blush-soft));border-radius:var(--radius);padding:24px;border:1px solid rgba(188,168,144,.25)}
+  .result .tag{display:inline-block;background:var(--gold);color:#fff;font-weight:600;font-size:.72rem;letter-spacing:.08em;text-transform:uppercase;padding:5px 13px;border-radius:999px;margin-bottom:12px}
+  .result .subject{font-family:var(--serif);font-size:1.25rem;line-height:1.35;margin-bottom:14px}
+  .result .subject small{display:block;font-family:var(--sans);font-size:.68rem;letter-spacing:.08em;text-transform:uppercase;font-weight:600;opacity:.6;margin-bottom:4px}
+  .result .body{font-family:var(--serif-body);white-space:pre-wrap;background:rgba(255,255,255,.55);border-radius:12px;padding:16px 18px;font-size:.98rem;line-height:1.7}
+  .empty{font-family:var(--serif-body);font-style:italic;opacity:.8;text-align:center;padding:8px 0}
+  .copied{text-align:center;margin-top:12px;font-weight:600;color:var(--gold);min-height:1.2em}
+  .app-footer{margin-top:38px;text-align:center;font-family:var(--serif-body);font-style:italic;opacity:.8;border-top:1px solid rgba(188,168,144,.3);padding-top:20px;font-size:.92rem}
+  .app-footer a{color:var(--gold);font-family:var(--sans);font-style:normal;font-weight:600;text-decoration:none}
+  @media (max-width:520px){.app-header h1{font-size:1.45rem}.tone-chip{flex:1 1 100%}}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header class="app-header">
+    <div class="wordmark">Just Start Creators Club</div>
+    <h1>Re-Engagement Email Writer</h1>
+    <div class="sub">Win back quiet subscribers — gently</div>
+  </header>
+
+  <p class="desc">Some of your people went quiet — that's okay. Let's reach out warmly, remind them of the good stuff, and let them choose to stay. No guilt. 💛</p>
+
+  <div class="card">
+    <label for="brand">What's your brand or topic?</label>
+    <input id="brand" type="text" placeholder="e.g. cozy faith journaling, beginner Canva tips, soul-care for busy mums" />
+    <div class="hint">A few words about what you share is plenty.</div>
+
+    <label for="offer">Got something to offer them? (optional)</label>
+    <input id="offer" type="text" placeholder="e.g. a free printable, 20% off, my new mini-guide" />
+    <div class="hint">A little gift makes coming back easy. Leave blank if you'd rather just check in.</div>
+
+    <label for="name">Sign off as (optional)</label>
+    <input id="name" type="text" placeholder="e.g. Lillie" />
+
+    <label>Choose a tone</label>
+    <div class="tones" id="tones">
+      <button type="button" class="tone-chip active" data-tone="warm">Warm check-in</button>
+      <button type="button" class="tone-chip" data-tone="value">Value-packed</button>
+      <button type="button" class="tone-chip" data-tone="last">Last-chance (but kind)</button>
+    </div>
+
+    <button class="btn btn-primary" id="go">Write My Email</button>
+
+    <div class="btn-row" id="actions" style="display:none">
+      <button class="btn btn-ghost" id="copy">Copy email</button>
+      <button class="btn btn-ghost" id="regen">Regenerate</button>
+    </div>
+    <button class="btn btn-ghost" id="reset" style="display:none">Reset</button>
+
+    <div class="copied" id="copied"></div>
+
+    <div id="out" class="empty" style="margin-top:18px">Your warm little "we miss you" note will appear here. Fill in your topic and tap the button. 💛</div>
+  </div>
+
+  <footer class="app-footer">
+    Just Start. Perfect Not Required. 💛<br />
+    Just Start Creators Club
+  </footer>
+
+</div>
+
+<script>
+  var currentTone='warm';
+  var lastSubjectIdx=-1, lastOpenIdx=-1;
+
+  // Tone selector
+  var chips=document.querySelectorAll('.tone-chip');
+  for(var c=0;c<chips.length;c++){
+    chips[c].addEventListener('click',function(){
+      for(var k=0;k<chips.length;k++){chips[k].classList.remove('active');}
+      this.classList.add('active');
+      currentTone=this.getAttribute('data-tone');
+      if(document.getElementById('actions').style.display!=='none'){ generate(); }
+    });
+  }
+
+  function pickDiff(arr,lastRef){
+    var i=Math.floor(Math.random()*arr.length);
+    if(arr.length>1){ while(i===lastRef.v){ i=Math.floor(Math.random()*arr.length); } }
+    lastRef.v=i; return arr[i];
+  }
+
+  var SUBJECTS={
+    warm:[
+      "Just thinking of you 💛",
+      "It's been a little while — hi!",
+      "A quiet hello (no pressure)",
+      "Did I lose you? Or just life? 💛",
+      "Still here for you, whenever you're ready"
+    ],
+    value:[
+      "I saved this just for you 💛",
+      "The good stuff you might have missed",
+      "One thing that could make this week easier",
+      "Quietly dropping this in your inbox 💛",
+      "A little something to welcome you back"
+    ],
+    last:[
+      "Should I keep showing up in your inbox?",
+      "One last gentle knock 💛",
+      "Want to stay? You get to choose",
+      "Before I quiet down — a quick question",
+      "Your spot is yours if you want it"
+    ]
+  };
+
+  var OPENERS={
+    warm:[
+      "I noticed it's been a little while since we connected, and honestly — I just wanted to say hi. No agenda. I get that life fills up fast.",
+      "I was thinking about you today and realised we hadn't chatted in a bit. So here I am, waving from your inbox. 💛",
+      "It happens to all of us — inboxes get busy, seasons get full. I just didn't want too much time to pass without checking in."
+    ],
+    value:[
+      "I know inboxes get crowded, so I'll keep this simple and useful. I've been creating things lately that I think might genuinely help you.",
+      "It's been a minute since we connected, so I wanted to come back with something worth opening — not just a 'hey, you there?' note.",
+      "Rather than chase you down, I figured I'd just bring you something good. Here's what's been worth sharing lately."
+    ],
+    last:[
+      "I want to be respectful of your inbox, so I'll be honest: I've noticed you've been quiet, and that's completely okay.",
+      "I never want to be the email you sigh at. So before I assume anything, I wanted to gently ask where you're at.",
+      "I'd rather hear from a small group of people who truly want to be here than fill inboxes that have moved on — so this is my kind little check."
+    ]
+  };
+
+  function valueLine(brand){
+    return "When you first joined, it was because " + brand + " mattered to you in some way. That's still what I'm here for — sharing it in a way that's doable, encouraging, and never overwhelming.";
+  }
+
+  function offerLine(offer,tone){
+    if(!offer){
+      if(tone==='value') return "And just because I'm glad you're here: reply to this email and tell me the ONE thing you're working on right now — I'd love to point you to something helpful.";
+      return "No catch, no homework. Just a warm reminder that I'm still in your corner.";
+    }
+    if(tone==='last') return "To make it easy, I'd love to send you " + offer + " as a little thank-you for sticking around — yours the moment you say you're still in.";
+    if(tone==='value') return "To say thanks for opening this, here's " + offer + " — my way of making your week a touch easier.";
+    return "And because I appreciate you, I'd love to share " + offer + " with you. Consider it a little welcome-back gift. 💛";
+  }
+
+  function choiceLine(tone){
+    if(tone==='last') return "So here's the gentle part: if you'd still like to hear from me, you don't need to do a thing — just stay. If your season has changed, you're always free to unsubscribe below, with my blessing and zero hard feelings. 💛";
+    if(tone==='value') return "If this is still your kind of thing, wonderful — I've got more good stuff coming. And if not, no worries at all; you can step back anytime.";
+    return "No pressure either way — I just want to make sure I'm landing in inboxes that are happy to have me. Still want to hear from me? Stay right here. Need a break? That's okay too. 💛";
+  }
+
+  function signOff(name,tone){
+    var warmth = tone==='last' ? "Either way, I'm grateful you ever said yes to begin with." : "So glad you're here.";
+    var who = name ? name : "your friend in the Club";
+    return warmth + "\n\nWith warmth,\n" + who;
+  }
+
+  function generate(){
+    var brandRaw=document.getElementById('brand').value.trim();
+    var offer=document.getElementById('offer').value.trim();
+    var name=document.getElementById('name').value.trim();
+
+    if(!brandRaw){
+      var out=document.getElementById('out');
+      out.className='empty';
+      out.style.color='var(--blush)';
+      out.innerHTML='Pop in your brand or topic first, lovely — then I can make this feel like you. 💛';
+      return;
+    }
+    var brand=brandRaw;
+
+    var subject=pickDiff(SUBJECTS[currentTone],{get v(){return lastSubjectIdx;},set v(x){lastSubjectIdx=x;}});
+    var opener=pickDiff(OPENERS[currentTone],{get v(){return lastOpenIdx;},set v(x){lastOpenIdx=x;}});
+
+    var body =
+      "Hi there,\n\n" +
+      opener + "\n\n" +
+      valueLine(brand) + "\n\n" +
+      offerLine(offer,currentTone) + "\n\n" +
+      choiceLine(currentTone) + "\n\n" +
+      signOff(name,currentTone);
+
+    var toneLabel = currentTone==='warm' ? 'Warm Check-In' : currentTone==='value' ? 'Value-Packed' : 'Last-Chance (Kind)';
+
+    var out=document.getElementById('out');
+    out.className='';
+    out.innerHTML=
+      '<div class="result">'+
+        '<span class="tag">'+toneLabel+'</span>'+
+        '<div class="subject"><small>Subject line</small>'+escapeHtml(subject)+'</div>'+
+        '<div class="body" id="emailBody">'+escapeHtml(body)+'</div>'+
+      '</div>';
+
+    out.dataset.subject=subject;
+    out.dataset.body=body;
+
+    document.getElementById('actions').style.display='flex';
+    document.getElementById('reset').style.display='block';
+    document.getElementById('copied').textContent='';
+  }
+
+  function escapeHtml(s){
+    return s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+  }
+
+  function copyEmail(){
+    var out=document.getElementById('out');
+    if(!out.dataset.body) return;
+    var text='Subject: '+out.dataset.subject+'\n\n'+out.dataset.body;
+    var done=function(){
+      var c=document.getElementById('copied');
+      c.textContent='Copied! 💛';
+      setTimeout(function(){c.textContent='';},2200);
+    };
+    if(navigator.clipboard && navigator.clipboard.writeText){
+      navigator.clipboard.writeText(text).then(done,function(){fallbackCopy(text,done);});
+    }else{ fallbackCopy(text,done); }
+  }
+  function fallbackCopy(text,cb){
+    var ta=document.createElement('textarea');
+    ta.value=text; ta.style.position='fixed'; ta.style.opacity='0';
+    document.body.appendChild(ta); ta.select();
+    try{ document.execCommand('copy'); cb(); }catch(e){}
+    document.body.removeChild(ta);
+  }
+
+  function reset(){
+    document.getElementById('brand').value='';
+    document.getElementById('offer').value='';
+    document.getElementById('name').value='';
+    lastSubjectIdx=-1; lastOpenIdx=-1;
+    document.getElementById('actions').style.display='none';
+    document.getElementById('reset').style.display='none';
+    document.getElementById('copied').textContent='';
+    var out=document.getElementById('out');
+    out.className='empty';
+    out.style.color='';
+    out.dataset.subject=''; out.dataset.body='';
+    out.innerHTML='Your warm little "we miss you" note will appear here. Fill in your topic and tap the button. 💛';
+  }
+
+  document.getElementById('go').addEventListener('click',generate);
+  document.getElementById('copy').addEventListener('click',copyEmail);
+  document.getElementById('regen').addEventListener('click',generate);
+  document.getElementById('reset').addEventListener('click',reset);
+</script>
+</body>
+</html>

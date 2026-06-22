@@ -1,0 +1,292 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>AI Kickstart Coach — Just Start Creators Club</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;600;700&family=Lora:ital,wght@0,400;0,500;1,400&family=Quicksand:wght@400;500;600;700&display=swap" rel="stylesheet" />
+<style>
+  :root{
+    --blush:#E3A9A1;--blush-soft:#F4DAD6;--cream:#FBF6EF;--mint:#B9DDC9;
+    --lilac:#CDB9DE;--taupe:#BCA890;--gold:#C9A53D;--charcoal:#403B38;
+    --serif:'Playfair Display',Georgia,serif;--serif-body:'Lora',Georgia,serif;
+    --sans:'Quicksand',-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;
+    --radius:16px;--radius-lg:20px;
+    --shadow:0 6px 20px rgba(64,59,56,.08);--shadow-lg:0 12px 32px rgba(64,59,56,.12);
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{font-family:var(--sans);color:var(--charcoal);background:var(--cream);line-height:1.6;-webkit-font-smoothing:antialiased}
+  .wrap{max-width:620px;margin:0 auto;padding:20px 18px 56px}
+  .app-header{background:linear-gradient(135deg,var(--blush-soft) 0%,var(--lilac) 55%,var(--blush) 100%);border-radius:var(--radius-lg);padding:24px 22px;box-shadow:var(--shadow);text-align:center;position:relative;overflow:hidden}
+  .app-header::after{content:"";position:absolute;top:-40px;right:-40px;width:130px;height:130px;background:radial-gradient(circle,rgba(201,165,61,.35),transparent 70%)}
+  .wordmark{font-weight:700;letter-spacing:.12em;text-transform:uppercase;font-size:.68rem;color:var(--charcoal);opacity:.75}
+  .app-header h1{font-family:var(--serif);font-weight:700;font-size:1.7rem;margin:6px 0 2px}
+  .app-header .sub{font-family:var(--serif-body);font-style:italic;opacity:.82;font-size:.98rem}
+  .desc{text-align:center;font-family:var(--serif-body);opacity:.85;margin:18px 4px 8px}
+  .card{background:#fff;border-radius:var(--radius);padding:22px;box-shadow:var(--shadow);border:1px solid rgba(188,168,144,.18);margin-top:20px}
+  label{display:block;font-weight:600;font-size:.9rem;margin:12px 0 6px}
+  select,input{width:100%;font-family:var(--sans);font-size:1rem;color:var(--charcoal);padding:13px 15px;border:1.5px solid rgba(188,168,144,.45);border-radius:12px;background:#fff}
+  select:focus,input:focus{outline:none;border-color:var(--blush);box-shadow:0 0 0 3px var(--blush-soft)}
+  .btn{font-family:var(--sans);font-weight:600;font-size:1rem;border:none;cursor:pointer;padding:14px 24px;border-radius:999px;transition:transform .15s,box-shadow .15s;box-shadow:var(--shadow);width:100%}
+  .btn:hover{transform:translateY(-2px);box-shadow:var(--shadow-lg)}
+  .btn:active{transform:translateY(0)}
+  .btn-primary{background:var(--gold);color:#fff;margin-top:18px}
+  .btn-ghost{background:transparent;border:2px solid var(--taupe);color:var(--charcoal);box-shadow:none;margin-top:10px}
+  .app-footer{margin-top:38px;text-align:center;font-family:var(--serif-body);font-style:italic;opacity:.8;border-top:1px solid rgba(188,168,144,.3);padding-top:20px;font-size:.92rem}
+  .app-footer a{color:var(--gold);font-family:var(--sans);font-style:normal;font-weight:600;text-decoration:none}
+
+  /* ---- progress ---- */
+  .progress{margin-top:4px}
+  .progress-track{display:flex;gap:6px;margin-bottom:8px}
+  .progress-dot{flex:1;height:8px;border-radius:999px;background:var(--blush-soft);transition:background .3s}
+  .progress-dot.done{background:var(--gold)}
+  .progress-dot.active{background:var(--blush)}
+  .progress-label{text-align:center;font-size:.78rem;font-weight:600;letter-spacing:.04em;text-transform:uppercase;opacity:.7}
+
+  /* ---- task picker grid ---- */
+  .grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:6px}
+  .task-pick{text-align:left;background:var(--cream);border:1.5px solid rgba(188,168,144,.4);border-radius:14px;padding:16px 14px;cursor:pointer;transition:transform .15s,box-shadow .15s,border-color .15s;font-family:var(--sans);color:var(--charcoal)}
+  .task-pick:hover{transform:translateY(-2px);box-shadow:var(--shadow);border-color:var(--blush)}
+  .task-pick .emoji{font-size:1.5rem;display:block;margin-bottom:6px}
+  .task-pick .tname{font-weight:700;font-size:.98rem;display:block}
+  .task-pick .tsub{font-size:.8rem;opacity:.75;font-family:var(--serif-body)}
+
+  /* ---- step content ---- */
+  .step h2{font-family:var(--serif);font-size:1.4rem;margin-bottom:6px}
+  .step .lead{font-family:var(--serif-body);opacity:.9;margin-bottom:14px}
+  .step .cheer{display:inline-block;background:var(--mint);color:var(--charcoal);font-weight:600;font-size:.72rem;letter-spacing:.06em;text-transform:uppercase;padding:5px 13px;border-radius:999px;margin-bottom:12px}
+
+  .tool-row{display:flex;gap:12px;margin-top:6px;flex-wrap:wrap}
+  .tool-card{flex:1;min-width:140px;text-align:center;background:linear-gradient(135deg,var(--cream),var(--blush-soft));border:1.5px solid rgba(188,168,144,.3);border-radius:14px;padding:16px 14px;text-decoration:none;color:var(--charcoal);transition:transform .15s,box-shadow .15s}
+  .tool-card:hover{transform:translateY(-2px);box-shadow:var(--shadow)}
+  .tool-card .tlogo{font-size:1.6rem;display:block;margin-bottom:6px}
+  .tool-card strong{display:block;font-size:1rem}
+  .tool-card span{font-size:.8rem;opacity:.78;font-family:var(--serif-body)}
+
+  .prompt-box{margin-top:8px;background:var(--cream);border:1.5px dashed var(--taupe);border-radius:14px;padding:16px;font-family:var(--serif-body);font-size:.96rem;white-space:pre-wrap;line-height:1.55}
+  .copy-note{font-size:.82rem;opacity:.75;font-style:italic;font-family:var(--serif-body);margin-top:8px;text-align:center}
+
+  .checklist{list-style:none;margin-top:8px}
+  .checklist li{background:var(--cream);border:1px solid rgba(188,168,144,.25);border-radius:12px;padding:12px 14px;margin-bottom:10px;font-family:var(--serif-body);position:relative;padding-left:42px}
+  .checklist li::before{content:"✦";position:absolute;left:16px;top:11px;color:var(--gold);font-weight:700}
+
+  .celebrate{text-align:center;padding:6px 0}
+  .celebrate .big{font-size:3rem;line-height:1.1;margin-bottom:6px}
+  .celebrate h2{font-family:var(--serif);font-size:1.55rem;margin-bottom:8px}
+  .celebrate p{font-family:var(--serif-body);opacity:.9}
+  .celebrate .why{margin-top:14px;font-size:.9rem;font-style:italic;opacity:.8;font-family:var(--serif-body)}
+
+  .nav-row{display:flex;gap:12px;margin-top:20px}
+  .nav-row .btn{margin-top:0}
+  .nav-row .btn-back{flex:0 0 38%}
+  .nav-row .btn-next{flex:1}
+
+  .start-note{font-family:var(--serif-body);font-style:italic;opacity:.85;text-align:center;margin:6px 0 4px}
+
+  @media (max-width:520px){.app-header h1{font-size:1.45rem}.grid{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header class="app-header">
+    <div class="wordmark">Just Start Creators Club</div>
+    <h1>AI Kickstart Coach</h1>
+    <div class="sub">Your first AI task, walked through step by step</div>
+  </header>
+
+  <p class="desc">Never used AI before? Perfect. I'll hold your hand through your very first task — one gentle step at a time. 💛</p>
+
+  <div class="card" id="app"></div>
+
+  <footer class="app-footer">
+    Just Start. Perfect Not Required. 💛<br />
+    Just Start Creators Club
+  </footer>
+
+</div>
+
+<script>
+  var TASKS = {
+    caption:{
+      emoji:"✍️", name:"Write a caption",
+      sub:"For a post you want to share",
+      prompt:"You are a warm, encouraging social media helper. I'm a beginner creator and I want a friendly Instagram caption.\n\nWhat I'm posting about: [DESCRIBE YOUR PHOTO OR TOPIC HERE]\n\nPlease write me 3 short caption options. Keep them warm and genuine, not salesy. Add a simple question at the end so people comment, and suggest 5 relevant hashtags.",
+      use:[
+        "Read the 3 options out loud — pick the one that sounds the most like YOU.",
+        "Swap in any words to match your voice. It's yours now, tweak freely.",
+        "Paste it under your photo and post. That's it — you did the thing!"
+      ]
+    },
+    ideas:{
+      emoji:"💡", name:"Brainstorm ideas",
+      sub:"Product or content ideas",
+      prompt:"You are a creative, supportive brainstorm partner for a beginner woman creator.\n\nAbout me: [WHAT YOU'RE GOOD AT OR LOVE — e.g. baking, journaling, organising]\nWho I want to help: [YOUR PEOPLE — e.g. busy mums, new Christians]\n\nPlease give me 10 simple, beginner-friendly digital product or content ideas I could realistically start this week. Keep them low-cost and doable. For each one, add a one-line 'why it works'.",
+      use:[
+        "Skim the 10 ideas and circle the 2 that make you feel a little excited.",
+        "Don't overthink it — pick the ONE that feels easiest to start.",
+        "Write that idea on a sticky note where you'll see it. Decision made!"
+      ]
+    },
+    email:{
+      emoji:"📧", name:"Draft an email",
+      sub:"A note to send to someone",
+      prompt:"You are a kind, clear writing assistant. I'm a beginner and I need help drafting a friendly email.\n\nWho it's to: [E.G. A POTENTIAL CLIENT, A FRIEND, MY LIST]\nWhat I want to say: [YOUR MAIN MESSAGE OR ASK]\nThe feeling I want: warm, genuine, not pushy.\n\nPlease write me a short email with a friendly subject line. Keep it to 5 sentences or fewer and easy to read.",
+      use:[
+        "Read it through once — does it sound like you'd actually talk?",
+        "Adjust the greeting and add any personal detail (a name, a thank-you).",
+        "Copy it into your email, hit send, and breathe. Done is beautiful."
+      ]
+    },
+    rewrite:{
+      emoji:"🪄", name:"Polish my words",
+      sub:"Tidy up something I wrote",
+      prompt:"You are a gentle editor who keeps my voice intact. I wrote something messy and want it cleaner — but still sounding like ME, not a robot.\n\nHere's what I wrote:\n[PASTE YOUR ROUGH WORDS HERE]\n\nPlease tidy the grammar and flow, keep it warm and simple, and don't make it sound corporate. Give it back to me as one clean version.",
+      use:[
+        "Compare it to your original — keep what feels true, change what doesn't.",
+        "Read the new version out loud. Smooth? Lovely. A bit off? Tweak a word.",
+        "Use it wherever you needed it. Your idea, just a little more polished."
+      ]
+    }
+  };
+
+  // step 0 = pick task, steps 1-4 = the walkthrough
+  var STEP_LABELS = ["Choose a task","Pick your tool","What to type","What to do next","Celebrate"];
+  var state = { step:0, task:null };
+
+  var app = document.getElementById('app');
+
+  function render(){
+    if(state.step===0){ renderPicker(); return; }
+    var t = TASKS[state.task];
+    var html = progressHTML();
+    if(state.step===1) html += stepTool(t);
+    if(state.step===2) html += stepPrompt(t);
+    if(state.step===3) html += stepUse(t);
+    if(state.step===4) html += stepCelebrate(t);
+    if(state.step!==4) html += navHTML();
+    else html += '<div class="nav-row"><button class="btn btn-back" id="back">Back</button><button class="btn btn-primary btn-next" id="restart" style="margin-top:0">Start a New Task</button></div>';
+    app.innerHTML = html;
+    wireNav();
+  }
+
+  function progressHTML(){
+    var dots='';
+    for(var i=1;i<=4;i++){
+      var cls = i<state.step ? 'done' : (i===state.step ? 'active' : '');
+      dots += '<div class="progress-dot '+cls+'"></div>';
+    }
+    return '<div class="progress"><div class="progress-track">'+dots+'</div>'+
+           '<div class="progress-label">Step '+state.step+' of 4 · '+STEP_LABELS[state.step]+'</div></div>';
+  }
+
+  function renderPicker(){
+    var cards='';
+    for(var key in TASKS){
+      var t=TASKS[key];
+      cards += '<button class="task-pick" data-task="'+key+'">'+
+               '<span class="emoji">'+t.emoji+'</span>'+
+               '<span class="tname">'+t.name+'</span>'+
+               '<span class="tsub">'+t.sub+'</span></button>';
+    }
+    app.innerHTML =
+      '<p class="start-note">First time? You\'re in exactly the right place. Pick ONE little task and we\'ll do it together. 💛</p>'+
+      '<label>What shall we tackle today?</label>'+
+      '<div class="grid">'+cards+'</div>';
+    var picks = app.querySelectorAll('.task-pick');
+    for(var i=0;i<picks.length;i++){
+      picks[i].addEventListener('click',function(){
+        state.task=this.getAttribute('data-task');
+        state.step=1;
+        render();
+      });
+    }
+  }
+
+  function stepTool(t){
+    return '<div class="step">'+
+      '<span class="cheer">Tiny first step ✨</span>'+
+      '<h2>Pick a free tool</h2>'+
+      '<p class="lead">Both of these are free and beginner-friendly. Tap one to open it in a new tab — make a free account if it asks. That\'s the whole step. Promise.</p>'+
+      '<div class="tool-row">'+
+        '<a class="tool-card" href="https://chat.openai.com" target="_blank" rel="noopener">'+
+          '<span class="tlogo">💬</span><strong>ChatGPT</strong><span>chat.openai.com</span></a>'+
+        '<a class="tool-card" href="https://claude.ai" target="_blank" rel="noopener">'+
+          '<span class="tlogo">🌿</span><strong>Claude</strong><span>claude.ai</span></a>'+
+      '</div>'+
+      '<p class="copy-note">Not sure which? Either is perfect. Just pick one and come back. 💛</p>'+
+    '</div>';
+  }
+
+  function stepPrompt(t){
+    return '<div class="step">'+
+      '<span class="cheer">You\'re doing great 🌟</span>'+
+      '<h2>Here\'s exactly what to type</h2>'+
+      '<p class="lead">This is your "prompt" — just a fancy word for what you ask AI. Tap copy, paste it into the chat box, and fill in the parts in [brackets] with your own details.</p>'+
+      '<div class="prompt-box" id="promptText">'+t.prompt+'</div>'+
+      '<button class="btn btn-primary" id="copyBtn">Copy This Prompt</button>'+
+      '<p class="copy-note">Then paste it in and press Enter. The AI will reply in a few seconds — like a helpful pen pal.</p>'+
+    '</div>';
+  }
+
+  function stepUse(t){
+    var items='';
+    for(var i=0;i<t.use.length;i++){ items += '<li>'+t.use[i]+'</li>'; }
+    return '<div class="step">'+
+      '<span class="cheer">Almost there 💪</span>'+
+      '<h2>What to do with the answer</h2>'+
+      '<p class="lead">The AI gave you something? Amazing. Here\'s how to actually use it. Remember: it\'s a starting point, and YOU are the editor.</p>'+
+      '<ul class="checklist">'+items+'</ul>'+
+    '</div>';
+  }
+
+  function stepCelebrate(t){
+    return '<div class="step celebrate">'+
+      '<div class="big">🎉</div>'+
+      '<h2>You just used AI. For real.</h2>'+
+      '<p>You picked a task, opened a tool, wrote a prompt, and used the answer. That\'s the entire skill — and you\'ve got it now.</p>'+
+      '<p class="why">"'+t.name+'" felt scary five minutes ago. Look at you. The first time is always the hardest, and you just got it behind you. Perfect was never required — you just started. 💛</p>'+
+    '</div>';
+  }
+
+  function navHTML(){
+    var nextLabel = state.step<3 ? "Next Step" : "I Did It →";
+    var backDisabled = state.step<=1 ? '' : '';
+    return '<div class="nav-row">'+
+      '<button class="btn btn-back btn-ghost" id="back" style="margin-top:0">Back</button>'+
+      '<button class="btn btn-next btn-primary" id="next" style="margin-top:0">'+nextLabel+'</button>'+
+    '</div>';
+  }
+
+  function wireNav(){
+    var back=document.getElementById('back');
+    var next=document.getElementById('next');
+    var restart=document.getElementById('restart');
+    var copyBtn=document.getElementById('copyBtn');
+    if(back) back.addEventListener('click',function(){
+      if(state.step<=1){ state.step=0; state.task=null; }
+      else { state.step--; }
+      render();
+    });
+    if(next) next.addEventListener('click',function(){ state.step++; render(); });
+    if(restart) restart.addEventListener('click',function(){ state.step=0; state.task=null; render(); });
+    if(copyBtn) copyBtn.addEventListener('click',function(){
+      var text=document.getElementById('promptText').innerText;
+      var self=this;
+      function ok(){ self.textContent='Copied! Now paste it in 💛'; setTimeout(function(){ self.textContent='Copy This Prompt'; },2200); }
+      if(navigator.clipboard && navigator.clipboard.writeText){
+        navigator.clipboard.writeText(text).then(ok,fallback);
+      } else { fallback(); }
+      function fallback(){
+        var ta=document.createElement('textarea'); ta.value=text; document.body.appendChild(ta);
+        ta.select(); try{ document.execCommand('copy'); ok(); }catch(e){} document.body.removeChild(ta);
+      }
+    });
+  }
+
+  render();
+</script>
+</body>
+</html>

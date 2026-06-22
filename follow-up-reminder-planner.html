@@ -1,0 +1,309 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Follow-Up Reminder Planner — Just Start Creators Club</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;600;700&family=Lora:ital,wght@0,400;0,500;1,400&family=Quicksand:wght@400;500;600;700&display=swap" rel="stylesheet" />
+<style>
+  :root{
+    --blush:#E3A9A1;--blush-soft:#F4DAD6;--cream:#FBF6EF;--mint:#B9DDC9;
+    --lilac:#CDB9DE;--taupe:#BCA890;--gold:#C9A53D;--charcoal:#403B38;
+    --serif:'Playfair Display',Georgia,serif;--serif-body:'Lora',Georgia,serif;
+    --sans:'Quicksand',-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;
+    --radius:16px;--radius-lg:20px;
+    --shadow:0 6px 20px rgba(64,59,56,.08);--shadow-lg:0 12px 32px rgba(64,59,56,.12);
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{font-family:var(--sans);color:var(--charcoal);background:var(--cream);line-height:1.6;-webkit-font-smoothing:antialiased}
+  .wrap{max-width:620px;margin:0 auto;padding:20px 18px 56px}
+  .app-header{background:linear-gradient(135deg,var(--blush-soft) 0%,var(--lilac) 55%,var(--blush) 100%);border-radius:var(--radius-lg);padding:24px 22px;box-shadow:var(--shadow);text-align:center;position:relative;overflow:hidden}
+  .app-header::after{content:"";position:absolute;top:-40px;right:-40px;width:130px;height:130px;background:radial-gradient(circle,rgba(201,165,61,.35),transparent 70%)}
+  .wordmark{font-weight:700;letter-spacing:.12em;text-transform:uppercase;font-size:.68rem;color:var(--charcoal);opacity:.75}
+  .app-header h1{font-family:var(--serif);font-weight:700;font-size:1.7rem;margin:6px 0 2px}
+  .app-header .sub{font-family:var(--serif-body);font-style:italic;opacity:.82;font-size:.98rem}
+  .desc{text-align:center;font-family:var(--serif-body);opacity:.85;margin:18px 4px 8px}
+  .card{background:#fff;border-radius:var(--radius);padding:22px;box-shadow:var(--shadow);border:1px solid rgba(188,168,144,.18);margin-top:20px}
+  label{display:block;font-weight:600;font-size:.9rem;margin:12px 0 6px}
+  select,input,textarea{width:100%;font-family:var(--sans);font-size:1rem;color:var(--charcoal);padding:13px 15px;border:1.5px solid rgba(188,168,144,.45);border-radius:12px;background:#fff}
+  textarea{font-family:var(--serif-body);line-height:1.5;resize:vertical;min-height:64px}
+  select:focus,input:focus,textarea:focus{outline:none;border-color:var(--blush);box-shadow:0 0 0 3px var(--blush-soft)}
+  .btn{font-family:var(--sans);font-weight:600;font-size:1rem;border:none;cursor:pointer;padding:14px 24px;border-radius:999px;transition:transform .15s,box-shadow .15s;box-shadow:var(--shadow);width:100%}
+  .btn:hover{transform:translateY(-2px);box-shadow:var(--shadow-lg)}
+  .btn:active{transform:translateY(0)}
+  .btn-primary{background:var(--gold);color:#fff;margin-top:18px}
+  .btn-ghost{background:transparent;border:2px solid var(--taupe);color:var(--charcoal);box-shadow:none;margin-top:10px}
+  .section-title{font-family:var(--serif);font-size:1.25rem;margin:6px 0 2px;display:flex;align-items:center;justify-content:space-between;gap:10px}
+  .section-title .count{font-family:var(--sans);font-size:.72rem;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--taupe)}
+  .empty{font-family:var(--serif-body);font-style:italic;opacity:.8;text-align:center;padding:18px 6px}
+  .lead{border:1px solid rgba(188,168,144,.3);border-radius:var(--radius);padding:16px 16px 14px;margin-top:14px;background:var(--cream);position:relative}
+  .lead.due{border-color:var(--gold);background:linear-gradient(135deg,var(--cream),rgba(201,165,61,.12))}
+  .lead.overdue{border-color:var(--blush);background:linear-gradient(135deg,var(--cream),var(--blush-soft))}
+  .lead.done{opacity:.62}
+  .lead-top{display:flex;align-items:baseline;justify-content:space-between;gap:10px;flex-wrap:wrap}
+  .lead-name{font-family:var(--serif);font-size:1.12rem;font-weight:600}
+  .lead.done .lead-name{text-decoration:line-through}
+  .lead-when{font-size:.78rem;font-weight:600;letter-spacing:.04em;white-space:nowrap}
+  .pill{display:inline-block;font-size:.68rem;font-weight:700;letter-spacing:.07em;text-transform:uppercase;padding:4px 11px;border-radius:999px;color:#fff}
+  .pill.due{background:var(--gold)}
+  .pill.overdue{background:var(--blush)}
+  .pill.upcoming{background:var(--mint);color:var(--charcoal)}
+  .pill.done{background:var(--taupe)}
+  .lead-interest{font-family:var(--serif-body);font-size:.94rem;margin-top:6px;opacity:.9}
+  .lead-date{font-size:.82rem;opacity:.7;margin-top:4px}
+  .msg{margin-top:12px;background:#fff;border:1px dashed rgba(188,168,144,.5);border-radius:12px;padding:12px 14px;font-family:var(--serif-body);font-style:italic;font-size:.92rem;line-height:1.5}
+  .lead-actions{display:flex;gap:8px;margin-top:12px;flex-wrap:wrap}
+  .mini{font-family:var(--sans);font-weight:600;font-size:.82rem;border:none;cursor:pointer;padding:9px 15px;border-radius:999px;transition:transform .12s}
+  .mini:hover{transform:translateY(-1px)}
+  .mini-copy{background:var(--mint);color:var(--charcoal)}
+  .mini-done{background:var(--gold);color:#fff}
+  .mini-undo{background:transparent;border:1.5px solid var(--taupe);color:var(--charcoal)}
+  .mini-del{background:transparent;border:1.5px solid var(--blush);color:var(--blush)}
+  .clear-row{margin-top:22px;text-align:center}
+  .clear-row a{color:var(--taupe);font-size:.85rem;font-weight:600;cursor:pointer;text-decoration:none;border-bottom:1px dotted var(--taupe)}
+  .toast{position:fixed;left:50%;bottom:26px;transform:translateX(-50%) translateY(20px);background:var(--charcoal);color:#fff;font-weight:600;font-size:.9rem;padding:12px 22px;border-radius:999px;box-shadow:var(--shadow-lg);opacity:0;pointer-events:none;transition:opacity .25s,transform .25s;z-index:50}
+  .toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+  .app-footer{margin-top:38px;text-align:center;font-family:var(--serif-body);font-style:italic;opacity:.8;border-top:1px solid rgba(188,168,144,.3);padding-top:20px;font-size:.92rem}
+  .app-footer a{color:var(--gold);font-family:var(--sans);font-style:normal;font-weight:600;text-decoration:none}
+  @media (max-width:520px){.app-header h1{font-size:1.45rem}}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header class="app-header">
+    <div class="wordmark">Just Start Creators Club</div>
+    <h1>Follow-Up Reminder Planner</h1>
+    <div class="sub">Plan gentle nudges to recover the sales that slipped away</div>
+  </header>
+
+  <p class="desc">Most sales aren't lost — they're just waiting on a kind little reminder. Jot down who to circle back to, and I'll keep you on track. 💛</p>
+
+  <div class="card">
+    <label for="name">Who are you following up with?</label>
+    <input id="name" type="text" placeholder="e.g. Maria from the workshop" autocomplete="off" />
+
+    <label for="interest">What were they interested in?</label>
+    <input id="interest" type="text" placeholder="e.g. the journaling printable / a custom order" autocomplete="off" />
+
+    <label for="date">When should you reach out?</label>
+    <input id="date" type="date" />
+
+    <button class="btn btn-primary" id="add">Add to My Follow-Ups</button>
+  </div>
+
+  <div class="card">
+    <div class="section-title">
+      <span>My Follow-Ups</span>
+      <span class="count" id="count"></span>
+    </div>
+    <div id="list">
+      <div class="empty">No follow-ups yet — and that's okay. Add the first person who's been on your mind. A gentle nudge is a gift, not a bother. 💛</div>
+    </div>
+    <div class="clear-row" id="clearRow" style="display:none">
+      <a id="clear">Clear all follow-ups</a>
+    </div>
+  </div>
+
+  <footer class="app-footer">
+    Just Start. Perfect Not Required. 💛<br />
+    Just Start Creators Club
+  </footer>
+
+</div>
+
+<div class="toast" id="toast">Copied! 💛</div>
+
+<script>
+  var KEY='jscc_followup_planner';
+  var leads=[];
+
+  function load(){
+    try{ leads=JSON.parse(localStorage.getItem(KEY)||'[]'); if(!Array.isArray(leads)) leads=[]; }
+    catch(e){ leads=[]; }
+  }
+  function save(){
+    try{ localStorage.setItem(KEY,JSON.stringify(leads)); }catch(e){}
+  }
+
+  function todayStr(){ return new Date().toISOString().slice(0,10); }
+
+  function status(lead){
+    if(lead.done) return 'done';
+    var t=todayStr();
+    if(lead.date < t) return 'overdue';
+    if(lead.date === t) return 'due';
+    return 'upcoming';
+  }
+
+  function prettyDate(d){
+    try{
+      var parts=d.split('-');
+      var dt=new Date(parts[0],parts[1]-1,parts[2]);
+      return dt.toLocaleDateString(undefined,{weekday:'short',month:'short',day:'numeric'});
+    }catch(e){ return d; }
+  }
+
+  function whenLabel(lead){
+    var s=status(lead);
+    if(s==='done') return 'Followed up ✓';
+    if(s==='overdue'){
+      var days=Math.round((new Date(todayStr())-new Date(lead.date))/86400000);
+      return days===1?'1 day overdue':days+' days overdue';
+    }
+    if(s==='due') return 'Due today';
+    var ahead=Math.round((new Date(lead.date)-new Date(todayStr()))/86400000);
+    return ahead===1?'In 1 day':'In '+ahead+' days';
+  }
+
+  /* gentle, faith-friendly, non-pushy templates */
+  function message(lead){
+    var first=(lead.name||'there').split(' ')[0];
+    var item=lead.interest?(' the '+lead.interest):' what we chatted about';
+    var s=status(lead);
+    var templates;
+    if(s==='overdue'){
+      templates=[
+        'Hi '+first+'! You’ve been on my heart this week. No rush at all — just wanted to gently check in about'+item+'. If the timing’s right, I’d love to help. If not, sending you a little prayer anyway. 💛',
+        'Hey '+first+', circling back with zero pressure 💛 I still have'+item+' ready whenever you are. Even a quick “not now” is perfectly okay — I just didn’t want it to slip away on you.'
+      ];
+    }else if(s==='due'){
+      templates=[
+        'Hi '+first+'! Thinking of you today and wanted to follow up about'+item+'. No pressure whatsoever — I’m happy to answer any questions or just cheer you on. 💛',
+        'Hey '+first+', just a soft little nudge about'+item+'. Whenever you’re ready is the perfect time — I’m here when you want to chat. 💛'
+      ];
+    }else{
+      templates=[
+        'Hi '+first+'! So lovely connecting with you. Whenever you’ve had a moment to sit with'+item+', I’d love to hear your thoughts — no rush at all. 💛',
+        'Hey '+first+', no pressure here — just wanted you to know'+item+' is ready whenever the timing feels right for you. Praying it’s a blessing! 💛'
+      ];
+    }
+    var i=(lead.id||0)%templates.length;
+    return templates[i];
+  }
+
+  function render(){
+    var list=document.getElementById('list');
+    var clearRow=document.getElementById('clearRow');
+    var count=document.getElementById('count');
+
+    if(!leads.length){
+      list.innerHTML='<div class="empty">No follow-ups yet — and that’s okay. Add the first person who’s been on your mind. A gentle nudge is a gift, not a bother. 💛</div>';
+      clearRow.style.display='none';
+      count.textContent='';
+      return;
+    }
+
+    var order={overdue:0,due:1,upcoming:2,done:3};
+    var sorted=leads.slice().sort(function(a,b){
+      var sa=order[status(a)],sb=order[status(b)];
+      if(sa!==sb) return sa-sb;
+      return a.date<b.date?-1:(a.date>b.date?1:0);
+    });
+
+    var pending=leads.filter(function(l){return !l.done;}).length;
+    count.textContent=pending+' to do';
+
+    var html='';
+    sorted.forEach(function(lead){
+      var s=status(lead);
+      var pillTxt=s==='done'?'Done':(s==='overdue'?'Overdue':(s==='due'?'Due Today':'Upcoming'));
+      html+='<div class="lead '+s+'">';
+      html+='<div class="lead-top"><span class="lead-name">'+esc(lead.name)+'</span>';
+      html+='<span class="lead-when"><span class="pill '+s+'">'+pillTxt+'</span></span></div>';
+      if(lead.interest) html+='<div class="lead-interest">Interested in: '+esc(lead.interest)+'</div>';
+      html+='<div class="lead-date">🗓 '+prettyDate(lead.date)+' · '+whenLabel(lead)+'</div>';
+      if(!lead.done){
+        html+='<div class="msg">'+esc(message(lead))+'</div>';
+      }
+      html+='<div class="lead-actions">';
+      if(!lead.done){
+        html+='<button class="mini mini-copy" data-act="copy" data-id="'+lead.id+'">Copy message</button>';
+        html+='<button class="mini mini-done" data-act="done" data-id="'+lead.id+'">Mark followed up</button>';
+      }else{
+        html+='<button class="mini mini-undo" data-act="undo" data-id="'+lead.id+'">Reopen</button>';
+      }
+      html+='<button class="mini mini-del" data-act="del" data-id="'+lead.id+'">Remove</button>';
+      html+='</div></div>';
+    });
+    list.innerHTML=html;
+    clearRow.style.display='block';
+  }
+
+  function esc(s){
+    return String(s==null?'':s).replace(/[&<>"]/g,function(c){
+      return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];
+    });
+  }
+
+  function add(){
+    var name=document.getElementById('name').value.trim();
+    var interest=document.getElementById('interest').value.trim();
+    var date=document.getElementById('date').value;
+    if(!name){ toast('Add a name first 💛'); return; }
+    if(!date){ toast('Pick a follow-up date 💛'); return; }
+    leads.push({id:Date.now(),name:name,interest:interest,date:date,done:false});
+    save();
+    document.getElementById('name').value='';
+    document.getElementById('interest').value='';
+    document.getElementById('date').value='';
+    render();
+    toast('Added! One step closer 💛');
+  }
+
+  function findById(id){
+    for(var i=0;i<leads.length;i++){ if(String(leads[i].id)===String(id)) return leads[i]; }
+    return null;
+  }
+
+  function toast(txt){
+    var t=document.getElementById('toast');
+    t.textContent=txt||'Copied! 💛';
+    t.classList.add('show');
+    clearTimeout(toast._t);
+    toast._t=setTimeout(function(){ t.classList.remove('show'); },1700);
+  }
+
+  function copyText(text){
+    if(navigator.clipboard && navigator.clipboard.writeText){
+      navigator.clipboard.writeText(text).then(function(){ toast('Copied! 💛'); },function(){ legacyCopy(text); });
+    }else{ legacyCopy(text); }
+  }
+  function legacyCopy(text){
+    try{
+      var ta=document.createElement('textarea');
+      ta.value=text; ta.style.position='fixed'; ta.style.opacity='0';
+      document.body.appendChild(ta); ta.select();
+      document.execCommand('copy'); document.body.removeChild(ta);
+      toast('Copied! 💛');
+    }catch(e){ toast('Copy not supported here'); }
+  }
+
+  document.getElementById('add').addEventListener('click',add);
+
+  document.getElementById('list').addEventListener('click',function(e){
+    var btn=e.target.closest('button[data-act]');
+    if(!btn) return;
+    var act=btn.getAttribute('data-act');
+    var id=btn.getAttribute('data-id');
+    var lead=findById(id);
+    if(!lead) return;
+    if(act==='copy'){ copyText(message(lead)); return; }
+    if(act==='done'){ lead.done=true; save(); render(); toast('Lovely work — done! 💛'); return; }
+    if(act==='undo'){ lead.done=false; save(); render(); return; }
+    if(act==='del'){ leads=leads.filter(function(l){return String(l.id)!==String(id);}); save(); render(); return; }
+  });
+
+  document.getElementById('clear').addEventListener('click',function(){
+    if(confirm('Clear all your follow-ups? This can’t be undone.')){
+      leads=[]; save(); render(); toast('All cleared — fresh start 💛');
+    }
+  });
+
+  load();
+  render();
+</script>
+</body>
+</html>

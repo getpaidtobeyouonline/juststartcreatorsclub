@@ -1,0 +1,279 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>The App Vault — Just Start Creators Club</title>
+<meta name="description" content="100 beginner-friendly tools to help you just start, create, and sell. Just Start. Perfect Not Required. 💛" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;600;700&family=Lora:ital,wght@0,400;0,500;1,400&family=Quicksand:wght@400;500;600;700&display=swap" rel="stylesheet" />
+<style>
+  :root{
+    --blush:#E3A9A1;--blush-soft:#F4DAD6;--cream:#FBF6EF;--mint:#B9DDC9;
+    --lilac:#CDB9DE;--taupe:#BCA890;--gold:#C9A53D;--charcoal:#403B38;
+    --serif:'Playfair Display',Georgia,serif;--serif-body:'Lora',Georgia,serif;
+    --sans:'Quicksand',-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;
+    --radius:16px;--radius-lg:22px;
+    --shadow:0 6px 20px rgba(64,59,56,.08);--shadow-lg:0 14px 36px rgba(64,59,56,.14);
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{font-family:var(--sans);color:var(--charcoal);background:var(--cream);line-height:1.6;-webkit-font-smoothing:antialiased}
+  .wrap{max-width:1080px;margin:0 auto;padding:22px 18px 70px}
+
+  /* Hero */
+  .hero{
+    background:linear-gradient(135deg,var(--blush-soft) 0%,var(--lilac) 50%,var(--blush) 100%);
+    border-radius:var(--radius-lg);padding:48px 28px 42px;text-align:center;box-shadow:var(--shadow);
+    position:relative;overflow:hidden;
+  }
+  .hero::after{content:"";position:absolute;top:-60px;right:-60px;width:220px;height:220px;background:radial-gradient(circle,rgba(201,165,61,.35),transparent 70%)}
+  .hero::before{content:"";position:absolute;bottom:-70px;left:-50px;width:200px;height:200px;background:radial-gradient(circle,rgba(185,221,201,.5),transparent 70%)}
+  .hero .wordmark{font-weight:700;letter-spacing:.16em;text-transform:uppercase;font-size:.78rem;opacity:.8;position:relative}
+  .hero h1{font-family:var(--serif);font-weight:700;font-size:2.6rem;margin:10px 0 6px;position:relative}
+  .hero .promise{font-family:var(--serif-body);font-style:italic;font-size:1.2rem;opacity:.9;position:relative}
+  .hero p.lede{max-width:560px;margin:16px auto 0;position:relative;opacity:.9}
+
+  /* Search */
+  .toolbar{margin:26px 0 8px;display:flex;flex-direction:column;gap:12px;align-items:center}
+  .search{width:100%;max-width:520px;position:relative}
+  .search input{width:100%;font-family:var(--sans);font-size:1.05rem;padding:15px 18px 15px 48px;border:1.5px solid rgba(188,168,144,.45);border-radius:999px;background:#fff;box-shadow:var(--shadow)}
+  .search input:focus{outline:none;border-color:var(--blush);box-shadow:0 0 0 3px var(--blush-soft)}
+  .search .ico{position:absolute;left:18px;top:50%;transform:translateY(-50%);opacity:.5;font-size:1.1rem}
+  .count{font-size:.86rem;opacity:.7;font-family:var(--serif-body)}
+
+  /* Theme nav pills */
+  .nav{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin:10px 0 6px}
+  .nav a{font-size:.82rem;font-weight:600;text-decoration:none;color:var(--charcoal);background:#fff;border:1px solid rgba(188,168,144,.3);padding:7px 14px;border-radius:999px;box-shadow:var(--shadow);transition:transform .12s,background .12s}
+  .nav a:hover{transform:translateY(-2px);background:var(--blush-soft)}
+
+  /* Theme section */
+  .theme{margin-top:46px;scroll-margin-top:14px}
+  .theme-head{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap;border-bottom:2px solid var(--blush-soft);padding-bottom:10px;margin-bottom:20px}
+  .theme-head .emoji{font-size:1.5rem}
+  .theme-head h2{font-family:var(--serif);font-weight:700;font-size:1.55rem}
+  .theme-head .n{font-size:.8rem;font-weight:600;background:var(--mint);color:var(--charcoal);padding:3px 11px;border-radius:999px}
+
+  .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(248px,1fr));gap:16px}
+  .card{
+    display:flex;flex-direction:column;background:#fff;border-radius:var(--radius);padding:18px 18px 16px;
+    box-shadow:var(--shadow);border:1px solid rgba(188,168,144,.18);text-decoration:none;color:var(--charcoal);
+    transition:transform .15s,box-shadow .15s;position:relative;overflow:hidden;
+  }
+  .card::before{content:"";position:absolute;top:0;left:0;width:100%;height:4px;background:linear-gradient(90deg,var(--gold),var(--blush),var(--lilac))}
+  .card:hover{transform:translateY(-4px);box-shadow:var(--shadow-lg)}
+  .card h3{font-family:var(--serif);font-size:1.08rem;font-weight:600;margin-bottom:6px;line-height:1.3}
+  .card p{font-size:.86rem;opacity:.82;font-family:var(--serif-body);flex:1}
+  .card .open{margin-top:12px;font-size:.78rem;font-weight:600;color:var(--gold);letter-spacing:.03em}
+
+  .noresults{display:none;text-align:center;padding:40px 20px;font-family:var(--serif-body);font-style:italic;font-size:1.1rem;opacity:.75}
+
+  .footer{margin-top:56px;text-align:center;font-family:var(--serif-body);font-style:italic;opacity:.85;border-top:1px solid rgba(188,168,144,.3);padding-top:26px}
+  .footer .big{font-size:1.15rem;margin-bottom:8px}
+  .footer a{color:var(--gold);font-family:var(--sans);font-style:normal;font-weight:600;text-decoration:none}
+
+  @media (max-width:560px){.hero h1{font-size:2rem}.hero{padding:38px 20px 34px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header class="hero">
+    <div class="wordmark">Just Start Creators Club</div>
+    <h1>The App Vault</h1>
+    <div class="promise">Just Start. Perfect Not Required. 💛</div>
+    <p class="lede">100 little tools to help you find your idea, create it, price it, sell it, and show up — one doable step at a time. Tap any card to open it.</p>
+  </header>
+
+  <div class="toolbar">
+    <div class="search">
+      <span class="ico">🔍</span>
+      <input id="search" type="search" placeholder="Search 100 apps… (try “price”, “caption”, “faith”)" aria-label="Search apps" />
+    </div>
+    <div class="count" id="count">Showing all 100 apps</div>
+  </div>
+
+  <nav class="nav" id="nav"></nav>
+
+  <main id="vault"></main>
+
+  <div class="noresults" id="noresults">Hmm, nothing matched that — try another word. You're closer than you think. 💛</div>
+
+  <footer class="footer">
+    <div class="big">Just Start. Perfect Not Required. 💛</div>
+    Just Start Creators Club &nbsp;·&nbsp; <a href="design-system.html">View the Design System</a>
+  </footer>
+
+</div>
+
+<script>
+  var THEMES = [
+    { id:"t1", emoji:"🌱", name:"Getting Started", apps:[
+      ["just-start-daily-action.html","Just Start Daily Action","One doable business task for today so you never feel stuck."],
+      ["first-product-finder.html","First Product Finder","A few questions reveal the perfect first product to create."],
+      ["should-i-create-this-validator.html","Should I Create This? Validator","Score whether your idea is worth building."],
+      ["idea-to-offer-translator.html","Idea-to-Offer Translator","Turn a vague idea into a clear, sellable offer."],
+      ["niche-clarity-quiz.html","Niche Clarity Quiz","Find the niche that fits your skills and passions."],
+      ["30-day-just-start-roadmap.html","30-Day Just Start Roadmap","Your first month in tiny daily steps to a first sale."],
+      ["skill-to-product-matcher.html","Skill-to-Product Matcher","Map what you know how to do to products you can sell."],
+      ["overwhelm-buster.html","Overwhelm Buster","Dump the whole to-do list, get back the ONE next step."],
+      ["business-name-generator.html","Business Name Generator","On-brand business and shop name ideas, instantly."],
+      ["what-can-i-sell-today-generator.html","What Can I Sell Today?","Quick-win product ideas you can launch this week."]
+    ]},
+    { id:"t2", emoji:"🎨", name:"Digital Product Creation", apps:[
+      ["craft-to-clicks-product-planner.html","Craft to Clicks Product Planner","Turn a craft or skill into a digital product blueprint."],
+      ["digital-product-planner.html","Digital Product Planner","Map a product from concept to finished file."],
+      ["ebook-outline-builder.html","Ebook Outline Builder","Generate a full ebook structure from one topic."],
+      ["worksheet-and-workbook-maker.html","Worksheet & Workbook Maker","Create printable worksheet layouts from a prompt."],
+      ["template-pack-planner.html","Template Pack Planner","Plan a bundle of Canva templates around one theme."],
+      ["checklist-creator.html","Checklist Creator","Turn any process into a sellable checklist product."],
+      ["planner-page-designer.html","Planner Page Designer","Generate planner and journal page ideas + mockups."],
+      ["mini-course-outliner.html","Mini Course Outliner","Structure a beginner mini-course from one idea."],
+      ["title-and-description-writer.html","Title & Description Writer","Write shop-ready product titles and descriptions."],
+      ["digital-product-idea-vault.html","Digital Product Idea Vault","A browsable bank of proven beginner product ideas."]
+    ]},
+    { id:"t3", emoji:"🧵", name:"Craft & Print-on-Demand", apps:[
+      ["pod-profit-calculator.html","POD Profit Calculator","Real profit per print-on-demand sale after fees."],
+      ["craft-to-digital-converter.html","Craft-to-Digital Converter","Turn a physical craft into a digital or printable version."],
+      ["pod-niche-finder.html","POD Niche Finder","Profitable print-on-demand niches for beginners."],
+      ["slogan-and-quote-generator.html","Slogan & Quote Generator","Catchy, sellable phrases for apparel and prints."],
+      ["etsy-listing-optimizer.html","Etsy Listing Optimizer","Better Etsy titles, tags, and descriptions."],
+      ["mockup-idea-planner.html","Mockup Idea Planner","Plan product mockups that sell — no fancy gear."],
+      ["sticker-and-printable-generator.html","Sticker & Printable Generator","Trending sticker and printable concepts."],
+      ["supply-cost-tracker.html","Supply Cost Tracker","Track materials cost vs selling price for handmade."],
+      ["seasonal-product-calendar.html","Seasonal Product Calendar","What to create and sell for upcoming holidays."],
+      ["handmade-to-online-roadmap.html","Handmade-to-Online Roadmap","Move your offline handmade sales online, step by step."]
+    ]},
+    { id:"t4", emoji:"🤖", name:"AI for Beginners", apps:[
+      ["ai-prompt-builder-for-beginners.html","AI Prompt Builder","Build the perfect prompt — no tech knowledge needed."],
+      ["ai-kickstart-coach.html","AI Kickstart Coach","Your first AI task, walked through step by step."],
+      ["plain-english-ai-translator.html","Plain-English AI Translator","Confusing AI jargon, explained simply."],
+      ["prompt-library-vault.html","Prompt Library Vault","A searchable bank of done-for-you prompts."],
+      ["ai-product-generator.html","AI Product Generator","A ready-to-paste prompt that drafts your product."],
+      ["ai-caption-helper.html","AI Caption Helper","Captions (or a caption prompt) in your voice."],
+      ["ask-ai-for-me.html","Ask AI For Me","Not sure what to ask? We'll tell you what to type."],
+      ["ai-tool-picker.html","AI Tool Picker","Find the simple AI tool that fits your task."],
+      ["ai-brainstorm-buddy.html","AI Brainstorm Buddy","Feeling blank? Get instant ideas on demand."],
+      ["ai-confidence-builder.html","AI Confidence Builder","Bite-sized lessons that make AI feel friendly."]
+    ]},
+    { id:"t5", emoji:"💰", name:"Pricing & Profit", apps:[
+      ["digital-product-pricing-calculator.html","Digital Product Pricing Calculator","A confident, profitable price for any product."],
+      ["simple-pricing-calculator.html","Simple Pricing Calculator","Price it now — the quick, no-overwhelm way."],
+      ["bundle-pricing-builder.html","Bundle Pricing Builder","Price a bundle for max value and profit."],
+      ["profit-per-sale-tracker.html","Profit-Per-Sale Tracker","See exactly what you keep after every fee."],
+      ["income-goal-planner.html","Income Goal Planner","Turn a money goal into sales-per-week you can hit."],
+      ["beginner-expense-tracker.html","Beginner Expense Tracker","Track simple business costs without the stress."],
+      ["discount-and-sale-planner.html","Discount & Sale Planner","Run a promo without giving away your profit."],
+      ["first-100-roadmap.html","First $100 Roadmap","The fastest path to your first $100 online."],
+      ["multiple-income-stream-planner.html","Multiple Income Stream Planner","Plan simple, layered income streams."],
+      ["pricing-confidence-coach.html","Pricing Confidence Coach","Reframe underpricing fears and charge your worth."]
+    ]},
+    { id:"t6", emoji:"🛍️", name:"Offers, Funnels & Sales", apps:[
+      ["offer-stack-builder.html","Offer Stack Builder","Stack your products into an irresistible offer."],
+      ["beginner-funnel-planner.html","Beginner Funnel Planner","Map a simple sales funnel start to finish."],
+      ["launch-checklist-app.html","Launch Checklist App","A step-by-step launch plan so nothing slips."],
+      ["first-sale-starter.html","First Sale Starter","Guided steps to land that very first sale."],
+      ["freebie-to-offer-connector.html","Freebie-to-Offer Connector","Link your free lead magnet to a paid offer."],
+      ["sales-page-outliner.html","Sales Page Outliner","A beginner-friendly sales page structure."],
+      ["tripwire-offer-generator.html","Tripwire Offer Generator","A low-price entry offer that turns browsers into buyers."],
+      ["upsell-idea-generator.html","Upsell Idea Generator","The natural next products to offer buyers."],
+      ["follow-up-reminder-planner.html","Follow-Up Reminder Planner","Gentle nudges to recover the sales that slipped."],
+      ["order-bump-builder.html","Order Bump Builder","Design a quick add-on offer at checkout."]
+    ]},
+    { id:"t7", emoji:"📱", name:"Content & Social", apps:[
+      ["content-caption-generator.html","Content Caption Generator","Ready-to-post captions from a single topic."],
+      ["social-media-hook-generator.html","Social Media Hook Generator","Scroll-stopping first lines."],
+      ["30-day-content-idea-generator.html","30-Day Content Idea Generator","A month of post ideas from one product."],
+      ["no-camera-content-planner.html","No-Camera Content Planner","Show up and grow without going on camera."],
+      ["short-video-script-writer.html","Short Video Script Writer","Draft simple Reels and Shorts scripts."],
+      ["hashtag-and-keyword-finder.html","Hashtag & Keyword Finder","Reach-boosting hashtags and keywords."],
+      ["content-repurposer.html","Content Repurposer","Turn one post into a whole week of content."],
+      ["posting-schedule-builder.html","Posting Schedule Builder","A realistic posting plan you'll actually stick to."],
+      ["story-prompt-generator.html","Story Prompt Generator","Daily story prompts to stay visible, stress-free."],
+      ["bio-and-link-optimizer.html","Bio & Link Optimizer","Write a clear, converting social bio."]
+    ]},
+    { id:"t8", emoji:"✉️", name:"Email & Leads", apps:[
+      ["lead-magnet-idea-generator.html","Lead Magnet Idea Generator","Freebie ideas that grow your email list."],
+      ["lead-magnet-planner.html","Lead Magnet Planner","Plan and outline a freebie start to finish."],
+      ["simple-email-sequence-builder.html","Simple Email Sequence Builder","Draft a beginner welcome series."],
+      ["email-subject-line-generator.html","Email Subject Line Generator","Open-worthy subject lines in seconds."],
+      ["welcome-email-writer.html","Welcome Email Writer","A warm first email for new subscribers."],
+      ["newsletter-idea-generator.html","Newsletter Idea Generator","Never run out of weekly email topics."],
+      ["opt-in-page-copy-writer.html","Opt-In Page Copy Writer","Copy that gets sign-ups."],
+      ["freebie-delivery-planner.html","Freebie Delivery Planner","Map how your lead magnet gets delivered."],
+      ["re-engagement-email-writer.html","Re-Engagement Email Writer","Win back quiet subscribers — gently."],
+      ["list-building-tracker.html","List-Building Tracker","Track subscriber growth toward your goal."]
+    ]},
+    { id:"t9", emoji:"💛", name:"Mindset, Faith & Confidence", apps:[
+      ["faith-and-confidence-affirmation-app.html","Faith & Confidence Affirmations","Daily faith-led affirmations for creators."],
+      ["daily-confidence-tracker.html","Daily Confidence Tracker","Track small wins to build momentum."],
+      ["creator-confidence-tracker.html","Creator Confidence Tracker","Log progress and reframe self-doubt."],
+      ["faith-based-affirmation-generator.html","Faith-Based Affirmation Generator","Uplifting, faith-rooted encouragement on demand."],
+      ["youre-not-behind.html","You're Not Behind","Quiet the comparison spiral with grounding truths."],
+      ["fear-of-posting-buster.html","Fear-of-Posting Buster","Quick prompts to push past visibility fear."],
+      ["just-start-pep-talk.html","Just Start Pep Talk","One tap of encouragement when you want to quit."],
+      ["gratitude-and-wins-journal.html","Gratitude & Wins Journal","Log your daily wins and gratitude."],
+      ["imposter-syndrome-reset.html","Imposter Syndrome Reset","Reframe “I'm not qualified” the moment it hits."],
+      ["sales-slump-encourager.html","Sales-Slump Encourager","Keep going when the sales are slow."]
+    ]},
+    { id:"t10", emoji:"🗓️", name:"Productivity & Planning", apps:[
+      ["weekly-creator-planner.html","Weekly Creator Planner","Plan a simple, doable creator week."],
+      ["brain-dump-organizer.html","Brain Dump Organizer","Clear the mental clutter into a calm action list."],
+      ["time-block-builder.html","Time Block Builder","Build a realistic schedule around real life."],
+      ["goal-and-accountability-tracker.html","Goal & Accountability Tracker","Set goals and actually follow through."],
+      ["habit-and-consistency-tracker.html","Habit & Consistency Tracker","Build the habits that move the needle."],
+      ["project-finisher.html","Project Finisher","Break a stalled project into finishable steps."],
+      ["business-organization-hub.html","Business Organization Hub","Track your products, prices, and links in one place."],
+      ["monthly-reset-planner.html","Monthly Reset Planner","Plan a fresh, focused month."],
+      ["vision-board-and-goal-manifestation.html","Vision Board & Goal Manifestation","Visual goals paired with action prompts."],
+      ["founder-focus-dashboard.html","Founder Focus Dashboard","Your daily snapshot of the ONE thing that matters."]
+    ]}
+  ];
+
+  var vault = document.getElementById('vault');
+  var nav = document.getElementById('nav');
+
+  THEMES.forEach(function(t){
+    var a = document.createElement('a');
+    a.href = '#' + t.id; a.textContent = t.emoji + ' ' + t.name;
+    nav.appendChild(a);
+
+    var sec = document.createElement('section');
+    sec.className = 'theme'; sec.id = t.id; sec.dataset.theme = t.name.toLowerCase();
+    var head = '<div class="theme-head"><span class="emoji">'+t.emoji+'</span><h2>'+t.name+'</h2><span class="n">'+t.apps.length+' apps</span></div>';
+    var grid = '<div class="grid">';
+    t.apps.forEach(function(app){
+      var href = app[0];
+      grid += '<a class="card" href="'+href+'" data-search="'+(app[1]+' '+app[2]+' '+t.name).toLowerCase().replace(/"/g,'')+'">'+
+                '<h3>'+app[1]+'</h3><p>'+app[2]+'</p><span class="open">Open app →</span></a>';
+    });
+    grid += '</div>';
+    sec.innerHTML = head + grid;
+    vault.appendChild(sec);
+  });
+
+  // Live search
+  var search = document.getElementById('search');
+  var countEl = document.getElementById('count');
+  var noResults = document.getElementById('noresults');
+  var cards = Array.prototype.slice.call(document.querySelectorAll('.card'));
+
+  search.addEventListener('input', function(){
+    var q = search.value.trim().toLowerCase();
+    var shown = 0;
+    cards.forEach(function(c){
+      var match = !q || c.dataset.search.indexOf(q) !== -1;
+      c.style.display = match ? '' : 'none';
+      if(match) shown++;
+    });
+    // hide empty theme sections
+    document.querySelectorAll('.theme').forEach(function(sec){
+      var any = sec.querySelectorAll('.card').length && Array.prototype.some.call(sec.querySelectorAll('.card'), function(c){return c.style.display !== 'none';});
+      sec.style.display = any ? '' : 'none';
+    });
+    noResults.style.display = shown ? 'none' : 'block';
+    countEl.textContent = q ? ('Showing ' + shown + ' app' + (shown===1?'':'s')) : 'Showing all 100 apps';
+  });
+</script>
+</body>
+</html>

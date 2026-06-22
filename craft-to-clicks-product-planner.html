@@ -1,0 +1,304 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Craft to Clicks Product Planner — Just Start Creators Club</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;600;700&family=Lora:ital,wght@0,400;0,500;1,400&family=Quicksand:wght@400;500;600;700&display=swap" rel="stylesheet" />
+<style>
+  :root{
+    --blush:#E3A9A1;--blush-soft:#F4DAD6;--cream:#FBF6EF;--mint:#B9DDC9;
+    --lilac:#CDB9DE;--taupe:#BCA890;--gold:#C9A53D;--charcoal:#403B38;
+    --serif:'Playfair Display',Georgia,serif;--serif-body:'Lora',Georgia,serif;
+    --sans:'Quicksand',-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;
+    --radius:16px;--radius-lg:20px;
+    --shadow:0 6px 20px rgba(64,59,56,.08);--shadow-lg:0 12px 32px rgba(64,59,56,.12);
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{font-family:var(--sans);color:var(--charcoal);background:var(--cream);line-height:1.6;-webkit-font-smoothing:antialiased}
+  .wrap{max-width:620px;margin:0 auto;padding:20px 18px 56px}
+  .app-header{background:linear-gradient(135deg,var(--blush-soft) 0%,var(--lilac) 55%,var(--blush) 100%);border-radius:var(--radius-lg);padding:24px 22px;box-shadow:var(--shadow);text-align:center;position:relative;overflow:hidden}
+  .app-header::after{content:"";position:absolute;top:-40px;right:-40px;width:130px;height:130px;background:radial-gradient(circle,rgba(201,165,61,.35),transparent 70%)}
+  .wordmark{font-weight:700;letter-spacing:.12em;text-transform:uppercase;font-size:.68rem;color:var(--charcoal);opacity:.75}
+  .app-header h1{font-family:var(--serif);font-weight:700;font-size:1.7rem;margin:6px 0 2px}
+  .app-header .sub{font-family:var(--serif-body);font-style:italic;opacity:.82;font-size:.98rem}
+  .desc{text-align:center;font-family:var(--serif-body);opacity:.85;margin:18px 4px 8px}
+  .card{background:#fff;border-radius:var(--radius);padding:22px;box-shadow:var(--shadow);border:1px solid rgba(188,168,144,.18);margin-top:20px}
+  label{display:block;font-weight:600;font-size:.9rem;margin:12px 0 6px}
+  select,input{width:100%;font-family:var(--sans);font-size:1rem;color:var(--charcoal);padding:13px 15px;border:1.5px solid rgba(188,168,144,.45);border-radius:12px;background:#fff}
+  select:focus,input:focus{outline:none;border-color:var(--blush);box-shadow:0 0 0 3px var(--blush-soft)}
+  .btn{font-family:var(--sans);font-weight:600;font-size:1rem;border:none;cursor:pointer;padding:14px 24px;border-radius:999px;transition:transform .15s,box-shadow .15s;box-shadow:var(--shadow);width:100%}
+  .btn:hover{transform:translateY(-2px);box-shadow:var(--shadow-lg)}
+  .btn:active{transform:translateY(0)}
+  .btn-primary{background:var(--gold);color:#fff;margin-top:18px}
+  .btn-ghost{background:transparent;border:2px solid var(--taupe);color:var(--charcoal);box-shadow:none;margin-top:10px}
+  .result{margin-top:20px;background:linear-gradient(135deg,var(--cream),var(--blush-soft));border-radius:var(--radius);padding:24px;border:1px solid rgba(188,168,144,.25)}
+  .result .tag{display:inline-block;background:var(--gold);color:#fff;font-weight:600;font-size:.72rem;letter-spacing:.08em;text-transform:uppercase;padding:5px 13px;border-radius:999px;margin-bottom:12px}
+  .result h2{font-family:var(--serif);font-size:1.45rem;margin-bottom:6px;text-align:center}
+  .result .lead{font-family:var(--serif-body);opacity:.9;text-align:center;font-style:italic;margin-bottom:18px}
+  .block{background:#fff;border-radius:12px;padding:15px 16px;margin-top:12px;border:1px solid rgba(188,168,144,.22)}
+  .block .h{font-weight:700;font-size:.74rem;letter-spacing:.07em;text-transform:uppercase;color:var(--taupe);margin-bottom:6px}
+  .block p{font-family:var(--serif-body);font-size:.98rem}
+  .block ul{list-style:none;margin:0;padding:0}
+  .block li{font-family:var(--serif-body);font-size:.96rem;padding:5px 0 5px 22px;position:relative}
+  .block li::before{content:"💛";position:absolute;left:0;font-size:.85rem}
+  .price{font-family:var(--serif);font-size:1.5rem;color:var(--gold);font-weight:700}
+  .steps{counter-reset:step;list-style:none;margin:0;padding:0}
+  .steps li{font-family:var(--serif-body);font-size:.97rem;padding:9px 0 9px 40px;position:relative;border-bottom:1px dashed rgba(188,168,144,.3)}
+  .steps li:last-child{border-bottom:none}
+  .steps li::before{counter-increment:step;content:counter(step);position:absolute;left:0;top:8px;width:26px;height:26px;background:var(--mint);color:var(--charcoal);font-family:var(--sans);font-weight:700;font-size:.85rem;border-radius:50%;display:flex;align-items:center;justify-content:center}
+  .empty{font-family:var(--serif-body);font-style:italic;opacity:.8;text-align:center;padding:8px 0}
+  .copied{text-align:center;margin-top:14px;font-weight:600;color:var(--gold);font-size:.95rem;height:1.2em;transition:opacity .2s}
+  .app-footer{margin-top:38px;text-align:center;font-family:var(--serif-body);font-style:italic;opacity:.8;border-top:1px solid rgba(188,168,144,.3);padding-top:20px;font-size:.92rem}
+  .app-footer a{color:var(--gold);font-family:var(--sans);font-style:normal;font-weight:600;text-decoration:none}
+  @media (max-width:520px){.app-header h1{font-size:1.45rem}}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header class="app-header">
+    <div class="wordmark">Just Start Creators Club</div>
+    <h1>Craft to Clicks Product Planner</h1>
+    <div class="sub">Turn a craft or skill into a digital product blueprint</div>
+  </header>
+
+  <p class="desc">Tell me your craft, who it's for, and how you'd love to deliver it. I'll hand you a ready-to-build blueprint. 💛</p>
+
+  <div class="card">
+    <label for="craft">What's your craft or skill?</label>
+    <input id="craft" type="text" placeholder="e.g. crochet, journaling, meal prep, calligraphy" />
+
+    <label for="who">Who's it for?</label>
+    <input id="who" type="text" placeholder="e.g. busy mums, beginners, fellow creatives" />
+
+    <label for="format">How would you love to deliver it?</label>
+    <select id="format">
+      <option value="auto">Surprise me — pick what fits best</option>
+      <option value="printable">Printable PDF (templates, patterns, planners)</option>
+      <option value="video">Video guide / mini-course</option>
+      <option value="ebook">Ebook or guide</option>
+      <option value="template">Editable template (Canva, Notion, etc.)</option>
+      <option value="bundle">A little bundle of a few things</option>
+    </select>
+
+    <button class="btn btn-primary" id="go">Build My Blueprint</button>
+    <button class="btn btn-ghost" id="reset" style="display:none">Start Over</button>
+
+    <div id="out" class="empty" style="margin-top:18px">Your craft already has a digital home — let's go find it, gorgeous. 💛</div>
+    <div class="copied" id="copied"></div>
+  </div>
+
+  <footer class="app-footer">
+    Just Start. Perfect Not Required. 💛<br />
+    Just Start Creators Club
+  </footer>
+
+</div>
+
+<script>
+  var FORMATS = {
+    printable:{
+      name:"Printable PDF",
+      digital:function(c){ return c+" → a beautifully designed printable PDF they can download and use straight away."; },
+      include:["A clear, easy-to-follow main printable (your "+ "pattern, template or guide)","A short \"how to use this\" welcome page in your own warm voice","1–2 bonus pages (a checklist, tracker, or quick-start tips)","Your name + a gentle invite to find more of your work"],
+      tools:["Canva (free) for the layout","Google Docs or Word to draft the words first","A free PDF export — Canva does this in one tap"],
+      low:14,high:24
+    },
+    video:{
+      name:"Video Guide / Mini-Course",
+      digital:function(c){ return c+" → a friendly video guide that walks them through it step by step, like you're right there beside them."; },
+      include:["3–5 short lessons (aim for 5–10 min each — short is kind)","A one-page PDF \"cheat sheet\" so they can follow along","A welcome video where you simply say hi and what they'll learn","One \"you've got this\" closing video to celebrate them"],
+      tools:["Your phone or Loom (free) to record","Canva for a simple title slide & cheat sheet","Google Drive or a Skool classroom to host it"],
+      low:27,high:67
+    },
+    ebook:{
+      name:"Ebook / Guide",
+      digital:function(c){ return c+" → a cosy little ebook that teaches the heart of what you know, in your voice."; },
+      include:["An intro that tells them why you made this for them","3–5 short chapters — one idea per chapter","A few examples or photos from your own craft","A simple action list at the end so they actually do it"],
+      tools:["Google Docs to write it","Canva to make the cover & pretty it up","Export to PDF — that's your ebook done"],
+      low:9,high:19
+    },
+    template:{
+      name:"Editable Template",
+      digital:function(c){ return c+" → a plug-and-play template they can copy and make their own in minutes."; },
+      include:["The ready-made template (Canva, Notion, Google Sheets, etc.)","A short video or PDF showing exactly how to edit it","One filled-in example so they see how it should look","Permission + encouragement to make it theirs"],
+      tools:["Canva or Notion to build the template","A \"share as template/copy\" link","Loom for the quick how-to walkthrough"],
+      low:12,high:29
+    },
+    bundle:{
+      name:"Little Bundle",
+      digital:function(c){ return c+" → a sweet bundle that gives them everything they need in one place — extra value, easy yes."; },
+      include:["Your main piece (a printable, guide, or template)","A bonus printable or checklist","A short video walkthrough or welcome message","A simple \"start here\" page so they don't feel overwhelmed"],
+      tools:["Canva for the printables & covers","Loom or your phone for the video bit","Zip the files or pop them in a Skool classroom"],
+      low:24,high:47
+    }
+  };
+
+  // Light keyword routing so "auto" picks something sensible
+  function autoPick(craft){
+    var c=(craft||"").toLowerCase();
+    var visual=["crochet","knit","sew","paint","draw","calligraphy","letter","craft","cricut","embroider","quilt","scrapbook","art","planner","journal","budget","recipe","meal"];
+    var teach=["coach","teach","mindset","faith","pray","fitness","yoga","skincare","makeup","style","photography","business","marketing"];
+    for(var i=0;i<visual.length;i++){ if(c.indexOf(visual[i])>-1) return "printable"; }
+    for(var j=0;j<teach.length;j++){ if(c.indexOf(teach[j])>-1) return "video"; }
+    return "ebook";
+  }
+
+  var STEPS = [
+    function(d){ return "Decide & name it. Write one line: \"I help "+d.who+" with "+d.craft+".\" Then give your "+d.fmtName.toLowerCase()+" a simple, warm name. Done deciding is half done."; },
+    function(d){ return "Make the first piece. Open your tool and create just ONE part today — a cover, a first page, or one short video. Messy is welcome here."; },
+    function(d){ return "Package it up. Add your welcome bit, export it, and pop it somewhere they can grab it (a link, a shop, or your Skool)."; },
+    function(d){ return "Share & make the offer. Tell ONE person it exists at $"+d.price+", then post your \"it's here!\" message. Your first click is one brave share away."; }
+  ];
+
+  var lastBlueprint = "";
+
+  function build(){
+    var craft=document.getElementById('craft').value.trim();
+    var who=document.getElementById('who').value.trim();
+    var fmtSel=document.getElementById('format').value;
+
+    if(!craft){
+      flash("Pop in your craft first, lovely. 💛");
+      document.getElementById('craft').focus();
+      return;
+    }
+    if(!who){ who="people who'd love what you make"; }
+
+    var fmtKey = (fmtSel==='auto') ? autoPick(craft) : fmtSel;
+    var F = FORMATS[fmtKey] || FORMATS.printable;
+    var price = F.low + Math.round((F.high-F.low)/2); // a gentle middle price
+    var craftNice = craft.charAt(0).toUpperCase()+craft.slice(1);
+
+    var d = {craft:craft, who:who, fmtName:F.name, price:price};
+
+    var stepsHtml='';
+    for(var i=0;i<STEPS.length;i++){ stepsHtml += '<li>'+STEPS[i](d)+'</li>'; }
+
+    var includeHtml='';
+    for(var k=0;k<F.include.length;k++){ includeHtml += '<li>'+F.include[k]+'</li>'; }
+
+    var toolsHtml='';
+    for(var t=0;t<F.tools.length;t++){ toolsHtml += '<li>'+F.tools[t]+'</li>'; }
+
+    document.getElementById('out').className='';
+    document.getElementById('out').innerHTML =
+      '<div class="result">'+
+        '<span class="tag">Your Blueprint</span>'+
+        '<h2>'+craftNice+' → Clicks</h2>'+
+        '<p class="lead">For '+who+', delivered as your '+F.name+'.</p>'+
+
+        '<div class="block"><div class="h">The Digital Version</div><p>'+F.digital(craftNice)+'</p></div>'+
+
+        '<div class="block"><div class="h">Product Format</div><p>'+F.name+'</p></div>'+
+
+        '<div class="block"><div class="h">What to Include</div><ul>'+includeHtml+'</ul></div>'+
+
+        '<div class="block"><div class="h">Tools to Make It</div><ul>'+toolsHtml+'</ul></div>'+
+
+        '<div class="block"><div class="h">Suggested Price</div><p><span class="price">$'+price+'</span> &nbsp;<span style="opacity:.7;font-size:.9rem">(a comfy starting point — range $'+F.low+'–$'+F.high+')</span></p></div>'+
+
+        '<div class="block"><div class="h">From Craft to Clicks — 4 Steps</div><ol class="steps">'+stepsHtml+'</ol></div>'+
+
+        '<button class="btn btn-primary" id="copy" style="margin-top:18px">Copy My Blueprint</button>'+
+      '</div>';
+
+    document.getElementById('reset').style.display='block';
+    document.getElementById('copied').textContent='';
+
+    lastBlueprint = buildText(d, F, craftNice, who, price);
+    document.getElementById('copy').addEventListener('click', copyBlueprint);
+    saveLast(craft, who, fmtSel);
+  }
+
+  function buildText(d, F, craftNice, who, price){
+    var lines=[];
+    lines.push("MY CRAFT-TO-CLICKS BLUEPRINT 💛");
+    lines.push("");
+    lines.push(craftNice+" → for "+who);
+    lines.push("");
+    lines.push("THE DIGITAL VERSION");
+    lines.push(F.digital(craftNice));
+    lines.push("");
+    lines.push("PRODUCT FORMAT");
+    lines.push(F.name);
+    lines.push("");
+    lines.push("WHAT TO INCLUDE");
+    for(var k=0;k<F.include.length;k++){ lines.push("- "+F.include[k]); }
+    lines.push("");
+    lines.push("TOOLS TO MAKE IT");
+    for(var t=0;t<F.tools.length;t++){ lines.push("- "+F.tools[t]); }
+    lines.push("");
+    lines.push("SUGGESTED PRICE");
+    lines.push("$"+price+" (starting range $"+F.low+"–$"+F.high+")");
+    lines.push("");
+    lines.push("FROM CRAFT TO CLICKS — 4 STEPS");
+    for(var i=0;i<STEPS.length;i++){ lines.push((i+1)+". "+STEPS[i](d)); }
+    lines.push("");
+    lines.push("Just Start. Perfect Not Required. 💛 — Just Start Creators Club");
+    return lines.join("\n");
+  }
+
+  function copyBlueprint(){
+    var done=function(){ flash("Copied! 💛"); };
+    var fail=function(){ flash("Select & copy the text above 💛"); };
+    try{
+      if(navigator.clipboard && navigator.clipboard.writeText){
+        navigator.clipboard.writeText(lastBlueprint).then(done, function(){ legacyCopy(done,fail); });
+      } else { legacyCopy(done,fail); }
+    }catch(e){ legacyCopy(done,fail); }
+  }
+  function legacyCopy(done,fail){
+    try{
+      var ta=document.createElement('textarea');
+      ta.value=lastBlueprint; ta.style.position='fixed'; ta.style.opacity='0';
+      document.body.appendChild(ta); ta.focus(); ta.select();
+      var ok=document.execCommand('copy');
+      document.body.removeChild(ta);
+      ok?done():fail();
+    }catch(e){ fail(); }
+  }
+
+  function flash(msg){
+    var el=document.getElementById('copied');
+    el.textContent=msg; el.style.opacity='1';
+    clearTimeout(el._t);
+    el._t=setTimeout(function(){ el.style.opacity='0'; }, 2200);
+  }
+
+  function reset(){
+    document.getElementById('craft').value='';
+    document.getElementById('who').value='';
+    document.getElementById('format').value='auto';
+    document.getElementById('out').className='empty';
+    document.getElementById('out').innerHTML='Your craft already has a digital home — let\'s go find it, gorgeous. 💛';
+    document.getElementById('reset').style.display='none';
+    document.getElementById('copied').textContent='';
+    lastBlueprint='';
+    try{ localStorage.removeItem('jscc_craft_clicks'); }catch(e){}
+    document.getElementById('craft').focus();
+  }
+
+  function saveLast(craft, who, fmt){
+    try{ localStorage.setItem('jscc_craft_clicks', JSON.stringify({craft:craft,who:who,fmt:fmt})); }catch(e){}
+  }
+  function loadLast(){
+    try{
+      var d=JSON.parse(localStorage.getItem('jscc_craft_clicks')||'null');
+      if(d){
+        if(d.craft) document.getElementById('craft').value=d.craft;
+        if(d.who) document.getElementById('who').value=d.who;
+        if(d.fmt) document.getElementById('format').value=d.fmt;
+      }
+    }catch(e){}
+  }
+
+  document.getElementById('go').addEventListener('click', build);
+  document.getElementById('reset').addEventListener('click', reset);
+  loadLast();
+</script>
+</body>
+</html>

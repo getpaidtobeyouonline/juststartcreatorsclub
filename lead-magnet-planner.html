@@ -1,0 +1,319 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Lead Magnet Planner — Just Start Creators Club</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;600;700&family=Lora:ital,wght@0,400;0,500;1,400&family=Quicksand:wght@400;500;600;700&display=swap" rel="stylesheet" />
+<style>
+  :root{
+    --blush:#E3A9A1;--blush-soft:#F4DAD6;--cream:#FBF6EF;--mint:#B9DDC9;
+    --lilac:#CDB9DE;--taupe:#BCA890;--gold:#C9A53D;--charcoal:#403B38;
+    --serif:'Playfair Display',Georgia,serif;--serif-body:'Lora',Georgia,serif;
+    --sans:'Quicksand',-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;
+    --radius:16px;--radius-lg:20px;
+    --shadow:0 6px 20px rgba(64,59,56,.08);--shadow-lg:0 12px 32px rgba(64,59,56,.12);
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{font-family:var(--sans);color:var(--charcoal);background:var(--cream);line-height:1.6;-webkit-font-smoothing:antialiased}
+  .wrap{max-width:620px;margin:0 auto;padding:20px 18px 56px}
+  .app-header{background:linear-gradient(135deg,var(--blush-soft) 0%,var(--lilac) 55%,var(--blush) 100%);border-radius:var(--radius-lg);padding:24px 22px;box-shadow:var(--shadow);text-align:center;position:relative;overflow:hidden}
+  .app-header::after{content:"";position:absolute;top:-40px;right:-40px;width:130px;height:130px;background:radial-gradient(circle,rgba(201,165,61,.35),transparent 70%)}
+  .wordmark{font-weight:700;letter-spacing:.12em;text-transform:uppercase;font-size:.68rem;color:var(--charcoal);opacity:.75}
+  .app-header h1{font-family:var(--serif);font-weight:700;font-size:1.7rem;margin:6px 0 2px}
+  .app-header .sub{font-family:var(--serif-body);font-style:italic;opacity:.82;font-size:.98rem}
+  .desc{text-align:center;font-family:var(--serif-body);opacity:.85;margin:18px 4px 8px}
+  .card{background:#fff;border-radius:var(--radius);padding:22px;box-shadow:var(--shadow);border:1px solid rgba(188,168,144,.18);margin-top:20px}
+  label{display:block;font-weight:600;font-size:.9rem;margin:12px 0 6px}
+  .hint{font-weight:400;font-size:.78rem;opacity:.7;font-family:var(--serif-body);font-style:italic}
+  select,input,textarea{width:100%;font-family:var(--sans);font-size:1rem;color:var(--charcoal);padding:13px 15px;border:1.5px solid rgba(188,168,144,.45);border-radius:12px;background:#fff;resize:vertical}
+  select:focus,input:focus,textarea:focus{outline:none;border-color:var(--blush);box-shadow:0 0 0 3px var(--blush-soft)}
+  .btn{font-family:var(--sans);font-weight:600;font-size:1rem;border:none;cursor:pointer;padding:14px 24px;border-radius:999px;transition:transform .15s,box-shadow .15s;box-shadow:var(--shadow);width:100%}
+  .btn:hover{transform:translateY(-2px);box-shadow:var(--shadow-lg)}
+  .btn:active{transform:translateY(0)}
+  .btn-primary{background:var(--gold);color:#fff;margin-top:18px}
+  .btn-ghost{background:transparent;border:2px solid var(--taupe);color:var(--charcoal);box-shadow:none;margin-top:10px}
+  .result{margin-top:20px;background:linear-gradient(135deg,var(--cream),var(--blush-soft));border-radius:var(--radius);padding:24px;border:1px solid rgba(188,168,144,.25)}
+  .result .tag{display:inline-block;background:var(--gold);color:#fff;font-weight:600;font-size:.72rem;letter-spacing:.08em;text-transform:uppercase;padding:5px 13px;border-radius:999px;margin-bottom:12px}
+  .result h2{font-family:var(--serif);font-size:1.4rem;margin-bottom:6px;text-align:center}
+  .result .lead{font-family:var(--serif-body);opacity:.9;text-align:center;margin-bottom:18px}
+  .block{background:#fff;border-radius:12px;padding:16px 18px;margin-top:14px;border:1px solid rgba(188,168,144,.2);box-shadow:0 3px 10px rgba(64,59,56,.05)}
+  .block h3{font-family:var(--sans);font-size:.78rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--blush);margin-bottom:8px}
+  .block p{font-family:var(--serif-body);font-size:.96rem}
+  .block ul,.block ol{margin:4px 0 0;padding-left:20px}
+  .block li{font-family:var(--serif-body);font-size:.96rem;margin-bottom:6px}
+  .block .alt{font-style:italic;opacity:.85;font-size:.9rem;margin-top:6px}
+  .bridge{background:linear-gradient(135deg,var(--mint),#fff)}
+  .empty{font-family:var(--serif-body);font-style:italic;opacity:.8;text-align:center;padding:8px 0}
+  .toast{text-align:center;margin-top:12px;font-weight:600;color:var(--gold);min-height:20px;font-size:.92rem}
+  .app-footer{margin-top:38px;text-align:center;font-family:var(--serif-body);font-style:italic;opacity:.8;border-top:1px solid rgba(188,168,144,.3);padding-top:20px;font-size:.92rem}
+  .app-footer a{color:var(--gold);font-family:var(--sans);font-style:normal;font-weight:600;text-decoration:none}
+  @media (max-width:520px){.app-header h1{font-size:1.45rem}}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header class="app-header">
+    <div class="wordmark">Just Start Creators Club</div>
+    <h1>Lead Magnet Planner</h1>
+    <div class="sub">Plan and outline your freebie from start to finish</div>
+  </header>
+
+  <p class="desc">A freebie is your warm hello — a tiny gift that earns trust before you ever sell. Fill in a few boxes and I'll hand you the whole plan. 💛</p>
+
+  <div class="card">
+    <label for="title">What's your freebie called? <span class="hint">(a working title is fine!)</span></label>
+    <input id="title" type="text" placeholder="e.g. The 5-Minute Morning Reset" />
+
+    <label for="format">What format will it be?</label>
+    <select id="format">
+      <option value="checklist">Checklist</option>
+      <option value="guide">Short guide / PDF</option>
+      <option value="template">Template or worksheet</option>
+      <option value="workbook">Mini workbook</option>
+      <option value="cheatsheet">Cheat sheet</option>
+      <option value="emailcourse">Mini email course</option>
+      <option value="audio">Audio / meditation</option>
+    </select>
+
+    <label for="who">Who is it for?</label>
+    <input id="who" type="text" placeholder="e.g. busy mums who feel scattered in the morning" />
+
+    <label for="win">What quick win does it give her?</label>
+    <input id="win" type="text" placeholder="e.g. a calm, focused start to the day in under 5 minutes" />
+
+    <label for="offer">What paid offer does it lead to? <span class="hint">(optional)</span></label>
+    <input id="offer" type="text" placeholder="e.g. my 4-week Soulful Mornings course" />
+
+    <button class="btn btn-primary" id="go">Build My Plan</button>
+    <button class="btn btn-ghost" id="reset" style="display:none">Reset</button>
+
+    <div id="out" class="empty" style="margin-top:18px">Take a breath — your freebie doesn't need to be perfect, it just needs to help one person. Let's plan it. 💛</div>
+    <div class="toast" id="toast"></div>
+    <button class="btn btn-ghost" id="copy" style="display:none">Copy My Plan</button>
+  </div>
+
+  <footer class="app-footer">
+    Just Start. Perfect Not Required. 💛<br />
+    Just Start Creators Club
+  </footer>
+
+</div>
+
+<script>
+  var KEY='jscc_lead_magnet';
+  var $=function(id){return document.getElementById(id);};
+
+  var FORMATS={
+    checklist:{label:'Checklist',delivery:'A one-page checklist works best as a clean PDF. Build it in Canva, export to PDF, and deliver it through your email tool’s welcome email or a simple thank-you page.'},
+    guide:{label:'Short guide / PDF',delivery:'Keep it to 3–7 pages so it feels doable, not heavy. Design in Canva, export as PDF, and send it in the first welcome email after she signs up.'},
+    template:{label:'Template or worksheet',delivery:'Deliver as a fillable PDF or a Canva/Google template link she can copy. Add one short instruction line at the top so she knows exactly how to use it.'},
+    workbook:{label:'Mini workbook',delivery:'A 5–10 page interactive PDF with space to write. Build in Canva, export to PDF, and deliver via your welcome email plus a thank-you page link as backup.'},
+    cheatsheet:{label:'Cheat sheet',delivery:'One scannable page she’ll want to screenshot or print. Design in Canva, export to PDF, and deliver instantly on the confirmation page and by email.'},
+    emailcourse:{label:'Mini email course',delivery:'Set up 3–5 short emails in your email tool as an automation. One lesson per email, sent a day apart, so she gets a small win each day.'},
+    audio:{label:'Audio / meditation',delivery:'Record on your phone, tidy it up in a free editor, host on a private link (Google Drive or your site), and deliver the link in your welcome email.'}
+  };
+
+  /* Section outlines keyed by format */
+  var OUTLINES={
+    checklist:['A warm one-line intro: who this is for and the win it delivers','The 5–10 must-do items, in the order she should do them','A "common mistake to avoid" note so it feels expert','One bonus tip that surprises and delights','A soft next step pointing to your paid offer'],
+    guide:['Cover page with the title and your name/brand','A short intro: the problem and the promise','3–4 main sections, each with one clear takeaway','A simple action step at the end of each section','A closing page that invites her to your next step'],
+    template:['A quick "how to use this" line at the very top','The template itself with clear labels and prompts','One filled-in example so she’s never staring at a blank page','A tip box for getting the best result','A footer note linking to your paid offer'],
+    workbook:['Welcome page: what she’ll walk away with','A short teaching section to set the scene','Guided prompts or exercises with space to write','A reflection or "my next step" page','An invitation to go deeper with your offer'],
+    cheatsheet:['A bold title and one-line promise at the top','The core list, framework, or formula she needs','Visual grouping (columns or sections) so it scans fast','A "remember this" highlight box','Your name, handle, and a link to your offer'],
+    emailcourse:['Email 1 — Welcome + the big promise of the series','Email 2 — First quick win she can do today','Email 3 — The mindset or step most people miss','Email 4 — Putting it together + a real example','Email 5 — Celebrate + invite her to your paid offer'],
+    audio:['A 10–20 second intro: who you are and what this is','The main guided audio (keep it under 10 minutes)','A gentle close that leaves her feeling good','A short PDF companion or note with the link','A spoken or written invite to your next step']
+  };
+
+  function titleIdeas(orig, format, who, win){
+    var f=FORMATS[format]?FORMATS[format].label:'Freebie';
+    var ideas=[];
+    var winShort=win?win.replace(/^(a |an |the )/i,''):'a quick win';
+    if(win){ ideas.push('The '+capFirst(winShort)+' '+f); }
+    if(who){ ideas.push('The Busy Woman’s '+f+' to '+(win?lowerFirst(winShort):'get unstuck')); }
+    ideas.push('The 5-Step '+f+': '+(win?capFirst(winShort):'Your Quick Win'));
+    // de-dupe and trim
+    var seen={},out=[];
+    for(var i=0;i<ideas.length;i++){ var t=ideas[i].trim(); if(t && !seen[t]){ seen[t]=1; out.push(t); } }
+    return out.slice(0,3);
+  }
+
+  function capFirst(s){ return s ? s.charAt(0).toUpperCase()+s.slice(1) : s; }
+  function lowerFirst(s){ return s ? s.charAt(0).toLowerCase()+s.slice(1) : s; }
+  function esc(s){ var d=document.createElement('div'); d.textContent=s; return d.innerHTML; }
+
+  function buildPlan(){
+    var title=$('title').value.trim();
+    var format=$('format').value;
+    var who=$('who').value.trim();
+    var win=$('win').value.trim();
+    var offer=$('offer').value.trim();
+
+    if(!title && !who && !win){
+      $('out').className='empty';
+      $('out').textContent='Pop in at least a title or who it’s for and the quick win — then I’ll build your whole plan. You’ve got this. 💛';
+      return;
+    }
+
+    save();
+
+    var fmt=FORMATS[format];
+    var ideas=titleIdeas(title, format, who, win);
+    var outline=OUTLINES[format]||OUTLINES.guide;
+    var displayTitle=title||(ideas[0]||'Your Freebie');
+
+    var html='<div class="result">';
+    html+='<span class="tag" style="display:block;width:fit-content;margin:0 auto 12px">Your Lead Magnet Plan</span>';
+    html+='<h2>'+esc(displayTitle)+'</h2>';
+    html+='<p class="lead">A '+esc(fmt.label.toLowerCase())+(who?' for '+esc(who):'')+'.</p>';
+
+    // Catchy title suggestions
+    html+='<div class="block"><h3>Catchy Title Ideas</h3><ul>';
+    for(var i=0;i<ideas.length;i++){ html+='<li>'+esc(ideas[i])+'</li>'; }
+    html+='</ul><p class="alt">Pick the one that makes the win obvious in 3 seconds.</p></div>';
+
+    // The quick win promise
+    if(win){
+      html+='<div class="block"><h3>The Promise</h3><p>In one line: <strong>"'+esc(capFirst(win))+'.”</strong> Put this promise right on the cover — it’s the reason she’ll say yes.</p></div>';
+    }
+
+    // What to include
+    html+='<div class="block"><h3>What to Include (your outline)</h3><ol>';
+    for(var j=0;j<outline.length;j++){ html+='<li>'+esc(outline[j])+'</li>'; }
+    html+='</ol></div>';
+
+    // Delivery
+    html+='<div class="block"><h3>How to Deliver It</h3><p>'+esc(fmt.delivery)+'</p></div>';
+
+    // 4-step action plan
+    var steps=[
+      'Today — Write the outline above into a blank doc. Don’t design yet, just braindump the content.',
+      'Day 2 — Fill in each section. Aim for helpful, not perfect. Done beats polished.',
+      'Day 3 — Drop it into Canva (or a template) and make it pretty. 30 minutes, not 3 hours.',
+      'Day 4 — Set up the sign-up form + welcome email so it delivers automatically, then share it with ONE person.'
+    ];
+    html+='<div class="block"><h3>Create It This Week</h3><ol>';
+    for(var k=0;k<steps.length;k++){ html+='<li>'+esc(steps[k])+'</li>'; }
+    html+='</ol></div>';
+
+    // Bridge to offer
+    html+='<div class="block bridge"><h3>The Bridge to Your Offer</h3>';
+    if(offer){
+      html+='<p>At the end of your freebie, add a warm note: <em>"Loved this? '+esc(capFirst(offer))+' takes you all the way there."</em> Then add one button or link. The freebie gives the quick win — the offer gives the full transformation.</p>';
+    }else{
+      html+='<p>End your freebie with a soft next step. Even without a paid offer yet, invite her into your world: "If this helped, come say hi in the Club." Trust first, offers later. 💛</p>';
+    }
+    html+='</div>';
+
+    html+='</div>';
+
+    $('out').className='';
+    $('out').innerHTML=html;
+    $('reset').style.display='block';
+    $('copy').style.display='block';
+    $('toast').textContent='';
+  }
+
+  function planText(){
+    var title=$('title').value.trim();
+    var format=$('format').value;
+    var who=$('who').value.trim();
+    var win=$('win').value.trim();
+    var offer=$('offer').value.trim();
+    var fmt=FORMATS[format];
+    var ideas=titleIdeas(title, format, who, win);
+    var outline=OUTLINES[format]||OUTLINES.guide;
+    var displayTitle=title||(ideas[0]||'Your Freebie');
+
+    var L=[];
+    L.push('MY LEAD MAGNET PLAN');
+    L.push('====================');
+    L.push('Freebie: '+displayTitle);
+    L.push('Format: '+fmt.label);
+    if(who) L.push('For: '+who);
+    if(win) L.push('Quick win: '+capFirst(win));
+    L.push('');
+    L.push('CATCHY TITLE IDEAS');
+    for(var i=0;i<ideas.length;i++){ L.push('  - '+ideas[i]); }
+    L.push('');
+    if(win){ L.push('THE PROMISE'); L.push('  "'+capFirst(win)+'."'); L.push(''); }
+    L.push('WHAT TO INCLUDE');
+    for(var j=0;j<outline.length;j++){ L.push('  '+(j+1)+'. '+outline[j]); }
+    L.push('');
+    L.push('HOW TO DELIVER IT');
+    L.push('  '+fmt.delivery);
+    L.push('');
+    L.push('CREATE IT THIS WEEK');
+    L.push('  1. Today - Outline the content in a blank doc.');
+    L.push('  2. Day 2 - Fill in each section. Done beats polished.');
+    L.push('  3. Day 3 - Make it pretty in Canva (30 min).');
+    L.push('  4. Day 4 - Set up the form + welcome email, then share with ONE person.');
+    L.push('');
+    L.push('THE BRIDGE TO YOUR OFFER');
+    if(offer){ L.push('  End with: "Loved this? '+capFirst(offer)+' takes you all the way there." + one link.'); }
+    else{ L.push('  End with a soft invite into your world. Trust first, offers later.'); }
+    L.push('');
+    L.push('Just Start. Perfect Not Required. 💛');
+    return L.join('\n');
+  }
+
+  function copyPlan(){
+    var text=planText();
+    function ok(){ $('toast').textContent='Copied! 💛'; setTimeout(function(){ $('toast').textContent=''; },2500); }
+    function fail(){ $('toast').textContent='Couldn’t copy — try selecting it manually.'; }
+    try{
+      if(navigator.clipboard && navigator.clipboard.writeText){
+        navigator.clipboard.writeText(text).then(ok,function(){ legacyCopy(text,ok,fail); });
+      }else{ legacyCopy(text,ok,fail); }
+    }catch(e){ legacyCopy(text,ok,fail); }
+  }
+  function legacyCopy(text,ok,fail){
+    try{
+      var ta=document.createElement('textarea');
+      ta.value=text; ta.style.position='fixed'; ta.style.opacity='0';
+      document.body.appendChild(ta); ta.focus(); ta.select();
+      var done=document.execCommand('copy');
+      document.body.removeChild(ta);
+      done?ok():fail();
+    }catch(e){ fail(); }
+  }
+
+  function save(){
+    try{
+      var data={title:$('title').value,format:$('format').value,who:$('who').value,win:$('win').value,offer:$('offer').value};
+      localStorage.setItem(KEY,JSON.stringify(data));
+    }catch(e){}
+  }
+  function load(){
+    try{
+      var data=JSON.parse(localStorage.getItem(KEY)||'{}');
+      if(data.title!==undefined) $('title').value=data.title||'';
+      if(data.format) $('format').value=data.format;
+      if(data.who!==undefined) $('who').value=data.who||'';
+      if(data.win!==undefined) $('win').value=data.win||'';
+      if(data.offer!==undefined) $('offer').value=data.offer||'';
+      if(data.title||data.who||data.win){ buildPlan(); }
+    }catch(e){}
+  }
+
+  function reset(){
+    $('title').value=''; $('format').value='checklist'; $('who').value=''; $('win').value=''; $('offer').value='';
+    try{ localStorage.removeItem(KEY); }catch(e){}
+    $('out').className='empty';
+    $('out').textContent='Fresh start! Pop in your freebie idea and I’ll build the whole plan. Perfect not required. 💛';
+    $('reset').style.display='none';
+    $('copy').style.display='none';
+    $('toast').textContent='';
+    $('title').focus();
+  }
+
+  $('go').addEventListener('click',buildPlan);
+  $('reset').addEventListener('click',reset);
+  $('copy').addEventListener('click',copyPlan);
+  load();
+</script>
+</body>
+</html>

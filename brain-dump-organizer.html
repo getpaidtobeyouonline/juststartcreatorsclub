@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Brain Dump Organizer — Just Start Creators Club</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;600;700&family=Lora:ital,wght@0,400;0,500;1,400&family=Quicksand:wght@400;500;600;700&display=swap" rel="stylesheet" />
+<style>
+  :root{
+    --blush:#E3A9A1;--blush-soft:#F4DAD6;--cream:#FBF6EF;--mint:#B9DDC9;
+    --lilac:#CDB9DE;--taupe:#BCA890;--gold:#C9A53D;--charcoal:#403B38;
+    --serif:'Playfair Display',Georgia,serif;--serif-body:'Lora',Georgia,serif;
+    --sans:'Quicksand',-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;
+    --radius:16px;--radius-lg:20px;
+    --shadow:0 6px 20px rgba(64,59,56,.08);--shadow-lg:0 12px 32px rgba(64,59,56,.12);
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{font-family:var(--sans);color:var(--charcoal);background:var(--cream);line-height:1.6;-webkit-font-smoothing:antialiased}
+  .wrap{max-width:620px;margin:0 auto;padding:20px 18px 56px}
+  .app-header{background:linear-gradient(135deg,var(--blush-soft) 0%,var(--lilac) 55%,var(--blush) 100%);border-radius:var(--radius-lg);padding:24px 22px;box-shadow:var(--shadow);text-align:center;position:relative;overflow:hidden}
+  .app-header::after{content:"";position:absolute;top:-40px;right:-40px;width:130px;height:130px;background:radial-gradient(circle,rgba(201,165,61,.35),transparent 70%)}
+  .wordmark{font-weight:700;letter-spacing:.12em;text-transform:uppercase;font-size:.68rem;color:var(--charcoal);opacity:.75}
+  .app-header h1{font-family:var(--serif);font-weight:700;font-size:1.7rem;margin:6px 0 2px}
+  .app-header .sub{font-family:var(--serif-body);font-style:italic;opacity:.82;font-size:.98rem}
+  .desc{text-align:center;font-family:var(--serif-body);opacity:.85;margin:18px 4px 8px}
+  .card{background:#fff;border-radius:var(--radius);padding:22px;box-shadow:var(--shadow);border:1px solid rgba(188,168,144,.18);margin-top:20px}
+  label{display:block;font-weight:600;font-size:.9rem;margin:12px 0 6px}
+  textarea{width:100%;font-family:var(--sans);font-size:1rem;color:var(--charcoal);padding:13px 15px;border:1.5px solid rgba(188,168,144,.45);border-radius:12px;background:#fff;resize:vertical;min-height:150px;line-height:1.7}
+  textarea:focus{outline:none;border-color:var(--blush);box-shadow:0 0 0 3px var(--blush-soft)}
+  .hint{font-family:var(--serif-body);font-style:italic;font-size:.85rem;opacity:.75;margin-top:6px}
+  .btn{font-family:var(--sans);font-weight:600;font-size:1rem;border:none;cursor:pointer;padding:14px 24px;border-radius:999px;transition:transform .15s,box-shadow .15s;box-shadow:var(--shadow);width:100%}
+  .btn:hover{transform:translateY(-2px);box-shadow:var(--shadow-lg)}
+  .btn:active{transform:translateY(0)}
+  .btn-primary{background:var(--gold);color:#fff;margin-top:18px}
+  .btn-ghost{background:transparent;border:2px solid var(--taupe);color:var(--charcoal);box-shadow:none;margin-top:10px}
+  .empty{font-family:var(--serif-body);font-style:italic;opacity:.8;text-align:center;padding:8px 0}
+
+  .tip{margin-top:18px;text-align:center;font-family:var(--serif-body);font-style:italic;font-size:.9rem;opacity:.8}
+  .tip span{font-style:normal;font-weight:600;color:var(--gold)}
+
+  .bucket{margin-top:20px}
+  .bucket-head{display:flex;align-items:center;gap:8px;font-family:var(--serif);font-weight:600;font-size:1.12rem;margin-bottom:4px}
+  .bucket-head .count{font-family:var(--sans);font-size:.72rem;font-weight:600;color:#fff;background:var(--taupe);border-radius:999px;padding:2px 9px;letter-spacing:.04em}
+  .bucket-note{font-family:var(--serif-body);font-style:italic;font-size:.85rem;opacity:.75;margin-bottom:10px}
+  .dot{width:12px;height:12px;border-radius:50%;display:inline-block;flex:0 0 auto}
+  .dot-now{background:var(--blush)}.dot-soon{background:var(--gold)}
+  .dot-later{background:var(--lilac)}.dot-drop{background:var(--taupe)}
+
+  .task{display:flex;align-items:center;gap:12px;background:var(--cream);border:1px solid rgba(188,168,144,.25);border-left:5px solid var(--taupe);border-radius:12px;padding:12px 14px;margin-bottom:9px;cursor:pointer;transition:transform .12s,box-shadow .12s,border-color .12s;-webkit-tap-highlight-color:transparent;user-select:none}
+  .task:hover{transform:translateX(2px);box-shadow:var(--shadow)}
+  .task.b-now{border-left-color:var(--blush)}
+  .task.b-soon{border-left-color:var(--gold)}
+  .task.b-later{border-left-color:var(--lilac)}
+  .task.b-drop{border-left-color:var(--taupe);opacity:.7}
+  .task.b-drop .task-text{text-decoration:line-through;text-decoration-color:rgba(64,59,56,.4)}
+  .task-text{flex:1;font-size:.96rem;word-break:break-word}
+  .task-bucket{font-family:var(--sans);font-size:.66rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:#fff;background:var(--taupe);border-radius:999px;padding:4px 10px;white-space:nowrap}
+  .task.b-now .task-bucket{background:var(--blush)}
+  .task.b-soon .task-bucket{background:var(--gold)}
+  .task.b-later .task-bucket{background:var(--lilac);color:var(--charcoal)}
+  .task.b-drop .task-bucket{background:var(--taupe)}
+  .task-x{flex:0 0 auto;color:var(--taupe);font-size:1.1rem;line-height:1;padding:2px 4px;border-radius:8px;font-weight:700}
+  .task-x:hover{color:var(--blush);background:rgba(227,169,161,.15)}
+
+  .app-footer{margin-top:38px;text-align:center;font-family:var(--serif-body);font-style:italic;opacity:.8;border-top:1px solid rgba(188,168,144,.3);padding-top:20px;font-size:.92rem}
+  .app-footer a{color:var(--gold);font-family:var(--sans);font-style:normal;font-weight:600;text-decoration:none}
+  @media (max-width:520px){.app-header h1{font-size:1.45rem}.task-bucket{font-size:.6rem;padding:3px 8px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header class="app-header">
+    <div class="wordmark">Just Start Creators Club</div>
+    <h1>Brain Dump Organizer</h1>
+    <div class="sub">Clear the mental clutter into a calm action list</div>
+  </header>
+
+  <p class="desc">Empty your head onto the page — one thought per line. Then we'll gently sort it into what matters. 💛</p>
+
+  <div class="card" id="inputCard">
+    <label for="dump">What's swirling around in there?</label>
+    <textarea id="dump" placeholder="Write it all down, one thing per line…&#10;&#10;Finish my Canva cover&#10;Reply to that DM&#10;Plan next week's posts&#10;Buy more coffee"></textarea>
+    <p class="hint">No order needed. Just let it pour out — we'll tidy it together.</p>
+    <button class="btn btn-primary" id="organize">Organize My Brain Dump</button>
+  </div>
+
+  <div class="card" id="boardCard" style="display:none">
+    <p class="tip" id="tip">Tap any card to move it: <span>Do Now → Do Soon → Do Later → Let It Go</span>. Tap the ✕ to remove it.</p>
+    <div id="board"></div>
+    <button class="btn btn-ghost" id="addMore">Add More Thoughts</button>
+    <button class="btn btn-ghost" id="clear">Clear All &amp; Start Fresh</button>
+  </div>
+
+  <footer class="app-footer">
+    Just Start. Perfect Not Required. 💛<br />
+    Just Start Creators Club
+  </footer>
+
+</div>
+
+<script>
+  var KEY='jscc_brain_dump';
+  var BUCKETS=[
+    {id:'now',  label:'Do Now',         note:"Today's priorities — the things that truly need you.",    dot:'dot-now'},
+    {id:'soon', label:'Do Soon',        note:'This week, but not this minute. Breathe.',                dot:'dot-soon'},
+    {id:'later',label:'Do Later',       note:'Someday / lower priority. It can wait — and that is okay.', dot:'dot-later'},
+    {id:'drop', label:'Delegate or Drop',note:'Hand it off or let it go. Not everything is yours to carry.',dot:'dot-drop'}
+  ];
+  var ORDER=['none','now','soon','later','drop'];
+  var BLABEL={none:'Tap to Sort',now:'Do Now',soon:'Do Soon',later:'Do Later',drop:'Let It Go'};
+
+  var tasks=[]; // {id, text, bucket}
+
+  function uid(){ return Date.now().toString(36)+Math.random().toString(36).slice(2,6); }
+
+  function load(){
+    try{
+      var raw=localStorage.getItem(KEY);
+      if(raw){ tasks=JSON.parse(raw)||[]; }
+    }catch(e){ tasks=[]; }
+  }
+  function save(){
+    try{ localStorage.setItem(KEY,JSON.stringify(tasks)); }catch(e){}
+  }
+
+  function parseDump(){
+    var raw=document.getElementById('dump').value;
+    var lines=raw.split('\n');
+    var seen={}, added=0;
+    for(var i=0;i<lines.length;i++){
+      var t=lines[i].replace(/^[\s\-\*•\d\.\)]+/,'').trim();
+      if(!t) continue;
+      var k=t.toLowerCase();
+      if(seen[k]) continue; seen[k]=1;
+      tasks.push({id:uid(),text:t,bucket:'none'});
+      added++;
+    }
+    document.getElementById('dump').value='';
+    return added;
+  }
+
+  function render(){
+    var board=document.getElementById('board');
+    board.innerHTML='';
+
+    if(!tasks.length){
+      document.getElementById('boardCard').style.display='none';
+      document.getElementById('inputCard').style.display='block';
+      return;
+    }
+
+    document.getElementById('boardCard').style.display='block';
+    document.getElementById('inputCard').style.display='none';
+
+    // Unsorted first, then each bucket
+    renderGroup(board,'none',{label:'Still to Sort',note:'Tap each card to give it a home.',dot:'dot-drop'});
+    for(var b=0;b<BUCKETS.length;b++){ renderGroup(board,BUCKETS[b].id,BUCKETS[b]); }
+  }
+
+  function renderGroup(board,bucketId,meta){
+    var items=tasks.filter(function(t){return t.bucket===bucketId;});
+    if(!items.length) return;
+    var sec=document.createElement('div');
+    sec.className='bucket';
+    sec.innerHTML='<div class="bucket-head"><span class="dot '+meta.dot+'"></span>'+meta.label+
+                  '<span class="count">'+items.length+'</span></div>'+
+                  '<div class="bucket-note">'+meta.note+'</div>';
+    for(var i=0;i<items.length;i++){
+      sec.appendChild(taskEl(items[i]));
+    }
+    board.appendChild(sec);
+  }
+
+  function taskEl(t){
+    var el=document.createElement('div');
+    el.className='task'+(t.bucket!=='none'?' b-'+t.bucket:'');
+    el.setAttribute('data-id',t.id);
+    var textSpan=document.createElement('span');
+    textSpan.className='task-text';
+    textSpan.textContent=t.text;
+    var badge=document.createElement('span');
+    badge.className='task-bucket';
+    badge.textContent=BLABEL[t.bucket];
+    var x=document.createElement('span');
+    x.className='task-x';
+    x.textContent='✕';
+    x.title='Remove';
+
+    el.appendChild(textSpan);
+    el.appendChild(badge);
+    el.appendChild(x);
+
+    el.addEventListener('click',function(ev){
+      if(ev.target===x){ removeTask(t.id); return; }
+      cycle(t.id);
+    });
+    return el;
+  }
+
+  function cycle(id){
+    for(var i=0;i<tasks.length;i++){
+      if(tasks[i].id===id){
+        var cur=ORDER.indexOf(tasks[i].bucket);
+        var next=ORDER[(cur+1)%ORDER.length];
+        tasks[i].bucket=next;
+        break;
+      }
+    }
+    save(); render();
+  }
+
+  function removeTask(id){
+    tasks=tasks.filter(function(t){return t.id!==id;});
+    save(); render();
+  }
+
+  document.getElementById('organize').addEventListener('click',function(){
+    var added=parseDump();
+    if(!tasks.length){
+      alert('Pop a few thoughts in the box first — one per line. 💛');
+      return;
+    }
+    save(); render();
+    window.scrollTo({top:0,behavior:'smooth'});
+  });
+
+  document.getElementById('addMore').addEventListener('click',function(){
+    document.getElementById('inputCard').style.display='block';
+    document.getElementById('dump').focus();
+    document.getElementById('inputCard').scrollIntoView({behavior:'smooth'});
+  });
+
+  document.getElementById('clear').addEventListener('click',function(){
+    if(!confirm('Clear everything and start with a fresh, quiet page?')) return;
+    tasks=[];
+    try{ localStorage.removeItem(KEY); }catch(e){}
+    document.getElementById('dump').value='';
+    render();
+    document.getElementById('inputCard').scrollIntoView({behavior:'smooth'});
+  });
+
+  // init
+  load();
+  render();
+</script>
+</body>
+</html>

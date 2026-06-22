@@ -1,0 +1,323 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Posting Schedule Builder — Just Start Creators Club</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;600;700&family=Lora:ital,wght@0,400;0,500;1,400&family=Quicksand:wght@400;500;600;700&display=swap" rel="stylesheet" />
+<style>
+  :root{
+    --blush:#E3A9A1;--blush-soft:#F4DAD6;--cream:#FBF6EF;--mint:#B9DDC9;
+    --lilac:#CDB9DE;--taupe:#BCA890;--gold:#C9A53D;--charcoal:#403B38;
+    --serif:'Playfair Display',Georgia,serif;--serif-body:'Lora',Georgia,serif;
+    --sans:'Quicksand',-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;
+    --radius:16px;--radius-lg:20px;
+    --shadow:0 6px 20px rgba(64,59,56,.08);--shadow-lg:0 12px 32px rgba(64,59,56,.12);
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{font-family:var(--sans);color:var(--charcoal);background:var(--cream);line-height:1.6;-webkit-font-smoothing:antialiased}
+  .wrap{max-width:620px;margin:0 auto;padding:20px 18px 56px}
+  .app-header{background:linear-gradient(135deg,var(--blush-soft) 0%,var(--lilac) 55%,var(--blush) 100%);border-radius:var(--radius-lg);padding:24px 22px;box-shadow:var(--shadow);text-align:center;position:relative;overflow:hidden}
+  .app-header::after{content:"";position:absolute;top:-40px;right:-40px;width:130px;height:130px;background:radial-gradient(circle,rgba(201,165,61,.35),transparent 70%)}
+  .wordmark{font-weight:700;letter-spacing:.12em;text-transform:uppercase;font-size:.68rem;color:var(--charcoal);opacity:.75}
+  .app-header h1{font-family:var(--serif);font-weight:700;font-size:1.7rem;margin:6px 0 2px}
+  .app-header .sub{font-family:var(--serif-body);font-style:italic;opacity:.82;font-size:.98rem}
+  .desc{text-align:center;font-family:var(--serif-body);opacity:.85;margin:18px 4px 8px}
+  .card{background:#fff;border-radius:var(--radius);padding:22px;box-shadow:var(--shadow);border:1px solid rgba(188,168,144,.18);margin-top:20px}
+  label{display:block;font-weight:600;font-size:.9rem;margin:12px 0 6px}
+  select,input{width:100%;font-family:var(--sans);font-size:1rem;color:var(--charcoal);padding:13px 15px;border:1.5px solid rgba(188,168,144,.45);border-radius:12px;background:#fff}
+  select:focus,input:focus{outline:none;border-color:var(--blush);box-shadow:0 0 0 3px var(--blush-soft)}
+  .hint{font-family:var(--serif-body);font-style:italic;font-size:.85rem;opacity:.75;margin:4px 2px 0}
+  .chips{display:flex;flex-wrap:wrap;gap:9px;margin-top:8px}
+  .chip{display:inline-flex;align-items:center;gap:6px;font-family:var(--sans);font-size:.88rem;font-weight:500;padding:9px 15px;border-radius:999px;border:1.5px solid rgba(188,168,144,.45);background:#fff;color:var(--charcoal);cursor:pointer;transition:all .15s;user-select:none}
+  .chip:hover{border-color:var(--blush)}
+  .chip.on{background:var(--blush-soft);border-color:var(--blush);font-weight:600}
+  .chip.on::before{content:"✓ ";color:var(--gold);font-weight:700}
+  .btn{font-family:var(--sans);font-weight:600;font-size:1rem;border:none;cursor:pointer;padding:14px 24px;border-radius:999px;transition:transform .15s,box-shadow .15s;box-shadow:var(--shadow);width:100%}
+  .btn:hover{transform:translateY(-2px);box-shadow:var(--shadow-lg)}
+  .btn:active{transform:translateY(0)}
+  .btn-primary{background:var(--gold);color:#fff;margin-top:18px}
+  .btn-ghost{background:transparent;border:2px solid var(--taupe);color:var(--charcoal);box-shadow:none;margin-top:10px}
+  .result{margin-top:20px;background:linear-gradient(135deg,var(--cream),var(--blush-soft));border-radius:var(--radius);padding:22px 20px;border:1px solid rgba(188,168,144,.25)}
+  .result .tag{display:inline-block;background:var(--gold);color:#fff;font-weight:600;font-size:.72rem;letter-spacing:.08em;text-transform:uppercase;padding:5px 13px;border-radius:999px;margin-bottom:6px}
+  .result h2{font-family:var(--serif);font-size:1.4rem;margin:6px 0 4px;text-align:center}
+  .result .intro{font-family:var(--serif-body);font-style:italic;opacity:.85;text-align:center;margin-bottom:16px;font-size:.95rem}
+  .day{background:#fff;border-radius:14px;padding:14px 16px;margin-top:12px;border:1px solid rgba(188,168,144,.25);box-shadow:0 3px 10px rgba(64,59,56,.05)}
+  .day .dname{font-weight:700;font-size:.78rem;letter-spacing:.06em;text-transform:uppercase;color:var(--taupe)}
+  .day .pillar{font-family:var(--serif);font-size:1.1rem;margin:2px 0 3px}
+  .day .pillar .dot{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:7px;vertical-align:middle}
+  .day .fmt{font-size:.9rem;opacity:.85}
+  .day .fmt b{font-weight:600}
+  .day .plat{font-size:.82rem;font-family:var(--serif-body);font-style:italic;opacity:.75;margin-top:3px}
+  .pep{font-family:var(--serif-body);font-style:italic;text-align:center;opacity:.85;margin-top:16px;font-size:.92rem}
+  .empty{font-family:var(--serif-body);font-style:italic;opacity:.8;text-align:center;padding:8px 0}
+  .toast{text-align:center;margin-top:14px;font-weight:600;color:var(--gold);min-height:1.2em}
+  .app-footer{margin-top:38px;text-align:center;font-family:var(--serif-body);font-style:italic;opacity:.8;border-top:1px solid rgba(188,168,144,.3);padding-top:20px;font-size:.92rem}
+  .app-footer a{color:var(--gold);font-family:var(--sans);font-style:normal;font-weight:600;text-decoration:none}
+  @media (max-width:520px){.app-header h1{font-size:1.45rem}}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header class="app-header">
+    <div class="wordmark">Just Start Creators Club</div>
+    <h1>Posting Schedule Builder</h1>
+    <div class="sub">A realistic posting plan you'll actually stick to</div>
+  </header>
+
+  <p class="desc">No more staring at a blank screen wondering "what do I post today?" Tell me what's realistic for you, and I'll build a gentle weekly rhythm — one you can keep. 💛</p>
+
+  <div class="card">
+    <label for="days">How many days a week can you realistically post?</label>
+    <select id="days">
+      <option value="1">1 day — gentle and steady</option>
+      <option value="2">2 days — easy does it</option>
+      <option value="3" selected>3 days — a sweet spot</option>
+      <option value="4">4 days — building momentum</option>
+      <option value="5">5 days — weekdays, then rest</option>
+      <option value="6">6 days — I'm all in</option>
+      <option value="7">7 days — every day (be kind to yourself!)</option>
+    </select>
+    <p class="hint">Pick what's true for your real life, not your dream life. Consistency beats intensity.</p>
+
+    <label>Which platforms are you on?</label>
+    <div class="chips" id="platforms">
+      <span class="chip on" data-val="Instagram">Instagram</span>
+      <span class="chip" data-val="Facebook">Facebook</span>
+      <span class="chip" data-val="TikTok">TikTok</span>
+      <span class="chip" data-val="Pinterest">Pinterest</span>
+      <span class="chip" data-val="YouTube">YouTube</span>
+      <span class="chip" data-val="Threads">Threads</span>
+      <span class="chip" data-val="LinkedIn">LinkedIn</span>
+    </div>
+    <p class="hint">Choose the ones you'll actually open. One done well beats five neglected.</p>
+
+    <label>Which content pillars feel like you?</label>
+    <div class="chips" id="pillars">
+      <span class="chip on" data-val="Tips &amp; How-To">Tips &amp; How-To</span>
+      <span class="chip on" data-val="Behind-the-Scenes">Behind-the-Scenes</span>
+      <span class="chip on" data-val="Inspiration">Inspiration</span>
+      <span class="chip" data-val="Promo / Offers">Promo / Offers</span>
+      <span class="chip" data-val="Story / Personal">Story / Personal</span>
+      <span class="chip" data-val="Faith / Encouragement">Faith / Encouragement</span>
+      <span class="chip" data-val="Community / Q&amp;A">Community / Q&amp;A</span>
+    </div>
+    <p class="hint">Pick 2–4 to keep it simple. You can always grow later.</p>
+
+    <button class="btn btn-primary" id="build">Build My Schedule</button>
+
+    <div id="out" class="empty" style="margin-top:18px">Your gentle weekly plan will appear right here. One small step at a time. 💛</div>
+
+    <div id="actions" style="display:none">
+      <button class="btn btn-ghost" id="copy">Copy My Schedule</button>
+      <button class="btn btn-ghost" id="reset">Start Over</button>
+      <div class="toast" id="toast"></div>
+    </div>
+  </div>
+
+  <footer class="app-footer">
+    Just Start. Perfect Not Required. 💛<br />
+    Just Start Creators Club
+  </footer>
+
+</div>
+
+<script>
+  var KEY='jscc_posting_schedule';
+
+  // Pillar -> color dot + a rotation of suggested formats
+  var PILLAR_DATA={
+    "Tips & How-To":{color:"#B9DDC9",fmts:["Carousel: 3 quick tips","Short video: one tip in 30 sec","Caption post: a mini how-to","Reel: a do-this-not-that"]},
+    "Behind-the-Scenes":{color:"#F4DAD6",fmts:["Photo of you mid-create","Story: a peek at your process","Short clip of your workspace","Before & after of something you made"]},
+    "Inspiration":{color:"#CDB9DE",fmts:["A quote that moves you (your words)","Aesthetic photo + a gentle thought","Reel set to music with a message","A win to celebrate — yours or theirs"]},
+    "Promo / Offers":{color:"#C9A53D",fmts:["Soft 'it's here' post + the link","Show your product in real use","Share one happy customer note","Invite them to take the next step"]},
+    "Story / Personal":{color:"#E3A9A1",fmts:["A lesson you learned this week","Your 'why' in one short story","A struggle that became a strength","Where you were vs. where you are"]},
+    "Faith / Encouragement":{color:"#B9DDC9",fmts:["A verse or word on your heart","An encouragement for someone stuck","A small gratitude reflection","Permission to rest — and trust"]},
+    "Community / Q&A":{color:"#CDB9DE",fmts:["Ask one simple question","Answer a question you get often","Reply-style post to a comment","'This or that' for your audience"]}
+  };
+
+  var DAY_ORDER=["Monday","Tuesday","Wednesday","Thursday","Friday","Saturday","Sunday"];
+
+  // Spread N posting days evenly across the week (Mon-first)
+  function spreadDays(n){
+    if(n<=0) return [];
+    if(n>=7) return DAY_ORDER.slice();
+    var picks=[];
+    for(var i=0;i<n;i++){
+      var idx=Math.round(i*7/n);
+      if(idx>6) idx=6;
+      picks.push(idx);
+    }
+    // de-dupe just in case
+    var seen={},out=[];
+    for(var j=0;j<picks.length;j++){ if(!seen[picks[j]]){seen[picks[j]]=1;out.push(picks[j]);} }
+    while(out.length<n){ for(var k=0;k<7&&out.length<n;k++){ if(!seen[k]){seen[k]=1;out.push(k);} } }
+    out.sort(function(a,b){return a-b;});
+    return out.map(function(i){return DAY_ORDER[i];});
+  }
+
+  function getSel(id){
+    var nodes=document.querySelectorAll('#'+id+' .chip.on');
+    var vals=[];
+    for(var i=0;i<nodes.length;i++){ vals.push(nodes[i].getAttribute('data-val')); }
+    return vals;
+  }
+
+  function setChips(id,vals){
+    var nodes=document.querySelectorAll('#'+id+' .chip');
+    for(var i=0;i<nodes.length;i++){
+      var on=vals.indexOf(nodes[i].getAttribute('data-val'))>-1;
+      nodes[i].classList.toggle('on',on);
+    }
+  }
+
+  function bindChips(id){
+    document.getElementById(id).addEventListener('click',function(e){
+      var c=e.target.closest('.chip');
+      if(c){ c.classList.toggle('on'); }
+    });
+  }
+  bindChips('platforms');
+  bindChips('pillars');
+
+  function buildPlan(days,platforms,pillars){
+    var schedDays=spreadDays(days);
+    var plan=[];
+    var fmtCounters={};
+    for(var i=0;i<schedDays.length;i++){
+      var pillar=pillars[i%pillars.length];
+      var data=PILLAR_DATA[pillar]||{color:"#BCA890",fmts:["Share something true today"]};
+      var fc=fmtCounters[pillar]||0;
+      var fmt=data.fmts[fc%data.fmts.length];
+      fmtCounters[pillar]=fc+1;
+      var plat=platforms.length?platforms[i%platforms.length]:"Your main platform";
+      plan.push({day:schedDays[i],pillar:pillar,color:data.color,fmt:fmt,plat:plat});
+    }
+    return plan;
+  }
+
+  var PEPS=[
+    "This is plenty. Showing up gently is still showing up. 💛",
+    "You don't have to post it all — just post the next one.",
+    "Done and imperfect beats perfect and never. You've got this.",
+    "Save this rhythm. Future you will thank present you.",
+    "Small and steady wins. Proud of you for starting."
+  ];
+
+  function render(plan){
+    if(!plan.length){ return; }
+    var html='<div class="result"><div style="text-align:center"><span class="tag">Your Weekly Rhythm</span></div>';
+    html+='<h2>'+plan.length+' post'+(plan.length>1?'s':'')+' a week — gently spaced out</h2>';
+    html+='<p class="intro">Here\'s your plan. When the day comes, you already know what to make. No guessing. 💛</p>';
+    for(var i=0;i<plan.length;i++){
+      var d=plan[i];
+      html+='<div class="day">'+
+        '<div class="dname">'+d.day+'</div>'+
+        '<div class="pillar"><span class="dot" style="background:'+d.color+'"></span>'+d.pillar+'</div>'+
+        '<div class="fmt"><b>Try:</b> '+d.fmt+'</div>'+
+        '<div class="plat">On '+d.plat+'</div>'+
+      '</div>';
+    }
+    html+='<p class="pep">'+PEPS[Math.floor(Math.random()*PEPS.length)]+'</p>';
+    html+='</div>';
+    var out=document.getElementById('out');
+    out.className='';
+    out.innerHTML=html;
+    document.getElementById('actions').style.display='block';
+  }
+
+  function planToText(plan,days){
+    var lines=['My Posting Schedule — '+plan.length+' post(s) a week','(Just Start Creators Club)','',];
+    for(var i=0;i<plan.length;i++){
+      var d=plan[i];
+      lines.push(d.day+': '+d.pillar);
+      lines.push('   Try: '+d.fmt);
+      lines.push('   On: '+d.plat);
+      lines.push('');
+    }
+    lines.push('Just Start. Perfect Not Required. 💛');
+    return lines.join('\n');
+  }
+
+  var currentPlan=[];
+
+  function build(){
+    var days=parseInt(document.getElementById('days').value,10);
+    var platforms=getSel('platforms');
+    var pillars=getSel('pillars');
+    if(!pillars.length){
+      var out=document.getElementById('out');
+      out.className='empty';
+      out.innerHTML='Pick at least one content pillar, friend — that\'s how I know what to plan. 💛';
+      document.getElementById('actions').style.display='none';
+      return;
+    }
+    currentPlan=buildPlan(days,platforms,pillars);
+    render(currentPlan);
+    save(days,platforms,pillars);
+    document.getElementById('toast').textContent='';
+  }
+
+  function save(days,platforms,pillars){
+    try{
+      localStorage.setItem(KEY,JSON.stringify({days:days,platforms:platforms,pillars:pillars,plan:currentPlan}));
+    }catch(e){}
+  }
+
+  function load(){
+    try{
+      var raw=localStorage.getItem(KEY);
+      if(!raw) return;
+      var data=JSON.parse(raw);
+      if(data.days){ document.getElementById('days').value=String(data.days); }
+      if(data.platforms){ setChips('platforms',data.platforms); }
+      if(data.pillars){ setChips('pillars',data.pillars); }
+      if(data.plan&&data.plan.length){ currentPlan=data.plan; render(currentPlan); }
+    }catch(e){}
+  }
+
+  function copyPlan(){
+    if(!currentPlan.length) return;
+    var text=planToText(currentPlan);
+    var toast=document.getElementById('toast');
+    function done(){ toast.textContent='Copied! 💛'; setTimeout(function(){toast.textContent='';},2500); }
+    try{
+      if(navigator.clipboard&&navigator.clipboard.writeText){
+        navigator.clipboard.writeText(text).then(done,fallback);
+      }else{ fallback(); }
+    }catch(e){ fallback(); }
+    function fallback(){
+      try{
+        var ta=document.createElement('textarea');
+        ta.value=text;ta.style.position='fixed';ta.style.opacity='0';
+        document.body.appendChild(ta);ta.focus();ta.select();
+        document.execCommand('copy');
+        document.body.removeChild(ta);
+        done();
+      }catch(e){ toast.textContent='Copy not available — long-press to select. 💛'; }
+    }
+  }
+
+  function reset(){
+    currentPlan=[];
+    try{ localStorage.removeItem(KEY); }catch(e){}
+    document.getElementById('days').value='3';
+    setChips('platforms',['Instagram']);
+    setChips('pillars',['Tips & How-To','Behind-the-Scenes','Inspiration']);
+    var out=document.getElementById('out');
+    out.className='empty';
+    out.style.marginTop='18px';
+    out.innerHTML='Fresh start! Your gentle weekly plan will appear right here. 💛';
+    document.getElementById('actions').style.display='none';
+  }
+
+  document.getElementById('build').addEventListener('click',build);
+  document.getElementById('copy').addEventListener('click',copyPlan);
+  document.getElementById('reset').addEventListener('click',reset);
+  load();
+</script>
+</body>
+</html>

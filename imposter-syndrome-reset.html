@@ -1,0 +1,342 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Imposter Syndrome Reset — Just Start Creators Club</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;600;700&family=Lora:ital,wght@0,400;0,500;1,400&family=Quicksand:wght@400;500;600;700&display=swap" rel="stylesheet" />
+<style>
+  :root{
+    --blush:#E3A9A1;--blush-soft:#F4DAD6;--cream:#FBF6EF;--mint:#B9DDC9;
+    --lilac:#CDB9DE;--taupe:#BCA890;--gold:#C9A53D;--charcoal:#403B38;
+    --serif:'Playfair Display',Georgia,serif;--serif-body:'Lora',Georgia,serif;
+    --sans:'Quicksand',-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;
+    --radius:16px;--radius-lg:20px;
+    --shadow:0 6px 20px rgba(64,59,56,.08);--shadow-lg:0 12px 32px rgba(64,59,56,.12);
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{font-family:var(--sans);color:var(--charcoal);background:var(--cream);line-height:1.6;-webkit-font-smoothing:antialiased}
+  .wrap{max-width:620px;margin:0 auto;padding:20px 18px 56px}
+  .app-header{background:linear-gradient(135deg,var(--blush-soft) 0%,var(--lilac) 55%,var(--blush) 100%);border-radius:var(--radius-lg);padding:24px 22px;box-shadow:var(--shadow);text-align:center;position:relative;overflow:hidden}
+  .app-header::after{content:"";position:absolute;top:-40px;right:-40px;width:130px;height:130px;background:radial-gradient(circle,rgba(201,165,61,.35),transparent 70%)}
+  .wordmark{font-weight:700;letter-spacing:.12em;text-transform:uppercase;font-size:.68rem;color:var(--charcoal);opacity:.75}
+  .app-header h1{font-family:var(--serif);font-weight:700;font-size:1.7rem;margin:6px 0 2px}
+  .app-header .sub{font-family:var(--serif-body);font-style:italic;opacity:.82;font-size:.98rem}
+  .desc{text-align:center;font-family:var(--serif-body);opacity:.85;margin:18px 4px 8px}
+  .card{background:#fff;border-radius:var(--radius);padding:22px;box-shadow:var(--shadow);border:1px solid rgba(188,168,144,.18);margin-top:20px}
+  label{display:block;font-weight:600;font-size:.9rem;margin:12px 0 6px}
+  select,input{width:100%;font-family:var(--sans);font-size:1rem;color:var(--charcoal);padding:13px 15px;border:1.5px solid rgba(188,168,144,.45);border-radius:12px;background:#fff}
+  select:focus,input:focus{outline:none;border-color:var(--blush);box-shadow:0 0 0 3px var(--blush-soft)}
+  .thoughts{display:flex;flex-direction:column;gap:10px;margin-top:6px}
+  .thought-btn{font-family:var(--sans);font-weight:600;font-size:.98rem;text-align:left;color:var(--charcoal);background:var(--cream);border:1.5px solid rgba(188,168,144,.4);border-radius:14px;padding:14px 16px;cursor:pointer;transition:transform .15s,box-shadow .15s,border-color .15s,background .15s}
+  .thought-btn:hover{transform:translateY(-2px);box-shadow:var(--shadow);border-color:var(--blush)}
+  .thought-btn:active{transform:translateY(0)}
+  .thought-btn.active{background:linear-gradient(135deg,var(--blush-soft),var(--lilac));border-color:var(--blush);color:var(--charcoal)}
+  .btn{font-family:var(--sans);font-weight:600;font-size:1rem;border:none;cursor:pointer;padding:14px 24px;border-radius:999px;transition:transform .15s,box-shadow .15s;box-shadow:var(--shadow);width:100%}
+  .btn:hover{transform:translateY(-2px);box-shadow:var(--shadow-lg)}
+  .btn:active{transform:translateY(0)}
+  .btn-primary{background:var(--gold);color:#fff;margin-top:18px}
+  .btn-ghost{background:transparent;border:2px solid var(--taupe);color:var(--charcoal);box-shadow:none;margin-top:10px}
+  .btn-row{display:flex;gap:10px;margin-top:10px}
+  .btn-row .btn{margin-top:0}
+  .result{margin-top:20px;background:linear-gradient(135deg,var(--cream),var(--blush-soft));border-radius:var(--radius);padding:24px;text-align:center;border:1px solid rgba(188,168,144,.25)}
+  .result .tag{display:inline-block;background:var(--gold);color:#fff;font-weight:600;font-size:.72rem;letter-spacing:.08em;text-transform:uppercase;padding:5px 13px;border-radius:999px;margin-bottom:12px}
+  .result h2{font-family:var(--serif);font-size:1.4rem;margin-bottom:10px;line-height:1.35}
+  .result p{font-family:var(--serif-body);opacity:.92}
+  .result .truth{margin-top:14px;font-size:.95rem;font-style:italic;opacity:.9;border-top:1px dashed rgba(188,168,144,.5);padding-top:14px}
+  .result .truth b{font-style:normal;font-family:var(--sans);font-size:.72rem;letter-spacing:.06em;text-transform:uppercase;color:var(--gold);display:block;margin-bottom:4px}
+  .result .action{margin-top:14px;background:rgba(185,221,201,.45);border-radius:12px;padding:14px;font-size:.95rem}
+  .result .action b{font-style:normal;font-family:var(--sans);font-size:.72rem;letter-spacing:.06em;text-transform:uppercase;color:var(--charcoal);opacity:.7;display:block;margin-bottom:4px}
+  .empty{font-family:var(--serif-body);font-style:italic;opacity:.8;text-align:center;padding:8px 0}
+  .divider{margin:26px 0 0;border:none;border-top:1px solid rgba(188,168,144,.3)}
+  .proof-title{font-family:var(--serif);font-size:1.15rem;margin-top:22px;text-align:center}
+  .proof-sub{font-family:var(--serif-body);font-style:italic;opacity:.8;text-align:center;font-size:.9rem;margin-top:4px}
+  .proof-list{margin-top:14px}
+  .proof-saved{margin-top:16px;background:rgba(205,185,222,.3);border-radius:12px;padding:16px;border:1px solid rgba(188,168,144,.2)}
+  .proof-saved h3{font-family:var(--serif);font-size:1.05rem;text-align:center;margin-bottom:8px}
+  .proof-saved ul{list-style:none;padding:0}
+  .proof-saved li{font-family:var(--serif-body);padding:8px 0 8px 26px;position:relative;border-bottom:1px dashed rgba(188,168,144,.4)}
+  .proof-saved li:last-child{border-bottom:none}
+  .proof-saved li::before{content:"💛";position:absolute;left:0;top:8px}
+  .copied{display:inline-block;margin-top:12px;font-size:.85rem;font-weight:600;color:var(--gold);opacity:0;transition:opacity .2s}
+  .copied.show{opacity:1}
+  .app-footer{margin-top:38px;text-align:center;font-family:var(--serif-body);font-style:italic;opacity:.8;border-top:1px solid rgba(188,168,144,.3);padding-top:20px;font-size:.92rem}
+  .app-footer a{color:var(--gold);font-family:var(--sans);font-style:normal;font-weight:600;text-decoration:none}
+  @media (max-width:520px){.app-header h1{font-size:1.45rem}.btn-row{flex-direction:column}}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header class="app-header">
+    <div class="wordmark">Just Start Creators Club</div>
+    <h1>Imposter Syndrome Reset</h1>
+    <div class="sub">Reframe "I'm not qualified" the moment it hits</div>
+  </header>
+
+  <p class="desc">Tap the thought that's loud right now. We'll hand you a kinder, truer way to see it — plus one tiny step forward. 💛</p>
+
+  <div class="card">
+    <label>Which thought is showing up?</label>
+    <div class="thoughts" id="thoughts"></div>
+
+    <button class="btn btn-primary" id="go" disabled style="opacity:.55">Reset This Thought</button>
+    <button class="btn btn-ghost" id="again" style="display:none">Give Me Another Reframe</button>
+
+    <div id="out" class="empty" style="margin-top:18px">You belong here, even on the days it doesn't feel like it. Pick a thought above and let's gently reset it. 💛</div>
+
+    <hr class="divider" />
+    <div class="proof-title">Quick truth check: 3 things you DO know</div>
+    <div class="proof-sub">List a few things you've learned, done, or helped with. We'll show your own proof right back to you.</div>
+    <div class="proof-list">
+      <input type="text" id="p1" placeholder="1. Something you know or have done…" />
+      <input type="text" id="p2" placeholder="2. A win, a skill, a lesson…" style="margin-top:8px" />
+      <input type="text" id="p3" placeholder="3. Someone you've helped or could help…" style="margin-top:8px" />
+    </div>
+    <button class="btn btn-primary" id="saveProof" style="margin-top:14px">Show Me My Proof</button>
+    <div id="proofOut"></div>
+  </div>
+
+  <footer class="app-footer">
+    Just Start. Perfect Not Required. 💛<br />
+    Just Start Creators Club
+  </footer>
+
+</div>
+
+<script>
+  /* Each thought has a bank of resets: [reframe, evidence-truth, tiny confidence action] */
+  var THOUGHTS = [
+    {
+      key:"expert",
+      label:"\"I'm not an expert.\"",
+      bank:[
+        ["You don't need to be the expert — you need to be one step ahead of the woman you're helping.",
+         "Every teacher you admire started by sharing what they'd just figured out. Expertise grew from showing up, not before it.",
+         "Write one thing you understand better today than you did a year ago. That's your starting line."],
+        ["\"Expert\" is a moving line you'll never feel you've crossed. Helpful is the bar, and you're already there.",
+         "The person two steps behind you would give anything for what you already know.",
+         "Share one practical tip with someone earlier than you — no disclaimer, just help."],
+        ["God doesn't call the qualified; He qualifies the called. You were given this nudge for a reason.",
+         "Your lived experience is knowledge no certificate can hand out.",
+         "Name the experience that taught you this. That story IS your credential."]
+      ]
+    },
+    {
+      key:"whoami",
+      label:"\"Who am I to teach this?\"",
+      bank:[
+        ["You're someone who walked the path and remembers the hard parts. That's exactly who should teach it.",
+         "Beginners learn best from someone close to where they are — not from someone so far ahead they've forgotten the struggle.",
+         "Picture the version of you from 2 years ago. Write one thing you'd tell her. Teach that."],
+        ["\"Who am I?\" is the wrong question. The right one is: \"Who needs what I've already learned?\"",
+         "Someone is searching tonight for the exact thing you know how to do. They just can't find you yet.",
+         "Post one short lesson — start it with \"Here's something I wish I'd known sooner.\""],
+        ["She humbled herself and was given a voice. Your willingness to serve is the whole qualification.",
+         "Plenty of people \"more qualified\" stay silent. The one who shows up is the one who helps.",
+         "Say out loud: \"I have permission to share what I know.\" Then share one thing today."]
+      ]
+    },
+    {
+      key:"better",
+      label:"\"Someone else does it better.\"",
+      bank:[
+        ["Someone will always do it differently — but no one does it as YOU. Your voice is the part they can't copy.",
+         "People don't buy the best in the world. They buy the one they connect with and trust.",
+         "Write the one thing that makes your take different — your story, your style, your faith. Lead with that."],
+        ["Comparison is measuring your behind-the-scenes against someone's highlight reel. It's not a fair fight, so stop refereeing it.",
+         "The creators you compare yourself to also feel behind someone else. The feeling never proves the fact.",
+         "Mute or unfollow one account that makes you shrink. Protect your peace, then create."],
+        ["There's room at the table for you. Her shine doesn't dim yours — there are more women to help than any one of you can reach.",
+         "Your specific audience is waiting for a specific you. 'Better' is a comparison; 'right fit' is a relationship.",
+         "Name one person YOUR voice would reach that hers wouldn't. Create the next thing for her."]
+      ]
+    },
+    {
+      key:"foundout",
+      label:"\"I'll be found out.\"",
+      bank:[
+        ["You can't be \"found out\" for something you never claimed. You're a real woman learning out loud — that's honest, not fraud.",
+         "The fear of being exposed usually means you're holding high standards, not faking anything. Frauds don't worry about this.",
+         "Add one honest line to your next post: \"Still learning this myself.\" Watch how it builds trust, not doubt."],
+        ["Being found out as human is not a threat — it's your superpower. People follow real, not flawless.",
+         "Nobody trusts the person who has it all together. They trust the one who's honest about the journey.",
+         "Share one thing you got wrong and what it taught you. That's the most credible thing you can post."],
+        ["You are fearfully and wonderfully made — not a mistake to be uncovered. That voice of fear is not the truth about you.",
+         "The 'they'll find out' story has zero evidence behind it. It's a feeling wearing a fact's clothing.",
+         "Write down the actual evidence that you're a fraud. (There isn't any.) Then take the next small step anyway."]
+      ]
+    },
+    {
+      key:"notenough",
+      label:"\"I haven't done enough yet.\"",
+      bank:[
+        ["You don't need a finished résumé to help one person today. \"Enough\" is a feeling that arrives long after you start.",
+         "Waiting until you've 'done enough' is the one guaranteed way to never start. Action creates the proof, not the other way around.",
+         "Do one small thing in the next 10 minutes. Progress is the cure for 'not enough.'"],
+        ["\"Enough\" keeps moving the goalposts so you'll never feel ready. Don't chase it — outrun it by starting now.",
+         "Every creator you admire began before they felt ready. Readiness is built in motion, not in waiting.",
+         "Pick the smallest possible first step and finish it today. One done thing beats ten planned ones."],
+        ["Faithful with little comes before much. You're not behind — you're right on time for this small, faithful step.",
+         "What you call 'not enough' is exactly enough to help the woman one step behind you.",
+         "List one thing you've already done that you're discounting. Give yourself credit, then keep moving."]
+      ]
+    },
+    {
+      key:"luck",
+      label:"\"Any wins were just luck.\"",
+      bank:[
+        ["Luck doesn't show up, do the work, and keep going when it's hard. YOU did that.",
+         "If it were only luck, it wouldn't keep happening. Repeatable results come from you, not chance.",
+         "Write down the actual choices and effort behind your last win. Take the credit — it's yours."],
+        ["Calling your wins 'luck' is a habit, not a fact. Try saying \"I made that happen\" instead and feel the difference.",
+         "You can't accidentally help someone, finish a thing, or show up consistently. Those took real you.",
+         "Name one skill you used in a recent win. Own it out loud."]
+      ]
+    },
+    {
+      key:"toolate",
+      label:"\"It's too late for me to start.\"",
+      bank:[
+        ["It's not too late — it's right on time. Your timing, your story, your readiness now are part of why this will land.",
+         "Women start and succeed at every age and stage. 'Too late' is a story, and stories can be rewritten.",
+         "Write the date you START — today's date. That's the only timing that matters now."],
+        ["The best time was years ago. The second-best time is right now, and that one's actually available to you.",
+         "Your 'late start' means lived experience others don't have yet. That's an edge, not a delay.",
+         "Take one action in the next 5 minutes to prove to yourself it's not too late."]
+      ]
+    },
+    {
+      key:"compare",
+      label:"\"Everyone's ahead of me.\""
+      ,bank:[
+        ["You're not behind — you're on YOUR path. There's no shared starting line, so there's no being late.",
+         "The people who look 'ahead' simply started sooner. That says nothing about where you'll be a year from now.",
+         "Close the comparison app for the rest of the day. Spend that energy on one step of your own."],
+        ["Comparison steals the joy of your own progress. Look back at how far YOU'VE come, not sideways at everyone else.",
+         "You only see their results, never their hard days, their doubts, or their head start. The picture is incomplete.",
+         "Write one thing you've done this month that past-you would be proud of."]
+      ]
+    }
+  ];
+
+  var selectedKey=null, lastIdx=-1, current=null;
+
+  function buildThoughts(){
+    var c=document.getElementById('thoughts'); c.innerHTML='';
+    THOUGHTS.forEach(function(t){
+      var b=document.createElement('button');
+      b.type='button'; b.className='thought-btn'; b.textContent=t.label;
+      b.setAttribute('data-key',t.key);
+      b.addEventListener('click',function(){
+        selectedKey=t.key; lastIdx=-1;
+        Array.prototype.forEach.call(c.children,function(el){el.classList.remove('active');});
+        b.classList.add('active');
+        var go=document.getElementById('go'); go.disabled=false; go.style.opacity='1';
+      });
+      c.appendChild(b);
+    });
+  }
+
+  function findThought(key){
+    for(var i=0;i<THOUGHTS.length;i++){ if(THOUGHTS[i].key===key) return THOUGHTS[i]; }
+    return null;
+  }
+
+  function reset(){
+    if(!selectedKey) return;
+    var t=findThought(selectedKey);
+    var bank=t.bank;
+    var i=Math.floor(Math.random()*bank.length);
+    if(bank.length>1){ while(i===lastIdx){ i=Math.floor(Math.random()*bank.length); } }
+    lastIdx=i;
+    var r=bank[i];
+    current=r;
+    var out=document.getElementById('out');
+    out.className='';
+    out.innerHTML=
+      '<div class="result">'+
+        '<span class="tag">Gentle Reframe</span>'+
+        '<h2>'+r[0]+'</h2>'+
+        '<div class="truth"><b>The truth</b>'+r[1]+'</div>'+
+        '<div class="action"><b>Tiny confidence step</b>'+r[2]+'</div>'+
+        '<button class="btn btn-ghost" id="copyBtn" style="margin-top:16px">Copy this reframe 💛</button>'+
+        '<div class="copied" id="copied">Copied! 💛</div>'+
+      '</div>';
+    document.getElementById('again').style.display='block';
+    document.getElementById('copyBtn').addEventListener('click',copyReframe);
+  }
+
+  function copyReframe(){
+    if(!current) return;
+    var text=current[0]+'\n\nThe truth: '+current[1]+'\n\nTiny step: '+current[2]+'\n\n— Just Start Creators Club 💛';
+    var done=function(){
+      var c=document.getElementById('copied');
+      if(c){ c.classList.add('show'); setTimeout(function(){c.classList.remove('show');},1800); }
+    };
+    try{
+      if(navigator.clipboard && navigator.clipboard.writeText){
+        navigator.clipboard.writeText(text).then(done,fallbackCopy);
+      } else { fallbackCopy(); }
+    }catch(e){ fallbackCopy(); }
+    function fallbackCopy(){
+      try{
+        var ta=document.createElement('textarea');
+        ta.value=text; ta.style.position='fixed'; ta.style.opacity='0';
+        document.body.appendChild(ta); ta.select();
+        document.execCommand('copy'); document.body.removeChild(ta); done();
+      }catch(e){}
+    }
+  }
+
+  /* ---- Proof mini-exercise ---- */
+  function saveProof(){
+    var v1=document.getElementById('p1').value.trim();
+    var v2=document.getElementById('p2').value.trim();
+    var v3=document.getElementById('p3').value.trim();
+    var items=[v1,v2,v3].filter(function(x){return x.length>0;});
+    var out=document.getElementById('proofOut');
+    if(items.length===0){
+      out.innerHTML='<div class="empty" style="margin-top:14px">Pop in even one thing — I promise you know more than you think. 💛</div>';
+      return;
+    }
+    var li='';
+    items.forEach(function(x){ li+='<li>'+escapeHtml(x)+'</li>'; });
+    out.innerHTML=
+      '<div class="proof-saved">'+
+        '<h3>See? You already know this. 💛</h3>'+
+        '<ul>'+li+'</ul>'+
+        '<div class="empty" style="margin-top:10px">This is real proof, in your own words. The imposter voice doesn\'t get a vote here.</div>'+
+      '</div>';
+    try{
+      localStorage.setItem('jscc_imposter_proof',JSON.stringify(items));
+    }catch(e){}
+  }
+
+  function loadProof(){
+    try{
+      var saved=JSON.parse(localStorage.getItem('jscc_imposter_proof')||'[]');
+      if(saved && saved.length){
+        var ids=['p1','p2','p3'];
+        for(var i=0;i<saved.length && i<3;i++){
+          var el=document.getElementById(ids[i]); if(el) el.value=saved[i];
+        }
+        saveProof();
+      }
+    }catch(e){}
+  }
+
+  function escapeHtml(s){
+    return s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+  }
+
+  buildThoughts();
+  document.getElementById('go').addEventListener('click',reset);
+  document.getElementById('again').addEventListener('click',reset);
+  document.getElementById('saveProof').addEventListener('click',saveProof);
+  loadProof();
+</script>
+</body>
+</html>

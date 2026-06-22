@@ -1,0 +1,485 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Planner Page Designer — Just Start Creators Club</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;600;700&family=Lora:ital,wght@0,400;0,500;1,400&family=Quicksand:wght@400;500;600;700&display=swap" rel="stylesheet" />
+<style>
+  :root{
+    --blush:#E3A9A1;--blush-soft:#F4DAD6;--cream:#FBF6EF;--mint:#B9DDC9;
+    --lilac:#CDB9DE;--taupe:#BCA890;--gold:#C9A53D;--charcoal:#403B38;
+    --serif:'Playfair Display',Georgia,serif;--serif-body:'Lora',Georgia,serif;
+    --sans:'Quicksand',-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;
+    --radius:16px;--radius-lg:20px;
+    --shadow:0 6px 20px rgba(64,59,56,.08);--shadow-lg:0 12px 32px rgba(64,59,56,.12);
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{font-family:var(--sans);color:var(--charcoal);background:var(--cream);line-height:1.6;-webkit-font-smoothing:antialiased}
+  .wrap{max-width:620px;margin:0 auto;padding:20px 18px 56px}
+  .app-header{background:linear-gradient(135deg,var(--blush-soft) 0%,var(--lilac) 55%,var(--blush) 100%);border-radius:var(--radius-lg);padding:24px 22px;box-shadow:var(--shadow);text-align:center;position:relative;overflow:hidden}
+  .app-header::after{content:"";position:absolute;top:-40px;right:-40px;width:130px;height:130px;background:radial-gradient(circle,rgba(201,165,61,.35),transparent 70%)}
+  .wordmark{font-weight:700;letter-spacing:.12em;text-transform:uppercase;font-size:.68rem;color:var(--charcoal);opacity:.75}
+  .app-header h1{font-family:var(--serif);font-weight:700;font-size:1.7rem;margin:6px 0 2px}
+  .app-header .sub{font-family:var(--serif-body);font-style:italic;opacity:.82;font-size:.98rem}
+  .desc{text-align:center;font-family:var(--serif-body);opacity:.85;margin:18px 4px 8px}
+  .card{background:#fff;border-radius:var(--radius);padding:22px;box-shadow:var(--shadow);border:1px solid rgba(188,168,144,.18);margin-top:20px}
+  label{display:block;font-weight:600;font-size:.9rem;margin:12px 0 6px}
+  select,input{width:100%;font-family:var(--sans);font-size:1rem;color:var(--charcoal);padding:13px 15px;border:1.5px solid rgba(188,168,144,.45);border-radius:12px;background:#fff}
+  select:focus,input:focus{outline:none;border-color:var(--blush);box-shadow:0 0 0 3px var(--blush-soft)}
+  .btn{font-family:var(--sans);font-weight:600;font-size:1rem;border:none;cursor:pointer;padding:14px 24px;border-radius:999px;transition:transform .15s,box-shadow .15s;box-shadow:var(--shadow);width:100%}
+  .btn:hover{transform:translateY(-2px);box-shadow:var(--shadow-lg)}
+  .btn:active{transform:translateY(0)}
+  .btn-primary{background:var(--gold);color:#fff;margin-top:18px}
+  .btn-ghost{background:transparent;border:2px solid var(--taupe);color:var(--charcoal);box-shadow:none;margin-top:10px}
+  .result{margin-top:20px;background:linear-gradient(135deg,var(--cream),var(--blush-soft));border-radius:var(--radius);padding:24px;border:1px solid rgba(188,168,144,.25)}
+  .result .tag{display:inline-block;background:var(--gold);color:#fff;font-weight:600;font-size:.72rem;letter-spacing:.08em;text-transform:uppercase;padding:5px 13px;border-radius:999px;margin-bottom:12px}
+  .result h2{font-family:var(--serif);font-size:1.45rem;margin-bottom:4px;text-align:center}
+  .result .layout-line{font-family:var(--serif-body);font-style:italic;opacity:.85;text-align:center;margin-bottom:18px}
+  .sec-title{font-weight:700;font-size:.78rem;letter-spacing:.07em;text-transform:uppercase;color:var(--taupe);margin:18px 0 8px}
+  .blocks{list-style:none}
+  .blocks li{background:#fff;border:1px solid rgba(188,168,144,.3);border-radius:12px;padding:11px 14px;margin-bottom:8px;font-size:.95rem}
+  .blocks li b{font-family:var(--serif-body)}
+  .prompts{list-style:none}
+  .prompts li{font-family:var(--serif-body);font-size:.95rem;padding:6px 0 6px 22px;position:relative}
+  .prompts li::before{content:"✎";position:absolute;left:0;color:var(--gold)}
+  .buildit{margin-top:18px;background:#fff;border-left:4px solid var(--mint);border-radius:10px;padding:12px 15px;font-size:.92rem}
+  .buildit b{display:block;font-family:var(--serif);font-size:.95rem;margin-bottom:3px}
+  /* mockup */
+  .mock-wrap{margin-top:18px}
+  .mockup{background:#fff;border:1px solid rgba(188,168,144,.4);border-radius:12px;box-shadow:var(--shadow);padding:14px;display:flex;flex-direction:column;gap:8px;min-height:240px}
+  .mk{border:1.5px dashed rgba(188,168,144,.55);border-radius:8px;padding:8px 10px;font-size:.7rem;font-weight:600;letter-spacing:.04em;text-transform:uppercase;color:var(--charcoal);opacity:.85;display:flex;align-items:center;background:rgba(251,246,239,.6)}
+  .mk.head{justify-content:center;background:linear-gradient(135deg,var(--blush-soft),var(--lilac));border-style:solid;border-color:rgba(188,168,144,.3);font-family:var(--serif);font-size:.85rem;letter-spacing:.06em;color:var(--charcoal);opacity:1}
+  .mk.tall{flex:1}
+  .mk.mint{background:rgba(185,221,201,.35)}
+  .mk.blush{background:rgba(244,218,214,.55)}
+  .mk.lines{flex-direction:column;align-items:stretch;gap:6px;justify-content:center}
+  .mk.lines .ln{height:2px;background:rgba(188,168,144,.35);border-radius:2px}
+  .mk.lines .ln.short{width:55%}
+  .mk-row{display:flex;gap:8px}
+  .mk-row .mk{flex:1}
+  .mk-grid{display:grid;grid-template-columns:repeat(7,1fr);gap:4px}
+  .mk-grid .cell{aspect-ratio:1;border:1px solid rgba(188,168,144,.4);border-radius:5px;background:rgba(251,246,239,.6)}
+  .copied{text-align:center;font-weight:600;color:var(--gold);margin-top:12px;min-height:20px}
+  .empty{font-family:var(--serif-body);font-style:italic;opacity:.8;text-align:center;padding:8px 0}
+  .app-footer{margin-top:38px;text-align:center;font-family:var(--serif-body);font-style:italic;opacity:.8;border-top:1px solid rgba(188,168,144,.3);padding-top:20px;font-size:.92rem}
+  .app-footer a{color:var(--gold);font-family:var(--sans);font-style:normal;font-weight:600;text-decoration:none}
+  @media (max-width:520px){.app-header h1{font-size:1.45rem}}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header class="app-header">
+    <div class="wordmark">Just Start Creators Club</div>
+    <h1>Planner Page Designer</h1>
+    <div class="sub">Generate planner and journal page ideas</div>
+  </header>
+
+  <p class="desc">Pick a planner type and a focus — I'll design the page sections, layout, prompts, and a little visual mockup so you can SEE it before you build it. 💛</p>
+
+  <div class="card">
+    <label for="type">What kind of page are we designing?</label>
+    <select id="type">
+      <option value="daily">Daily planner</option>
+      <option value="weekly">Weekly planner</option>
+      <option value="monthly">Monthly planner</option>
+      <option value="gratitude">Gratitude journal</option>
+      <option value="meal">Meal planner</option>
+      <option value="budget">Budget planner</option>
+      <option value="prayer">Prayer / devotional</option>
+      <option value="goal">Goal planner</option>
+      <option value="selfcare">Self-care planner</option>
+    </select>
+
+    <label for="focus">Who's it for / what's the focus?</label>
+    <input id="focus" type="text" placeholder="e.g. busy moms, faith-led, fitness, students…" />
+
+    <button class="btn btn-primary" id="go">Design My Page</button>
+    <button class="btn btn-ghost" id="again" style="display:none">Give Me Another Layout</button>
+    <button class="btn btn-ghost" id="copy" style="display:none">Copy Design Spec</button>
+    <button class="btn btn-ghost" id="reset" style="display:none">Reset</button>
+
+    <div id="out" class="empty" style="margin-top:18px">Every gorgeous planner started as one blank page. Let's design yours. 💛</div>
+    <div class="copied" id="copied"></div>
+  </div>
+
+  <footer class="app-footer">
+    Just Start. Perfect Not Required. 💛<br />
+    Just Start Creators Club
+  </footer>
+
+</div>
+
+<script>
+  /* Each planner type: name, layout descriptions (reshuffle pool), section sets, prompt sets, build note, mockup builder key */
+  var DATA = {
+    daily:{
+      name:"Daily Planner Page",
+      layouts:[
+        "A clean single-column day: header date strip up top, a vertical time-block list down the left, priorities boxed on the right.",
+        "Two-column day: schedule on the left, top-3 priorities and notes stacked on the right.",
+        "Calm minimalist day: big header, three priority lines, then an open lined area for everything else."
+      ],
+      sections:[
+        ["Date & day header","Top center — date, weekday, a tiny mood/weather circle."],
+        ["Top 3 priorities","Three highlighted lines — the must-dos before anything else."],
+        ["Hourly schedule","Time blocks (6am–9pm) so the day has a shape."],
+        ["To-do checklist","Open checkboxes for the smaller stuff."],
+        ["Water & self-care tracker","A little row of circles to tick off."],
+        ["Notes / brain dump","Lined or dotted open space at the bottom."]
+      ],
+      prompts:["Today I'm focusing on…","One thing that would make today a win:","I'm grateful for…","Tonight I'll rest knowing…"],
+      build:"In Canva, set up a US-Letter page, drop a soft header rectangle in --blush-soft, then use line shapes for the schedule. Group it so you can resell it as an editable template.",
+      mock:"daily"
+    },
+    weekly:{
+      name:"Weekly Planner Page",
+      layouts:[
+        "Seven stacked day rows down the page with a goals box and a notes strip at the bottom.",
+        "Two-column week: Mon–Wed left, Thu–Sun right, with a weekly focus banner on top.",
+        "Vertical week with a habit-tracker rail on the right edge."
+      ],
+      sections:[
+        ["Week-of header","Date range + a one-word theme for the week."],
+        ["Day rows (Mon–Sun)","Seven rows, each with room for 2–3 lines."],
+        ["Weekly top goals","A boxed 'big rocks' list set apart from daily tasks."],
+        ["Habit tracker","Small grid to tick a habit across all 7 days."],
+        ["Meal / appointments strip","Optional quick row so nothing slips."],
+        ["Notes & wins","End-of-week reflection space."]
+      ],
+      prompts:["This week's one big goal:","I'll feel proud if I…","Self-care this week looks like…","A win from last week:"],
+      build:"Build the 7 day rows once as a group, duplicate the page, and you instantly have an undated weekly template you can sell as a bundle.",
+      mock:"weekly"
+    },
+    monthly:{
+      name:"Monthly Planner Page",
+      layouts:[
+        "Classic month grid up top, with a goals sidebar and a notes block underneath.",
+        "Month grid plus a 'top priorities + important dates' two-column footer.",
+        "Minimal month: the grid, a one-line monthly intention, and a small habit dot-row."
+      ],
+      sections:[
+        ["Month & year header","Big, pretty title — this is the showpiece."],
+        ["7-column calendar grid","Sun–Sat, ~5 rows of date cells."],
+        ["Monthly goals","3–5 focus goals beside or below the grid."],
+        ["Important dates","Birthdays, deadlines, appointments."],
+        ["Monthly intention","One sentence to set the tone."],
+        ["Notes / overflow","Catch-all at the bottom."]
+      ],
+      prompts:["This month I'm becoming…","Three goals for the month:","One habit I'm building:","I'll celebrate myself when…"],
+      build:"Use a table or 7×5 grid of rounded rectangles for the calendar. Keep it undated so the same template works every month — easier for you, more flexible for buyers.",
+      mock:"monthly"
+    },
+    gratitude:{
+      name:"Gratitude Journal Page",
+      layouts:[
+        "Soft centered layout: header verse, three gratitude lines, then a reflection box.",
+        "Morning/evening split: things I'm grateful for up top, end-of-day reflection below.",
+        "Single focus: one big 'today I'm thankful for' block with a doodle/photo corner."
+      ],
+      sections:[
+        ["Date + mood","Small header with a feeling circle."],
+        ["Three gratitudes","The heart of the page — three roomy lines."],
+        ["Someone I appreciate","A line to name a person."],
+        ["A small joy today","Space for one tiny good thing."],
+        ["Reflection","A few lines to write freely."],
+        ["Scripture / quote strip","An inspiring line at the bottom."]
+      ],
+      prompts:["Today I'm grateful for…","Something beautiful I noticed:","A person who blessed me:","I felt most peaceful when…"],
+      build:"Keep this one airy — lots of white space, a gentle --mint or --lilac accent line. Calm pages feel premium and sell well as faith-led journals.",
+      mock:"gratitude"
+    },
+    meal:{
+      name:"Meal Planner Page",
+      layouts:[
+        "Seven day rows with breakfast/lunch/dinner columns, plus a grocery list sidebar.",
+        "Top week-grid for meals, big shopping list underneath in two columns.",
+        "Day-by-day stacked cards with a snacks & water strip on the side."
+      ],
+      sections:[
+        ["Week header","Date range + a meal theme (e.g. 'cozy soups')."],
+        ["Daily meal rows","Breakfast / Lunch / Dinner for each day."],
+        ["Snacks & water","Quick row to track the in-betweens."],
+        ["Grocery list","Two-column checklist by aisle."],
+        ["Prep notes","Thaw, marinate, batch-cook reminders."],
+        ["Budget line","Optional running total."]
+      ],
+      prompts:["This week's meal theme:","A new recipe to try:","Leftovers plan:","One healthy swap I'll make:"],
+      build:"Make the meal grid a 4-column table (Day / B / L / D). Pair it with a matching grocery page and you've got a 2-page printable to sell together.",
+      mock:"meal"
+    },
+    budget:{
+      name:"Budget Planner Page",
+      layouts:[
+        "Income up top, expense categories in the middle, savings goal bar at the bottom.",
+        "Two columns: money-in on the left, money-out on the right, with a balance footer.",
+        "Envelope-style: category boxes in a grid with a 'left to spend' total."
+      ],
+      sections:[
+        ["Month + income","Header with total expected income."],
+        ["Fixed expenses","Rent, bills, subscriptions — a labeled list."],
+        ["Variable spending","Groceries, fun, gas — with amount columns."],
+        ["Savings & giving","A goal line + progress bar."],
+        ["Debt payoff","Optional tracker row."],
+        ["Balance / notes","What's left + reflections."]
+      ],
+      prompts:["This month's money goal:","One thing I'll cut back on:","I'm saving toward…","A win with my finances:"],
+      build:"Use a two-column table (Label | Amount) and a simple progress-bar rectangle for the savings goal. Faith-led buyers love a 'giving/tithe' line — add one.",
+      mock:"budget"
+    },
+    prayer:{
+      name:"Prayer / Devotional Page",
+      layouts:[
+        "Scripture banner on top, then prayer requests, answered prayers, and a reflection box.",
+        "S.O.A.P. style: Scripture, Observation, Application, Prayer stacked.",
+        "Two-column: prayer list on the left, today's devotional notes on the right."
+      ],
+      sections:[
+        ["Today's scripture","A banner line for the verse + reference."],
+        ["Reflection / notes","What is God showing me?"],
+        ["Prayer requests","A list with little checkboxes."],
+        ["Answered prayers","A grateful 'He did it' space."],
+        ["Praise / gratitude","A few lines of thanks."],
+        ["My prayer for today","Open writing area."]
+      ],
+      prompts:["Lord, today I'm bringing You…","A verse speaking to me:","I'm trusting God with…","Thank You for…"],
+      build:"Lean into soft, reverent styling — a --gold scripture line, --cream background, a small dove or cross icon. This is the heart of a faith-led Skool community; it'll resonate.",
+      mock:"prayer"
+    },
+    goal:{
+      name:"Goal Planner Page",
+      layouts:[
+        "Big goal banner on top, broken into milestones, action steps, and a progress bar.",
+        "SMART-goal grid: each letter gets its own box, with a deadline footer.",
+        "Vision + steps: goal statement up top, a numbered action ladder below."
+      ],
+      sections:[
+        ["My goal","One clear, bold goal statement."],
+        ["Why it matters","The motivation line — your fuel."],
+        ["Milestones","3–4 checkpoints toward the goal."],
+        ["Action steps","Numbered next steps with checkboxes."],
+        ["Deadline & progress","Target date + a progress bar."],
+        ["Obstacles & plan","What might get in the way + how I'll handle it."]
+      ],
+      prompts:["My goal is to…","This matters because…","My very next step:","I'll know I've made it when…"],
+      build:"A progress-bar rectangle does a lot of emotional work here — buyers love seeing movement. Number the action steps as separate text boxes so they're easy to edit.",
+      mock:"goal"
+    },
+    selfcare:{
+      name:"Self-Care Planner Page",
+      layouts:[
+        "Mood check-in up top, self-care menu in the middle, evening wind-down at the bottom.",
+        "Mind / Body / Soul three-column layout with a habit dot-row.",
+        "Gentle vertical flow: how I feel, what I need, one kind thing I'll do."
+      ],
+      sections:[
+        ["Mood check-in","A row of feeling circles to color in."],
+        ["What I need today","A short reflective line."],
+        ["Self-care menu","Checkable ideas: rest, movement, water, fresh air."],
+        ["Mind / Body / Soul","Three small boxes, one care idea each."],
+        ["Boundaries","One thing I'll say no to."],
+        ["Evening wind-down","A calm end-of-day ritual line."]
+      ],
+      prompts:["Right now I'm feeling…","Today my body needs…","One kind thing I'll do for me:","I'm letting go of…"],
+      build:"Soft pastels and round shapes feel nurturing here. A 'mind/body/soul' trio is super shareable on socials — great as a free lead magnet that points to your paid bundle.",
+      mock:"selfcare"
+    }
+  };
+
+  var current=null;
+
+  function shuffle(arr){
+    var a=arr.slice();
+    for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1));var t=a[i];a[i]=a[j];a[j]=t;}
+    return a;
+  }
+  function esc(s){return s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');}
+
+  function buildMockup(key){
+    switch(key){
+      case "daily":
+        return '<div class="mockup">'
+          +'<div class="mk head">Date · Weekday · Mood</div>'
+          +'<div class="mk blush">Top 3 Priorities</div>'
+          +'<div class="mk-row"><div class="mk tall lines"><div class="ln"></div><div class="ln"></div><div class="ln"></div><div class="ln short"></div></div><div class="mk mint" style="flex:.6">Schedule</div></div>'
+          +'<div class="mk">To-Do Checklist</div>'
+          +'<div class="mk lines" style="min-height:46px"><div class="ln"></div><div class="ln short"></div></div></div>';
+      case "weekly":
+        return '<div class="mockup">'
+          +'<div class="mk head">Week of ___</div>'
+          +'<div class="mk blush">Mon</div><div class="mk">Tue</div><div class="mk mint">Wed</div><div class="mk">Thu</div>'
+          +'<div class="mk-row"><div class="mk">Goals</div><div class="mk mint">Habits</div></div></div>';
+      case "monthly":
+        var cells='';for(var i=0;i<28;i++){cells+='<div class="cell"></div>';}
+        return '<div class="mockup">'
+          +'<div class="mk head">Month · Year</div>'
+          +'<div class="mk-grid">'+cells+'</div>'
+          +'<div class="mk-row"><div class="mk blush">Goals</div><div class="mk mint">Dates</div></div></div>';
+      case "gratitude":
+        return '<div class="mockup">'
+          +'<div class="mk head">Date · Mood</div>'
+          +'<div class="mk blush" style="min-height:38px">Three Gratitudes</div>'
+          +'<div class="mk">Someone I Appreciate</div>'
+          +'<div class="mk tall lines"><div class="ln"></div><div class="ln"></div><div class="ln short"></div></div>'
+          +'<div class="mk mint">Scripture / Quote</div></div>';
+      case "meal":
+        return '<div class="mockup">'
+          +'<div class="mk head">Meal Plan · Week of ___</div>'
+          +'<div class="mk-row"><div class="mk">Day</div><div class="mk blush">B</div><div class="mk mint">L</div><div class="mk">D</div></div>'
+          +'<div class="mk-row"><div class="mk">Day</div><div class="mk blush">B</div><div class="mk mint">L</div><div class="mk">D</div></div>'
+          +'<div class="mk tall lines">Grocery List<div class="ln"></div><div class="ln short"></div></div></div>';
+      case "budget":
+        return '<div class="mockup">'
+          +'<div class="mk head">Budget · Month</div>'
+          +'<div class="mk mint">Income $ ____</div>'
+          +'<div class="mk-row"><div class="mk blush">Fixed</div><div class="mk">Variable</div></div>'
+          +'<div class="mk tall lines"><div class="ln"></div><div class="ln"></div><div class="ln short"></div></div>'
+          +'<div class="mk mint">Savings Goal ▓▓▓░░</div></div>';
+      case "prayer":
+        return '<div class="mockup">'
+          +'<div class="mk head">Today’s Scripture</div>'
+          +'<div class="mk tall lines">Reflection<div class="ln"></div><div class="ln short"></div></div>'
+          +'<div class="mk-row"><div class="mk blush">Prayer Requests</div><div class="mk mint">Answered</div></div>'
+          +'<div class="mk lines" style="min-height:40px"><div class="ln"></div></div></div>';
+      case "goal":
+        return '<div class="mockup">'
+          +'<div class="mk head">My Goal</div>'
+          +'<div class="mk blush">Why It Matters</div>'
+          +'<div class="mk-row"><div class="mk">Milestone</div><div class="mk mint">Milestone</div></div>'
+          +'<div class="mk tall lines">Action Steps<div class="ln"></div><div class="ln short"></div></div>'
+          +'<div class="mk mint">Progress ▓▓▓▓░</div></div>';
+      case "selfcare":
+        return '<div class="mockup">'
+          +'<div class="mk head">Mood Check-In ○ ○ ○ ○</div>'
+          +'<div class="mk blush">What I Need Today</div>'
+          +'<div class="mk-row"><div class="mk">Mind</div><div class="mk mint">Body</div><div class="mk blush">Soul</div></div>'
+          +'<div class="mk tall lines">Self-Care Menu<div class="ln"></div><div class="ln short"></div></div>'
+          +'<div class="mk mint">Evening Wind-Down</div></div>';
+    }
+    return '';
+  }
+
+  function render(){
+    var d=current.data;
+    var focus=current.focus;
+    var layout=current.layout;
+    var sections=current.sections;
+    var prompts=current.prompts;
+
+    var title=d.name+(focus?(' — for '+esc(focus)):'');
+
+    var blocksHtml='';
+    for(var i=0;i<sections.length;i++){
+      blocksHtml+='<li><b>'+esc(sections[i][0])+'</b> — '+esc(sections[i][1])+'</li>';
+    }
+    var promptsHtml='';
+    for(var j=0;j<prompts.length;j++){
+      promptsHtml+='<li>'+esc(prompts[j])+'</li>';
+    }
+
+    var html='<div class="result">'
+      +'<span class="tag">Page Design</span>'
+      +'<h2>'+title+'</h2>'
+      +'<div class="layout-line">'+esc(layout)+'</div>'
+      +'<div class="mock-wrap">'+buildMockup(d.mock)+'</div>'
+      +'<div class="sec-title">Sections / Blocks to Include</div>'
+      +'<ul class="blocks">'+blocksHtml+'</ul>'
+      +'<div class="sec-title">Suggested Prompts &amp; Labels</div>'
+      +'<ul class="prompts">'+promptsHtml+'</ul>'
+      +'<div class="buildit"><b>Build it 💛</b>'+esc(d.build)+'</div>'
+      +'</div>';
+
+    var out=document.getElementById('out');
+    out.className='';
+    out.innerHTML=html;
+    document.getElementById('again').style.display='block';
+    document.getElementById('copy').style.display='block';
+    document.getElementById('reset').style.display='block';
+    document.getElementById('copied').textContent='';
+  }
+
+  function design(reshuffleOnly){
+    var type=document.getElementById('type').value;
+    var focus=document.getElementById('focus').value.trim();
+    var d=DATA[type];
+    // reshuffle picks a new layout + reorders the prompts and a couple of sections for freshness
+    var layout=d.layouts[Math.floor(Math.random()*d.layouts.length)];
+    if(reshuffleOnly && current && d.layouts.length>1){
+      var guard=0;
+      while(layout===current.layout && guard++<8){layout=d.layouts[Math.floor(Math.random()*d.layouts.length)];}
+    }
+    // keep first 4 core sections, shuffle the optional tail for variety
+    var core=d.sections.slice(0,4);
+    var tail=shuffle(d.sections.slice(4));
+    var sections=core.concat(tail);
+    var prompts=shuffle(d.prompts).slice(0,4);
+
+    current={data:d,focus:focus,layout:layout,sections:sections,prompts:prompts};
+    render();
+  }
+
+  function specText(){
+    var d=current.data;
+    var lines=[];
+    lines.push('PLANNER PAGE DESIGN SPEC');
+    lines.push(d.name+(current.focus?(' — for '+current.focus):''));
+    lines.push('');
+    lines.push('LAYOUT: '+current.layout);
+    lines.push('');
+    lines.push('SECTIONS / BLOCKS:');
+    for(var i=0;i<current.sections.length;i++){
+      lines.push('  • '+current.sections[i][0]+' — '+current.sections[i][1]);
+    }
+    lines.push('');
+    lines.push('SUGGESTED PROMPTS & LABELS:');
+    for(var j=0;j<current.prompts.length;j++){
+      lines.push('  ✎ '+current.prompts[j]);
+    }
+    lines.push('');
+    lines.push('BUILD IT: '+d.build);
+    lines.push('');
+    lines.push('— Just Start. Perfect Not Required. 💛 Just Start Creators Club');
+    return lines.join('\n');
+  }
+
+  function copySpec(){
+    if(!current)return;
+    var text=specText();
+    var done=function(){document.getElementById('copied').textContent='Copied! 💛';};
+    if(navigator.clipboard && navigator.clipboard.writeText){
+      navigator.clipboard.writeText(text).then(done,function(){fallbackCopy(text,done);});
+    }else{fallbackCopy(text,done);}
+  }
+  function fallbackCopy(text,done){
+    try{
+      var ta=document.createElement('textarea');
+      ta.value=text;ta.style.position='fixed';ta.style.opacity='0';
+      document.body.appendChild(ta);ta.focus();ta.select();
+      document.execCommand('copy');document.body.removeChild(ta);done();
+    }catch(e){document.getElementById('copied').textContent='Press Ctrl/Cmd+C to copy 💛';}
+  }
+
+  function reset(){
+    current=null;
+    document.getElementById('focus').value='';
+    document.getElementById('type').selectedIndex=0;
+    var out=document.getElementById('out');
+    out.className='empty';
+    out.style.marginTop='18px';
+    out.textContent='Every gorgeous planner started as one blank page. Let’s design yours. 💛';
+    document.getElementById('again').style.display='none';
+    document.getElementById('copy').style.display='none';
+    document.getElementById('reset').style.display='none';
+    document.getElementById('copied').textContent='';
+  }
+
+  document.getElementById('go').addEventListener('click',function(){design(false);});
+  document.getElementById('again').addEventListener('click',function(){design(true);});
+  document.getElementById('copy').addEventListener('click',copySpec);
+  document.getElementById('reset').addEventListener('click',reset);
+</script>
+</body>
+</html>

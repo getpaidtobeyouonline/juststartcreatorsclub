@@ -1,0 +1,352 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Goal &amp; Accountability Tracker — Just Start Creators Club</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;600;700&family=Lora:ital,wght@0,400;0,500;1,400&family=Quicksand:wght@400;500;600;700&display=swap" rel="stylesheet" />
+<style>
+  :root{
+    --blush:#E3A9A1;--blush-soft:#F4DAD6;--cream:#FBF6EF;--mint:#B9DDC9;
+    --lilac:#CDB9DE;--taupe:#BCA890;--gold:#C9A53D;--charcoal:#403B38;
+    --serif:'Playfair Display',Georgia,serif;--serif-body:'Lora',Georgia,serif;
+    --sans:'Quicksand',-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;
+    --radius:16px;--radius-lg:20px;
+    --shadow:0 6px 20px rgba(64,59,56,.08);--shadow-lg:0 12px 32px rgba(64,59,56,.12);
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{font-family:var(--sans);color:var(--charcoal);background:var(--cream);line-height:1.6;-webkit-font-smoothing:antialiased}
+  .wrap{max-width:620px;margin:0 auto;padding:20px 18px 56px}
+  .app-header{background:linear-gradient(135deg,var(--blush-soft) 0%,var(--lilac) 55%,var(--blush) 100%);border-radius:var(--radius-lg);padding:24px 22px;box-shadow:var(--shadow);text-align:center;position:relative;overflow:hidden}
+  .app-header::after{content:"";position:absolute;top:-40px;right:-40px;width:130px;height:130px;background:radial-gradient(circle,rgba(201,165,61,.35),transparent 70%)}
+  .wordmark{font-weight:700;letter-spacing:.12em;text-transform:uppercase;font-size:.68rem;color:var(--charcoal);opacity:.75}
+  .app-header h1{font-family:var(--serif);font-weight:700;font-size:1.7rem;margin:6px 0 2px}
+  .app-header .sub{font-family:var(--serif-body);font-style:italic;opacity:.82;font-size:.98rem}
+  .desc{text-align:center;font-family:var(--serif-body);opacity:.85;margin:18px 4px 8px}
+  .card{background:#fff;border-radius:var(--radius);padding:22px;box-shadow:var(--shadow);border:1px solid rgba(188,168,144,.18);margin-top:20px}
+  label{display:block;font-weight:600;font-size:.9rem;margin:12px 0 6px}
+  select,input,textarea{width:100%;font-family:var(--sans);font-size:1rem;color:var(--charcoal);padding:13px 15px;border:1.5px solid rgba(188,168,144,.45);border-radius:12px;background:#fff}
+  select:focus,input:focus,textarea:focus{outline:none;border-color:var(--blush);box-shadow:0 0 0 3px var(--blush-soft)}
+  .field-row{display:flex;gap:10px;align-items:flex-end}
+  .field-row label{margin-bottom:0}
+  .field-row > div{flex:1}
+  .btn{font-family:var(--sans);font-weight:600;font-size:1rem;border:none;cursor:pointer;padding:14px 24px;border-radius:999px;transition:transform .15s,box-shadow .15s;box-shadow:var(--shadow);width:100%}
+  .btn:hover{transform:translateY(-2px);box-shadow:var(--shadow-lg)}
+  .btn:active{transform:translateY(0)}
+  .btn-primary{background:var(--gold);color:#fff;margin-top:18px}
+  .btn-ghost{background:transparent;border:2px solid var(--taupe);color:var(--charcoal);box-shadow:none;margin-top:10px}
+  .empty{font-family:var(--serif-body);font-style:italic;opacity:.8;text-align:center;padding:8px 0}
+  .substep-add{display:flex;gap:8px;margin-top:8px}
+  .substep-add input{flex:1}
+  .btn-mini{font-family:var(--sans);font-weight:600;font-size:.95rem;border:none;cursor:pointer;border-radius:999px;padding:0 18px;background:var(--mint);color:var(--charcoal);box-shadow:var(--shadow);white-space:nowrap}
+  .btn-mini:hover{transform:translateY(-1px)}
+  .pending{margin-top:14px}
+  .pending .chip{display:inline-flex;align-items:center;gap:6px;background:var(--blush-soft);border-radius:999px;padding:6px 12px;margin:4px 4px 0 0;font-size:.86rem}
+  .pending .chip button{border:none;background:none;cursor:pointer;color:var(--charcoal);opacity:.6;font-size:1rem;line-height:1;padding:0}
+  .pending .chip button:hover{opacity:1;color:var(--blush)}
+
+  .goal{background:linear-gradient(135deg,var(--cream),#fff);border-radius:var(--radius);padding:18px 18px 16px;border:1px solid rgba(188,168,144,.25);box-shadow:var(--shadow);margin-top:16px}
+  .goal.done{background:linear-gradient(135deg,var(--mint),var(--cream))}
+  .goal-top{display:flex;justify-content:space-between;align-items:flex-start;gap:10px}
+  .goal-title{font-family:var(--serif);font-size:1.18rem;font-weight:600}
+  .goal.done .goal-title{text-decoration:line-through;opacity:.65}
+  .goal-date{font-family:var(--serif-body);font-style:italic;font-size:.82rem;opacity:.75;margin-top:2px}
+  .goal-date.over{color:var(--blush);opacity:1;font-weight:600}
+  .goal-del{border:none;background:none;cursor:pointer;color:var(--charcoal);opacity:.45;font-size:1.15rem;line-height:1;padding:2px}
+  .goal-del:hover{opacity:1;color:var(--blush)}
+  .bar{height:9px;background:rgba(188,168,144,.22);border-radius:999px;margin:12px 0 6px;overflow:hidden}
+  .bar > i{display:block;height:100%;background:linear-gradient(90deg,var(--gold),var(--blush));border-radius:999px;transition:width .4s ease}
+  .goal.done .bar > i{background:var(--mint)}
+  .pct{font-size:.8rem;font-weight:600;opacity:.8}
+  .steps{list-style:none;margin:10px 0 0}
+  .steps li{display:flex;align-items:center;gap:10px;padding:7px 0;border-top:1px solid rgba(188,168,144,.18);font-size:.95rem}
+  .steps li:first-child{border-top:none}
+  .steps input[type=checkbox]{width:20px;height:20px;flex:0 0 auto;accent-color:var(--gold);cursor:pointer}
+  .steps .txt{flex:1}
+  .steps .txt.checked{text-decoration:line-through;opacity:.55}
+  .steps .sdel{border:none;background:none;cursor:pointer;color:var(--charcoal);opacity:.4;font-size:1rem;padding:0 2px}
+  .steps .sdel:hover{opacity:1;color:var(--blush)}
+  .goal .substep-add{margin-top:10px}
+  .goal .substep-add input{padding:9px 13px;font-size:.92rem}
+  .goal .btn-mini{padding:0 14px;font-size:.88rem}
+  .goal-actions{display:flex;gap:8px;margin-top:14px}
+  .goal-actions .btn{margin:0;font-size:.92rem;padding:11px 16px}
+  .btn-done{background:var(--mint);color:var(--charcoal);box-shadow:var(--shadow)}
+  .btn-reopen{background:transparent;border:2px solid var(--taupe);color:var(--charcoal);box-shadow:none}
+  .nudge{font-family:var(--serif-body);font-style:italic;font-size:.85rem;opacity:.85;margin-top:10px}
+
+  .celebrate{margin-top:14px;background:linear-gradient(135deg,var(--gold),var(--blush));color:#fff;border-radius:var(--radius);padding:16px;text-align:center;font-family:var(--serif-body)}
+
+  .checkin{margin-top:20px;background:linear-gradient(135deg,var(--cream),var(--blush-soft));border-radius:var(--radius);padding:20px;border:1px solid rgba(188,168,144,.25);text-align:center}
+  .checkin h3{font-family:var(--serif);font-size:1.15rem;margin-bottom:4px}
+  .checkin p{font-family:var(--serif-body);font-size:.9rem;opacity:.85;margin-bottom:12px}
+  .checkin-btns{display:flex;gap:10px}
+  .checkin-btns .btn{margin:0;font-size:.92rem}
+  .ci-yes{background:var(--mint);color:var(--charcoal)}
+  .ci-no{background:#fff;color:var(--charcoal);border:2px solid var(--taupe);box-shadow:none}
+  .ci-msg{font-family:var(--serif-body);font-style:italic;margin-top:12px;opacity:.9}
+
+  .app-footer{margin-top:38px;text-align:center;font-family:var(--serif-body);font-style:italic;opacity:.8;border-top:1px solid rgba(188,168,144,.3);padding-top:20px;font-size:.92rem}
+  .app-footer a{color:var(--gold);font-family:var(--sans);font-style:normal;font-weight:600;text-decoration:none}
+  @media (max-width:520px){.app-header h1{font-size:1.45rem}.field-row{flex-direction:column;align-items:stretch}.field-row > div{width:100%}}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header class="app-header">
+    <div class="wordmark">Just Start Creators Club</div>
+    <h1>Goal &amp; Accountability Tracker</h1>
+    <div class="sub">Set goals and actually follow through</div>
+  </header>
+
+  <p class="desc">Big dreams get done one tiny step at a time. Add a goal, break it into doable steps, and watch your progress grow. 💛</p>
+
+  <div class="card">
+    <label for="gtitle">What's your goal?</label>
+    <input id="gtitle" type="text" placeholder="e.g. Launch my first digital product" maxlength="120" />
+
+    <label for="gdate">Target date <span style="font-weight:400;opacity:.7">(optional)</span></label>
+    <input id="gdate" type="date" />
+
+    <label>First few steps <span style="font-weight:400;opacity:.7">(optional — add as many as you like)</span></label>
+    <div class="substep-add">
+      <input id="gstep" type="text" placeholder="e.g. Outline the cover page" maxlength="120" />
+      <button class="btn-mini" id="addStep" type="button">+ Add</button>
+    </div>
+    <div class="pending" id="pending"></div>
+
+    <button class="btn btn-primary" id="addGoal">Add This Goal</button>
+  </div>
+
+  <div id="goals"></div>
+
+  <div id="checkin"></div>
+
+  <div id="resetWrap"></div>
+
+  <footer class="app-footer">
+    Just Start. Perfect Not Required. 💛<br />
+    Just Start Creators Club
+  </footer>
+
+</div>
+
+<script>
+  var KEY='jscc_goal_tracker';
+  var CIKEY='jscc_goal_checkin';
+
+  var ENCOURAGE=[
+    "Look at you go — momentum looks good on you. 💛",
+    "Every step counts, even the little ones.",
+    "Progress over perfect, always.",
+    "You're closer than you were yesterday.",
+    "One step at a time is still moving forward.",
+    "She believed she could, so she started."
+  ];
+
+  /* ---------- state ---------- */
+  var pendingSteps=[];
+
+  function load(){
+    try{ return JSON.parse(localStorage.getItem(KEY)||'[]'); }catch(e){ return []; }
+  }
+  function save(goals){
+    try{ localStorage.setItem(KEY,JSON.stringify(goals)); }catch(e){}
+  }
+  var goals=load();
+
+  function uid(){ return 'g'+Date.now()+Math.floor(Math.random()*1000); }
+
+  /* ---------- pending steps (new-goal form) ---------- */
+  function renderPending(){
+    var box=document.getElementById('pending');
+    if(!pendingSteps.length){ box.innerHTML=''; return; }
+    box.innerHTML=pendingSteps.map(function(s,i){
+      return '<span class="chip">'+esc(s)+'<button data-i="'+i+'" aria-label="remove">&times;</button></span>';
+    }).join('');
+    Array.prototype.forEach.call(box.querySelectorAll('button'),function(b){
+      b.addEventListener('click',function(){ pendingSteps.splice(+b.getAttribute('data-i'),1); renderPending(); });
+    });
+  }
+  function addPendingStep(){
+    var inp=document.getElementById('gstep');
+    var v=inp.value.trim();
+    if(!v) return;
+    pendingSteps.push(v); inp.value=''; renderPending(); inp.focus();
+  }
+
+  /* ---------- helpers ---------- */
+  function esc(s){ return String(s).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];}); }
+  function progress(g){
+    if(!g.steps.length) return g.done?100:0;
+    var c=g.steps.filter(function(s){return s.done;}).length;
+    return Math.round(c/g.steps.length*100);
+  }
+  function fmtDate(d){
+    try{ var dt=new Date(d+'T00:00:00'); return dt.toLocaleDateString(undefined,{month:'short',day:'numeric',year:'numeric'}); }catch(e){ return d; }
+  }
+  function isOverdue(g){
+    if(!g.date||g.done) return false;
+    var today=new Date().toISOString().slice(0,10);
+    return g.date<today;
+  }
+  function rand(a){ return a[Math.floor(Math.random()*a.length)]; }
+
+  /* ---------- render goals ---------- */
+  function render(){
+    var wrap=document.getElementById('goals');
+    if(!goals.length){
+      wrap.innerHTML='<div class="card"><div class="empty">No goals yet — and that’s the perfect place to begin. Add your first one above. Remember: you don’t have to see the whole staircase, just take the first step. 💛</div></div>';
+      renderCheckin(); renderReset(); return;
+    }
+    wrap.innerHTML=goals.map(function(g){
+      var pct=progress(g);
+      var steps=g.steps.map(function(s,si){
+        return '<li><input type="checkbox" data-g="'+g.id+'" data-s="'+si+'" '+(s.done?'checked':'')+' />'
+          +'<span class="txt'+(s.done?' checked':'')+'">'+esc(s.text)+'</span>'
+          +'<button class="sdel" data-gdel="'+g.id+'" data-sdel="'+si+'" aria-label="remove step">&times;</button></li>';
+      }).join('');
+      var dateHtml = g.date ? '<div class="goal-date'+(isOverdue(g)?' over':'')+'">🎯 '+fmtDate(g.date)+(isOverdue(g)?' · just keep going, no guilt':'')+'</div>' : '';
+      var celebrate = g.done ? '<div class="celebrate">🎉 Done &amp; dusted! You said you would — and you did. So proud of you.</div>' : '';
+      var nudge = (!g.done) ? '<div class="nudge">'+ (pct===0 ? "Tiny start, big momentum — check off one step today." : pct<100 ? rand(ENCOURAGE) : "Every step is checked — mark it complete when you’re ready! 💛") +'</div>' : '';
+      var actions = g.done
+        ? '<div class="goal-actions"><button class="btn btn-reopen" data-reopen="'+g.id+'">Reopen Goal</button></div>'
+        : '<div class="goal-actions"><button class="btn btn-done" data-complete="'+g.id+'">Mark Complete 🎉</button></div>';
+      return '<div class="goal'+(g.done?' done':'')+'">'
+        +'<div class="goal-top"><div><div class="goal-title">'+esc(g.title)+'</div>'+dateHtml+'</div>'
+        +'<button class="goal-del" data-del="'+g.id+'" aria-label="delete goal">🗑</button></div>'
+        +'<div class="bar"><i style="width:'+pct+'%"></i></div><div class="pct">'+pct+'% complete</div>'
+        +'<ul class="steps">'+steps+'</ul>'
+        +(!g.done?'<div class="substep-add"><input type="text" placeholder="Add a step…" data-stepin="'+g.id+'" maxlength="120" /><button class="btn-mini" data-stepadd="'+g.id+'" type="button">+ Add</button></div>':'')
+        +celebrate+nudge+actions
+        +'</div>';
+    }).join('');
+    wire();
+    renderCheckin(); renderReset();
+  }
+
+  function wire(){
+    var w=document.getElementById('goals');
+    // checkboxes
+    Array.prototype.forEach.call(w.querySelectorAll('input[type=checkbox]'),function(cb){
+      cb.addEventListener('change',function(){
+        var g=find(cb.getAttribute('data-g'));
+        if(g){ g.steps[+cb.getAttribute('data-s')].done=cb.checked; save(goals); render(); }
+      });
+    });
+    // delete step
+    Array.prototype.forEach.call(w.querySelectorAll('[data-sdel]'),function(b){
+      b.addEventListener('click',function(){
+        var g=find(b.getAttribute('data-gdel'));
+        if(g){ g.steps.splice(+b.getAttribute('data-sdel'),1); save(goals); render(); }
+      });
+    });
+    // add step to existing goal
+    Array.prototype.forEach.call(w.querySelectorAll('[data-stepadd]'),function(b){
+      b.addEventListener('click',function(){ addStepToGoal(b.getAttribute('data-stepadd')); });
+    });
+    Array.prototype.forEach.call(w.querySelectorAll('[data-stepin]'),function(inp){
+      inp.addEventListener('keydown',function(e){ if(e.key==='Enter'){ e.preventDefault(); addStepToGoal(inp.getAttribute('data-stepin')); } });
+    });
+    // complete / reopen
+    Array.prototype.forEach.call(w.querySelectorAll('[data-complete]'),function(b){
+      b.addEventListener('click',function(){ var g=find(b.getAttribute('data-complete')); if(g){ g.done=true; save(goals); render(); } });
+    });
+    Array.prototype.forEach.call(w.querySelectorAll('[data-reopen]'),function(b){
+      b.addEventListener('click',function(){ var g=find(b.getAttribute('data-reopen')); if(g){ g.done=false; save(goals); render(); } });
+    });
+    // delete goal
+    Array.prototype.forEach.call(w.querySelectorAll('[data-del]'),function(b){
+      b.addEventListener('click',function(){
+        var g=find(b.getAttribute('data-del'));
+        if(g && confirm('Remove "'+g.title+'"? This can’t be undone.')){
+          goals=goals.filter(function(x){return x.id!==g.id;}); save(goals); render();
+        }
+      });
+    });
+  }
+
+  function find(id){ for(var i=0;i<goals.length;i++){ if(goals[i].id===id) return goals[i]; } return null; }
+
+  function addStepToGoal(id){
+    var inp=document.querySelector('[data-stepin="'+id+'"]');
+    var g=find(id);
+    if(!inp||!g) return;
+    var v=inp.value.trim(); if(!v) return;
+    g.steps.push({text:v,done:false}); save(goals); render();
+    var again=document.querySelector('[data-stepin="'+id+'"]'); if(again) again.focus();
+  }
+
+  /* ---------- add goal ---------- */
+  function addGoal(){
+    var t=document.getElementById('gtitle').value.trim();
+    if(!t){ document.getElementById('gtitle').focus(); return; }
+    var d=document.getElementById('gdate').value;
+    var steps=pendingSteps.map(function(s){return {text:s,done:false};});
+    goals.unshift({id:uid(),title:t,date:d||'',steps:steps,done:false,created:Date.now()});
+    save(goals);
+    document.getElementById('gtitle').value='';
+    document.getElementById('gdate').value='';
+    document.getElementById('gstep').value='';
+    pendingSteps=[]; renderPending();
+    render();
+  }
+
+  /* ---------- weekly check-in ---------- */
+  function weekId(){
+    var d=new Date(); var onejan=new Date(d.getFullYear(),0,1);
+    var wk=Math.ceil((((d-onejan)/86400000)+onejan.getDay()+1)/7);
+    return d.getFullYear()+'-w'+wk;
+  }
+  function renderCheckin(){
+    var box=document.getElementById('checkin');
+    var active=goals.filter(function(g){return !g.done;}).length;
+    if(!goals.length){ box.innerHTML=''; return; }
+    var state={};
+    try{ state=JSON.parse(localStorage.getItem(CIKEY)||'{}'); }catch(e){ state={}; }
+    var thisWeek=weekId();
+    if(state.week===thisWeek && state.answer){
+      var msg = state.answer==='yes'
+        ? "Yes! That’s how it’s done. Showing up beats showing off. See you next week. 💛"
+        : "That’s okay — some weeks are for resting and regrouping. A fresh week is coming, and so are you. 💛";
+      box.innerHTML='<div class="checkin"><h3>This week’s check-in ✓</h3><div class="ci-msg">'+msg+'</div></div>';
+      return;
+    }
+    box.innerHTML='<div class="checkin"><h3>Weekly Check-In</h3><p>Did you move forward on your goals this week?</p>'
+      +'<div class="checkin-btns"><button class="btn ci-yes" id="ciYes">Yes I did! 🎉</button>'
+      +'<button class="btn ci-no" id="ciNo">Not this week</button></div></div>';
+    document.getElementById('ciYes').addEventListener('click',function(){ answerCheckin('yes'); });
+    document.getElementById('ciNo').addEventListener('click',function(){ answerCheckin('no'); });
+  }
+  function answerCheckin(a){
+    try{ localStorage.setItem(CIKEY,JSON.stringify({week:weekId(),answer:a})); }catch(e){}
+    renderCheckin();
+  }
+
+  /* ---------- reset ---------- */
+  function renderReset(){
+    var box=document.getElementById('resetWrap');
+    if(!goals.length){ box.innerHTML=''; return; }
+    box.innerHTML='<button class="btn btn-ghost" id="clearAll">Clear All Goals</button>';
+    document.getElementById('clearAll').addEventListener('click',function(){
+      if(confirm('Clear every goal and start fresh? This can’t be undone.')){
+        goals=[]; save(goals);
+        try{ localStorage.removeItem(CIKEY); }catch(e){}
+        render();
+      }
+    });
+  }
+
+  /* ---------- listeners ---------- */
+  document.getElementById('addStep').addEventListener('click',addPendingStep);
+  document.getElementById('gstep').addEventListener('keydown',function(e){ if(e.key==='Enter'){ e.preventDefault(); addPendingStep(); } });
+  document.getElementById('gtitle').addEventListener('keydown',function(e){ if(e.key==='Enter'){ e.preventDefault(); document.getElementById('gstep').focus(); } });
+  document.getElementById('addGoal').addEventListener('click',addGoal);
+
+  render();
+</script>
+</body>
+</html>

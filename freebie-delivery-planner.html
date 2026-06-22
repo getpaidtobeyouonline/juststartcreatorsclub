@@ -1,0 +1,297 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Freebie Delivery Planner — Just Start Creators Club</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;600;700&family=Lora:ital,wght@0,400;0,500;1,400&family=Quicksand:wght@400;500;600;700&display=swap" rel="stylesheet" />
+<style>
+  :root{
+    --blush:#E3A9A1;--blush-soft:#F4DAD6;--cream:#FBF6EF;--mint:#B9DDC9;
+    --lilac:#CDB9DE;--taupe:#BCA890;--gold:#C9A53D;--charcoal:#403B38;
+    --serif:'Playfair Display',Georgia,serif;--serif-body:'Lora',Georgia,serif;
+    --sans:'Quicksand',-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;
+    --radius:16px;--radius-lg:20px;
+    --shadow:0 6px 20px rgba(64,59,56,.08);--shadow-lg:0 12px 32px rgba(64,59,56,.12);
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{font-family:var(--sans);color:var(--charcoal);background:var(--cream);line-height:1.6;-webkit-font-smoothing:antialiased}
+  .wrap{max-width:620px;margin:0 auto;padding:20px 18px 56px}
+  .app-header{background:linear-gradient(135deg,var(--blush-soft) 0%,var(--lilac) 55%,var(--blush) 100%);border-radius:var(--radius-lg);padding:24px 22px;box-shadow:var(--shadow);text-align:center;position:relative;overflow:hidden}
+  .app-header::after{content:"";position:absolute;top:-40px;right:-40px;width:130px;height:130px;background:radial-gradient(circle,rgba(201,165,61,.35),transparent 70%)}
+  .wordmark{font-weight:700;letter-spacing:.12em;text-transform:uppercase;font-size:.68rem;color:var(--charcoal);opacity:.75}
+  .app-header h1{font-family:var(--serif);font-weight:700;font-size:1.7rem;margin:6px 0 2px}
+  .app-header .sub{font-family:var(--serif-body);font-style:italic;opacity:.82;font-size:.98rem}
+  .desc{text-align:center;font-family:var(--serif-body);opacity:.85;margin:18px 4px 8px}
+  .card{background:#fff;border-radius:var(--radius);padding:22px;box-shadow:var(--shadow);border:1px solid rgba(188,168,144,.18);margin-top:20px}
+  label{display:block;font-weight:600;font-size:.9rem;margin:12px 0 6px}
+  select,input{width:100%;font-family:var(--sans);font-size:1rem;color:var(--charcoal);padding:13px 15px;border:1.5px solid rgba(188,168,144,.45);border-radius:12px;background:#fff}
+  select:focus,input:focus{outline:none;border-color:var(--blush);box-shadow:0 0 0 3px var(--blush-soft)}
+  .btn{font-family:var(--sans);font-weight:600;font-size:1rem;border:none;cursor:pointer;padding:14px 24px;border-radius:999px;transition:transform .15s,box-shadow .15s;box-shadow:var(--shadow);width:100%}
+  .btn:hover{transform:translateY(-2px);box-shadow:var(--shadow-lg)}
+  .btn:active{transform:translateY(0)}
+  .btn-primary{background:var(--gold);color:#fff;margin-top:18px}
+  .btn-ghost{background:transparent;border:2px solid var(--taupe);color:var(--charcoal);box-shadow:none;margin-top:10px}
+  .result{margin-top:20px;background:linear-gradient(135deg,var(--cream),var(--blush-soft));border-radius:var(--radius);padding:24px;border:1px solid rgba(188,168,144,.25)}
+  .result .tag{display:inline-block;background:var(--gold);color:#fff;font-weight:600;font-size:.72rem;letter-spacing:.08em;text-transform:uppercase;padding:5px 13px;border-radius:999px;margin-bottom:12px}
+  .result h2{font-family:var(--serif);font-size:1.45rem;margin-bottom:6px;text-align:center}
+  .result .lead{font-family:var(--serif-body);opacity:.9;text-align:center;margin-bottom:8px}
+  .step{background:#fff;border-radius:14px;padding:16px 16px 16px 16px;margin-top:14px;border:1px solid rgba(188,168,144,.22);box-shadow:var(--shadow)}
+  .step .num{display:inline-flex;align-items:center;justify-content:center;width:26px;height:26px;border-radius:999px;background:var(--lilac);color:var(--charcoal);font-weight:700;font-size:.82rem;margin-right:8px;vertical-align:middle}
+  .step h3{font-family:var(--serif);font-size:1.08rem;display:inline;vertical-align:middle}
+  .step p{font-family:var(--serif-body);opacity:.9;margin-top:8px;font-size:.96rem}
+  .check-item{display:flex;align-items:flex-start;gap:11px;background:#fff;border-radius:12px;padding:12px 14px;margin-top:10px;border:1px solid rgba(188,168,144,.22);cursor:pointer;transition:background .15s}
+  .check-item:hover{background:var(--blush-soft)}
+  .check-item input{width:20px;height:20px;flex:0 0 auto;margin-top:2px;accent-color:var(--gold);cursor:pointer}
+  .check-item label{margin:0;font-weight:500;font-size:.95rem;cursor:pointer;font-family:var(--serif-body)}
+  .check-item input:checked + label{opacity:.55;text-decoration:line-through}
+  .emaildraft{background:#fff;border-radius:14px;padding:16px;margin-top:14px;border:1px dashed rgba(188,168,144,.5);font-family:var(--serif-body);font-size:.93rem;white-space:pre-wrap;line-height:1.55}
+  .section-title{font-weight:700;font-size:.74rem;letter-spacing:.1em;text-transform:uppercase;color:var(--taupe);margin-top:22px}
+  .empty{font-family:var(--serif-body);font-style:italic;opacity:.8;text-align:center;padding:14px 6px}
+  .toast{position:fixed;left:50%;bottom:28px;transform:translateX(-50%) translateY(20px);background:var(--charcoal);color:#fff;padding:12px 22px;border-radius:999px;font-weight:600;font-size:.92rem;opacity:0;pointer-events:none;transition:opacity .25s,transform .25s;box-shadow:var(--shadow-lg)}
+  .toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+  .progress{text-align:center;margin-top:16px;font-size:.9rem;font-weight:600}
+  .progress span{color:var(--gold)}
+  .app-footer{margin-top:38px;text-align:center;font-family:var(--serif-body);font-style:italic;opacity:.8;border-top:1px solid rgba(188,168,144,.3);padding-top:20px;font-size:.92rem}
+  .app-footer a{color:var(--gold);font-family:var(--sans);font-style:normal;font-weight:600;text-decoration:none}
+  @media (max-width:520px){.app-header h1{font-size:1.45rem}}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header class="app-header">
+    <div class="wordmark">Just Start Creators Club</div>
+    <h1>Freebie Delivery Planner</h1>
+    <div class="sub">Map how your lead magnet gets delivered — automatically</div>
+  </header>
+
+  <p class="desc">Tell me your setup and what you're giving away. I'll hand you a simple, step-by-step plan so your freebie shows up in her inbox — without you lifting a finger. 💛</p>
+
+  <div class="card">
+    <label for="tool">What's your email situation right now?</label>
+    <select id="tool">
+      <option value="none">I don't have an email tool yet</option>
+      <option value="free">I have a free email tool (MailerLite, etc.)</option>
+      <option value="bio">I use a link-in-bio (Stan, Beacons, Linktree)</option>
+    </select>
+
+    <label for="format">What format is your freebie?</label>
+    <select id="format">
+      <option value="pdf">A PDF (guide, checklist, workbook)</option>
+      <option value="canva">A Canva template</option>
+      <option value="video">A video or audio lesson</option>
+      <option value="bundle">A bundle (a few files together)</option>
+    </select>
+
+    <button class="btn btn-primary" id="go">Build My Delivery Plan</button>
+    <button class="btn btn-ghost" id="reset" style="display:none">Start Over</button>
+
+    <div id="out" class="empty">No tech overwhelm here, friend. Pick your two answers above and I'll walk you through every step. You've got this. 💛</div>
+  </div>
+
+  <footer class="app-footer">
+    Just Start. Perfect Not Required. 💛<br />
+    Just Start Creators Club
+  </footer>
+
+</div>
+
+<div class="toast" id="toast">Copied! 💛</div>
+
+<script>
+  var STORE_KEY='jscc_freebie_delivery';
+
+  var FORMAT_HOST={
+    pdf:{label:'PDF',host:'Upload your PDF to Google Drive, then set sharing to "Anyone with the link." Copy that link — that\'s your delivery link.'},
+    canva:{label:'Canva template',host:'In Canva, click Share → "Template link" and copy it. That single link lets her grab her own editable copy.'},
+    video:{label:'video or audio lesson',host:'Upload it as an unlisted YouTube video (or to Google Drive) and copy the link. Unlisted means only people with the link can watch.'},
+    bundle:{label:'bundle',host:'Put all your files into one Google Drive folder, set it to "Anyone with the link," and copy the folder link so everything arrives in one place.'}
+  };
+
+  function plan(tool,format){
+    var fmt=FORMAT_HOST[format];
+    var steps=[];
+    var subjectLine='Your '+fmt.label+' is here! 💛';
+    var setup, optin, deliveryNote;
+
+    if(tool==='none'){
+      setup='Sign up for a free email tool';
+      optin='Inside MailerLite, build a simple landing page (free plan includes one). Add a name + email box. That page IS your opt-in.';
+      deliveryNote='Turn on an automation: "When someone joins this group → send this email." MailerLite does the sending for you, 24/7.';
+      steps.push(['Create your free home base','Sign up for a free email tool like MailerLite (free up to ~1,000 subscribers). This is where her email address lands and where your freebie email lives. One account, set up once.']);
+    } else if(tool==='free'){
+      setup='Use the email tool you already have';
+      optin='In your tool, create (or reuse) a signup form or landing page. Connect it to a list called something like "Freebie — '+fmt.label+'."';
+      deliveryNote='Set up an automation: "When she joins this list → send the delivery email." Your tool handles every send automatically.';
+      steps.push(['Open your email tool','You\'re ahead of the game — you already have one. Create a list (or "group") just for this freebie so you can see exactly who grabbed it.']);
+    } else {
+      setup='Use your link-in-bio as the front door';
+      optin='In your link-in-bio (Stan, Beacons, Linktree), add a "freebie" block with an email capture box. People enter their email right there.';
+      deliveryNote='Connect that email box to your email tool (free MailerLite is perfect) OR use the built-in auto-delivery your bio tool offers. Either way, the email sends itself.';
+      steps.push(['Set up your link-in-bio capture','Add a freebie section to your link-in-bio with a name + email box. This is the easiest "front door" when most of your traffic comes from Instagram or TikTok.']);
+    }
+
+    steps.push(['Host your '+fmt.label,fmt.host]);
+    steps.push(['Connect the opt-in',optin]);
+    steps.push(['Write the auto-delivery email','This is the email she gets the second she signs up. '+deliveryNote+' Use the ready-made draft below — just paste in your link.']);
+    steps.push(['Test it like a real subscriber','Sign up with your own email (or a friend\'s). Make sure the email arrives, the link works, and the file opens. If it does — you\'re done. Truly. 💛']);
+
+    var email='Subject: '+subjectLine+'\n\n'+
+      'Hi friend,\n\n'+
+      'Yay — you\'re in! Here\'s the '+fmt.label+' you asked for:\n\n'+
+      '👉 [PASTE YOUR DELIVERY LINK HERE]\n\n'+
+      'Save this email so you can always find it. If the link ever gives you trouble, just hit reply and I\'ll sort it out.\n\n'+
+      'So glad you\'re here. Go make something — perfect not required. 💛\n\n'+
+      'Warmly,\n[Your Name]';
+
+    var checklist=[
+      'My '+fmt.label+' is hosted and the link works',
+      tool==='bio'?'My link-in-bio captures emails':'My opt-in form / landing page is live',
+      'My delivery email is written with the link pasted in',
+      'The automation is turned ON',
+      'I tested it with my own email and the file opened'
+    ];
+
+    return {steps:steps,email:email,checklist:checklist,setup:setup,fmtLabel:fmt.label};
+  }
+
+  function render(){
+    var tool=document.getElementById('tool').value;
+    var format=document.getElementById('format').value;
+    var p=plan(tool,format);
+
+    var html='<div class="result">'+
+      '<span class="tag" style="display:block;width:fit-content;margin:0 auto 12px">Your Delivery Plan</span>'+
+      '<h2>'+p.setup+'</h2>'+
+      '<p class="lead">A clear path to deliver your '+p.fmtLabel+' on autopilot. Follow it top to bottom. 💛</p>';
+
+    for(var i=0;i<p.steps.length;i++){
+      html+='<div class="step"><span class="num">'+(i+1)+'</span><h3>'+p.steps[i][0]+'</h3><p>'+p.steps[i][1]+'</p></div>';
+    }
+
+    html+='<div class="section-title">Your ready-to-paste delivery email</div>'+
+      '<div class="emaildraft" id="emailDraft">'+escapeHtml(p.email)+'</div>';
+
+    html+='<div class="section-title">Tick it off as you go</div>';
+    for(var j=0;j<p.checklist.length;j++){
+      var id='chk_'+j;
+      html+='<div class="check-item"><input type="checkbox" id="'+id+'" data-key="'+id+'"><label for="'+id+'">'+p.checklist[j]+'</label></div>';
+    }
+    html+='<div class="progress" id="progress"></div>';
+
+    html+='<button class="btn btn-primary" id="copyPlan" style="margin-top:18px">Copy My Delivery Plan</button>';
+    html+='</div>';
+
+    var out=document.getElementById('out');
+    out.className='';
+    out.innerHTML=html;
+
+    document.getElementById('reset').style.display='block';
+
+    wireChecklist(tool,format,p.checklist.length);
+    document.getElementById('copyPlan').addEventListener('click',function(){ copyPlan(p); });
+    updateProgress(p.checklist.length);
+  }
+
+  function escapeHtml(s){
+    return s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+  }
+
+  function stateKey(tool,format){ return STORE_KEY+'_'+tool+'_'+format; }
+
+  function wireChecklist(tool,format,count){
+    var key=stateKey(tool,format);
+    var saved={};
+    try{ saved=JSON.parse(localStorage.getItem(key)||'{}'); }catch(e){ saved={}; }
+    for(var i=0;i<count;i++){
+      var box=document.getElementById('chk_'+i);
+      if(!box)continue;
+      if(saved['chk_'+i]) box.checked=true;
+      box.addEventListener('change',function(){
+        try{
+          var cur={};
+          try{ cur=JSON.parse(localStorage.getItem(key)||'{}'); }catch(e){ cur={}; }
+          cur[this.getAttribute('data-key')]=this.checked;
+          localStorage.setItem(key,JSON.stringify(cur));
+        }catch(e){}
+        updateProgress(count);
+      });
+    }
+  }
+
+  function updateProgress(count){
+    var done=0;
+    for(var i=0;i<count;i++){
+      var box=document.getElementById('chk_'+i);
+      if(box&&box.checked)done++;
+    }
+    var el=document.getElementById('progress');
+    if(!el)return;
+    if(done===0){ el.innerHTML='Take it one step at a time. 💛'; }
+    else if(done===count){ el.innerHTML='🎉 <span>All done!</span> Your freebie is fully on autopilot. Go celebrate.'; }
+    else { el.innerHTML='You\'ve done <span>'+done+' of '+count+'</span> steps. Keep going!'; }
+  }
+
+  function copyPlan(p){
+    var lines=[];
+    lines.push('FREEBIE DELIVERY PLAN — Just Start Creators Club');
+    lines.push('Setup: '+p.setup);
+    lines.push('Format: '+p.fmtLabel);
+    lines.push('');
+    for(var i=0;i<p.steps.length;i++){
+      lines.push((i+1)+'. '+p.steps[i][0]);
+      lines.push('   '+p.steps[i][1]);
+      lines.push('');
+    }
+    lines.push('--- DELIVERY EMAIL ---');
+    lines.push(p.email);
+    lines.push('');
+    lines.push('--- CHECKLIST ---');
+    for(var j=0;j<p.checklist.length;j++){ lines.push('[ ] '+p.checklist[j]); }
+    lines.push('');
+    lines.push('Just Start. Perfect Not Required. 💛');
+    var text=lines.join('\n');
+
+    try{
+      if(navigator.clipboard&&navigator.clipboard.writeText){
+        navigator.clipboard.writeText(text).then(showToast,function(){ fallbackCopy(text); });
+      } else { fallbackCopy(text); }
+    }catch(e){ fallbackCopy(text); }
+  }
+
+  function fallbackCopy(text){
+    try{
+      var ta=document.createElement('textarea');
+      ta.value=text;ta.style.position='fixed';ta.style.opacity='0';
+      document.body.appendChild(ta);ta.focus();ta.select();
+      document.execCommand('copy');
+      document.body.removeChild(ta);
+      showToast();
+    }catch(e){}
+  }
+
+  var toastTimer;
+  function showToast(){
+    var t=document.getElementById('toast');
+    t.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer=setTimeout(function(){ t.classList.remove('show'); },1900);
+  }
+
+  function reset(){
+    document.getElementById('tool').selectedIndex=0;
+    document.getElementById('format').selectedIndex=0;
+    var out=document.getElementById('out');
+    out.className='empty';
+    out.innerHTML='No tech overwhelm here, friend. Pick your two answers above and I\'ll walk you through every step. You\'ve got this. 💛';
+    document.getElementById('reset').style.display='none';
+  }
+
+  document.getElementById('go').addEventListener('click',render);
+  document.getElementById('reset').addEventListener('click',reset);
+</script>
+</body>
+</html>

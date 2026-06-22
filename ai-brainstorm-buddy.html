@@ -1,0 +1,344 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>AI Brainstorm Buddy — Just Start Creators Club</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;600;700&family=Lora:ital,wght@0,400;0,500;1,400&family=Quicksand:wght@400;500;600;700&display=swap" rel="stylesheet" />
+<style>
+  :root{
+    --blush:#E3A9A1;--blush-soft:#F4DAD6;--cream:#FBF6EF;--mint:#B9DDC9;
+    --lilac:#CDB9DE;--taupe:#BCA890;--gold:#C9A53D;--charcoal:#403B38;
+    --serif:'Playfair Display',Georgia,serif;--serif-body:'Lora',Georgia,serif;
+    --sans:'Quicksand',-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;
+    --radius:16px;--radius-lg:20px;
+    --shadow:0 6px 20px rgba(64,59,56,.08);--shadow-lg:0 12px 32px rgba(64,59,56,.12);
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{font-family:var(--sans);color:var(--charcoal);background:var(--cream);line-height:1.6;-webkit-font-smoothing:antialiased}
+  .wrap{max-width:620px;margin:0 auto;padding:20px 18px 56px}
+  .app-header{background:linear-gradient(135deg,var(--blush-soft) 0%,var(--lilac) 55%,var(--blush) 100%);border-radius:var(--radius-lg);padding:24px 22px;box-shadow:var(--shadow);text-align:center;position:relative;overflow:hidden}
+  .app-header::after{content:"";position:absolute;top:-40px;right:-40px;width:130px;height:130px;background:radial-gradient(circle,rgba(201,165,61,.35),transparent 70%)}
+  .wordmark{font-weight:700;letter-spacing:.12em;text-transform:uppercase;font-size:.68rem;color:var(--charcoal);opacity:.75}
+  .app-header h1{font-family:var(--serif);font-weight:700;font-size:1.7rem;margin:6px 0 2px}
+  .app-header .sub{font-family:var(--serif-body);font-style:italic;opacity:.82;font-size:.98rem}
+  .desc{text-align:center;font-family:var(--serif-body);opacity:.85;margin:18px 4px 8px}
+  .card{background:#fff;border-radius:var(--radius);padding:22px;box-shadow:var(--shadow);border:1px solid rgba(188,168,144,.18);margin-top:20px}
+  label{display:block;font-weight:600;font-size:.9rem;margin:12px 0 6px}
+  select,input{width:100%;font-family:var(--sans);font-size:1rem;color:var(--charcoal);padding:13px 15px;border:1.5px solid rgba(188,168,144,.45);border-radius:12px;background:#fff}
+  select:focus,input:focus{outline:none;border-color:var(--blush);box-shadow:0 0 0 3px var(--blush-soft)}
+  .hint{font-size:.78rem;opacity:.65;margin-top:5px;font-family:var(--serif-body);font-style:italic}
+  .btn{font-family:var(--sans);font-weight:600;font-size:1rem;border:none;cursor:pointer;padding:14px 24px;border-radius:999px;transition:transform .15s,box-shadow .15s;box-shadow:var(--shadow);width:100%}
+  .btn:hover{transform:translateY(-2px);box-shadow:var(--shadow-lg)}
+  .btn:active{transform:translateY(0)}
+  .btn-primary{background:var(--gold);color:#fff;margin-top:18px}
+  .btn-ghost{background:transparent;border:2px solid var(--taupe);color:var(--charcoal);box-shadow:none;margin-top:10px}
+  .btn-row{display:flex;gap:10px;margin-top:10px}
+  .btn-row .btn{margin-top:0}
+  .empty{font-family:var(--serif-body);font-style:italic;opacity:.8;text-align:center;padding:18px 8px}
+  .results-head{display:flex;align-items:center;justify-content:space-between;margin-top:24px;gap:10px;flex-wrap:wrap}
+  .results-head h2{font-family:var(--serif);font-size:1.25rem}
+  .copy-all{font-family:var(--sans);font-weight:600;font-size:.82rem;background:var(--mint);color:var(--charcoal);border:none;cursor:pointer;padding:9px 16px;border-radius:999px;box-shadow:var(--shadow);transition:transform .15s}
+  .copy-all:hover{transform:translateY(-2px)}
+  .idea{background:linear-gradient(135deg,var(--cream),var(--blush-soft));border:1px solid rgba(188,168,144,.25);border-radius:var(--radius);padding:14px 16px;margin-top:12px;display:flex;align-items:flex-start;gap:12px;animation:rise .35s ease both}
+  .idea .num{flex:0 0 auto;width:26px;height:26px;border-radius:50%;background:var(--gold);color:#fff;font-weight:700;font-size:.82rem;display:flex;align-items:center;justify-content:center;margin-top:2px}
+  .idea .txt{font-family:var(--serif-body);font-size:1rem}
+  .idea .copy-one{margin-left:auto;flex:0 0 auto;background:transparent;border:none;cursor:pointer;font-size:1.05rem;opacity:.55;transition:opacity .15s;padding:2px 4px}
+  .idea .copy-one:hover{opacity:1}
+  @keyframes rise{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+  .prompt-box{margin-top:20px;background:#fff;border:1.5px dashed rgba(201,165,61,.55);border-radius:var(--radius);padding:16px}
+  .prompt-box h3{font-family:var(--serif);font-size:1.05rem;margin-bottom:6px}
+  .prompt-box p{font-family:var(--serif-body);font-size:.9rem;opacity:.85}
+  .prompt-text{font-family:var(--sans);font-size:.86rem;background:var(--cream);border-radius:12px;padding:12px 14px;margin-top:10px;white-space:pre-wrap;color:var(--charcoal);border:1px solid rgba(188,168,144,.25)}
+  .toast{position:fixed;left:50%;bottom:26px;transform:translateX(-50%) translateY(20px);background:var(--charcoal);color:#fff;font-family:var(--sans);font-weight:600;font-size:.9rem;padding:11px 22px;border-radius:999px;box-shadow:var(--shadow-lg);opacity:0;pointer-events:none;transition:opacity .25s,transform .25s;z-index:50}
+  .toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+  .app-footer{margin-top:38px;text-align:center;font-family:var(--serif-body);font-style:italic;opacity:.8;border-top:1px solid rgba(188,168,144,.3);padding-top:20px;font-size:.92rem}
+  .app-footer a{color:var(--gold);font-family:var(--sans);font-style:normal;font-weight:600;text-decoration:none}
+  @media (max-width:520px){.app-header h1{font-size:1.45rem}.btn-row{flex-direction:column}}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header class="app-header">
+    <div class="wordmark">Just Start Creators Club</div>
+    <h1>AI Brainstorm Buddy</h1>
+    <div class="sub">Feeling blank? Get instant ideas on demand</div>
+  </header>
+
+  <p class="desc">No more staring at a blinking cursor, lovely. Pick what you need ideas for, drop in a word if you like, and let's fill the well. 💛</p>
+
+  <div class="card">
+    <label for="kind">What shall we brainstorm?</label>
+    <select id="kind">
+      <option value="product">Product ideas</option>
+      <option value="content">Content ideas</option>
+      <option value="name">Business names</option>
+      <option value="offer">Offer angles</option>
+      <option value="freebie">Freebie ideas</option>
+      <option value="hook">Post hooks</option>
+    </select>
+
+    <label for="kw">Your niche or keyword <span style="font-weight:400;opacity:.6">(optional)</span></label>
+    <input id="kw" type="text" placeholder="e.g. faith, planners, busy mums, recipes…" autocomplete="off" />
+    <div class="hint">Leave it blank for surprise ideas, or add a word to make them yours.</div>
+
+    <button class="btn btn-primary" id="go">Brainstorm Ideas ✨</button>
+    <div class="btn-row">
+      <button class="btn btn-ghost" id="more" style="display:none">Give me 10 more</button>
+      <button class="btn btn-ghost" id="reset" style="display:none">Reset</button>
+    </div>
+
+    <div id="out">
+      <div class="empty">Your idea well is full and waiting — tap Brainstorm and watch them tumble out. There are no bad ideas here. 💛</div>
+    </div>
+
+    <div id="prompt" style="display:none"></div>
+  </div>
+
+  <footer class="app-footer">
+    Just Start. Perfect Not Required. 💛<br />
+    Just Start Creators Club
+  </footer>
+
+</div>
+
+<div class="toast" id="toast">Copied! 💛</div>
+
+<script>
+  /* ---------- idea banks ---------- */
+  /* {K} is replaced with the user's keyword (or a gentle default). {Kt} is title-cased. */
+  var BANKS = {
+    product:[
+      "A printable {K} planner people can use on day one",
+      "A {K} starter kit bundle (templates + checklist + quick-start guide)",
+      "A 7-day {K} mini course delivered by email",
+      "A {K} workbook with prompts and fill-in pages",
+      "A set of {K} social media templates in Canva",
+      "A {K} habit tracker (printable + digital versions)",
+      "A short {K} ebook that solves one specific problem",
+      "A {K} cheat sheet poster for quick reference",
+      "A 30-day {K} challenge with daily tasks",
+      "A {K} resource library or vault of saved links",
+      "A {K} journal with guided weekly reflections",
+      "A done-for-you {K} swipe file (copy you can reuse)",
+      "A {K} meal/plan/budget calculator spreadsheet",
+      "A {K} sticker or printable art pack",
+      "A {K} membership with one fresh resource each month",
+      "A {K} checklist that turns overwhelm into steps",
+      "A {K} audio or affirmation pack to listen to daily",
+      "A {K} toolkit for beginners who feel totally lost"
+    ],
+    content:[
+      "The biggest myth about {K} (and the truth)",
+      "3 mistakes I made when I started with {K}",
+      "A day in the life of someone learning {K}",
+      "Before & after: my {K} journey so far",
+      "5 free tools that make {K} so much easier",
+      "What I wish I knew before starting {K}",
+      "A beginner's checklist for {K}",
+      "Answering the question you're too shy to ask about {K}",
+      "How I stay consistent with {K} on busy weeks",
+      "The simplest first step to start {K} today",
+      "My honest review of trying {K} for 30 days",
+      "Quick {K} tip that takes under 5 minutes",
+      "Things nobody tells you about {K}",
+      "A gentle pep talk for anyone scared to start {K}",
+      "How {K} fits into a faith-led, full life",
+      "Turn your {K} flop into a lesson (story time)",
+      "3 ways to make {K} feel less overwhelming",
+      "Behind the scenes of my {K} process"
+    ],
+    name:[
+      "The {Kt} Nook",
+      "{Kt} & Co.",
+      "Simply {Kt}",
+      "The {Kt} Lab",
+      "Bright {Kt}",
+      "{Kt} Made Easy",
+      "The Daily {Kt}",
+      "Hello {Kt}",
+      "{Kt} Bloom",
+      "The {Kt} Society",
+      "Cozy {Kt} Studio",
+      "{Kt} Haven",
+      "Little {Kt} Wins",
+      "The {Kt} Edit",
+      "Rooted in {Kt}",
+      "{Kt} & Grace",
+      "The {Kt} Collective",
+      "Start with {Kt}"
+    ],
+    offer:[
+      "A free {K} taster that leads into a paid version",
+      "A 'done in a weekend' {K} package",
+      "A {K} bundle: 3 small things priced as one juicy deal",
+      "A pay-what-you-can {K} starter offer",
+      "A {K} VIP day — one focused session, big result",
+      "A {K} subscription billed monthly for steady income",
+      "A {K} fast-track for people who want results now",
+      "A beginner {K} tier and a deluxe {K} tier",
+      "A limited 'founding member' {K} price for early supporters",
+      "A {K} workshop replay sold as an evergreen product",
+      "A {K} template + a short how-to call to set it up",
+      "A {K} bonus stack that makes saying yes easy",
+      "A seasonal {K} edition (back-to-school, new year, etc.)",
+      "A {K} group cohort that starts on a set date",
+      "An 'I'll do it with you' {K} coaching add-on",
+      "A {K} mini-offer under $20 to build trust first"
+    ],
+    freebie:[
+      "A one-page {K} cheat sheet",
+      "A {K} checklist they can print and tick off",
+      "A 5-day {K} email mini course",
+      "A {K} template they can copy and customise",
+      "A {K} quiz with a tailored result",
+      "A {K} swipe file of words/captions to reuse",
+      "A {K} starter guide PDF",
+      "A {K} planner page or printable",
+      "A {K} resource list of free tools",
+      "A {K} workbook sample (a few pages of a bigger thing)",
+      "A {K} audio pep talk or affirmation track",
+      "A {K} wallpaper or pretty desktop background",
+      "A {K} 'where to start' roadmap graphic",
+      "A {K} bingo or challenge card",
+      "A {K} script they can copy-paste",
+      "A short {K} video tutorial or walkthrough"
+    ],
+    hook:[
+      "Nobody told me this about {K}…",
+      "If you're starting {K}, please read this first.",
+      "I almost gave up on {K}. Here's what changed.",
+      "The {K} tip I wish I'd found sooner 👇",
+      "Stop doing {K} the hard way.",
+      "You don't need to be perfect at {K} to start.",
+      "This took my {K} from messy to easy.",
+      "POV: you finally started {K} 💛",
+      "3 words that fixed my {K} struggle.",
+      "Save this if {K} overwhelms you.",
+      "I tried {K} so you don't have to.",
+      "Here's your sign to start {K} today.",
+      "The {K} mistake everyone makes (and the fix).",
+      "Unpopular opinion about {K}…",
+      "What I'd do differently if I started {K} again.",
+      "Read this before you spend a penny on {K}."
+    ]
+  };
+
+  /* friendly default keyword per category when input is blank */
+  var DEFAULTS = {
+    product:"your topic", content:"your niche", name:"your craft",
+    offer:"your offer", freebie:"your topic", hook:"your topic"
+  };
+  var TAGS = {
+    product:"Product Ideas", content:"Content Ideas", name:"Business Names",
+    offer:"Offer Angles", freebie:"Freebie Ideas", hook:"Post Hooks"
+  };
+
+  function titleCase(s){
+    return s.replace(/\w\S*/g,function(t){return t.charAt(0).toUpperCase()+t.slice(1);});
+  }
+  function shuffle(arr){
+    var a=arr.slice();
+    for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1));var x=a[i];a[i]=a[j];a[j]=x;}
+    return a;
+  }
+  function fill(tmpl,kw){
+    var k=kw||DEFAULTS[currentKind]||"your topic";
+    return tmpl.replace(/\{Kt\}/g,titleCase(k)).replace(/\{K\}/g,k);
+  }
+
+  var currentKind="product";
+  var currentList=[];
+
+  function generate(){
+    currentKind=document.getElementById('kind').value;
+    var kw=document.getElementById('kw').value.trim();
+    var n=7+Math.floor(Math.random()*4); /* 7–10 ideas */
+    var bank=shuffle(BANKS[currentKind]).slice(0,n);
+    currentList=bank.map(function(t){return fill(t,kw);});
+    render();
+    buildPrompt(kw);
+    document.getElementById('more').style.display='block';
+    document.getElementById('reset').style.display='block';
+    document.getElementById('prompt').style.display='block';
+  }
+
+  function render(){
+    var html='<div class="results-head"><h2>'+TAGS[currentKind]+'</h2>'+
+      '<button class="copy-all" id="copyAll">Copy all 💛</button></div>';
+    currentList.forEach(function(idea,i){
+      html+='<div class="idea"><div class="num">'+(i+1)+'</div>'+
+        '<div class="txt">'+escapeHtml(idea)+'</div>'+
+        '<button class="copy-one" title="Copy this one" data-i="'+i+'">⧉</button></div>';
+    });
+    document.getElementById('out').innerHTML=html;
+
+    document.getElementById('copyAll').addEventListener('click',function(){
+      copy(currentList.map(function(t,i){return (i+1)+'. '+t;}).join('\n'));
+    });
+    var ones=document.querySelectorAll('.copy-one');
+    for(var i=0;i<ones.length;i++){
+      ones[i].addEventListener('click',function(){copy(currentList[+this.getAttribute('data-i')]);});
+    }
+  }
+
+  function buildPrompt(kw){
+    var topic=kw||DEFAULTS[currentKind]||"my topic";
+    var what=TAGS[currentKind].toLowerCase();
+    var p='Act as a friendly creative partner. Brainstorm 15 fresh '+what+
+      ' for a beginner woman creator in the "'+topic+'" space. '+
+      'Keep them simple, doable, and encouraging — assume she is just starting out. '+
+      'Number them and add a one-line "why this works" for each.';
+    document.getElementById('prompt').innerHTML=
+      '<div class="prompt-box"><h3>Take it further with AI ✨</h3>'+
+      '<p>Want even more? Copy this prompt into ChatGPT or Claude and keep the ideas flowing.</p>'+
+      '<div class="prompt-text" id="ptext">'+escapeHtml(p)+'</div>'+
+      '<button class="btn btn-ghost" id="copyPrompt" style="margin-top:12px">Copy this prompt</button></div>';
+    document.getElementById('copyPrompt').addEventListener('click',function(){copy(p);});
+  }
+
+  function escapeHtml(s){
+    return s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+  }
+
+  function copy(text){
+    if(navigator.clipboard && navigator.clipboard.writeText){
+      navigator.clipboard.writeText(text).then(showToast,fallbackCopy.bind(null,text));
+    } else { fallbackCopy(text); }
+  }
+  function fallbackCopy(text){
+    var ta=document.createElement('textarea');
+    ta.value=text;ta.style.position='fixed';ta.style.opacity='0';
+    document.body.appendChild(ta);ta.focus();ta.select();
+    try{document.execCommand('copy');showToast();}catch(e){}
+    document.body.removeChild(ta);
+  }
+  var toastTimer;
+  function showToast(){
+    var t=document.getElementById('toast');
+    t.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer=setTimeout(function(){t.classList.remove('show');},1600);
+  }
+
+  function reset(){
+    document.getElementById('kw').value='';
+    document.getElementById('kind').selectedIndex=0;
+    currentList=[];
+    document.getElementById('out').innerHTML=
+      '<div class="empty">Fresh start, fresh ideas. Tap Brainstorm whenever you\'re ready. 💛</div>';
+    document.getElementById('prompt').style.display='none';
+    document.getElementById('prompt').innerHTML='';
+    document.getElementById('more').style.display='none';
+    document.getElementById('reset').style.display='none';
+  }
+
+  document.getElementById('go').addEventListener('click',generate);
+  document.getElementById('more').addEventListener('click',generate);
+  document.getElementById('reset').addEventListener('click',reset);
+</script>
+</body>
+</html>

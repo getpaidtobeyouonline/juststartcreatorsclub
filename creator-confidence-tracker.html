@@ -1,0 +1,291 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Creator Confidence Tracker — Just Start Creators Club</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;600;700&family=Lora:ital,wght@0,400;0,500;1,400&family=Quicksand:wght@400;500;600;700&display=swap" rel="stylesheet" />
+<style>
+  :root{
+    --blush:#E3A9A1;--blush-soft:#F4DAD6;--cream:#FBF6EF;--mint:#B9DDC9;
+    --lilac:#CDB9DE;--taupe:#BCA890;--gold:#C9A53D;--charcoal:#403B38;
+    --serif:'Playfair Display',Georgia,serif;--serif-body:'Lora',Georgia,serif;
+    --sans:'Quicksand',-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;
+    --radius:16px;--radius-lg:20px;
+    --shadow:0 6px 20px rgba(64,59,56,.08);--shadow-lg:0 12px 32px rgba(64,59,56,.12);
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{font-family:var(--sans);color:var(--charcoal);background:var(--cream);line-height:1.6;-webkit-font-smoothing:antialiased}
+  .wrap{max-width:620px;margin:0 auto;padding:20px 18px 56px}
+  .app-header{background:linear-gradient(135deg,var(--blush-soft) 0%,var(--lilac) 55%,var(--blush) 100%);border-radius:var(--radius-lg);padding:24px 22px;box-shadow:var(--shadow);text-align:center;position:relative;overflow:hidden}
+  .app-header::after{content:"";position:absolute;top:-40px;right:-40px;width:130px;height:130px;background:radial-gradient(circle,rgba(201,165,61,.35),transparent 70%)}
+  .wordmark{font-weight:700;letter-spacing:.12em;text-transform:uppercase;font-size:.68rem;color:var(--charcoal);opacity:.75}
+  .app-header h1{font-family:var(--serif);font-weight:700;font-size:1.7rem;margin:6px 0 2px}
+  .app-header .sub{font-family:var(--serif-body);font-style:italic;opacity:.82;font-size:.98rem}
+  .desc{text-align:center;font-family:var(--serif-body);opacity:.85;margin:18px 4px 8px}
+  .card{background:#fff;border-radius:var(--radius);padding:22px;box-shadow:var(--shadow);border:1px solid rgba(188,168,144,.18);margin-top:20px}
+  .card h3{font-family:var(--serif);font-weight:600;font-size:1.15rem;margin-bottom:4px}
+  .card .hint{font-family:var(--serif-body);font-style:italic;opacity:.8;font-size:.9rem;margin-bottom:6px}
+  label{display:block;font-weight:600;font-size:.9rem;margin:12px 0 6px}
+  select,input,textarea{width:100%;font-family:var(--sans);font-size:1rem;color:var(--charcoal);padding:13px 15px;border:1.5px solid rgba(188,168,144,.45);border-radius:12px;background:#fff}
+  textarea{resize:vertical;min-height:54px;line-height:1.5}
+  select:focus,input:focus,textarea:focus{outline:none;border-color:var(--blush);box-shadow:0 0 0 3px var(--blush-soft)}
+  .btn{font-family:var(--sans);font-weight:600;font-size:1rem;border:none;cursor:pointer;padding:14px 24px;border-radius:999px;transition:transform .15s,box-shadow .15s;box-shadow:var(--shadow);width:100%}
+  .btn:hover{transform:translateY(-2px);box-shadow:var(--shadow-lg)}
+  .btn:active{transform:translateY(0)}
+  .btn-primary{background:var(--gold);color:#fff;margin-top:18px}
+  .btn-ghost{background:transparent;border:2px solid var(--taupe);color:var(--charcoal);box-shadow:none;margin-top:10px}
+  .btn-soft{background:var(--mint);color:var(--charcoal);margin-top:18px}
+  .result{margin-top:20px;background:linear-gradient(135deg,var(--cream),var(--blush-soft));border-radius:var(--radius);padding:24px;text-align:center;border:1px solid rgba(188,168,144,.25)}
+  .result .tag{display:inline-block;background:var(--gold);color:#fff;font-weight:600;font-size:.72rem;letter-spacing:.08em;text-transform:uppercase;padding:5px 13px;border-radius:999px;margin-bottom:12px}
+  .result h2{font-family:var(--serif);font-size:1.35rem;margin-bottom:8px;line-height:1.35}
+  .result p{font-family:var(--serif-body);opacity:.9}
+  .result .why{margin-top:12px;font-size:.9rem;font-style:italic;opacity:.8}
+  .empty{font-family:var(--serif-body);font-style:italic;opacity:.8;text-align:center;padding:8px 0}
+  .count{text-align:center;margin:4px 0 16px;font-size:.95rem;font-weight:600;color:var(--charcoal)}
+  .count span{color:var(--gold);font-size:1.05rem}
+  .wall{list-style:none;display:flex;flex-direction:column;gap:10px;margin-top:6px}
+  .win{background:linear-gradient(135deg,#fff,var(--cream));border:1px solid rgba(185,221,201,.6);border-left:5px solid var(--mint);border-radius:12px;padding:13px 15px;display:flex;align-items:flex-start;gap:10px;box-shadow:var(--shadow)}
+  .win .star{font-size:1.1rem;line-height:1.4}
+  .win .body{flex:1}
+  .win .txt{font-weight:600;font-size:.98rem}
+  .win .date{font-family:var(--serif-body);font-style:italic;opacity:.7;font-size:.8rem;margin-top:2px}
+  .win .del{background:none;border:none;cursor:pointer;color:var(--taupe);font-size:1.05rem;padding:2px 4px;line-height:1;flex-shrink:0}
+  .win .del:hover{color:var(--blush)}
+  .divider{display:flex;align-items:center;gap:12px;margin:26px 0 4px;color:var(--taupe);font-family:var(--serif-body);font-style:italic;font-size:.85rem;letter-spacing:.04em;text-transform:uppercase}
+  .divider::before,.divider::after{content:"";flex:1;height:1px;background:rgba(188,168,144,.4)}
+  .app-footer{margin-top:38px;text-align:center;font-family:var(--serif-body);font-style:italic;opacity:.8;border-top:1px solid rgba(188,168,144,.3);padding-top:20px;font-size:.92rem}
+  .app-footer a{color:var(--gold);font-family:var(--sans);font-style:normal;font-weight:600;text-decoration:none}
+  @media (max-width:520px){.app-header h1{font-size:1.45rem}}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header class="app-header">
+    <div class="wordmark">Just Start Creators Club</div>
+    <h1>Creator Confidence Tracker</h1>
+    <div class="sub">Log your progress and reframe self-doubt as you grow</div>
+  </header>
+
+  <p class="desc">Every win counts, sweet friend — even the tiny ones. Log your milestones, build your confidence wall, and when doubt creeps in, let's reframe it together. 💛</p>
+
+  <!-- LOG A WIN -->
+  <div class="card">
+    <h3>Log a Win 🌟</h3>
+    <p class="hint">Big or small — if it moved you forward, it belongs here.</p>
+    <label for="winText">What did you do?</label>
+    <textarea id="winText" placeholder="e.g. Posted for the very first time · Made my first sale · Hit publish on my product"></textarea>
+    <button class="btn btn-primary" id="addWin">Add to My Confidence Wall</button>
+  </div>
+
+  <!-- CONFIDENCE WALL -->
+  <div class="card">
+    <h3>My Confidence Wall 🧱💛</h3>
+    <div class="count" id="count"></div>
+    <ul class="wall" id="wall"></ul>
+    <div id="wallEmpty" class="empty">Your wall is waiting for its first win, gorgeous. Showing up to read this? That already counts. Add one above. 💛</div>
+    <button class="btn btn-ghost" id="clearAll" style="display:none">Clear my whole wall</button>
+  </div>
+
+  <div class="divider">When doubt shows up</div>
+
+  <!-- REFRAME A DOUBT -->
+  <div class="card">
+    <h3>Reframe a Doubt 💭➡️💛</h3>
+    <p class="hint">Feeling that wobble? Tap below for a gentle truth to hold onto. (Optional: tell me what you're feeling first.)</p>
+    <label for="doubtText">What's the doubt? <span style="font-weight:400;opacity:.7">(optional)</span></label>
+    <input id="doubtText" type="text" placeholder="e.g. Who am I to do this? · It's not good enough yet" />
+    <button class="btn btn-soft" id="reframeBtn">Reframe This Doubt</button>
+    <button class="btn btn-ghost" id="reframeAgain" style="display:none">Give Me Another Truth</button>
+
+    <div id="reframeOut" class="empty" style="margin-top:18px">You are allowed to be a beginner. That's exactly where every creator starts. 💛</div>
+  </div>
+
+  <footer class="app-footer">
+    Just Start. Perfect Not Required. 💛<br />
+    Just Start Creators Club
+  </footer>
+
+</div>
+
+<script>
+  var KEY='jscc_confidence_wall';
+
+  /* ---------- rich reframe bank ---------- */
+  var REFRAMES=[
+    ["“I'm not ready yet.”","Ready is a feeling that shows up AFTER you start, not before. You begin, and readiness catches up. Just start."],
+    ["“Who am I to do this?”","Who are you NOT to? Someone out there needs exactly what you carry, in your voice, the way only you can give it."],
+    ["“It's not good enough.”","Good enough and shared beats perfect and hidden, every single time. Version one is still a win."],
+    ["“People will judge me.”","The right people will cheer for you. The ones who judge were never your people anyway. Keep going for the ones who need you."],
+    ["“Someone already does this.”","And yet no one does it as YOU. Your story, your spin, your heart — that's the part that can't be copied."],
+    ["“What if I fail?”","What if it works? And even if it wobbles — that's not failure, that's data. You'll know more than you did yesterday."],
+    ["“I don't know enough yet.”","You know enough to take the next single step. You don't need the whole staircase, just the step in front of you."],
+    ["“My work looks amateur.”","Every expert's early work looked amateur too. You're not behind — you're in the chapter they all had to walk through."],
+    ["“No one will care.”","One person caring is enough to matter. Show up for the one, and the rest tends to follow."],
+    ["“I'm too late to start.”","The best time was years ago. The second best time is right now. Late starters finish too — and they finish."],
+    ["“I'll embarrass myself.”","Courage in public is magnetic. People remember the woman who tried far more kindly than you fear they will."],
+    ["“I keep comparing myself.”","Her chapter 20 is not your chapter 2. Eyes on your own page, love — your pace is the right pace."],
+    ["“I don't have the right tools.”","You have hands, a heart, and a phone. That's been enough for thousands before you. Start with what's in front of you."],
+    ["“I always quit halfway.”","You're not the same woman who quit before. Showing up today is proof you're already rewriting that story."],
+    ["“I'm scared to charge money.”","Your gift has value, and charging for it lets you keep showing up. A brave price honors the work you put in."],
+    ["“Nobody bought it.”","A quiet launch is still a launch — and now you know what to tweak. Selling is a skill you're learning, not a verdict on your worth."],
+    ["“I feel like a fraud.”","Feeling like a fraud usually means you're growing into something new. Even the women you admire feel it. You belong here."],
+    ["“What if I run out of ideas?”","Ideas come from doing, not from waiting. The more you create, the more shows up. The well refills as you draw from it."],
+    ["“I should be further by now.”","There is no 'should.' You're exactly where your effort has brought you, and you're still moving. That's the whole game."],
+    ["“I'm overwhelmed.”","You don't have to do it all — just the next ONE thing. Shrink it down until it feels doable, then begin there."],
+    ["“My first try was messy.”","Messy means you started, and started is everything. You can't edit a blank page. Polish comes later — show up first."],
+    ["“They have more followers than me.”","Numbers aren't worth — connection is. A small, warm room of people who trust you beats a stadium that scrolls past."],
+    ["“I'm afraid of being seen.”","Being seen is how the right people find you. You were not made to stay hidden, friend. Let them see you try."],
+    ["“What if I'm not talented enough?”","Talent is overrated; consistency wins. The woman who keeps going beats the 'naturally gifted' one who stops. Just keep going."],
+    ["“I feel behind everyone else.”","Comparison is borrowing someone else's middle and judging your beginning. Your timeline is yours, and it's right on time."],
+    ["“I don't feel confident at all.”","Confidence is built, not born — and you build it by doing the scary thing, then surviving it. Each win stacks the next."],
+    ["“What if people unfollow me?”","Then they made room for the ones meant to stay. You can't shrink yourself small enough to keep everyone. Be fully you."],
+    ["“It took me so long to finish.”","It's finished — that's what matters. Slow and done beats fast and never. Be proud you crossed the line."]
+  ];
+
+  /* gentle truths used when no specific doubt is typed */
+  var TRUTHS=[
+    "You are allowed to be a beginner. Every creator you admire started exactly here. 💛",
+    "Showing up imperfectly is still showing up. That's the brave part, and you did it.",
+    "Your only job today is the next small step. The rest will reveal itself.",
+    "Done beats perfect. Always has, always will. Hit publish, love.",
+    "You don't need permission to begin. Consider this your nudge. Just start.",
+    "The woman who keeps going wins — and that woman is you, right now.",
+    "Progress, not perfection. You're further than the version of you who hadn't tried.",
+    "God didn't give you this nudge to leave you stuck. Take the step; grace meets you there.",
+    "You are not behind. You are becoming. Be patient with the woman you're growing into.",
+    "Your voice matters precisely because it's yours. Use it, friend.",
+    "Confidence comes from kept promises to yourself. Keep one tiny one today.",
+    "Someone out there is waiting for exactly what you're afraid to share. Share it anyway."
+  ];
+
+  /* ---------- storage helpers ---------- */
+  function load(){
+    try{ return JSON.parse(localStorage.getItem(KEY)||'[]'); }
+    catch(e){ return []; }
+  }
+  function save(arr){
+    try{ localStorage.setItem(KEY,JSON.stringify(arr)); }
+    catch(e){}
+  }
+  function fmtDate(ts){
+    try{
+      var d=new Date(ts);
+      return d.toLocaleDateString(undefined,{month:'short',day:'numeric',year:'numeric'});
+    }catch(e){ return ''; }
+  }
+  function esc(s){
+    return String(s).replace(/[&<>"']/g,function(c){
+      return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];
+    });
+  }
+
+  /* ---------- confidence wall render ---------- */
+  function render(){
+    var wins=load();
+    var wall=document.getElementById('wall');
+    var empty=document.getElementById('wallEmpty');
+    var count=document.getElementById('count');
+    var clearBtn=document.getElementById('clearAll');
+    wall.innerHTML='';
+
+    if(!wins.length){
+      empty.style.display='block';
+      count.innerHTML='';
+      clearBtn.style.display='none';
+      return;
+    }
+
+    empty.style.display='none';
+    clearBtn.style.display='block';
+    count.innerHTML='You’ve stacked <span>'+wins.length+'</span> win'+(wins.length>1?'s':'')+' on your wall. Look at you go! 💛';
+
+    for(var i=wins.length-1;i>=0;i--){
+      var w=wins[i];
+      var li=document.createElement('li');
+      li.className='win';
+      li.innerHTML='<span class="star">🌟</span>'+
+        '<div class="body"><div class="txt">'+esc(w.text)+'</div>'+
+        '<div class="date">'+fmtDate(w.ts)+'</div></div>'+
+        '<button class="del" data-id="'+w.id+'" title="Remove this win" aria-label="Remove this win">✕</button>';
+      wall.appendChild(li);
+    }
+  }
+
+  function addWin(){
+    var inp=document.getElementById('winText');
+    var text=inp.value.trim();
+    if(!text){
+      inp.focus();
+      inp.style.borderColor='var(--blush)';
+      setTimeout(function(){ inp.style.borderColor=''; },1200);
+      return;
+    }
+    var wins=load();
+    wins.push({id:Date.now()+''+Math.floor(Math.random()*1000),text:text,ts:Date.now()});
+    save(wins);
+    inp.value='';
+    render();
+  }
+
+  function delWin(id){
+    var wins=load().filter(function(w){ return w.id!==id; });
+    save(wins);
+    render();
+  }
+
+  function clearAll(){
+    if(confirm('Clear your whole confidence wall? This can’t be undone, love.')){
+      save([]);
+      render();
+    }
+  }
+
+  /* ---------- reframe feature ---------- */
+  var lastReframe=-1;
+  function reframe(){
+    var typed=document.getElementById('doubtText').value.trim();
+    var out=document.getElementById('reframeOut');
+    var idx;
+
+    if(typed){
+      idx=Math.floor(Math.random()*REFRAMES.length);
+      if(REFRAMES.length>1){ while(idx===lastReframe){ idx=Math.floor(Math.random()*REFRAMES.length); } }
+      lastReframe=idx;
+      var r=REFRAMES[idx];
+      out.className='';
+      out.innerHTML='<div class="result"><span class="tag">Gentle Reframe</span>'+
+        '<h2>'+esc(typed)+'</h2>'+
+        '<p>'+r[1]+'</p>'+
+        '<p class="why">Breathe that in. Now go do the small next thing. 💛</p></div>';
+    }else{
+      idx=Math.floor(Math.random()*TRUTHS.length);
+      lastReframe=-1;
+      out.className='';
+      out.innerHTML='<div class="result"><span class="tag">A Truth For You</span>'+
+        '<h2>'+TRUTHS[idx]+'</h2>'+
+        '<p class="why">You’ve got this, sweet friend. 💛</p></div>';
+    }
+    document.getElementById('reframeAgain').style.display='block';
+  }
+
+  /* ---------- wire up ---------- */
+  document.getElementById('addWin').addEventListener('click',addWin);
+  document.getElementById('winText').addEventListener('keydown',function(e){
+    if((e.metaKey||e.ctrlKey)&&e.key==='Enter'){ addWin(); }
+  });
+  document.getElementById('clearAll').addEventListener('click',clearAll);
+  document.getElementById('reframeBtn').addEventListener('click',reframe);
+  document.getElementById('reframeAgain').addEventListener('click',reframe);
+  document.getElementById('wall').addEventListener('click',function(e){
+    var b=e.target.closest('.del');
+    if(b){ delWin(b.getAttribute('data-id')); }
+  });
+
+  render();
+</script>
+</body>
+</html>

@@ -1,0 +1,314 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Founder Focus Dashboard — Just Start Creators Club</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;600;700&family=Lora:ital,wght@0,400;0,500;1,400&family=Quicksand:wght@400;500;600;700&display=swap" rel="stylesheet" />
+<style>
+  :root{
+    --blush:#E3A9A1;--blush-soft:#F4DAD6;--cream:#FBF6EF;--mint:#B9DDC9;
+    --lilac:#CDB9DE;--taupe:#BCA890;--gold:#C9A53D;--charcoal:#403B38;
+    --serif:'Playfair Display',Georgia,serif;--serif-body:'Lora',Georgia,serif;
+    --sans:'Quicksand',-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;
+    --radius:16px;--radius-lg:20px;
+    --shadow:0 6px 20px rgba(64,59,56,.08);--shadow-lg:0 12px 32px rgba(64,59,56,.12);
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{font-family:var(--sans);color:var(--charcoal);background:var(--cream);line-height:1.6;-webkit-font-smoothing:antialiased}
+  .wrap{max-width:620px;margin:0 auto;padding:20px 18px 56px}
+  .app-header{background:linear-gradient(135deg,var(--blush-soft) 0%,var(--lilac) 55%,var(--blush) 100%);border-radius:var(--radius-lg);padding:24px 22px;box-shadow:var(--shadow);text-align:center;position:relative;overflow:hidden}
+  .app-header::after{content:"";position:absolute;top:-40px;right:-40px;width:130px;height:130px;background:radial-gradient(circle,rgba(201,165,61,.35),transparent 70%)}
+  .wordmark{font-weight:700;letter-spacing:.12em;text-transform:uppercase;font-size:.68rem;color:var(--charcoal);opacity:.75}
+  .app-header h1{font-family:var(--serif);font-weight:700;font-size:1.7rem;margin:6px 0 2px}
+  .app-header .sub{font-family:var(--serif-body);font-style:italic;opacity:.82;font-size:.98rem}
+  .desc{text-align:center;font-family:var(--serif-body);opacity:.85;margin:18px 4px 8px}
+  .card{background:#fff;border-radius:var(--radius);padding:22px;box-shadow:var(--shadow);border:1px solid rgba(188,168,144,.18);margin-top:20px}
+  label{display:block;font-weight:600;font-size:.9rem;margin:12px 0 6px}
+  select,input{width:100%;font-family:var(--sans);font-size:1rem;color:var(--charcoal);padding:13px 15px;border:1.5px solid rgba(188,168,144,.45);border-radius:12px;background:#fff}
+  select:focus,input:focus{outline:none;border-color:var(--blush);box-shadow:0 0 0 3px var(--blush-soft)}
+  .hint{font-family:var(--serif-body);font-style:italic;font-size:.82rem;opacity:.7;margin-top:5px}
+  .btn{font-family:var(--sans);font-weight:600;font-size:1rem;border:none;cursor:pointer;padding:14px 24px;border-radius:999px;transition:transform .15s,box-shadow .15s;box-shadow:var(--shadow);width:100%}
+  .btn:hover{transform:translateY(-2px);box-shadow:var(--shadow-lg)}
+  .btn:active{transform:translateY(0)}
+  .btn-primary{background:var(--gold);color:#fff;margin-top:18px}
+  .btn-ghost{background:transparent;border:2px solid var(--taupe);color:var(--charcoal);box-shadow:none;margin-top:10px}
+  .empty{font-family:var(--serif-body);font-style:italic;opacity:.8;text-align:center;padding:8px 0}
+
+  /* Dashboard view */
+  .greeting{text-align:center;margin-bottom:4px}
+  .greeting .hello{font-family:var(--serif);font-size:1.5rem;font-weight:700}
+  .greeting .date{font-family:var(--serif-body);font-style:italic;opacity:.75;font-size:.9rem;margin-top:2px}
+
+  .bigrock{margin-top:20px;background:linear-gradient(135deg,var(--cream),var(--blush-soft));border-radius:var(--radius);padding:24px;text-align:center;border:1px solid rgba(188,168,144,.25)}
+  .bigrock .tag{display:inline-block;background:var(--gold);color:#fff;font-weight:600;font-size:.72rem;letter-spacing:.08em;text-transform:uppercase;padding:5px 13px;border-radius:999px;margin-bottom:12px}
+  .bigrock h2{font-family:var(--serif);font-size:1.55rem;line-height:1.3}
+
+  .intention{margin-top:18px;background:#fff;border-radius:var(--radius);padding:18px 20px;border-left:5px solid var(--lilac);box-shadow:var(--shadow)}
+  .intention .lbl{font-weight:600;font-size:.72rem;letter-spacing:.08em;text-transform:uppercase;opacity:.65;margin-bottom:6px}
+  .intention p{font-family:var(--serif-body);font-style:italic;font-size:1.05rem}
+
+  .section-title{font-family:var(--serif);font-size:1.1rem;font-weight:600;margin:24px 0 4px}
+  .tasks{list-style:none;margin-top:10px}
+  .task{display:flex;align-items:center;gap:12px;background:#fff;border:1px solid rgba(188,168,144,.25);border-radius:12px;padding:14px 16px;margin-bottom:10px;cursor:pointer;transition:background .15s,border-color .15s}
+  .task:hover{border-color:var(--blush)}
+  .task .box{flex:0 0 24px;width:24px;height:24px;border-radius:7px;border:2px solid var(--taupe);display:flex;align-items:center;justify-content:center;font-size:.9rem;color:#fff;transition:background .15s,border-color .15s}
+  .task .txt{font-family:var(--serif-body);font-size:1rem}
+  .task.done{background:linear-gradient(135deg,var(--cream),var(--mint));border-color:var(--mint)}
+  .task.done .box{background:var(--gold);border-color:var(--gold)}
+  .task.done .txt{text-decoration:line-through;opacity:.6}
+
+  .metric{margin-top:20px;background:linear-gradient(135deg,var(--mint),var(--cream));border-radius:var(--radius);padding:18px 20px;text-align:center;border:1px solid rgba(188,168,144,.25)}
+  .metric .lbl{font-weight:600;font-size:.72rem;letter-spacing:.08em;text-transform:uppercase;opacity:.7}
+  .metric .val{font-family:var(--serif);font-size:1.6rem;font-weight:700;margin-top:4px}
+
+  .progress{text-align:center;margin-top:20px;font-size:.92rem;font-weight:600}
+  .progress span{color:var(--gold)}
+  .note{margin-top:14px;font-family:var(--serif-body);font-style:italic;text-align:center;opacity:.85;padding:0 6px}
+
+  .app-footer{margin-top:38px;text-align:center;font-family:var(--serif-body);font-style:italic;opacity:.8;border-top:1px solid rgba(188,168,144,.3);padding-top:20px;font-size:.92rem}
+  .app-footer a{color:var(--gold);font-family:var(--sans);font-style:normal;font-weight:600;text-decoration:none}
+  @media (max-width:520px){.app-header h1{font-size:1.45rem}}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header class="app-header">
+    <div class="wordmark">Just Start Creators Club</div>
+    <h1>Founder Focus Dashboard</h1>
+    <div class="sub">Your daily snapshot of the ONE thing that matters most</div>
+  </header>
+
+  <p class="desc">No long to-do list. Just your big rock, a few supporting steps, and a kind word to carry you. 💛</p>
+
+  <!-- SETUP VIEW -->
+  <div class="card" id="setup">
+    <p class="empty" id="setupIntro">Let's set today up gently. You don't need to do everything — just the right things. 💛</p>
+
+    <label for="focus">Today's ONE main focus (your big rock)</label>
+    <input id="focus" type="text" maxlength="90" placeholder="e.g. Finish the cover for my new planner" />
+    <div class="hint">If you only did this today, today would be a win.</div>
+
+    <label for="t1">Supporting step 1</label>
+    <input id="t1" type="text" maxlength="80" placeholder="e.g. Draft the sales caption" />
+    <label for="t2">Supporting step 2 (optional)</label>
+    <input id="t2" type="text" maxlength="80" placeholder="e.g. Message 1 dream client" />
+    <label for="t3">Supporting step 3 (optional)</label>
+    <input id="t3" type="text" maxlength="80" placeholder="e.g. Post in the Club" />
+
+    <label for="intention">Today's intention or affirmation</label>
+    <input id="intention" type="text" maxlength="100" placeholder="e.g. I show up with faith, not fear." />
+    <div class="hint">Speak kindly to yourself — you're listening.</div>
+
+    <label for="metricLabel">A number to glance at (optional)</label>
+    <input id="metricLabel" type="text" maxlength="40" placeholder="e.g. Days till launch" />
+    <label for="metricValue">…and its value (optional)</label>
+    <input id="metricValue" type="text" maxlength="20" placeholder="e.g. 12" />
+
+    <button class="btn btn-primary" id="build">Build My Dashboard</button>
+  </div>
+
+  <!-- DASHBOARD VIEW -->
+  <div id="dashboard" style="display:none">
+    <div class="card">
+      <div class="greeting">
+        <div class="hello" id="hello"></div>
+        <div class="date" id="dateLine"></div>
+      </div>
+
+      <div class="bigrock">
+        <span class="tag">Today's ONE Focus</span>
+        <h2 id="bigRock"></h2>
+      </div>
+
+      <div class="intention" id="intentionBox">
+        <div class="lbl">Today I'm holding onto</div>
+        <p id="intentionText"></p>
+      </div>
+
+      <div id="tasksWrap">
+        <div class="section-title">Supporting steps</div>
+        <ul class="tasks" id="taskList"></ul>
+      </div>
+
+      <div class="metric" id="metricBox" style="display:none">
+        <div class="lbl" id="metricBoxLabel"></div>
+        <div class="val" id="metricBoxValue"></div>
+      </div>
+
+      <div class="progress" id="progress"></div>
+      <div class="note" id="note"></div>
+
+      <button class="btn btn-ghost" id="reset">Start a Fresh Day</button>
+    </div>
+  </div>
+
+  <footer class="app-footer">
+    Just Start. Perfect Not Required. 💛<br />
+    Just Start Creators Club
+  </footer>
+
+</div>
+
+<script>
+  var KEY='jscc_founder_dashboard';
+
+  function todayKey(){ return new Date().toISOString().slice(0,10); }
+
+  function timeGreeting(){
+    var h=new Date().getHours();
+    if(h<5)  return ['Still up, lovely?','Rest is productive too. 🌙'];
+    if(h<12) return ['Good morning, friend','A fresh page — let’s begin. ☀️'];
+    if(h<17) return ['Good afternoon, friend','You’re right on time. 💛'];
+    if(h<21) return ['Good evening, friend','Finish gently, you’re doing great. 💛'];
+    return ['Winding down, friend','One small thing still counts. 🌙'];
+  }
+
+  function prettyDate(){
+    try{
+      return new Date().toLocaleDateString(undefined,{weekday:'long',month:'long',day:'numeric'});
+    }catch(e){ return ''; }
+  }
+
+  var NOTES=[
+    "Progress over perfection, always. You're allowed to begin messy.",
+    "One focus, done with love, beats ten done in a panic.",
+    "You were made for this. Keep showing up. 💛",
+    "Small and steady is still moving forward.",
+    "Faith first, fear last. You've got this.",
+    "Done today is a gift to tomorrow-you."
+  ];
+
+  function load(){
+    try{ return JSON.parse(localStorage.getItem(KEY)||'null'); }catch(e){ return null; }
+  }
+  function save(data){
+    try{ localStorage.setItem(KEY,JSON.stringify(data)); }catch(e){}
+  }
+
+  function showSetup(){
+    document.getElementById('setup').style.display='block';
+    document.getElementById('dashboard').style.display='none';
+  }
+
+  function buildDashboard(data){
+    document.getElementById('setup').style.display='none';
+    document.getElementById('dashboard').style.display='block';
+
+    var g=timeGreeting();
+    document.getElementById('hello').textContent=g[0]+'!';
+    document.getElementById('dateLine').textContent=prettyDate();
+
+    document.getElementById('bigRock').textContent=data.focus;
+
+    if(data.intention){
+      document.getElementById('intentionBox').style.display='block';
+      document.getElementById('intentionText').textContent='“'+data.intention+'”';
+    }else{
+      document.getElementById('intentionBox').style.display='none';
+    }
+
+    var list=document.getElementById('taskList');
+    list.innerHTML='';
+    if(data.tasks && data.tasks.length){
+      document.getElementById('tasksWrap').style.display='block';
+      data.tasks.forEach(function(t,i){
+        var li=document.createElement('li');
+        li.className='task'+(t.done?' done':'');
+        li.innerHTML='<span class="box">'+(t.done?'✓':'')+'</span><span class="txt"></span>';
+        li.querySelector('.txt').textContent=t.text;
+        li.addEventListener('click',function(){ toggleTask(i); });
+        list.appendChild(li);
+      });
+    }else{
+      document.getElementById('tasksWrap').style.display='none';
+    }
+
+    if(data.metricLabel && data.metricValue){
+      document.getElementById('metricBox').style.display='block';
+      document.getElementById('metricBoxLabel').textContent=data.metricLabel;
+      document.getElementById('metricBoxValue').textContent=data.metricValue;
+    }else{
+      document.getElementById('metricBox').style.display='none';
+    }
+
+    renderProgress(data);
+    document.getElementById('note').textContent=NOTES[Math.floor(Math.random()*NOTES.length)];
+  }
+
+  function renderProgress(data){
+    var p=document.getElementById('progress');
+    var total=(data.tasks||[]).length;
+    var done=(data.tasks||[]).filter(function(t){return t.done;}).length;
+    if(total===0){
+      p.innerHTML='Your big rock is set. Pour your focus right there. 💛';
+      return;
+    }
+    if(done===total){
+      p.innerHTML='🎉 All supporting steps done — <span>you showed up today!</span>';
+    }else{
+      p.innerHTML='You’ve completed <span>'+done+' of '+total+'</span> supporting step'+(total>1?'s':'')+'. Gentle, steady progress.';
+    }
+  }
+
+  function toggleTask(i){
+    var data=load();
+    if(!data || !data.tasks || !data.tasks[i]) return;
+    data.tasks[i].done=!data.tasks[i].done;
+    save(data);
+    buildDashboard(data);
+  }
+
+  function handleBuild(){
+    var focus=document.getElementById('focus').value.trim();
+    if(!focus){
+      var intro=document.getElementById('setupIntro');
+      intro.textContent='Just name your ONE focus first — even a tiny one counts. 💛';
+      document.getElementById('focus').focus();
+      return;
+    }
+    var raw=[document.getElementById('t1').value,document.getElementById('t2').value,document.getElementById('t3').value];
+    var tasks=[];
+    raw.forEach(function(v){
+      v=(v||'').trim();
+      if(v){ tasks.push({text:v,done:false}); }
+    });
+    var data={
+      date:todayKey(),
+      focus:focus,
+      tasks:tasks,
+      intention:document.getElementById('intention').value.trim(),
+      metricLabel:document.getElementById('metricLabel').value.trim(),
+      metricValue:document.getElementById('metricValue').value.trim()
+    };
+    save(data);
+    buildDashboard(data);
+  }
+
+  function handleReset(){
+    try{ localStorage.removeItem(KEY); }catch(e){}
+    ['focus','t1','t2','t3','intention','metricLabel','metricValue'].forEach(function(id){
+      document.getElementById(id).value='';
+    });
+    document.getElementById('setupIntro').textContent='A clean slate. What’s today’s one beautiful thing? 💛';
+    showSetup();
+  }
+
+  // init
+  (function(){
+    var data=load();
+    if(data && data.date===todayKey() && data.focus){
+      buildDashboard(data);
+    }else{
+      if(data && data.date!==todayKey()){ try{ localStorage.removeItem(KEY); }catch(e){} }
+      showSetup();
+    }
+    document.getElementById('build').addEventListener('click',handleBuild);
+    document.getElementById('reset').addEventListener('click',handleReset);
+  })();
+</script>
+</body>
+</html>

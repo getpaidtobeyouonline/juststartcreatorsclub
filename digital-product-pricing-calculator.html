@@ -1,0 +1,269 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Digital Product Pricing Calculator — Just Start Creators Club</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;600;700&family=Lora:ital,wght@0,400;0,500;1,400&family=Quicksand:wght@400;500;600;700&display=swap" rel="stylesheet" />
+<style>
+  :root{
+    --blush:#E3A9A1;--blush-soft:#F4DAD6;--cream:#FBF6EF;--mint:#B9DDC9;
+    --lilac:#CDB9DE;--taupe:#BCA890;--gold:#C9A53D;--charcoal:#403B38;
+    --serif:'Playfair Display',Georgia,serif;--serif-body:'Lora',Georgia,serif;
+    --sans:'Quicksand',-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;
+    --radius:16px;--radius-lg:20px;
+    --shadow:0 6px 20px rgba(64,59,56,.08);--shadow-lg:0 12px 32px rgba(64,59,56,.12);
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{font-family:var(--sans);color:var(--charcoal);background:var(--cream);line-height:1.6;-webkit-font-smoothing:antialiased}
+  .wrap{max-width:620px;margin:0 auto;padding:20px 18px 56px}
+  .app-header{background:linear-gradient(135deg,var(--blush-soft) 0%,var(--lilac) 55%,var(--blush) 100%);border-radius:var(--radius-lg);padding:24px 22px;box-shadow:var(--shadow);text-align:center;position:relative;overflow:hidden}
+  .app-header::after{content:"";position:absolute;top:-40px;right:-40px;width:130px;height:130px;background:radial-gradient(circle,rgba(201,165,61,.35),transparent 70%)}
+  .wordmark{font-weight:700;letter-spacing:.12em;text-transform:uppercase;font-size:.68rem;color:var(--charcoal);opacity:.75}
+  .app-header h1{font-family:var(--serif);font-weight:700;font-size:1.7rem;margin:6px 0 2px}
+  .app-header .sub{font-family:var(--serif-body);font-style:italic;opacity:.82;font-size:.98rem}
+  .desc{text-align:center;font-family:var(--serif-body);opacity:.85;margin:18px 4px 8px}
+  .card{background:#fff;border-radius:var(--radius);padding:22px;box-shadow:var(--shadow);border:1px solid rgba(188,168,144,.18);margin-top:20px}
+  label{display:block;font-weight:600;font-size:.9rem;margin:12px 0 6px}
+  .hint{font-weight:400;font-size:.8rem;opacity:.65;font-family:var(--serif-body);font-style:italic}
+  select,input{width:100%;font-family:var(--sans);font-size:1rem;color:var(--charcoal);padding:13px 15px;border:1.5px solid rgba(188,168,144,.45);border-radius:12px;background:#fff}
+  select:focus,input:focus{outline:none;border-color:var(--blush);box-shadow:0 0 0 3px var(--blush-soft)}
+  .btn{font-family:var(--sans);font-weight:600;font-size:1rem;border:none;cursor:pointer;padding:14px 24px;border-radius:999px;transition:transform .15s,box-shadow .15s;box-shadow:var(--shadow);width:100%}
+  .btn:hover{transform:translateY(-2px);box-shadow:var(--shadow-lg)}
+  .btn:active{transform:translateY(0)}
+  .btn-primary{background:var(--gold);color:#fff;margin-top:18px}
+  .btn-ghost{background:transparent;border:2px solid var(--taupe);color:var(--charcoal);box-shadow:none;margin-top:10px}
+  .result{margin-top:20px;background:linear-gradient(135deg,var(--cream),var(--blush-soft));border-radius:var(--radius);padding:24px;text-align:center;border:1px solid rgba(188,168,144,.25)}
+  .result .tag{display:inline-block;background:var(--gold);color:#fff;font-weight:600;font-size:.72rem;letter-spacing:.08em;text-transform:uppercase;padding:5px 13px;border-radius:999px;margin-bottom:12px}
+  .result h2{font-family:var(--serif);font-size:1.45rem;margin-bottom:8px}
+  .result p{font-family:var(--serif-body);opacity:.9}
+  .result .why{margin-top:12px;font-size:.9rem;font-style:italic;opacity:.8}
+  .sweet{font-family:var(--serif);font-size:2.6rem;font-weight:700;color:var(--charcoal);line-height:1.1;margin:4px 0}
+  .sweet small{font-family:var(--serif-body);font-style:italic;font-size:.95rem;font-weight:400;opacity:.75;display:block;margin-top:4px}
+  .tiers{display:grid;gap:12px;margin-top:20px}
+  .tier{background:#fff;border-radius:14px;padding:16px 18px;border:1px solid rgba(188,168,144,.25);text-align:left;box-shadow:var(--shadow)}
+  .tier.best{border:2px solid var(--gold);position:relative}
+  .tier-top{display:flex;align-items:baseline;justify-content:space-between;gap:8px}
+  .tier-name{font-weight:700;font-size:.78rem;letter-spacing:.06em;text-transform:uppercase;color:var(--taupe)}
+  .tier.best .tier-name{color:var(--gold)}
+  .tier-price{font-family:var(--serif);font-weight:700;font-size:1.5rem}
+  .tier-why{font-family:var(--serif-body);font-size:.88rem;opacity:.85;margin-top:6px}
+  .pep{margin-top:18px;background:var(--mint);border-radius:14px;padding:16px 18px;font-family:var(--serif-body);font-style:italic;font-size:.92rem;line-height:1.5}
+  .empty{font-family:var(--serif-body);font-style:italic;opacity:.8;text-align:center;padding:8px 0}
+  .app-footer{margin-top:38px;text-align:center;font-family:var(--serif-body);font-style:italic;opacity:.8;border-top:1px solid rgba(188,168,144,.3);padding-top:20px;font-size:.92rem}
+  .app-footer a{color:var(--gold);font-family:var(--sans);font-style:normal;font-weight:600;text-decoration:none}
+  @media (max-width:520px){.app-header h1{font-size:1.45rem}.sweet{font-size:2.2rem}}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header class="app-header">
+    <div class="wordmark">Just Start Creators Club</div>
+    <h1>Digital Product Pricing Calculator</h1>
+    <div class="sub">Get a confident, profitable price for any digital product</div>
+  </header>
+
+  <p class="desc">Tell me about your product and I'll give you a price range you can charge with your chin up. No more guessing — or undercharging. 💛</p>
+
+  <div class="card">
+    <label for="type">What kind of product is it?</label>
+    <select id="type">
+      <option value="printable">Printable / template (PDF, planner)</option>
+      <option value="ebook">eBook / guide</option>
+      <option value="course">Mini-course or workshop</option>
+      <option value="bundle">Bundle or toolkit</option>
+      <option value="membership">Membership / monthly</option>
+      <option value="service">Service or 1:1 offer</option>
+    </select>
+
+    <label for="value">How big is the transformation it gives?
+      <span class="hint">— does it solve a real, "I'd pay for this" problem?</span>
+    </label>
+    <select id="value">
+      <option value="low">Low — a nice helper or quick win</option>
+      <option value="med" selected>Medium — saves real time or solves a clear problem</option>
+      <option value="high">High — a true before/after result they crave</option>
+    </select>
+
+    <label for="time">How many hours did it take to create?
+      <span class="hint">— rough is fine</span>
+    </label>
+    <input id="time" type="number" min="0" step="0.5" inputmode="decimal" placeholder="e.g. 8" />
+
+    <label for="market">Comparable market price <span class="hint">(optional — what similar products sell for, $)</span></label>
+    <input id="market" type="number" min="0" step="1" inputmode="decimal" placeholder="e.g. 27" />
+
+    <button class="btn btn-primary" id="go">Calculate My Price</button>
+    <button class="btn btn-ghost" id="reset">Reset</button>
+
+    <div id="out" class="empty" style="margin-top:18px">Your work has value, friend. Let's find the number that proves it. 💛</div>
+  </div>
+
+  <footer class="app-footer">
+    Just Start. Perfect Not Required. 💛<br />
+    Just Start Creators Club
+  </footer>
+
+</div>
+
+<script>
+  // Base anchor prices by product type (the "sweet spot" starting point in USD)
+  var BASE = {
+    printable:18, ebook:22, course:79, bundle:39, membership:25, service:150
+  };
+  var TYPE_LABEL = {
+    printable:"printable/template", ebook:"eBook/guide", course:"mini-course",
+    bundle:"bundle/toolkit", membership:"monthly membership", service:"service/offer"
+  };
+  // How much the transformation level lifts the price
+  var VALUE_MULT = { low:0.7, med:1.0, high:1.45 };
+
+  var els = {
+    type:   document.getElementById('type'),
+    value:  document.getElementById('value'),
+    time:   document.getElementById('time'),
+    market: document.getElementById('market'),
+    out:    document.getElementById('out')
+  };
+
+  function money(n){
+    n = Math.round(n);
+    return '$' + n.toLocaleString('en-US');
+  }
+
+  function calc(){
+    var type  = els.type.value;
+    var value = els.value.value;
+    var hours = parseFloat(els.time.value);
+    var market= parseFloat(els.market.value);
+
+    var base = BASE[type] || 25;
+    var mult = VALUE_MULT[value] || 1.0;
+
+    // Start from the type anchor adjusted by transformation level
+    var core = base * mult;
+
+    // Light nudge from time invested (more effort = a touch more value),
+    // capped so it never balloons the price.
+    if(!isNaN(hours) && hours > 0){
+      var effort = Math.min(hours * 1.5, base * 0.6);
+      core += effort;
+    }
+
+    // Blend toward the market price if provided (anchor to reality, gently up)
+    if(!isNaN(market) && market > 0){
+      core = (core + market * 1.05) / 2;
+    }
+
+    // Build the three tiers around the sweet spot
+    var sweet   = core;
+    var good    = sweet * 0.78;
+    var premium = sweet * 1.45;
+
+    // Friendly rounding
+    sweet   = roundFriendly(sweet);
+    good    = roundFriendly(good);
+    premium = roundFriendly(premium);
+    if(good >= sweet) good = roundFriendly(sweet * 0.78);
+    if(premium <= sweet) premium = roundFriendly(sweet * 1.4);
+
+    var suffix = (type === 'membership') ? '/mo' : '';
+    var tname = TYPE_LABEL[type];
+
+    var goodWhy    = "An easy yes. Perfect for a first launch, a tripwire, or building reviews and trust fast.";
+    var betterWhy  = "Where I'd start. It respects your work, stays approachable, and is the price most buyers happily pay.";
+    var premiumWhy = "For your most complete version — extra bonuses, support, or a deeper result. Don't be afraid to reach here.";
+
+    var html =
+      '<div class="result">' +
+        '<span class="tag">Your Sweet-Spot Price</span>' +
+        '<div class="sweet">' + money(sweet) + suffix +
+          '<small>for your ' + tname + '</small>' +
+        '</div>' +
+        '<p class="why">This is the confident, profitable number to lead with.</p>' +
+      '</div>' +
+      '<div class="tiers">' +
+        tier('Good', money(good)+suffix, goodWhy, false) +
+        tier('Better (recommended)', money(sweet)+suffix, betterWhy, true) +
+        tier('Premium', money(premium)+suffix, premiumWhy, false) +
+      '</div>' +
+      '<div class="pep">' + pepTalk(value, market) + '</div>';
+
+    els.out.className = '';
+    els.out.innerHTML = html;
+  }
+
+  function roundFriendly(n){
+    if(n < 1) return 1;
+    if(n < 10) return Math.max(2, Math.round(n));
+    if(n < 50) return Math.round(n);
+    if(n < 200) return Math.round(n/5)*5;
+    return Math.round(n/10)*10;
+  }
+
+  function tier(name, price, why, best){
+    return '<div class="tier' + (best?' best':'') + '">' +
+      '<div class="tier-top"><span class="tier-name">' + name + '</span>' +
+      '<span class="tier-price">' + price + '</span></div>' +
+      '<div class="tier-why">' + why + '</div></div>';
+  }
+
+  function pepTalk(value, market){
+    var notes = [
+      "A gentle reminder, friend: the most common mistake new creators make is pricing for who they were a year ago, not for the value they give today.",
+      "If choosing your price feels a little scary, that's usually a sign it's closer to right. Brave numbers attract serious buyers.",
+      "You are not charging for the file — you're charging for the result, the time saved, and the heart you poured in. Price for that."
+    ];
+    var n = notes[Math.floor(Math.random()*notes.length)];
+    if(value === 'high'){
+      n += " You marked this a true transformation — please don't shrink it. The premium tier is well within reach.";
+    }
+    if(!isNaN(market) && market > 0){
+      n += " You already saw the market pays this. You belong on that shelf. 💛";
+    } else {
+      n += " 💛";
+    }
+    return n;
+  }
+
+  // ---- localStorage (remember last inputs) ----
+  var KEY = 'jscc_pricing_calc';
+  function save(){
+    try{
+      localStorage.setItem(KEY, JSON.stringify({
+        type: els.type.value, value: els.value.value,
+        time: els.time.value, market: els.market.value
+      }));
+    }catch(e){}
+  }
+  function load(){
+    try{
+      var d = JSON.parse(localStorage.getItem(KEY) || '{}');
+      if(d.type)   els.type.value   = d.type;
+      if(d.value)  els.value.value  = d.value;
+      if(d.time)   els.time.value   = d.time;
+      if(d.market) els.market.value = d.market;
+    }catch(e){}
+  }
+
+  function reset(){
+    els.type.value = 'printable';
+    els.value.value = 'med';
+    els.time.value = '';
+    els.market.value = '';
+    els.out.className = 'empty';
+    els.out.style.marginTop = '18px';
+    els.out.innerHTML = "Your work has value, friend. Let's find the number that proves it. 💛";
+    try{ localStorage.removeItem(KEY); }catch(e){}
+  }
+
+  document.getElementById('go').addEventListener('click', function(){ calc(); save(); });
+  document.getElementById('reset').addEventListener('click', reset);
+
+  load();
+</script>
+</body>
+</html>

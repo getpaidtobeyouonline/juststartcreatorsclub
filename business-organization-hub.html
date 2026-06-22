@@ -1,0 +1,360 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Business Organization Hub — Just Start Creators Club</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;600;700&family=Lora:ital,wght@0,400;0,500;1,400&family=Quicksand:wght@400;500;600;700&display=swap" rel="stylesheet" />
+<style>
+  :root{
+    --blush:#E3A9A1;--blush-soft:#F4DAD6;--cream:#FBF6EF;--mint:#B9DDC9;
+    --lilac:#CDB9DE;--taupe:#BCA890;--gold:#C9A53D;--charcoal:#403B38;
+    --serif:'Playfair Display',Georgia,serif;--serif-body:'Lora',Georgia,serif;
+    --sans:'Quicksand',-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;
+    --radius:16px;--radius-lg:20px;
+    --shadow:0 6px 20px rgba(64,59,56,.08);--shadow-lg:0 12px 32px rgba(64,59,56,.12);
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{font-family:var(--sans);color:var(--charcoal);background:var(--cream);line-height:1.6;-webkit-font-smoothing:antialiased}
+  .wrap{max-width:620px;margin:0 auto;padding:20px 18px 56px}
+  .app-header{background:linear-gradient(135deg,var(--blush-soft) 0%,var(--lilac) 55%,var(--blush) 100%);border-radius:var(--radius-lg);padding:24px 22px;box-shadow:var(--shadow);text-align:center;position:relative;overflow:hidden}
+  .app-header::after{content:"";position:absolute;top:-40px;right:-40px;width:130px;height:130px;background:radial-gradient(circle,rgba(201,165,61,.35),transparent 70%)}
+  .wordmark{font-weight:700;letter-spacing:.12em;text-transform:uppercase;font-size:.68rem;color:var(--charcoal);opacity:.75}
+  .app-header h1{font-family:var(--serif);font-weight:700;font-size:1.7rem;margin:6px 0 2px}
+  .app-header .sub{font-family:var(--serif-body);font-style:italic;opacity:.82;font-size:.98rem}
+  .desc{text-align:center;font-family:var(--serif-body);opacity:.85;margin:18px 4px 8px}
+  .card{background:#fff;border-radius:var(--radius);padding:22px;box-shadow:var(--shadow);border:1px solid rgba(188,168,144,.18);margin-top:20px}
+  label{display:block;font-weight:600;font-size:.9rem;margin:12px 0 6px}
+  select,input{width:100%;font-family:var(--sans);font-size:1rem;color:var(--charcoal);padding:13px 15px;border:1.5px solid rgba(188,168,144,.45);border-radius:12px;background:#fff}
+  select:focus,input:focus{outline:none;border-color:var(--blush);box-shadow:0 0 0 3px var(--blush-soft)}
+  .btn{font-family:var(--sans);font-weight:600;font-size:1rem;border:none;cursor:pointer;padding:14px 24px;border-radius:999px;transition:transform .15s,box-shadow .15s;box-shadow:var(--shadow);width:100%}
+  .btn:hover{transform:translateY(-2px);box-shadow:var(--shadow-lg)}
+  .btn:active{transform:translateY(0)}
+  .btn-primary{background:var(--gold);color:#fff;margin-top:18px}
+  .btn-ghost{background:transparent;border:2px solid var(--taupe);color:var(--charcoal);box-shadow:none;margin-top:10px}
+  .empty{font-family:var(--serif-body);font-style:italic;opacity:.8;text-align:center;padding:8px 0}
+  .app-footer{margin-top:38px;text-align:center;font-family:var(--serif-body);font-style:italic;opacity:.8;border-top:1px solid rgba(188,168,144,.3);padding-top:20px;font-size:.92rem}
+  .app-footer a{color:var(--gold);font-family:var(--sans);font-style:normal;font-weight:600;text-decoration:none}
+
+  /* form rows */
+  .form-grid{display:grid;grid-template-columns:1fr 1fr;gap:0 14px}
+  .form-grid .full{grid-column:1 / -1}
+
+  /* summary stats */
+  .summary{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:20px}
+  .stat{background:linear-gradient(135deg,var(--cream),var(--blush-soft));border-radius:var(--radius);padding:16px 10px;text-align:center;border:1px solid rgba(188,168,144,.25)}
+  .stat .num{font-family:var(--serif);font-size:1.5rem;font-weight:700;color:var(--charcoal);line-height:1.2}
+  .stat .lbl{font-size:.68rem;letter-spacing:.06em;text-transform:uppercase;font-weight:600;opacity:.7;margin-top:4px}
+
+  /* filter pills */
+  .filters{display:flex;flex-wrap:wrap;gap:8px;margin-top:20px;justify-content:center}
+  .pill{font-family:var(--sans);font-weight:600;font-size:.82rem;cursor:pointer;padding:7px 16px;border-radius:999px;border:1.5px solid rgba(188,168,144,.45);background:#fff;color:var(--charcoal);transition:all .15s}
+  .pill:hover{border-color:var(--blush)}
+  .pill.active{background:var(--gold);border-color:var(--gold);color:#fff;box-shadow:var(--shadow)}
+
+  /* product cards */
+  .product{background:#fff;border-radius:var(--radius);padding:16px 18px;box-shadow:var(--shadow);border:1px solid rgba(188,168,144,.2);margin-top:14px}
+  .product .top{display:flex;justify-content:space-between;align-items:flex-start;gap:10px}
+  .product .name{font-family:var(--serif);font-size:1.12rem;font-weight:600;word-break:break-word}
+  .product .price{font-weight:700;color:var(--gold);white-space:nowrap;font-size:1.05rem}
+  .product .meta{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin-top:10px}
+  .status-tag{display:inline-block;font-weight:600;font-size:.7rem;letter-spacing:.06em;text-transform:uppercase;padding:4px 11px;border-radius:999px}
+  .status-idea{background:var(--lilac);color:#fff}
+  .status-progress{background:var(--taupe);color:#fff}
+  .status-live{background:var(--mint);color:var(--charcoal)}
+  .product .link{font-size:.85rem;color:var(--gold);text-decoration:none;font-weight:600;word-break:break-all}
+  .product .link:hover{text-decoration:underline}
+  .product .actions{display:flex;gap:8px;margin-top:14px}
+  .mini{font-family:var(--sans);font-weight:600;font-size:.8rem;cursor:pointer;padding:7px 16px;border-radius:999px;border:1.5px solid rgba(188,168,144,.45);background:#fff;color:var(--charcoal);transition:all .15s;flex:1}
+  .mini:hover{border-color:var(--blush);transform:translateY(-1px)}
+  .mini.remove:hover{border-color:var(--blush);color:var(--blush)}
+
+  .list-empty{font-family:var(--serif-body);font-style:italic;opacity:.8;text-align:center;padding:26px 10px;background:linear-gradient(135deg,var(--cream),var(--blush-soft));border-radius:var(--radius);border:1px solid rgba(188,168,144,.25);margin-top:18px}
+
+  .toast{position:fixed;left:50%;bottom:26px;transform:translateX(-50%) translateY(20px);background:var(--charcoal);color:#fff;font-weight:600;font-size:.92rem;padding:12px 22px;border-radius:999px;box-shadow:var(--shadow-lg);opacity:0;pointer-events:none;transition:opacity .25s,transform .25s;z-index:50}
+  .toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+
+  @media (max-width:520px){.app-header h1{font-size:1.45rem}.form-grid{grid-template-columns:1fr}.stat .num{font-size:1.3rem}}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header class="app-header">
+    <div class="wordmark">Just Start Creators Club</div>
+    <h1>Business Organization Hub</h1>
+    <div class="sub">One place to track your products, prices, and links</div>
+  </header>
+
+  <p class="desc">No more sticky notes and scattered files, love. Add your products below and keep everything in one tidy spot. 💛</p>
+
+  <!-- Add / Edit form -->
+  <div class="card">
+    <div class="form-grid">
+      <div class="full">
+        <label for="pname">Product name</label>
+        <input id="pname" type="text" placeholder="e.g. Faith Planner Printable" />
+      </div>
+      <div>
+        <label for="pprice">Price ($)</label>
+        <input id="pprice" type="number" min="0" step="0.01" placeholder="0.00" />
+      </div>
+      <div>
+        <label for="pstatus">Status</label>
+        <select id="pstatus">
+          <option value="idea">💡 Idea</option>
+          <option value="progress">🛠️ In progress</option>
+          <option value="live">✨ Live</option>
+        </select>
+      </div>
+      <div class="full">
+        <label for="plink">Link (optional)</label>
+        <input id="plink" type="text" placeholder="https://..." />
+      </div>
+    </div>
+    <button class="btn btn-primary" id="save">Add Product</button>
+    <button class="btn btn-ghost" id="cancelEdit" style="display:none">Cancel Edit</button>
+  </div>
+
+  <!-- Summary -->
+  <div class="summary" id="summary">
+    <div class="stat"><div class="num" id="statTotal">0</div><div class="lbl">Products</div></div>
+    <div class="stat"><div class="num" id="statLive">0</div><div class="lbl">Live</div></div>
+    <div class="stat"><div class="num" id="statValue">$0</div><div class="lbl">Catalog Value</div></div>
+  </div>
+
+  <!-- Filters -->
+  <div class="filters" id="filters">
+    <button class="pill active" data-filter="all">All</button>
+    <button class="pill" data-filter="idea">💡 Idea</button>
+    <button class="pill" data-filter="progress">🛠️ In progress</button>
+    <button class="pill" data-filter="live">✨ Live</button>
+  </div>
+
+  <!-- Product list -->
+  <div id="list"></div>
+
+  <button class="btn btn-ghost" id="copy" style="margin-top:22px">Copy My Product List</button>
+  <button class="btn btn-ghost" id="reset">Reset Everything</button>
+
+  <footer class="app-footer">
+    Just Start. Perfect Not Required. 💛<br />
+    Just Start Creators Club
+  </footer>
+
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+  var KEY='jscc_biz_hub';
+  var products=[];
+  var filter='all';
+  var editId=null;
+
+  function load(){
+    try{
+      var raw=localStorage.getItem(KEY);
+      products=raw?JSON.parse(raw):[];
+      if(!Array.isArray(products)) products=[];
+    }catch(e){ products=[]; }
+  }
+  function save(){
+    try{ localStorage.setItem(KEY,JSON.stringify(products)); }catch(e){}
+  }
+
+  function statusLabel(s){
+    if(s==='idea') return 'Idea';
+    if(s==='progress') return 'In progress';
+    return 'Live';
+  }
+  function money(n){
+    var v=Number(n)||0;
+    return '$'+v.toFixed(2).replace(/\.00$/,'');
+  }
+  function esc(t){
+    return String(t).replace(/[&<>"']/g,function(c){
+      return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];
+    });
+  }
+
+  function toast(msg){
+    var t=document.getElementById('toast');
+    t.textContent=msg;
+    t.classList.add('show');
+    clearTimeout(t._t);
+    t._t=setTimeout(function(){ t.classList.remove('show'); },1800);
+  }
+
+  function renderSummary(){
+    var total=products.length;
+    var live=products.filter(function(p){return p.status==='live';}).length;
+    var value=products.reduce(function(s,p){return s+(Number(p.price)||0);},0);
+    document.getElementById('statTotal').textContent=total;
+    document.getElementById('statLive').textContent=live;
+    document.getElementById('statValue').textContent=money(value);
+  }
+
+  function renderList(){
+    var box=document.getElementById('list');
+    var shown=products.filter(function(p){ return filter==='all'||p.status===filter; });
+    box.innerHTML='';
+
+    if(products.length===0){
+      box.innerHTML='<div class="list-empty">Your shelf is empty for now — and that’s perfectly okay. 💛<br>Add your very first product above. Even an idea counts as a start.</div>';
+      return;
+    }
+    if(shown.length===0){
+      box.innerHTML='<div class="list-empty">Nothing here yet in this view. Try another filter, or add something new above. 💛</div>';
+      return;
+    }
+
+    shown.forEach(function(p){
+      var div=document.createElement('div');
+      div.className='product';
+      var linkHtml = p.link ? '<a class="link" href="'+esc(p.link)+'" target="_blank" rel="noopener">View link ↗</a>' : '';
+      div.innerHTML=
+        '<div class="top">'+
+          '<div class="name">'+esc(p.name)+'</div>'+
+          '<div class="price">'+money(p.price)+'</div>'+
+        '</div>'+
+        '<div class="meta">'+
+          '<span class="status-tag status-'+p.status+'">'+statusLabel(p.status)+'</span>'+
+          linkHtml+
+        '</div>'+
+        '<div class="actions">'+
+          '<button class="mini" data-edit="'+p.id+'">Edit</button>'+
+          '<button class="mini remove" data-remove="'+p.id+'">Remove</button>'+
+        '</div>';
+      box.appendChild(div);
+    });
+  }
+
+  function render(){ renderSummary(); renderList(); }
+
+  function resetForm(){
+    document.getElementById('pname').value='';
+    document.getElementById('pprice').value='';
+    document.getElementById('pstatus').value='idea';
+    document.getElementById('plink').value='';
+    editId=null;
+    document.getElementById('save').textContent='Add Product';
+    document.getElementById('cancelEdit').style.display='none';
+  }
+
+  function saveProduct(){
+    var name=document.getElementById('pname').value.trim();
+    var price=document.getElementById('pprice').value;
+    var status=document.getElementById('pstatus').value;
+    var link=document.getElementById('plink').value.trim();
+
+    if(!name){ toast('Give your product a name first 💛'); document.getElementById('pname').focus(); return; }
+
+    if(editId){
+      products=products.map(function(p){
+        if(p.id===editId){ return {id:p.id,name:name,price:price,status:status,link:link}; }
+        return p;
+      });
+      toast('Updated! 💛');
+    }else{
+      products.push({id:Date.now()+'_'+Math.random().toString(36).slice(2,7),name:name,price:price,status:status,link:link});
+      toast('Added! 💛');
+    }
+    save();
+    resetForm();
+    render();
+  }
+
+  function startEdit(id){
+    var p=products.filter(function(x){return x.id===id;})[0];
+    if(!p) return;
+    document.getElementById('pname').value=p.name;
+    document.getElementById('pprice').value=p.price;
+    document.getElementById('pstatus').value=p.status;
+    document.getElementById('plink').value=p.link||'';
+    editId=id;
+    document.getElementById('save').textContent='Save Changes';
+    document.getElementById('cancelEdit').style.display='block';
+    window.scrollTo({top:0,behavior:'smooth'});
+  }
+
+  function removeProduct(id){
+    products=products.filter(function(p){return p.id!==id;});
+    if(editId===id) resetForm();
+    save();
+    render();
+    toast('Removed');
+  }
+
+  function copyList(){
+    if(products.length===0){ toast('Add a product first 💛'); return; }
+    var lines=['My Product List — Just Start Creators Club',''];
+    products.forEach(function(p){
+      var bits=[p.name+' — '+money(p.price)+' ('+statusLabel(p.status)+')'];
+      if(p.link) bits.push('  '+p.link);
+      lines.push(bits.join('\n'));
+    });
+    var total=products.reduce(function(s,p){return s+(Number(p.price)||0);},0);
+    lines.push('');
+    lines.push('Total products: '+products.length+'  |  Catalog value: '+money(total));
+    var text=lines.join('\n');
+
+    function done(){ toast('Copied! 💛'); }
+    if(navigator.clipboard && navigator.clipboard.writeText){
+      navigator.clipboard.writeText(text).then(done,function(){ fallbackCopy(text,done); });
+    }else{
+      fallbackCopy(text,done);
+    }
+  }
+  function fallbackCopy(text,cb){
+    try{
+      var ta=document.createElement('textarea');
+      ta.value=text;ta.style.position='fixed';ta.style.opacity='0';
+      document.body.appendChild(ta);ta.select();
+      document.execCommand('copy');document.body.removeChild(ta);
+      cb();
+    }catch(e){ toast('Couldn’t copy — try again'); }
+  }
+
+  function resetAll(){
+    if(!confirm('Clear all your products? This can’t be undone.')) return;
+    products=[];
+    try{ localStorage.removeItem(KEY); }catch(e){}
+    resetForm();
+    filter='all';
+    document.querySelectorAll('.pill').forEach(function(b){ b.classList.toggle('active',b.getAttribute('data-filter')==='all'); });
+    render();
+    toast('Fresh start 💛');
+  }
+
+  /* events */
+  document.getElementById('save').addEventListener('click',saveProduct);
+  document.getElementById('cancelEdit').addEventListener('click',resetForm);
+  document.getElementById('copy').addEventListener('click',copyList);
+  document.getElementById('reset').addEventListener('click',resetAll);
+
+  document.getElementById('filters').addEventListener('click',function(e){
+    var b=e.target.closest('.pill'); if(!b) return;
+    filter=b.getAttribute('data-filter');
+    document.querySelectorAll('.pill').forEach(function(x){ x.classList.remove('active'); });
+    b.classList.add('active');
+    renderList();
+  });
+
+  document.getElementById('list').addEventListener('click',function(e){
+    var ed=e.target.closest('[data-edit]');
+    var rm=e.target.closest('[data-remove]');
+    if(ed){ startEdit(ed.getAttribute('data-edit')); }
+    else if(rm){ removeProduct(rm.getAttribute('data-remove')); }
+  });
+
+  document.getElementById('plink').addEventListener('keydown',function(e){ if(e.key==='Enter') saveProduct(); });
+  document.getElementById('pname').addEventListener('keydown',function(e){ if(e.key==='Enter') document.getElementById('pprice').focus(); });
+
+  load();
+  render();
+</script>
+</body>
+</html>

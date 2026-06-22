@@ -1,0 +1,307 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Profit-Per-Sale Tracker — Just Start Creators Club</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;600;700&family=Lora:ital,wght@0,400;0,500;1,400&family=Quicksand:wght@400;500;600;700&display=swap" rel="stylesheet" />
+<style>
+  :root{
+    --blush:#E3A9A1;--blush-soft:#F4DAD6;--cream:#FBF6EF;--mint:#B9DDC9;
+    --lilac:#CDB9DE;--taupe:#BCA890;--gold:#C9A53D;--charcoal:#403B38;
+    --serif:'Playfair Display',Georgia,serif;--serif-body:'Lora',Georgia,serif;
+    --sans:'Quicksand',-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;
+    --radius:16px;--radius-lg:20px;
+    --shadow:0 6px 20px rgba(64,59,56,.08);--shadow-lg:0 12px 32px rgba(64,59,56,.12);
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{font-family:var(--sans);color:var(--charcoal);background:var(--cream);line-height:1.6;-webkit-font-smoothing:antialiased}
+  .wrap{max-width:620px;margin:0 auto;padding:20px 18px 56px}
+  .app-header{background:linear-gradient(135deg,var(--blush-soft) 0%,var(--lilac) 55%,var(--blush) 100%);border-radius:var(--radius-lg);padding:24px 22px;box-shadow:var(--shadow);text-align:center;position:relative;overflow:hidden}
+  .app-header::after{content:"";position:absolute;top:-40px;right:-40px;width:130px;height:130px;background:radial-gradient(circle,rgba(201,165,61,.35),transparent 70%)}
+  .wordmark{font-weight:700;letter-spacing:.12em;text-transform:uppercase;font-size:.68rem;color:var(--charcoal);opacity:.75}
+  .app-header h1{font-family:var(--serif);font-weight:700;font-size:1.7rem;margin:6px 0 2px}
+  .app-header .sub{font-family:var(--serif-body);font-style:italic;opacity:.82;font-size:.98rem}
+  .desc{text-align:center;font-family:var(--serif-body);opacity:.85;margin:18px 4px 8px}
+  .card{background:#fff;border-radius:var(--radius);padding:22px;box-shadow:var(--shadow);border:1px solid rgba(188,168,144,.18);margin-top:20px}
+  .card h3{font-family:var(--serif);font-size:1.15rem;margin-bottom:4px}
+  .card .hint{font-family:var(--serif-body);font-style:italic;opacity:.75;font-size:.9rem;margin-bottom:6px}
+  label{display:block;font-weight:600;font-size:.9rem;margin:12px 0 6px}
+  select,input{width:100%;font-family:var(--sans);font-size:1rem;color:var(--charcoal);padding:13px 15px;border:1.5px solid rgba(188,168,144,.45);border-radius:12px;background:#fff}
+  select:focus,input:focus{outline:none;border-color:var(--blush);box-shadow:0 0 0 3px var(--blush-soft)}
+  .grid2{display:grid;grid-template-columns:1fr 1fr;gap:0 14px}
+  .btn{font-family:var(--sans);font-weight:600;font-size:1rem;border:none;cursor:pointer;padding:14px 24px;border-radius:999px;transition:transform .15s,box-shadow .15s;box-shadow:var(--shadow);width:100%}
+  .btn:hover{transform:translateY(-2px);box-shadow:var(--shadow-lg)}
+  .btn:active{transform:translateY(0)}
+  .btn-primary{background:var(--gold);color:#fff;margin-top:18px}
+  .btn-ghost{background:transparent;border:2px solid var(--taupe);color:var(--charcoal);box-shadow:none;margin-top:10px}
+  .result{margin-top:20px;background:linear-gradient(135deg,var(--cream),var(--blush-soft));border-radius:var(--radius);padding:24px;text-align:center;border:1px solid rgba(188,168,144,.25)}
+  .result .tag{display:inline-block;background:var(--gold);color:#fff;font-weight:600;font-size:.72rem;letter-spacing:.08em;text-transform:uppercase;padding:5px 13px;border-radius:999px;margin-bottom:12px}
+  .result h2{font-family:var(--serif);font-size:2rem;margin-bottom:4px}
+  .result .margin{font-family:var(--serif-body);font-size:1rem;opacity:.9}
+  .result .why{margin-top:12px;font-size:.9rem;font-style:italic;opacity:.85}
+  .breakdown{list-style:none;margin:18px 0 0;text-align:left}
+  .breakdown li{display:flex;justify-content:space-between;align-items:baseline;padding:9px 2px;border-bottom:1px dashed rgba(188,168,144,.4);font-size:.95rem}
+  .breakdown li:last-child{border-bottom:none}
+  .breakdown li.keep{font-weight:700;color:var(--charcoal);border-top:2px solid rgba(201,165,61,.5);margin-top:4px;padding-top:12px}
+  .breakdown li .lbl{font-family:var(--serif-body)}
+  .breakdown li .amt{font-variant-numeric:tabular-nums}
+  .breakdown li .amt.minus{color:var(--blush);font-weight:600}
+  .breakdown li .amt.plus{color:var(--gold);font-weight:700}
+  .saverow{display:flex;gap:10px;margin-top:18px}
+  .saverow .btn{margin-top:0}
+  .saverow .btn-ghost{flex:0 0 auto;width:auto;padding:14px 18px}
+  .empty{font-family:var(--serif-body);font-style:italic;opacity:.8;text-align:center;padding:14px 6px}
+  table{width:100%;border-collapse:collapse;margin-top:14px;font-size:.9rem}
+  thead th{font-family:var(--sans);font-weight:700;font-size:.72rem;letter-spacing:.05em;text-transform:uppercase;text-align:right;padding:8px 6px;color:var(--charcoal);opacity:.7;border-bottom:2px solid rgba(188,168,144,.35)}
+  thead th:first-child{text-align:left}
+  tbody td{padding:11px 6px;text-align:right;border-bottom:1px solid rgba(188,168,144,.2);font-variant-numeric:tabular-nums;vertical-align:top}
+  tbody td:first-child{text-align:left;font-family:var(--serif-body)}
+  tbody td .pp{font-weight:700;color:var(--gold)}
+  .del{background:none;border:none;cursor:pointer;color:var(--blush);font-size:1.05rem;line-height:1;padding:2px 6px;font-family:var(--sans)}
+  .del:hover{opacity:.7}
+  .listhead{display:flex;justify-content:space-between;align-items:center;gap:10px}
+  .listhead .clear{background:none;border:none;cursor:pointer;color:var(--taupe);font-family:var(--sans);font-weight:600;font-size:.8rem;text-decoration:underline}
+  .listhead .clear:hover{color:var(--blush)}
+  .app-footer{margin-top:38px;text-align:center;font-family:var(--serif-body);font-style:italic;opacity:.8;border-top:1px solid rgba(188,168,144,.3);padding-top:20px;font-size:.92rem}
+  .app-footer a{color:var(--gold);font-family:var(--sans);font-style:normal;font-weight:600;text-decoration:none}
+  @media (max-width:520px){.app-header h1{font-size:1.45rem}.result h2{font-size:1.7rem}.grid2{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header class="app-header">
+    <div class="wordmark">Just Start Creators Club</div>
+    <h1>Profit-Per-Sale Tracker</h1>
+    <div class="sub">See exactly what you keep after every fee</div>
+  </header>
+
+  <p class="desc">Fees love to hide. Pop in your numbers and watch where every dollar really goes — then save your products to compare. 💛</p>
+
+  <div class="card">
+    <h3>Your numbers</h3>
+    <p class="hint">No tiny detail is silly — the little fees add up, sweet thing.</p>
+
+    <label for="name">Product name <span style="font-weight:400;opacity:.6">(optional)</span></label>
+    <input id="name" type="text" placeholder="e.g. Cozy Planner PDF" />
+
+    <label for="price">Selling price ($)</label>
+    <input id="price" type="number" min="0" step="0.01" inputmode="decimal" placeholder="27.00" />
+
+    <div class="grid2">
+      <div>
+        <label for="platform">Platform fee (%)</label>
+        <input id="platform" type="number" min="0" step="0.01" inputmode="decimal" placeholder="6.5" />
+      </div>
+      <div>
+        <label for="procpct">Processing fee (%)</label>
+        <input id="procpct" type="number" min="0" step="0.01" inputmode="decimal" placeholder="2.9" />
+      </div>
+    </div>
+
+    <div class="grid2">
+      <div>
+        <label for="procflat">Processing flat ($)</label>
+        <input id="procflat" type="number" min="0" step="0.01" inputmode="decimal" placeholder="0.30" />
+      </div>
+      <div>
+        <label for="cost">Per-sale cost ($)</label>
+        <input id="cost" type="number" min="0" step="0.01" inputmode="decimal" placeholder="0.00" />
+      </div>
+    </div>
+
+    <button class="btn btn-primary" id="calc">Show My Profit</button>
+
+    <div id="out" class="empty">Enter a price above and I'll show you the real keep, line by line. You've got this. 💛</div>
+
+    <div class="saverow" id="saverow" style="display:none">
+      <button class="btn btn-primary" id="save" style="margin-top:0">💾 Save This Product</button>
+      <button class="btn btn-ghost" id="reset">Clear Form</button>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="listhead">
+      <h3>Your saved products</h3>
+      <button class="clear" id="clearall" style="display:none">Clear all</button>
+    </div>
+    <p class="hint">Compare them side by side and let the keepers shine.</p>
+    <div id="list">
+      <div class="empty">Nothing saved yet. Calculate a product above and tap “Save” to start your little line-up. 💛</div>
+    </div>
+  </div>
+
+  <footer class="app-footer">
+    Just Start. Perfect Not Required. 💛<br />
+    Just Start Creators Club
+  </footer>
+
+</div>
+
+<script>
+  var KEY='jscc_profit_tracker';
+  var current=null; // last computed result
+
+  function num(id){
+    var v=parseFloat(document.getElementById(id).value);
+    return (isNaN(v)||v<0)?0:v;
+  }
+  function money(n){
+    var s=(n<0?'-':'')+'$'+Math.abs(n).toFixed(2);
+    return s;
+  }
+
+  function compute(){
+    var price=num('price');
+    var platformPct=num('platform');
+    var procPct=num('procpct');
+    var procFlat=num('procflat');
+    var cost=num('cost');
+
+    var platformFee=price*platformPct/100;
+    var procFee=price*procPct/100+procFlat;
+    var totalFees=platformFee+procFee+cost;
+    var profit=price-totalFees;
+    var margin=price>0?(profit/price*100):0;
+
+    return {
+      name:(document.getElementById('name').value||'').trim(),
+      price:price, platformPct:platformPct, procPct:procPct, procFlat:procFlat, cost:cost,
+      platformFee:platformFee, procFee:procFee, cost2:cost,
+      profit:profit, margin:margin
+    };
+  }
+
+  function vibe(margin,profit){
+    if(profit<=0) return "Oof — this one's costing you right now. Nudge the price up or trim a fee, and you'll flip it. 💛";
+    if(margin>=70) return "Beautiful margins, Craft Diva. Keep more, hustle less. ✨";
+    if(margin>=40) return "Solid keep! This product is pulling its weight nicely.";
+    return "It works — and a small price bump could make it really sing. 🎶";
+  }
+
+  function render(r){
+    var html=''+
+      '<div class="result">'+
+        '<span class="tag">You Keep Per Sale</span>'+
+        '<h2>'+money(r.profit)+'</h2>'+
+        '<div class="margin">that’s a <strong>'+r.margin.toFixed(1)+'%</strong> profit margin'+(r.name?' on “'+esc(r.name)+'”':'')+'</div>'+
+        '<ul class="breakdown">'+
+          row('Selling price',r.price,'plus')+
+          row('Platform fee ('+r.platformPct.toFixed(2)+'%)',-r.platformFee,'minus')+
+          row('Processing ('+r.procPct.toFixed(2)+'% + '+money(r.procFlat)+')',-r.procFee,'minus')+
+          row('Per-sale cost',-r.cost,'minus')+
+          '<li class="keep"><span class="lbl">You keep</span><span class="amt plus">'+money(r.profit)+'</span></li>'+
+        '</ul>'+
+        '<p class="why">'+vibe(r.margin,r.profit)+'</p>'+
+      '</div>';
+    document.getElementById('out').className='';
+    document.getElementById('out').innerHTML=html;
+    document.getElementById('saverow').style.display='flex';
+  }
+
+  function row(label,amt,cls){
+    return '<li><span class="lbl">'+label+'</span><span class="amt '+cls+'">'+money(amt)+'</span></li>';
+  }
+  function esc(s){
+    return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+  }
+
+  function onCalc(){
+    var r=compute();
+    if(r.price<=0){
+      document.getElementById('out').className='empty';
+      document.getElementById('out').innerHTML='Pop in a selling price first, love — then I can do the math for you. 💛';
+      document.getElementById('saverow').style.display='none';
+      current=null;
+      return;
+    }
+    current=r;
+    render(r);
+  }
+
+  /* ---------- localStorage ---------- */
+  function load(){
+    try{ return JSON.parse(localStorage.getItem(KEY)||'[]'); }
+    catch(e){ return []; }
+  }
+  function store(arr){
+    try{ localStorage.setItem(KEY,JSON.stringify(arr)); }
+    catch(e){}
+  }
+
+  function save(){
+    if(!current) return;
+    var arr=load();
+    var item={
+      name:current.name||('Product '+(arr.length+1)),
+      price:current.price, profit:current.profit, margin:current.margin
+    };
+    arr.push(item);
+    store(arr);
+    renderList();
+    document.getElementById('clearall').style.display='inline';
+  }
+
+  function remove(i){
+    var arr=load();
+    arr.splice(i,1);
+    store(arr);
+    renderList();
+  }
+
+  function clearAll(){
+    if(!confirm('Clear all saved products? This can’t be undone.')) return;
+    store([]);
+    renderList();
+  }
+
+  function renderList(){
+    var arr=load();
+    var el=document.getElementById('list');
+    var clearBtn=document.getElementById('clearall');
+    if(!arr.length){
+      el.innerHTML='<div class="empty">Nothing saved yet. Calculate a product above and tap “Save” to start your little line-up. 💛</div>';
+      clearBtn.style.display='none';
+      return;
+    }
+    clearBtn.style.display='inline';
+    var rows='';
+    for(var i=0;i<arr.length;i++){
+      var p=arr[i];
+      rows+='<tr>'+
+        '<td>'+esc(p.name)+'</td>'+
+        '<td>'+money(p.price)+'</td>'+
+        '<td><span class="pp">'+money(p.profit)+'</span></td>'+
+        '<td>'+p.margin.toFixed(1)+'%</td>'+
+        '<td><button class="del" data-i="'+i+'" title="Remove">✕</button></td>'+
+      '</tr>';
+    }
+    el.innerHTML='<table><thead><tr><th>Product</th><th>Price</th><th>Profit</th><th>Margin</th><th></th></tr></thead><tbody>'+rows+'</tbody></table>';
+    var dels=el.querySelectorAll('.del');
+    for(var j=0;j<dels.length;j++){
+      dels[j].addEventListener('click',function(){ remove(parseInt(this.getAttribute('data-i'),10)); });
+    }
+  }
+
+  function resetForm(){
+    ['name','price','platform','procpct','procflat','cost'].forEach(function(id){
+      document.getElementById(id).value='';
+    });
+    current=null;
+    document.getElementById('out').className='empty';
+    document.getElementById('out').innerHTML='Enter a price above and I’ll show you the real keep, line by line. You’ve got this. 💛';
+    document.getElementById('saverow').style.display='none';
+    document.getElementById('name').focus();
+  }
+
+  document.getElementById('calc').addEventListener('click',onCalc);
+  document.getElementById('save').addEventListener('click',save);
+  document.getElementById('reset').addEventListener('click',resetForm);
+  document.getElementById('clearall').addEventListener('click',clearAll);
+  renderList();
+</script>
+</body>
+</html>

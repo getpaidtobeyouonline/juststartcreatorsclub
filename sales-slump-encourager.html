@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Sales-Slump Encourager — Just Start Creators Club</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;600;700&family=Lora:ital,wght@0,400;0,500;1,400&family=Quicksand:wght@400;500;600;700&display=swap" rel="stylesheet" />
+<style>
+  :root{
+    --blush:#E3A9A1;--blush-soft:#F4DAD6;--cream:#FBF6EF;--mint:#B9DDC9;
+    --lilac:#CDB9DE;--taupe:#BCA890;--gold:#C9A53D;--charcoal:#403B38;
+    --serif:'Playfair Display',Georgia,serif;--serif-body:'Lora',Georgia,serif;
+    --sans:'Quicksand',-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;
+    --radius:16px;--radius-lg:20px;
+    --shadow:0 6px 20px rgba(64,59,56,.08);--shadow-lg:0 12px 32px rgba(64,59,56,.12);
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{font-family:var(--sans);color:var(--charcoal);background:var(--cream);line-height:1.6;-webkit-font-smoothing:antialiased}
+  .wrap{max-width:620px;margin:0 auto;padding:20px 18px 56px}
+  .app-header{background:linear-gradient(135deg,var(--blush-soft) 0%,var(--lilac) 55%,var(--blush) 100%);border-radius:var(--radius-lg);padding:24px 22px;box-shadow:var(--shadow);text-align:center;position:relative;overflow:hidden}
+  .app-header::after{content:"";position:absolute;top:-40px;right:-40px;width:130px;height:130px;background:radial-gradient(circle,rgba(201,165,61,.35),transparent 70%)}
+  .wordmark{font-weight:700;letter-spacing:.12em;text-transform:uppercase;font-size:.68rem;color:var(--charcoal);opacity:.75}
+  .app-header h1{font-family:var(--serif);font-weight:700;font-size:1.7rem;margin:6px 0 2px}
+  .app-header .sub{font-family:var(--serif-body);font-style:italic;opacity:.82;font-size:.98rem}
+  .desc{text-align:center;font-family:var(--serif-body);opacity:.85;margin:18px 4px 8px}
+  .card{background:#fff;border-radius:var(--radius);padding:22px;box-shadow:var(--shadow);border:1px solid rgba(188,168,144,.18);margin-top:20px}
+  label{display:block;font-weight:600;font-size:.9rem;margin:12px 0 6px}
+  select,input{width:100%;font-family:var(--sans);font-size:1rem;color:var(--charcoal);padding:13px 15px;border:1.5px solid rgba(188,168,144,.45);border-radius:12px;background:#fff}
+  select:focus,input:focus{outline:none;border-color:var(--blush);box-shadow:0 0 0 3px var(--blush-soft)}
+  .btn{font-family:var(--sans);font-weight:600;font-size:1rem;border:none;cursor:pointer;padding:14px 24px;border-radius:999px;transition:transform .15s,box-shadow .15s;box-shadow:var(--shadow);width:100%}
+  .btn:hover{transform:translateY(-2px);box-shadow:var(--shadow-lg)}
+  .btn:active{transform:translateY(0)}
+  .btn-primary{background:var(--gold);color:#fff;margin-top:18px}
+  .btn-ghost{background:transparent;border:2px solid var(--taupe);color:var(--charcoal);box-shadow:none;margin-top:10px}
+  .btn-row{display:flex;gap:10px;margin-top:10px}
+  .btn-row .btn{margin-top:0}
+  .result{margin-top:20px;background:linear-gradient(135deg,var(--cream),var(--blush-soft));border-radius:var(--radius);padding:24px;text-align:center;border:1px solid rgba(188,168,144,.25)}
+  .result .tag{display:inline-block;background:var(--gold);color:#fff;font-weight:600;font-size:.72rem;letter-spacing:.08em;text-transform:uppercase;padding:5px 13px;border-radius:999px;margin-bottom:12px}
+  .result h2{font-family:var(--serif);font-size:1.4rem;margin-bottom:8px;line-height:1.35}
+  .result p{font-family:var(--serif-body);opacity:.9}
+  .result .reframe{margin-top:14px;font-size:.95rem;font-style:italic;opacity:.85;padding-top:12px;border-top:1px dashed rgba(188,168,144,.5)}
+  .result .action{margin-top:16px;background:#fff;border-radius:12px;padding:14px 16px;text-align:left;box-shadow:var(--shadow);border:1px solid rgba(185,221,201,.6)}
+  .result .action .alabel{font-family:var(--sans);font-weight:700;font-size:.72rem;letter-spacing:.08em;text-transform:uppercase;color:var(--gold);display:block;margin-bottom:4px}
+  .result .action .atext{font-family:var(--serif-body);font-weight:500}
+  .empty{font-family:var(--serif-body);font-style:italic;opacity:.8;text-align:center;padding:8px 0}
+  .app-footer{margin-top:38px;text-align:center;font-family:var(--serif-body);font-style:italic;opacity:.8;border-top:1px solid rgba(188,168,144,.3);padding-top:20px;font-size:.92rem}
+  .app-footer a{color:var(--gold);font-family:var(--sans);font-style:normal;font-weight:600;text-decoration:none}
+  @media (max-width:520px){.app-header h1{font-size:1.45rem}.btn-row{flex-direction:column}}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header class="app-header">
+    <div class="wordmark">Just Start Creators Club</div>
+    <h1>Sales-Slump Encourager</h1>
+    <div class="sub">Keep going when the sales are slow</div>
+  </header>
+
+  <p class="desc">Slow season? Take a breath. Tap the button for a word of encouragement, a fresh way to see it, and ONE thing to do right now. 💛</p>
+
+  <div class="card">
+    <label for="slump">What kind of slump are you in?</label>
+    <select id="slump">
+      <option value="any">I just need a lift</option>
+      <option value="nosales">No sales yet</option>
+      <option value="dropped">Sales dropped off</option>
+      <option value="flopped">My launch flopped</option>
+      <option value="invisible">Feeling invisible</option>
+    </select>
+
+    <button class="btn btn-primary" id="go">I'm in a Sales Slump</button>
+
+    <div class="btn-row" id="actionRow" style="display:none">
+      <button class="btn btn-ghost" id="again">Give Me Another</button>
+      <button class="btn btn-ghost" id="copy">Copy 💛</button>
+    </div>
+    <button class="btn btn-ghost" id="reset" style="display:none">Reset</button>
+
+    <div id="out" class="empty" style="margin-top:18px">Slow sales don't mean you're failing — they mean you're in the middle of the story. Let's keep going together. 💛</div>
+  </div>
+
+  <footer class="app-footer">
+    Just Start. Perfect Not Required. 💛<br />
+    Just Start Creators Club
+  </footer>
+
+</div>
+
+<script>
+  /* Each entry: [encouragement, reframe, action]
+     Banks pair a warm word with a perspective shift and ONE do-this-now move. */
+  var BANK = {
+    nosales:[
+      ["No sales yet doesn't mean no future sales — it means you're early, not invisible.",
+       "Every creator you admire had a day-one with zero customers too. You're not behind; you're beginning.",
+       "DM 3 people who've liked or saved your stuff and ask, 'Would this help you right now?'"],
+      ["The silence isn't a verdict on your worth — it's just feedback that more people need to see you.",
+       "A quiet shop usually means a visibility gap, not a value gap. Your offer can be great AND undiscovered.",
+       "Post one short story of WHY you made this. People buy the heart before the product."],
+      ["You haven't been rejected — most of your future buyers simply haven't met you yet.",
+       "Zero sales is a starting line, not a scoreboard. The number only goes one direction from here.",
+       "Tell ONE person directly, 'I made this for someone like you — want the link?'"],
+      ["Showing up with no sales yet takes real courage. That courage is the part that compounds.",
+       "First sales come from warm trust, not cold luck. Trust is something you're already building.",
+       "Share a behind-the-scenes peek of you creating. Faces and effort earn the first 'yes'."],
+      ["God didn't put this idea in your heart to leave you stuck at zero. Keep planting.",
+       "Seeds don't sprout the day you plant them. You're in the unseen-growth season, not the failure season.",
+       "Pin your offer to the top of your profile so a brand-new visitor knows exactly what to buy."]
+    ],
+    dropped:[
+      ["A dip is not a decline — it's a dip. Slow weeks visit every single business.",
+       "Sales rhythms have seasons. A quiet stretch is data, not a death sentence.",
+       "DM 3 past customers a genuine 'thinking of you — how's it going?' Re-warming beats chasing strangers."],
+      ["You built something that sold before — that proof doesn't expire when the week is quiet.",
+       "Your offer still works; the algorithm or the calendar just shifted. You can shift with it.",
+       "Refresh one tired listing: new first photo, sharper first line, clearer price."],
+      ["The customers who loved you are still out there. They just need a reason to come back.",
+       "Repeat buyers are cheaper to reach than new ones — your slump might be a follow-up away from over.",
+       "Send a 'you might love this too' note to people who already bought from you."],
+      ["A slow stretch is your chance to breathe, not your cue to quit. Steady wins.",
+       "Comparing this week to your best week steals your peace. Compare your effort, not your luck.",
+       "Post one glowing testimonial today. Proof reminds quiet buyers it's safe to say yes."],
+      ["Be still and trust the work you've already done. The harvest comes in waves.",
+       "Drops feel personal but they're usually seasonal. Don't rewrite your whole plan over one chart.",
+       "Bundle two existing products into one fresh offer and re-share it as 'new.'"]
+    ],
+    flopped:[
+      ["A launch that flopped is a launch that taught you something priceless. That's not failure — that's tuition.",
+       "Nobody nails the first launch. The 'flop' is just the rough draft of the launch that works.",
+       "Ask 3 people who didn't buy, 'What would've made this a yes for you?' Their answers are gold."],
+      ["You were brave enough to put it out there. That bravery is rarer than any single sale.",
+       "A quiet launch usually means a timing, price, or message tweak — not a worthless product.",
+       "Rewrite your offer in one clear sentence: who it's for + the exact result they get."],
+      ["This isn't the end of the story; it's the plot twist before the comeback.",
+       "Most 'overnight' wins are relaunches of something that flopped the first time. You're right on schedule.",
+       "Pick the ONE thing you'd change and relaunch a smaller, simpler version this week."],
+      ["Your worth was never tied to that launch. You're still the gifted creator you were before it.",
+       "A flop tested your idea cheaply. Now you know what to keep and what to drop — that's power.",
+       "Post honestly: 'My launch was quiet — here's what I'm changing.' Honesty builds a loyal audience."],
+      ["Take heart — even the things that don't bloom are part of how you grow. Keep tending the garden.",
+       "Disappointment means you cared and you tried. That heart is exactly what your business needs.",
+       "Repurpose one piece of the launch (a graphic, a caption) into a single standalone post today."]
+    ],
+    invisible:[
+      ["Feeling invisible doesn't mean you ARE invisible — it means you're ready to be seen.",
+       "The right people haven't scrolled past you; most of them just haven't found you yet.",
+       "Comment something thoughtful on 5 posts in your niche. Visibility is built one real moment at a time."],
+      ["You are not too quiet, too late, or too small. You're a creator who simply needs more reps at being seen.",
+       "Invisibility usually means under-posting, not under-talent. The fix is reach, not a new you.",
+       "Reshare your best post from last month — new eyes have arrived who never saw it."],
+      ["The world hasn't decided you're forgettable. You just haven't repeated your message enough yet.",
+       "People need to hear it 7+ times before it lands. You're not annoying — you're becoming memorable.",
+       "Post a 'here's what I do and who I help' intro today, as if everyone's meeting you for the first time."],
+      ["Your voice matters even on the days the likes don't show it. Keep using it.",
+       "Numbers measure reach, not value. A small, real audience can fund a whole business.",
+       "Reply personally to anyone who's engaged lately. One warm conversation beats 100 silent followers."],
+      ["You were made on purpose, for a purpose. Nothing about you is meant to stay hidden.",
+       "The lonely middle is where most quit — so showing up now puts you ahead of nearly everyone.",
+       "Share one tiny lesson you learned this week. Teaching is the fastest way to be seen and trusted."]
+    ]
+  };
+
+  /* Universal lift — pulled when 'any' is selected, plus drawn from all banks. */
+  var ANY = [
+    ["Slow sales test your faith, not your worth. You are still exactly who you were on your best day.",
+     "A slump is a season, never a sentence. Seasons always, always change.",
+     "Do ONE brave thing right now: tell a single person about your offer. Momentum starts that small."],
+    ["You are still in this. Showing up on the quiet days is the whole secret nobody talks about.",
+     "Quiet doesn't mean broken. Your business is resting, not ending.",
+     "Refresh your offer's first line so it instantly answers, 'what's in it for me?'"],
+    ["The fact that you're here, looking for encouragement instead of quitting, is proof you're a finisher.",
+     "Discouragement is loud, but it isn't truth. The truth is you've already started — that's the hardest part.",
+     "Post one testimonial or kind message you've received. Let someone else's words carry you today."]
+  ];
+
+  function poolFor(type){
+    if(type==='any'){
+      var all=ANY.slice();
+      for(var k in BANK){ if(BANK.hasOwnProperty(k)){ all=all.concat(BANK[k]); } }
+      return all;
+    }
+    return BANK[type]||ANY;
+  }
+
+  var lastIdx=-1, current=null;
+
+  function pick(){
+    var type=document.getElementById('slump').value;
+    var p=poolFor(type);
+    var i=Math.floor(Math.random()*p.length);
+    if(p.length>1){ while(i===lastIdx){ i=Math.floor(Math.random()*p.length); } }
+    lastIdx=i;
+    current=p[i];
+    render(current);
+    document.getElementById('actionRow').style.display='flex';
+    document.getElementById('reset').style.display='block';
+    document.getElementById('copy').textContent='Copy 💛';
+  }
+
+  function render(t){
+    var out=document.getElementById('out');
+    out.className='';
+    out.innerHTML=
+      '<div class="result">'+
+        '<span class="tag">Keep Going 💛</span>'+
+        '<h2>'+t[0]+'</h2>'+
+        '<p class="reframe">'+t[1]+'</p>'+
+        '<div class="action"><span class="alabel">Do this now</span><span class="atext">'+t[2]+'</span></div>'+
+      '</div>';
+  }
+
+  function copyIt(){
+    if(!current) return;
+    var text='💛 '+current[0]+'\n\nReframe: '+current[1]+'\n\nDo this now: '+current[2]+'\n\n— Just Start Creators Club';
+    var btn=document.getElementById('copy');
+    function done(){ btn.textContent='Copied! 💛'; setTimeout(function(){ btn.textContent='Copy 💛'; },1800); }
+    if(navigator.clipboard && navigator.clipboard.writeText){
+      navigator.clipboard.writeText(text).then(done).catch(fallback);
+    } else { fallback(); }
+    function fallback(){
+      var ta=document.createElement('textarea');
+      ta.value=text; ta.style.position='fixed'; ta.style.opacity='0';
+      document.body.appendChild(ta); ta.focus(); ta.select();
+      try{ document.execCommand('copy'); done(); }catch(e){}
+      document.body.removeChild(ta);
+    }
+  }
+
+  function reset(){
+    current=null; lastIdx=-1;
+    document.getElementById('slump').value='any';
+    var out=document.getElementById('out');
+    out.className='empty';
+    out.style.marginTop='18px';
+    out.innerHTML="Slow sales don't mean you're failing — they mean you're in the middle of the story. Let's keep going together. 💛";
+    document.getElementById('actionRow').style.display='none';
+    document.getElementById('reset').style.display='none';
+  }
+
+  document.getElementById('go').addEventListener('click',pick);
+  document.getElementById('again').addEventListener('click',pick);
+  document.getElementById('copy').addEventListener('click',copyIt);
+  document.getElementById('reset').addEventListener('click',reset);
+</script>
+</body>
+</html>

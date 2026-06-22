@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Sales Page Outliner — Just Start Creators Club</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;600;700&family=Lora:ital,wght@0,400;0,500;1,400&family=Quicksand:wght@400;500;600;700&display=swap" rel="stylesheet" />
+<style>
+  :root{
+    --blush:#E3A9A1;--blush-soft:#F4DAD6;--cream:#FBF6EF;--mint:#B9DDC9;
+    --lilac:#CDB9DE;--taupe:#BCA890;--gold:#C9A53D;--charcoal:#403B38;
+    --serif:'Playfair Display',Georgia,serif;--serif-body:'Lora',Georgia,serif;
+    --sans:'Quicksand',-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;
+    --radius:16px;--radius-lg:20px;
+    --shadow:0 6px 20px rgba(64,59,56,.08);--shadow-lg:0 12px 32px rgba(64,59,56,.12);
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{font-family:var(--sans);color:var(--charcoal);background:var(--cream);line-height:1.6;-webkit-font-smoothing:antialiased}
+  .wrap{max-width:620px;margin:0 auto;padding:20px 18px 56px}
+  .app-header{background:linear-gradient(135deg,var(--blush-soft) 0%,var(--lilac) 55%,var(--blush) 100%);border-radius:var(--radius-lg);padding:24px 22px;box-shadow:var(--shadow);text-align:center;position:relative;overflow:hidden}
+  .app-header::after{content:"";position:absolute;top:-40px;right:-40px;width:130px;height:130px;background:radial-gradient(circle,rgba(201,165,61,.35),transparent 70%)}
+  .wordmark{font-weight:700;letter-spacing:.12em;text-transform:uppercase;font-size:.68rem;color:var(--charcoal);opacity:.75}
+  .app-header h1{font-family:var(--serif);font-weight:700;font-size:1.7rem;margin:6px 0 2px}
+  .app-header .sub{font-family:var(--serif-body);font-style:italic;opacity:.82;font-size:.98rem}
+  .desc{text-align:center;font-family:var(--serif-body);opacity:.85;margin:18px 4px 8px}
+  .card{background:#fff;border-radius:var(--radius);padding:22px;box-shadow:var(--shadow);border:1px solid rgba(188,168,144,.18);margin-top:20px}
+  label{display:block;font-weight:600;font-size:.9rem;margin:12px 0 6px}
+  select,input,textarea{width:100%;font-family:var(--sans);font-size:1rem;color:var(--charcoal);padding:13px 15px;border:1.5px solid rgba(188,168,144,.45);border-radius:12px;background:#fff}
+  textarea{resize:vertical;min-height:62px;line-height:1.5}
+  select:focus,input:focus,textarea:focus{outline:none;border-color:var(--blush);box-shadow:0 0 0 3px var(--blush-soft)}
+  .btn{font-family:var(--sans);font-weight:600;font-size:1rem;border:none;cursor:pointer;padding:14px 24px;border-radius:999px;transition:transform .15s,box-shadow .15s;box-shadow:var(--shadow);width:100%}
+  .btn:hover{transform:translateY(-2px);box-shadow:var(--shadow-lg)}
+  .btn:active{transform:translateY(0)}
+  .btn-primary{background:var(--gold);color:#fff;margin-top:18px}
+  .btn-ghost{background:transparent;border:2px solid var(--taupe);color:var(--charcoal);box-shadow:none;margin-top:10px}
+  .result{margin-top:20px;background:linear-gradient(135deg,var(--cream),var(--blush-soft));border-radius:var(--radius);padding:20px 18px;border:1px solid rgba(188,168,144,.25)}
+  .result .tag{display:inline-block;background:var(--gold);color:#fff;font-weight:600;font-size:.72rem;letter-spacing:.08em;text-transform:uppercase;padding:5px 13px;border-radius:999px;margin-bottom:14px}
+  .result .lede{font-family:var(--serif-body);font-style:italic;opacity:.85;margin-bottom:6px}
+  .section{background:#fff;border-radius:14px;padding:16px 16px 18px;margin-top:14px;box-shadow:var(--shadow);border:1px solid rgba(188,168,144,.18);text-align:left}
+  .section .num{display:inline-block;font-family:var(--sans);font-weight:700;font-size:.72rem;letter-spacing:.06em;color:var(--gold);text-transform:uppercase}
+  .section h3{font-family:var(--serif);font-weight:600;font-size:1.18rem;margin:2px 0 8px}
+  .section .prompt{font-size:.86rem;font-weight:600;color:var(--taupe);margin-bottom:8px;display:flex;gap:7px;align-items:flex-start}
+  .section .prompt span{flex:0 0 auto}
+  .section .draft{font-family:var(--serif-body);background:var(--cream);border-left:3px solid var(--blush);border-radius:0 10px 10px 0;padding:11px 14px;font-size:.97rem}
+  .section .draft b{font-weight:600}
+  .empty{font-family:var(--serif-body);font-style:italic;opacity:.8;text-align:center;padding:8px 0}
+  .app-footer{margin-top:38px;text-align:center;font-family:var(--serif-body);font-style:italic;opacity:.8;border-top:1px solid rgba(188,168,144,.3);padding-top:20px;font-size:.92rem}
+  .app-footer a{color:var(--gold);font-family:var(--sans);font-style:normal;font-weight:600;text-decoration:none}
+  @media (max-width:520px){.app-header h1{font-size:1.45rem}}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header class="app-header">
+    <div class="wordmark">Just Start Creators Club</div>
+    <h1>Sales Page Outliner</h1>
+    <div class="sub">Generate a beginner-friendly sales page structure</div>
+  </header>
+
+  <p class="desc">Tell me about your offer and I'll map out every section — with a prompt for what to write AND a starter sentence you can borrow. You don't have to stare at a blank page. 💛</p>
+
+  <div class="card">
+    <label for="product">What's your product or offer called?</label>
+    <input id="product" type="text" placeholder="e.g. The Cozy Planner Bundle" />
+
+    <label for="audience">Who is it for?</label>
+    <input id="audience" type="text" placeholder="e.g. busy mums who want calmer days" />
+
+    <label for="problem">What's the main problem they're struggling with?</label>
+    <textarea id="problem" placeholder="e.g. feeling scattered and behind every single day"></textarea>
+
+    <label for="transformation">What's the transformation — how do they feel after?</label>
+    <textarea id="transformation" placeholder="e.g. organised, in control, and finally on top of their week"></textarea>
+
+    <button class="btn btn-primary" id="go">Build My Sales Page Outline</button>
+    <button class="btn btn-ghost" id="copy" style="display:none">Copy Outline 💛</button>
+    <button class="btn btn-ghost" id="reset" style="display:none">Start Over</button>
+
+    <div id="out" class="empty" style="margin-top:18px">Fill in the four boxes above and I'll do the heavy lifting. Perfect not required. 💛</div>
+  </div>
+
+  <footer class="app-footer">
+    Just Start. Perfect Not Required. 💛<br />
+    Just Start Creators Club
+  </footer>
+
+</div>
+
+<script>
+  function val(id){ return document.getElementById(id).value.trim(); }
+  function cap(s){ return s ? s.charAt(0).toUpperCase()+s.slice(1) : s; }
+
+  function buildSections(p){
+    var product = p.product, aud = p.audience, prob = p.problem, trans = p.transformation;
+    return [
+      ["Headline",
+        "The big promise. Lead with the result she wants — clear beats clever.",
+        "Finally, "+aud+" can go from "+prob+" to "+trans+" — without doing it all alone."],
+      ["Subheadline",
+        "One supporting line that names who it's for and adds a little reassurance.",
+        "Meet <b>"+product+"</b>: the simple, no-overwhelm way for "+aud+" to make it happen, starting today."],
+      ["The Problem",
+        "Show her you GET it. Describe the daily frustration in her own words.",
+        "If you're "+aud+", you already know what it feels like to be stuck in "+prob+" — and you're tired of it."],
+      ["The Solution / Your Offer",
+        "Introduce your offer as the bridge from where she is to where she wants to be.",
+        "That's exactly why I created <b>"+product+"</b> — a gentle, doable path out of "+prob+" and into "+trans+"."],
+      ["What's Inside",
+        "List what she actually gets — modules, files, bonuses. Keep it skimmable.",
+        "Inside <b>"+product+"</b> you'll get everything you need to start, step by step, with nothing left to figure out on your own."],
+      ["Benefits",
+        "Turn features into feelings. For each thing she gets, answer 'so what does that mean for me?'",
+        "By the end, you won't just have a new tool — you'll feel "+trans+", with the relief of finally being "+trans.split(' ')[0]+"."],
+      ["Social Proof",
+        "Add a real quote, testimonial, screenshot, or result. Drop a placeholder until you have one.",
+        "“[Add a glowing quote from a happy customer here — even one sentence about how "+product+" helped her go from "+prob.split(' ')[0]+" to "+trans.split(' ')[0]+".]”"],
+      ["Pricing",
+        "State the price plainly and frame the value. Make saying yes feel easy.",
+        "You can get <b>"+product+"</b> today for [your price] — a small step toward becoming the "+aud+" who feels "+trans+"."],
+      ["Guarantee / Reassurance",
+        "Lower the risk. Remind her she's safe to say yes — beginner-friendly and supported.",
+        "And if you're nervous? Don't be. "+cap(product)+" is made for beginners, so you can <b>just start</b> — perfect not required."],
+      ["FAQ",
+        "Answer the 3 questions in her head: 'Is this for me? Will I have time? What if I'm new?'",
+        "Q: I'm just starting out — is this still for me? A: Yes! "+cap(product)+" was built for "+aud+" at the very beginning. You're exactly who this is for."],
+      ["Final CTA",
+        "End with one warm, direct invitation and a clear button. Tell her exactly what to do next.",
+        "You don't have to stay stuck in "+prob+" one more day. Click below, grab <b>"+product+"</b>, and take your first step toward "+trans+". 💛"]
+    ];
+  }
+
+  function render(){
+    var p = {
+      product: val('product'),
+      audience: val('audience'),
+      problem: val('problem'),
+      transformation: val('transformation')
+    };
+    if(!p.product || !p.audience || !p.problem || !p.transformation){
+      var out=document.getElementById('out');
+      out.className='empty';
+      out.innerHTML='Almost there — fill in all four boxes so I can personalise every section for you. 💛';
+      return;
+    }
+    var secs = buildSections(p);
+    var html = '<div class="result"><span class="tag">Your Sales Page Outline</span>'+
+      '<p class="lede">Here’s the full structure for <b>'+esc(p.product)+'</b>, section by section. Write in order, top to bottom — you’ve got this.</p>';
+    for(var i=0;i<secs.length;i++){
+      html += '<div class="section"><span class="num">Section '+(i+1)+'</span>'+
+        '<h3>'+secs[i][0]+'</h3>'+
+        '<div class="prompt"><span>✍️</span><span>'+secs[i][1]+'</span></div>'+
+        '<div class="draft"><b>Starter draft:</b> '+secs[i][2]+'</div></div>';
+    }
+    html += '</div>';
+    var out=document.getElementById('out');
+    out.className='';
+    out.innerHTML=html;
+    document.getElementById('copy').style.display='block';
+    document.getElementById('reset').style.display='block';
+    out.scrollIntoView({behavior:'smooth',block:'start'});
+  }
+
+  function esc(s){ return String(s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];}); }
+  function strip(s){ return String(s).replace(/<[^>]+>/g,''); }
+
+  function plainOutline(){
+    var p = { product: val('product'), audience: val('audience'), problem: val('problem'), transformation: val('transformation') };
+    var secs = buildSections(p);
+    var lines = ['SALES PAGE OUTLINE — '+p.product, 'Just Start Creators Club','',''];
+    for(var i=0;i<secs.length;i++){
+      lines.push((i+1)+'. '+secs[i][0].toUpperCase());
+      lines.push('   What to write: '+strip(secs[i][1]));
+      lines.push('   Starter draft: '+strip(secs[i][2]));
+      lines.push('');
+    }
+    lines.push('Just Start. Perfect Not Required. 💛');
+    return lines.join('\n');
+  }
+
+  function copyOutline(){
+    var text = plainOutline();
+    var btn = document.getElementById('copy');
+    var done = function(){ btn.textContent='Copied! 💛'; setTimeout(function(){ btn.textContent='Copy Outline 💛'; },1800); };
+    if(navigator.clipboard && navigator.clipboard.writeText){
+      navigator.clipboard.writeText(text).then(done,function(){ legacyCopy(text); done(); });
+    } else { legacyCopy(text); done(); }
+  }
+  function legacyCopy(text){
+    var t=document.createElement('textarea');
+    t.value=text; t.style.position='fixed'; t.style.opacity='0';
+    document.body.appendChild(t); t.focus(); t.select();
+    try{ document.execCommand('copy'); }catch(e){}
+    document.body.removeChild(t);
+  }
+
+  function reset(){
+    document.getElementById('product').value='';
+    document.getElementById('audience').value='';
+    document.getElementById('problem').value='';
+    document.getElementById('transformation').value='';
+    var out=document.getElementById('out');
+    out.className='empty';
+    out.innerHTML='Fill in the four boxes above and I’ll do the heavy lifting. Perfect not required. 💛';
+    document.getElementById('copy').style.display='none';
+    document.getElementById('reset').style.display='none';
+    document.getElementById('product').focus();
+    window.scrollTo({top:0,behavior:'smooth'});
+  }
+
+  document.getElementById('go').addEventListener('click',render);
+  document.getElementById('copy').addEventListener('click',copyOutline);
+  document.getElementById('reset').addEventListener('click',reset);
+</script>
+</body>
+</html>

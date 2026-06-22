@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Plain-English AI Translator — Just Start Creators Club</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;600;700&family=Lora:ital,wght@0,400;0,500;1,400&family=Quicksand:wght@400;500;600;700&display=swap" rel="stylesheet" />
+<style>
+  :root{
+    --blush:#E3A9A1;--blush-soft:#F4DAD6;--cream:#FBF6EF;--mint:#B9DDC9;
+    --lilac:#CDB9DE;--taupe:#BCA890;--gold:#C9A53D;--charcoal:#403B38;
+    --serif:'Playfair Display',Georgia,serif;--serif-body:'Lora',Georgia,serif;
+    --sans:'Quicksand',-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;
+    --radius:16px;--radius-lg:20px;
+    --shadow:0 6px 20px rgba(64,59,56,.08);--shadow-lg:0 12px 32px rgba(64,59,56,.12);
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{font-family:var(--sans);color:var(--charcoal);background:var(--cream);line-height:1.6;-webkit-font-smoothing:antialiased}
+  .wrap{max-width:620px;margin:0 auto;padding:20px 18px 56px}
+  .app-header{background:linear-gradient(135deg,var(--blush-soft) 0%,var(--lilac) 55%,var(--blush) 100%);border-radius:var(--radius-lg);padding:24px 22px;box-shadow:var(--shadow);text-align:center;position:relative;overflow:hidden}
+  .app-header::after{content:"";position:absolute;top:-40px;right:-40px;width:130px;height:130px;background:radial-gradient(circle,rgba(201,165,61,.35),transparent 70%)}
+  .wordmark{font-weight:700;letter-spacing:.12em;text-transform:uppercase;font-size:.68rem;color:var(--charcoal);opacity:.75}
+  .app-header h1{font-family:var(--serif);font-weight:700;font-size:1.7rem;margin:6px 0 2px}
+  .app-header .sub{font-family:var(--serif-body);font-style:italic;opacity:.82;font-size:.98rem}
+  .desc{text-align:center;font-family:var(--serif-body);opacity:.85;margin:18px 4px 8px}
+  .card{background:#fff;border-radius:var(--radius);padding:22px;box-shadow:var(--shadow);border:1px solid rgba(188,168,144,.18);margin-top:20px}
+  label{display:block;font-weight:600;font-size:.9rem;margin:0 0 6px}
+  input{width:100%;font-family:var(--sans);font-size:1rem;color:var(--charcoal);padding:13px 15px;border:1.5px solid rgba(188,168,144,.45);border-radius:12px;background:#fff}
+  input:focus{outline:none;border-color:var(--blush);box-shadow:0 0 0 3px var(--blush-soft)}
+  .search-wrap{position:relative}
+  .search-wrap .ico{position:absolute;right:15px;top:50%;transform:translateY(-50%);opacity:.5;font-size:1.05rem;pointer-events:none}
+  .count{text-align:center;font-size:.82rem;font-weight:600;opacity:.7;margin-top:14px;letter-spacing:.02em}
+  .terms{margin-top:6px}
+  .term{background:linear-gradient(135deg,var(--cream),var(--blush-soft));border-radius:var(--radius);padding:20px 20px 18px;border:1px solid rgba(188,168,144,.25);margin-top:16px}
+  .term h2{font-family:var(--serif);font-size:1.3rem;margin-bottom:8px;display:flex;align-items:baseline;gap:8px;flex-wrap:wrap}
+  .term .also{font-family:var(--sans);font-size:.7rem;font-weight:600;letter-spacing:.05em;text-transform:uppercase;color:var(--taupe);opacity:.9}
+  .term .plain{font-family:var(--serif-body);opacity:.92}
+  .term .analogy{margin-top:12px;font-family:var(--serif-body);font-style:italic;background:#fff;border-left:3px solid var(--lilac);border-radius:10px;padding:11px 14px;opacity:.92}
+  .term .analogy b{font-style:normal;font-family:var(--sans);font-weight:600;font-size:.74rem;letter-spacing:.06em;text-transform:uppercase;color:var(--lilac);display:block;margin-bottom:2px}
+  .term .why{margin-top:12px;background:#fff;border-left:3px solid var(--gold);border-radius:10px;padding:11px 14px;font-size:.92rem;opacity:.92}
+  .term .why b{font-family:var(--sans);font-weight:600;font-size:.74rem;letter-spacing:.06em;text-transform:uppercase;color:var(--gold);display:block;margin-bottom:2px}
+  .empty{font-family:var(--serif-body);font-style:italic;opacity:.85;text-align:center;padding:30px 10px;background:linear-gradient(135deg,var(--cream),var(--mint));border-radius:var(--radius);margin-top:16px;border:1px solid rgba(188,168,144,.25)}
+  .empty .big{font-size:1.6rem;display:block;margin-bottom:6px}
+  .app-footer{margin-top:38px;text-align:center;font-family:var(--serif-body);font-style:italic;opacity:.8;border-top:1px solid rgba(188,168,144,.3);padding-top:20px;font-size:.92rem}
+  .app-footer a{color:var(--gold);font-family:var(--sans);font-style:normal;font-weight:600;text-decoration:none}
+  @media (max-width:520px){.app-header h1{font-size:1.45rem}}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header class="app-header">
+    <div class="wordmark">Just Start Creators Club</div>
+    <h1>Plain-English AI Translator</h1>
+    <div class="sub">Confusing AI jargon, explained simply</div>
+  </header>
+
+  <p class="desc">No tech degree needed, love. Type any word that's been making you feel lost and I'll explain it like a friend would. 💛</p>
+
+  <div class="card">
+    <label for="search">Search a term</label>
+    <div class="search-wrap">
+      <input id="search" type="text" placeholder="Try 'prompt', 'token', 'hallucination'…" autocomplete="off" />
+      <span class="ico">🔍</span>
+    </div>
+    <div class="count" id="count"></div>
+  </div>
+
+  <div class="terms" id="terms"></div>
+
+  <footer class="app-footer">
+    Just Start. Perfect Not Required. 💛<br />
+    Just Start Creators Club
+  </footer>
+
+</div>
+
+<script>
+  var TERMS = [
+    {t:"AI (Artificial Intelligence)",also:"A.I.",p:"Software that can do tasks we used to think only people could do — like writing, answering questions, or making images.",a:"Like a very fast, very well-read assistant who has read most of the internet but still needs you to tell it what you want.",w:"It's the umbrella word for all the helper tools you're about to use. You don't need to understand the science — just how to ask it for help."},
+    {t:"Generative AI",also:"GenAI",p:"AI that creates brand-new things — words, pictures, audio — instead of just sorting information that already exists.",a:"Like the difference between a librarian who finds you a book and a writer who pens you a fresh one on request.",w:"This is the kind that writes your captions, drafts your emails, and dreams up product ideas. It makes things FOR you."},
+    {t:"LLM (Large Language Model)",also:"Language Model",p:"The 'brain' behind text AI tools. It learned patterns from huge amounts of writing so it can predict what words come next.",a:"Like someone who has read millions of books and can finish your sentence in a smart, natural way.",w:"ChatGPT and Claude are both LLMs. When you hear this word, just think: 'the engine that writes.'"},
+    {t:"ChatGPT",also:"GPT app",p:"A popular AI chat tool made by a company called OpenAI. You type a message and it replies in normal conversation.",a:"Like texting a clever friend who's always awake and happy to help with anything.",w:"It's often the first AI tool women try. Free to start, and great for drafting, brainstorming, and asking 'how do I…' questions."},
+    {t:"Claude",also:"Anthropic AI",p:"An AI chat assistant made by a company called Anthropic. Like ChatGPT, you chat with it in plain language and it helps you write, plan, and think things through.",a:"Like a thoughtful, patient friend who's especially good at longer writing and explaining things gently.",w:"Many creators love Claude for warm, on-brand writing and working through longer documents. Worth a try alongside ChatGPT."},
+    {t:"GPT",also:"the 'GPT' in ChatGPT",p:"The name of the model family that powers ChatGPT (it stands for Generative Pre-trained Transformer — but you can happily forget that).",a:"Like the engine model under the hood of a car — 'GPT' is the engine, 'ChatGPT' is the car you actually drive.",w:"When you see 'GPT-4' or similar, it's just a version number. Newer usually means smarter. That's all you need."},
+    {t:"Prompt",also:"Your instruction",p:"Whatever you type to the AI — your question, request, or instructions.",a:"Like placing an order at a café. The clearer your order, the closer the result is to what you actually wanted.",w:"This is the single most important skill. Better prompts = better results. You'll get good at this fast, I promise."},
+    {t:"Prompt Engineering",also:"Prompting",p:"The skill of writing clear, detailed prompts so the AI gives you exactly what you need.",a:"Like learning to give really good directions — 'turn left at the bakery' works better than 'go that way.'",w:"It sounds fancy but it's just clear communication. Tell it who you are, what you want, and the tone — and watch the magic."},
+    {t:"Token",also:"Text chunks",p:"The little pieces AI breaks your words into — sometimes a whole word, sometimes part of one.",a:"Like counting in syllables instead of whole words. 'Creating' might be 'creat' + 'ing.'",w:"Tools often charge or limit by tokens. Mostly you can ignore it — just know longer text uses more 'tokens.'"},
+    {t:"Context Window",also:"Memory limit",p:"How much text the AI can 'hold in mind' at once during a conversation.",a:"Like short-term memory. Talk long enough and it may forget what you said way at the top.",w:"If the AI starts forgetting earlier details, that's the context window filling up. Just remind it or start fresh."},
+    {t:"Hallucination",also:"Made-up answer",p:"When the AI confidently says something that simply isn't true.",a:"Like a friend who'd rather give you a confident guess than admit they don't know.",w:"Always double-check facts, names, prices, and links. The AI is a brilliant helper — not a flawless source of truth."},
+    {t:"Model",also:"AI version",p:"A specific 'brain' you're using. Different models have different strengths, speeds, and price tags.",a:"Like choosing a car model — some are fast, some are roomy, some are budget-friendly.",w:"You'll see names like 'GPT-4' or 'Claude.' Pick whichever a tutorial suggests and don't overthink it to start."},
+    {t:"Training Data",also:"What it learned from",p:"The huge pile of text and images an AI studied while learning.",a:"Like everything a chef tasted growing up — it shapes the flavours they can cook.",w:"It explains why AI sounds knowledgeable but can be out of date or biased. It only knows what it was 'fed.'"},
+    {t:"Fine-tuning",also:"Custom training",p:"Teaching an existing AI extra skills or a specific style by training it on your own examples.",a:"Like sending a great cook to a class so they learn YOUR family recipes.",w:"Advanced stuff — you won't need it as a beginner. Good to recognise the word so it doesn't intimidate you."},
+    {t:"API",also:"App connector",p:"A behind-the-scenes doorway that lets two pieces of software talk to each other.",a:"Like a waiter carrying orders between you and the kitchen so the two never have to meet.",w:"You'll hear it when tools 'connect.' For most creators it just means 'this app can plug into that app.'"},
+    {t:"Temperature",also:"Creativity dial",p:"A setting that controls how predictable or creative the AI's answers are.",a:"Like a spice dial — low is safe and consistent, high is bold and surprising.",w:"Some tools let you adjust it. Lower for facts and accuracy, higher for brainstorming and playful writing."},
+    {t:"Chatbot",also:"Chat assistant",p:"Any AI you talk to back-and-forth in a chat box.",a:"Like texting with a helpful robot that answers right away.",w:"ChatGPT and Claude are chatbots. It's the friendliest, easiest way to begin using AI — just start typing."},
+    {t:"AI Agent",also:"Autonomous helper",p:"An AI that doesn't just answer — it can take steps and complete a task on its own.",a:"Like the difference between an assistant who answers questions and one who actually books the whole trip for you.",w:"This is where AI is heading. For now, know it means 'AI that does, not just AI that talks.'"},
+    {t:"Automation",also:"Set-and-forget",p:"Setting up tasks to run by themselves without you doing each step manually.",a:"Like a coffee maker on a timer — it brews while you sleep.",w:"Pair AI with automation and your little business can do work while you rest. A dream for busy women."},
+    {t:"Machine Learning",also:"ML",p:"A way computers learn from examples and improve over time, instead of being told every rule.",a:"Like a child learning what a dog is by seeing lots of dogs, not by reading a dog definition.",w:"It's the method behind most AI. You'll rarely touch it directly, but now the buzzword won't throw you."},
+    {t:"Neural Network",also:"AI's wiring",p:"The web of connections inside AI, loosely inspired by how the human brain works.",a:"Like a giant net of tiny switches that light up in patterns to recognise things.",w:"Pure 'under the hood' tech. You can absolutely use AI beautifully without ever thinking about this again."},
+    {t:"Algorithm",also:"Step-by-step recipe",p:"A set of instructions a computer follows to get a result.",a:"Like a recipe — same steps, reliable cake every time.",w:"You hear it everywhere ('the algorithm!'). It simply means 'the rules the software follows.' Nothing scary."},
+    {t:"Plugin / Extension",also:"Add-on",p:"A small add-on that gives an app extra powers.",a:"Like adding a zoom lens to your camera — same camera, new abilities.",w:"You'll add these to give your AI tools new tricks, like reading PDFs or searching the web."},
+    {t:"Open Source",also:"Free to use & change",p:"Software whose recipe is shared publicly so anyone can use or improve it.",a:"Like a recipe posted online that everyone can cook, tweak, and share.",w:"Some AI tools are open source (often free). Good to know when comparing your options."},
+    {t:"GPU",also:"Graphics chip",p:"A powerful computer chip that does the heavy lifting AI needs to run fast.",a:"Like the strong oven a busy bakery needs to bake many cakes at once.",w:"It's why AI can be pricey to run. You won't buy one — it just explains the cost behind the scenes."},
+    {t:"Inference",also:"Getting an answer",p:"The moment the AI actually uses what it learned to give you a response.",a:"Like a student finally sitting the exam and writing answers from everything they studied.",w:"Fancy word for 'the AI is thinking and replying right now.' That's it."},
+    {t:"Multimodal",also:"More than text",p:"AI that can handle several kinds of input — text, images, voice, even video.",a:"Like a friend you can talk to, text, or show a photo and they 'get' all of it.",w:"Means you can upload a picture or speak to some tools, not just type. Super handy for visual creators."},
+    {t:"Image Generator",also:"AI art tool",p:"AI that creates pictures from a written description.",a:"Like describing a dream outfit to a tailor and getting it sewn instantly.",w:"Perfect for product mockups, social graphics, and covers — no design skills required."},
+    {t:"Text-to-Speech",also:"TTS / AI voice",p:"AI that reads written words out loud in a natural-sounding voice.",a:"Like an audiobook narrator who'll voice anything you type.",w:"Great for turning your content into voiceovers, reels, or audio products without recording yourself."},
+    {t:"RAG (Retrieval-Augmented Generation)",also:"Look-it-up AI",p:"A method where AI looks up real documents first, then answers using them — so it's more accurate.",a:"Like a student who checks the textbook before answering instead of going from memory.",w:"It's how AI can answer questions about YOUR own files and notes. Reduces those made-up answers."},
+    {t:"System Prompt",also:"Hidden instructions",p:"Behind-the-scenes instructions that set the AI's personality and rules before you even type.",a:"Like the briefing a new employee gets before their first shift.",w:"When you build a custom AI helper, this is where you set its tone — like 'be warm and encouraging.'"},
+    {t:"Bias",also:"Unfair leaning",p:"When AI gives skewed or unfair results because of patterns in its training data.",a:"Like advice from someone who only ever heard one side of a story.",w:"A reason to stay thoughtful — review AI's work with your own values and judgement, especially about people."},
+    {t:"Cutoff Date",also:"Knowledge limit",p:"The point in time after which the AI doesn't know about new events.",a:"Like a friend who's been off-grid for a while and missed the latest news.",w:"It might not know recent trends or prices. For fresh info, double-check or use a tool that searches the web."},
+    {t:"Workflow",also:"Your process",p:"The step-by-step way you get a task done, often combining a few tools together.",a:"Like your morning routine — same comfy steps, done in order.",w:"Building simple AI workflows is how you save real hours each week. Start with one little routine."}
+  ];
+
+  var box = document.getElementById('terms');
+  var search = document.getElementById('search');
+  var count = document.getElementById('count');
+
+  function esc(s){ return s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;'); }
+
+  function cardHTML(item){
+    return '<div class="term">'+
+      '<h2>'+esc(item.t)+' <span class="also">'+esc(item.also)+'</span></h2>'+
+      '<p class="plain">'+esc(item.p)+'</p>'+
+      '<div class="analogy"><b>Think of it like…</b>'+esc(item.a)+'</div>'+
+      '<div class="why"><b>Why it matters to you</b>'+esc(item.w)+'</div>'+
+    '</div>';
+  }
+
+  function render(q){
+    q = (q||'').trim().toLowerCase();
+    var list = TERMS;
+    if(q){
+      list = TERMS.filter(function(item){
+        return (item.t+' '+item.also+' '+item.p+' '+item.a+' '+item.w).toLowerCase().indexOf(q) > -1;
+      });
+    }
+    if(list.length === 0){
+      box.innerHTML = '<div class="empty"><span class="big">🌿</span>Hmm, I don\'t have that one yet, love — but don\'t let it stop you. Try a simpler word, or check your spelling. Every expert started out googling the basics too. 💛</div>';
+      count.textContent = 'No matches';
+      return;
+    }
+    var html = '';
+    for(var i=0;i<list.length;i++){ html += cardHTML(list[i]); }
+    box.innerHTML = html;
+    if(q){
+      count.textContent = list.length + (list.length===1?' term found':' terms found');
+    }else{
+      count.textContent = TERMS.length + ' terms — start typing to find yours';
+    }
+  }
+
+  search.addEventListener('input', function(){ render(search.value); });
+  render('');
+</script>
+</body>
+</html>

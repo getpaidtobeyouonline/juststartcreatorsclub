@@ -1,0 +1,351 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Gratitude &amp; Wins Journal — Just Start Creators Club</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;600;700&family=Lora:ital,wght@0,400;0,500;1,400&family=Quicksand:wght@400;500;600;700&display=swap" rel="stylesheet" />
+<style>
+  :root{
+    --blush:#E3A9A1;--blush-soft:#F4DAD6;--cream:#FBF6EF;--mint:#B9DDC9;
+    --lilac:#CDB9DE;--taupe:#BCA890;--gold:#C9A53D;--charcoal:#403B38;
+    --serif:'Playfair Display',Georgia,serif;--serif-body:'Lora',Georgia,serif;
+    --sans:'Quicksand',-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;
+    --radius:16px;--radius-lg:20px;
+    --shadow:0 6px 20px rgba(64,59,56,.08);--shadow-lg:0 12px 32px rgba(64,59,56,.12);
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{font-family:var(--sans);color:var(--charcoal);background:var(--cream);line-height:1.6;-webkit-font-smoothing:antialiased}
+  .wrap{max-width:620px;margin:0 auto;padding:20px 18px 56px}
+  .app-header{background:linear-gradient(135deg,var(--blush-soft) 0%,var(--lilac) 55%,var(--blush) 100%);border-radius:var(--radius-lg);padding:24px 22px;box-shadow:var(--shadow);text-align:center;position:relative;overflow:hidden}
+  .app-header::after{content:"";position:absolute;top:-40px;right:-40px;width:130px;height:130px;background:radial-gradient(circle,rgba(201,165,61,.35),transparent 70%)}
+  .wordmark{font-weight:700;letter-spacing:.12em;text-transform:uppercase;font-size:.68rem;color:var(--charcoal);opacity:.75}
+  .app-header h1{font-family:var(--serif);font-weight:700;font-size:1.7rem;margin:6px 0 2px}
+  .app-header .sub{font-family:var(--serif-body);font-style:italic;opacity:.82;font-size:.98rem}
+  .desc{text-align:center;font-family:var(--serif-body);opacity:.85;margin:18px 4px 8px}
+  .card{background:#fff;border-radius:var(--radius);padding:22px;box-shadow:var(--shadow);border:1px solid rgba(188,168,144,.18);margin-top:20px}
+  .card h2{font-family:var(--serif);font-size:1.25rem;margin-bottom:4px}
+  .card .date{font-family:var(--serif-body);font-style:italic;opacity:.75;font-size:.92rem;margin-bottom:6px}
+  label{display:block;font-weight:600;font-size:.9rem;margin:14px 0 6px}
+  textarea{width:100%;font-family:var(--sans);font-size:1rem;color:var(--charcoal);padding:13px 15px;border:1.5px solid rgba(188,168,144,.45);border-radius:12px;background:#fff;resize:vertical;min-height:54px;line-height:1.5}
+  textarea:focus{outline:none;border-color:var(--blush);box-shadow:0 0 0 3px var(--blush-soft)}
+  .field-group{margin-top:2px}
+  .field-group textarea{margin-bottom:8px}
+  .hint{font-family:var(--serif-body);font-style:italic;font-size:.82rem;opacity:.7;margin:0 0 2px}
+  .btn{font-family:var(--sans);font-weight:600;font-size:1rem;border:none;cursor:pointer;padding:14px 24px;border-radius:999px;transition:transform .15s,box-shadow .15s;box-shadow:var(--shadow);width:100%}
+  .btn:hover{transform:translateY(-2px);box-shadow:var(--shadow-lg)}
+  .btn:active{transform:translateY(0)}
+  .btn-primary{background:var(--gold);color:#fff;margin-top:18px}
+  .btn-ghost{background:transparent;border:2px solid var(--taupe);color:var(--charcoal);box-shadow:none;margin-top:10px}
+  .prompt-box{margin-top:16px;background:linear-gradient(135deg,var(--cream),var(--mint));border-radius:var(--radius);padding:16px 18px;border:1px solid rgba(188,168,144,.25);display:flex;align-items:flex-start;gap:10px}
+  .prompt-box .ic{font-size:1.2rem;line-height:1.4}
+  .prompt-box p{font-family:var(--serif-body);font-style:italic;font-size:.95rem;opacity:.9;flex:1}
+  .prompt-box button{background:none;border:none;cursor:pointer;color:var(--gold);font-family:var(--sans);font-weight:600;font-size:.82rem;flex-shrink:0;padding:2px 4px}
+  .saved-note{text-align:center;font-family:var(--serif-body);font-style:italic;color:var(--gold);font-size:.9rem;margin-top:12px;min-height:1.2em}
+  .streak{text-align:center;margin-top:16px;font-size:.9rem;font-weight:600;color:var(--charcoal)}
+  .streak span{color:var(--gold)}
+  .section-title{font-family:var(--serif);font-size:1.2rem;margin:30px 4px 0;text-align:center}
+  .section-sub{text-align:center;font-family:var(--serif-body);font-style:italic;opacity:.75;font-size:.88rem;margin:2px 4px 0}
+  .history{margin-top:8px}
+  .entry{background:#fff;border-radius:var(--radius);padding:18px 20px;box-shadow:var(--shadow);border:1px solid rgba(188,168,144,.18);margin-top:16px}
+  .entry .ehead{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:10px}
+  .entry .edate{font-family:var(--serif);font-weight:600;font-size:1rem}
+  .entry .eactions button{background:none;border:none;cursor:pointer;font-family:var(--sans);font-weight:600;font-size:.78rem;padding:3px 6px}
+  .entry .copy{color:var(--gold)}
+  .entry .del{color:var(--blush)}
+  .entry .block{margin-top:8px}
+  .entry .block .bt{font-weight:600;font-size:.8rem;letter-spacing:.04em;text-transform:uppercase;opacity:.7;margin-bottom:3px}
+  .entry .block .bt.grat{color:var(--lilac)}
+  .entry .block .bt.win{color:var(--gold)}
+  .entry ul{list-style:none;padding:0}
+  .entry li{font-family:var(--serif-body);font-size:.95rem;padding:2px 0 2px 20px;position:relative;opacity:.92}
+  .entry li::before{content:"💛";position:absolute;left:0;font-size:.8rem;top:4px}
+  .entry .block.grat-block li::before{content:"🌿"}
+  .empty{font-family:var(--serif-body);font-style:italic;opacity:.8;text-align:center;padding:24px 8px}
+  .empty .big{font-size:1.6rem;display:block;margin-bottom:8px}
+  .app-footer{margin-top:38px;text-align:center;font-family:var(--serif-body);font-style:italic;opacity:.8;border-top:1px solid rgba(188,168,144,.3);padding-top:20px;font-size:.92rem}
+  .app-footer a{color:var(--gold);font-family:var(--sans);font-style:normal;font-weight:600;text-decoration:none}
+  @media (max-width:520px){.app-header h1{font-size:1.45rem}}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header class="app-header">
+    <div class="wordmark">Just Start Creators Club</div>
+    <h1>Gratitude &amp; Wins Journal</h1>
+    <div class="sub">Log your daily wins and gratitude</div>
+  </header>
+
+  <p class="desc">A win counts even when it's small. Capture a little gratitude and a little progress — every single day adds up. 💛</p>
+
+  <div class="card">
+    <h2>Today</h2>
+    <div class="date" id="todayDate"></div>
+
+    <div class="prompt-box">
+      <span class="ic">🌿</span>
+      <p id="promptText"></p>
+      <button id="newPrompt" type="button">New prompt</button>
+    </div>
+
+    <label>🌿 What are you grateful for today? <span style="font-weight:400;opacity:.6">(1–3)</span></label>
+    <p class="hint">Big or tiny — both count.</p>
+    <div class="field-group" id="gratGroup">
+      <textarea data-kind="grat" placeholder="I'm grateful for…"></textarea>
+      <textarea data-kind="grat" placeholder="And also…"></textarea>
+      <textarea data-kind="grat" placeholder="One more thing…"></textarea>
+    </div>
+
+    <label>🌟 What are your wins today? <span style="font-weight:400;opacity:.6">(1–3)</span></label>
+    <p class="hint">You showed up. That's already a win.</p>
+    <div class="field-group" id="winGroup">
+      <textarea data-kind="win" placeholder="A win from today…"></textarea>
+      <textarea data-kind="win" placeholder="Another win…"></textarea>
+      <textarea data-kind="win" placeholder="One more win…"></textarea>
+    </div>
+
+    <button class="btn btn-primary" id="save">Save Today's Entry</button>
+    <div class="saved-note" id="savedNote"></div>
+    <div class="streak" id="streak"></div>
+  </div>
+
+  <h2 class="section-title">Your Journal</h2>
+  <p class="section-sub">Every entry is proof you're moving forward.</p>
+  <div class="history" id="history"></div>
+
+  <footer class="app-footer">
+    Just Start. Perfect Not Required. 💛<br />
+    Just Start Creators Club
+  </footer>
+
+</div>
+
+<script>
+  var KEY='jscc_gratitude_wins';
+
+  var PROMPTS=[
+    "Who made your day a little easier — and have you told them?",
+    "What's one small comfort you'd miss if it were gone?",
+    "Name a part of your body that worked hard for you today.",
+    "What made you smile, even for a second?",
+    "What's something you're learning that excites you?",
+    "Who in the Club encouraged you lately?",
+    "What's a tiny thing in your home that you love?",
+    "What did you handle better than you would have a year ago?",
+    "What's something free that brought you joy this week?",
+    "Where did you see God's goodness show up today?",
+    "What's a skill of yours you sometimes take for granted?",
+    "Who believed in you before you believed in yourself?"
+  ];
+
+  var ENCOURAGE=[
+    "Look at you, showing up for yourself. 💛",
+    "That's another brick in your foundation. Proud of you.",
+    "Saved. Future-you will love reading this.",
+    "Small and steady wins. Keep going, love.",
+    "Gratitude logged, wins counted. Beautiful work.",
+    "You just made today count. That's everything."
+  ];
+
+  function todayKey(){ return new Date().toISOString().slice(0,10); }
+
+  function prettyDate(iso){
+    try{
+      var d=new Date(iso+'T00:00:00');
+      return d.toLocaleDateString(undefined,{weekday:'long',month:'long',day:'numeric',year:'numeric'});
+    }catch(e){ return iso; }
+  }
+
+  function load(){
+    try{ return JSON.parse(localStorage.getItem(KEY)||'{}'); }
+    catch(e){ return {}; }
+  }
+  function persist(data){
+    try{ localStorage.setItem(KEY,JSON.stringify(data)); return true; }
+    catch(e){ return false; }
+  }
+
+  /* ---- prompts ---- */
+  var pIdx=-1;
+  function rotatePrompt(){
+    var i=Math.floor(Math.random()*PROMPTS.length);
+    if(PROMPTS.length>1){ while(i===pIdx){ i=Math.floor(Math.random()*PROMPTS.length); } }
+    pIdx=i;
+    document.getElementById('promptText').textContent=PROMPTS[i];
+  }
+
+  /* ---- read / fill today's fields ---- */
+  function readGroup(sel){
+    var out=[];
+    document.querySelectorAll(sel+' textarea').forEach(function(t){
+      var v=t.value.trim();
+      if(v) out.push(v);
+    });
+    return out;
+  }
+  function fillGroup(sel,arr){
+    var boxes=document.querySelectorAll(sel+' textarea');
+    arr=arr||[];
+    boxes.forEach(function(t,i){ t.value=arr[i]||''; });
+  }
+
+  function loadToday(){
+    var data=load();
+    var e=data[todayKey()];
+    if(e){
+      fillGroup('#gratGroup',e.gratitude);
+      fillGroup('#winGroup',e.wins);
+    }
+  }
+
+  function save(){
+    var grat=readGroup('#gratGroup');
+    var wins=readGroup('#winGroup');
+    var note=document.getElementById('savedNote');
+    if(grat.length===0 && wins.length===0){
+      note.style.color='var(--blush)';
+      note.textContent='Add at least one gratitude or win first — even a tiny one. 💛';
+      return;
+    }
+    note.style.color='var(--gold)';
+    var data=load();
+    var existed=!!data[todayKey()];
+    data[todayKey()]={date:todayKey(),gratitude:grat,wins:wins,ts:Date.now()};
+    var ok=persist(data);
+    if(!ok){
+      note.style.color='var(--blush)';
+      note.textContent='Hmm, your browser blocked saving. Try again or check private mode.';
+      return;
+    }
+    note.textContent=ENCOURAGE[Math.floor(Math.random()*ENCOURAGE.length)];
+    if(!existed) bumpStreak();
+    showStreak();
+    render();
+  }
+
+  /* ---- streak ---- */
+  function bumpStreak(){
+    try{
+      var meta=JSON.parse(localStorage.getItem(KEY+'_meta')||'{}');
+      var today=todayKey();
+      if(meta.last!==today){
+        var y=new Date(Date.now()-86400000).toISOString().slice(0,10);
+        meta.streak=(meta.last===y)?(meta.streak||0)+1:1;
+        meta.last=today;
+        localStorage.setItem(KEY+'_meta',JSON.stringify(meta));
+      }
+    }catch(e){}
+  }
+  function showStreak(){
+    try{
+      var meta=JSON.parse(localStorage.getItem(KEY+'_meta')||'{}');
+      var el=document.getElementById('streak');
+      if(meta.streak){
+        el.innerHTML='🔥 You’ve journaled <span>'+meta.streak+' day'+(meta.streak>1?'s':'')+'</span> in a row. Keep the light on!';
+      } else { el.innerHTML=''; }
+    }catch(e){}
+  }
+
+  /* ---- history render ---- */
+  function esc(s){
+    return String(s).replace(/[&<>"']/g,function(c){
+      return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];
+    });
+  }
+
+  function render(){
+    var data=load();
+    var keys=Object.keys(data).sort().reverse();
+    var host=document.getElementById('history');
+    if(keys.length===0){
+      host.innerHTML='<div class="empty"><span class="big">🌸</span>Your journal is waiting for its first page. Fill in just one gratitude and one win above — that’s all it takes to begin. You’ve got this, love. 💛</div>';
+      return;
+    }
+    var html='';
+    keys.forEach(function(k){
+      var e=data[k];
+      var grat=(e.gratitude||[]);
+      var wins=(e.wins||[]);
+      html+='<div class="entry" data-day="'+esc(k)+'">';
+      html+='<div class="ehead"><div class="edate">'+esc(prettyDate(k))+'</div>';
+      html+='<div class="eactions"><button class="copy" data-day="'+esc(k)+'">Copy</button>';
+      html+='<button class="del" data-day="'+esc(k)+'">Remove</button></div></div>';
+      if(grat.length){
+        html+='<div class="block grat-block"><div class="bt grat">Grateful for</div><ul>';
+        grat.forEach(function(g){ html+='<li>'+esc(g)+'</li>'; });
+        html+='</ul></div>';
+      }
+      if(wins.length){
+        html+='<div class="block"><div class="bt win">Wins</div><ul>';
+        wins.forEach(function(w){ html+='<li>'+esc(w)+'</li>'; });
+        html+='</ul></div>';
+      }
+      html+='</div>';
+    });
+    host.innerHTML=html;
+  }
+
+  function entryToText(k){
+    var data=load();
+    var e=data[k];
+    if(!e) return '';
+    var lines=[prettyDate(k),''];
+    if((e.gratitude||[]).length){
+      lines.push('Grateful for:');
+      e.gratitude.forEach(function(g){ lines.push('  • '+g); });
+    }
+    if((e.wins||[]).length){
+      if(lines.length>2) lines.push('');
+      lines.push('Wins:');
+      e.wins.forEach(function(w){ lines.push('  • '+w); });
+    }
+    lines.push('','— Just Start Creators Club 💛');
+    return lines.join('\n');
+  }
+
+  function copyEntry(k,btn){
+    var text=entryToText(k);
+    var done=function(){ var o=btn.textContent; btn.textContent='Copied!'; setTimeout(function(){ btn.textContent=o; },1400); };
+    if(navigator.clipboard && navigator.clipboard.writeText){
+      navigator.clipboard.writeText(text).then(done,function(){ fallbackCopy(text,done); });
+    } else { fallbackCopy(text,done); }
+  }
+  function fallbackCopy(text,cb){
+    try{
+      var ta=document.createElement('textarea');
+      ta.value=text; ta.style.position='fixed'; ta.style.opacity='0';
+      document.body.appendChild(ta); ta.select();
+      document.execCommand('copy'); document.body.removeChild(ta); cb();
+    }catch(e){}
+  }
+
+  function removeEntry(k){
+    if(!confirm('Remove this entry? This can’t be undone.')) return;
+    var data=load();
+    delete data[k];
+    persist(data);
+    if(k===todayKey()){ fillGroup('#gratGroup',[]); fillGroup('#winGroup',[]); }
+    render();
+  }
+
+  /* ---- events ---- */
+  document.getElementById('save').addEventListener('click',save);
+  document.getElementById('newPrompt').addEventListener('click',rotatePrompt);
+  document.getElementById('history').addEventListener('click',function(ev){
+    var b=ev.target;
+    if(b.classList.contains('copy')) copyEntry(b.getAttribute('data-day'),b);
+    else if(b.classList.contains('del')) removeEntry(b.getAttribute('data-day'));
+  });
+
+  /* ---- init ---- */
+  document.getElementById('todayDate').textContent=prettyDate(todayKey());
+  rotatePrompt();
+  loadToday();
+  showStreak();
+  render();
+</script>
+</body>
+</html>

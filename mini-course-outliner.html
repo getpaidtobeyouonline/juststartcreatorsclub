@@ -1,0 +1,299 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Mini Course Outliner — Just Start Creators Club</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;600;700&family=Lora:ital,wght@0,400;0,500;1,400&family=Quicksand:wght@400;500;600;700&display=swap" rel="stylesheet" />
+<style>
+  :root{
+    --blush:#E3A9A1;--blush-soft:#F4DAD6;--cream:#FBF6EF;--mint:#B9DDC9;
+    --lilac:#CDB9DE;--taupe:#BCA890;--gold:#C9A53D;--charcoal:#403B38;
+    --serif:'Playfair Display',Georgia,serif;--serif-body:'Lora',Georgia,serif;
+    --sans:'Quicksand',-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;
+    --radius:16px;--radius-lg:20px;
+    --shadow:0 6px 20px rgba(64,59,56,.08);--shadow-lg:0 12px 32px rgba(64,59,56,.12);
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{font-family:var(--sans);color:var(--charcoal);background:var(--cream);line-height:1.6;-webkit-font-smoothing:antialiased}
+  .wrap{max-width:620px;margin:0 auto;padding:20px 18px 56px}
+  .app-header{background:linear-gradient(135deg,var(--blush-soft) 0%,var(--lilac) 55%,var(--blush) 100%);border-radius:var(--radius-lg);padding:24px 22px;box-shadow:var(--shadow);text-align:center;position:relative;overflow:hidden}
+  .app-header::after{content:"";position:absolute;top:-40px;right:-40px;width:130px;height:130px;background:radial-gradient(circle,rgba(201,165,61,.35),transparent 70%)}
+  .wordmark{font-weight:700;letter-spacing:.12em;text-transform:uppercase;font-size:.68rem;color:var(--charcoal);opacity:.75}
+  .app-header h1{font-family:var(--serif);font-weight:700;font-size:1.7rem;margin:6px 0 2px}
+  .app-header .sub{font-family:var(--serif-body);font-style:italic;opacity:.82;font-size:.98rem}
+  .desc{text-align:center;font-family:var(--serif-body);opacity:.85;margin:18px 4px 8px}
+  .card{background:#fff;border-radius:var(--radius);padding:22px;box-shadow:var(--shadow);border:1px solid rgba(188,168,144,.18);margin-top:20px}
+  label{display:block;font-weight:600;font-size:.9rem;margin:12px 0 6px}
+  select,input{width:100%;font-family:var(--sans);font-size:1rem;color:var(--charcoal);padding:13px 15px;border:1.5px solid rgba(188,168,144,.45);border-radius:12px;background:#fff}
+  select:focus,input:focus{outline:none;border-color:var(--blush);box-shadow:0 0 0 3px var(--blush-soft)}
+  .btn{font-family:var(--sans);font-weight:600;font-size:1rem;border:none;cursor:pointer;padding:14px 24px;border-radius:999px;transition:transform .15s,box-shadow .15s;box-shadow:var(--shadow);width:100%}
+  .btn:hover{transform:translateY(-2px);box-shadow:var(--shadow-lg)}
+  .btn:active{transform:translateY(0)}
+  .btn-primary{background:var(--gold);color:#fff;margin-top:18px}
+  .btn-ghost{background:transparent;border:2px solid var(--taupe);color:var(--charcoal);box-shadow:none;margin-top:10px}
+  .result{margin-top:20px;background:linear-gradient(135deg,var(--cream),var(--blush-soft));border-radius:var(--radius);padding:24px;border:1px solid rgba(188,168,144,.25)}
+  .result .tag{display:inline-block;background:var(--gold);color:#fff;font-weight:600;font-size:.72rem;letter-spacing:.08em;text-transform:uppercase;padding:5px 13px;border-radius:999px;margin-bottom:12px}
+  .result h2{font-family:var(--serif);font-size:1.45rem;margin-bottom:8px;text-align:center}
+  .result .promise{font-family:var(--serif-body);font-style:italic;opacity:.9;text-align:center;margin-bottom:18px}
+  .module{background:#fff;border-radius:14px;padding:16px 18px;margin-top:14px;box-shadow:var(--shadow);border:1px solid rgba(188,168,144,.2)}
+  .module .mnum{font-weight:700;font-size:.7rem;letter-spacing:.1em;text-transform:uppercase;color:var(--blush)}
+  .module h3{font-family:var(--serif);font-size:1.12rem;margin:3px 0 6px}
+  .module .outcome{font-size:.88rem;font-style:italic;opacity:.85;margin-bottom:10px}
+  .module ul{list-style:none;padding:0}
+  .module li{position:relative;padding-left:22px;margin-bottom:6px;font-size:.94rem}
+  .module li::before{content:"💛";position:absolute;left:0;top:0;font-size:.8rem}
+  .extra{background:linear-gradient(135deg,var(--mint),var(--cream));border-radius:14px;padding:16px 18px;margin-top:16px;border:1px solid rgba(188,168,144,.2)}
+  .extra .xlabel{font-weight:700;font-size:.7rem;letter-spacing:.1em;text-transform:uppercase;color:var(--charcoal);opacity:.7}
+  .extra p{font-family:var(--serif-body);margin-top:4px}
+  .price{text-align:center;margin-top:18px}
+  .price .plabel{font-size:.8rem;letter-spacing:.08em;text-transform:uppercase;font-weight:600;opacity:.7}
+  .price .pval{font-family:var(--serif);font-size:1.8rem;color:var(--gold);font-weight:700}
+  .price .pnote{font-size:.84rem;font-style:italic;opacity:.8}
+  .empty{font-family:var(--serif-body);font-style:italic;opacity:.8;text-align:center;padding:8px 0}
+  .app-footer{margin-top:38px;text-align:center;font-family:var(--serif-body);font-style:italic;opacity:.8;border-top:1px solid rgba(188,168,144,.3);padding-top:20px;font-size:.92rem}
+  .app-footer a{color:var(--gold);font-family:var(--sans);font-style:normal;font-weight:600;text-decoration:none}
+  @media (max-width:520px){.app-header h1{font-size:1.45rem}}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header class="app-header">
+    <div class="wordmark">Just Start Creators Club</div>
+    <h1>Mini Course Outliner</h1>
+    <div class="sub">Structure a beginner mini-course from one idea</div>
+  </header>
+
+  <p class="desc">Tell me your topic and the result you help women reach. I'll map a clean, doable mini-course you can actually finish. 💛</p>
+
+  <div class="card">
+    <label for="topic">What's your course about?</label>
+    <input id="topic" type="text" placeholder="e.g. starting a Canva side hustle" />
+
+    <label for="result">What's the result / transformation?</label>
+    <input id="result" type="text" placeholder="e.g. sell their first digital product" />
+
+    <label for="modules">How many modules?</label>
+    <select id="modules">
+      <option value="3">3 modules — quick &amp; focused</option>
+      <option value="4" selected>4 modules — just right</option>
+      <option value="5">5 modules — a little deeper</option>
+      <option value="6">6 modules — the full journey</option>
+    </select>
+
+    <button class="btn btn-primary" id="go">Build My Outline</button>
+    <button class="btn btn-ghost" id="copy" style="display:none">Copy Outline</button>
+    <button class="btn btn-ghost" id="reset" style="display:none">Reset</button>
+
+    <div id="out" class="empty" style="margin-top:18px">Your idea is enough to start. Pop it in above and watch it become a real course. 💛</div>
+  </div>
+
+  <footer class="app-footer">
+    Just Start. Perfect Not Required. 💛<br />
+    Just Start Creators Club
+  </footer>
+
+</div>
+
+<script>
+  /* Module "arc" templates — chosen in order based on module count.
+     Each has a title pattern, an outcome pattern, and lesson bullet patterns.
+     {T} = topic, {R} = result */
+  var STAGES = {
+    welcome:{
+      title:"Welcome & Mindset Reset",
+      outcome:"feel ready, calm, and clear about why {R} is absolutely possible for you",
+      lessons:[
+        "What this course covers (and the quick win waiting for you)",
+        "Dropping “perfect” — the beginner mindset that gets {T} done",
+        "Your simple goal: what “done” looks like by the end"
+      ]
+    },
+    foundations:{
+      title:"Foundations of {T}",
+      outcome:"understand the core basics of {T} without the overwhelm",
+      lessons:[
+        "The only terms & tools you actually need for {T}",
+        "Common beginner myths (and what's really true)",
+        "Setting up so the next steps feel easy"
+      ]
+    },
+    steps:{
+      title:"The Step-by-Step Path",
+      outcome:"work through the exact steps that move you toward {R}",
+      lessons:[
+        "Step 1: your first doable move toward {R}",
+        "Step 2: building momentum without burning out",
+        "Step 3: finishing the messy middle"
+      ]
+    },
+    tools:{
+      title:"Tools, Templates & Shortcuts",
+      outcome:"save hours using simple tools and ready-made shortcuts for {T}",
+      lessons:[
+        "The free/low-cost tools that make {T} simpler",
+        "Plug-and-play templates you can copy today",
+        "Time-savers so you keep going on busy days"
+      ]
+    },
+    polish:{
+      title:"Make It Yours",
+      outcome:"add your personality so your work feels authentic, not copied",
+      lessons:[
+        "Putting your own spin on {T}",
+        "Avoiding the 3 mistakes beginners make here",
+        "A quick polish pass before you share it"
+      ]
+    },
+    action:{
+      title:"Take Action & Launch",
+      outcome:"actually ship it — you reach {R} and tell the world",
+      lessons:[
+        "Your launch checklist (keep it simple!)",
+        "Sharing it: your first “it's here!” post",
+        "What to do next + celebrating your win 💛"
+      ]
+    }
+  };
+
+  /* Which stages to use for each module count (always opens with welcome, closes with action) */
+  var ARCS = {
+    3:["welcome","steps","action"],
+    4:["welcome","foundations","steps","action"],
+    5:["welcome","foundations","steps","tools","action"],
+    6:["welcome","foundations","steps","tools","polish","action"]
+  };
+
+  var BONUSES = [
+    "A printable {T} checklist students can keep on their desk",
+    "A swipe file of templates so they never start from a blank page",
+    "A short “stuck? start here” audio pep talk for low-energy days",
+    "A private community thread where students share their first wins",
+    "A bonus mini-lesson: 5 ways to keep going after the course ends"
+  ];
+
+  function cap(s){ return s ? s.charAt(0).toUpperCase()+s.slice(1) : s; }
+  function fill(s,t,r){ return s.replace(/\{T\}/g,t).replace(/\{R\}/g,r); }
+
+  var last = null; // holds plain-text outline for copy
+
+  function build(){
+    var topic = document.getElementById('topic').value.trim();
+    var result = document.getElementById('result').value.trim();
+    var n = parseInt(document.getElementById('modules').value,10);
+
+    if(!topic || !result){
+      document.getElementById('out').className='empty';
+      document.getElementById('out').style.marginTop='18px';
+      document.getElementById('out').textContent='Fill in your topic and the result first, love — then I’ll do the rest. 💛';
+      document.getElementById('copy').style.display='none';
+      document.getElementById('reset').style.display='none';
+      return;
+    }
+
+    var t = topic, r = result;
+    var courseTitle = cap(t) + " for Beginners";
+    var promise = "A simple, faith-led mini-course that helps you " + r + " — one doable step at a time.";
+
+    var arc = ARCS[n] || ARCS[4];
+
+    /* ---- Build HTML ---- */
+    var html = '<div class="result"><span class="tag">Your Mini-Course</span>'
+             + '<h2>'+esc(courseTitle)+'</h2>'
+             + '<p class="promise">'+esc(promise)+'</p>';
+
+    /* ---- Build plain text for clipboard ---- */
+    var txt = courseTitle + "\n" + promise + "\n";
+
+    for(var i=0;i<arc.length;i++){
+      var st = STAGES[arc[i]];
+      var mTitle = fill(st.title,t,r);
+      var mOut = "By the end, you'll " + fill(st.outcome,t,r) + ".";
+      html += '<div class="module"><div class="mnum">Module '+(i+1)+'</div>'
+            + '<h3>'+esc(mTitle)+'</h3>'
+            + '<div class="outcome">'+esc(mOut)+'</div><ul>';
+      txt += "\nMODULE "+(i+1)+": "+mTitle+"\n  Outcome: "+mOut+"\n";
+
+      var bullets = st.lessons.slice(0, n<=3 ? st.lessons.length : st.lessons.length); // 2-3 bullets; trim to 2 for tighter arcs
+      // keep 2 bullets when course is shorter, 3 when richer
+      var keep = (n<=4) ? Math.min(2,st.lessons.length) : st.lessons.length;
+      if(arc[i]==='steps' || arc[i]==='action') keep = st.lessons.length; // keep step/launch lessons full
+      bullets = st.lessons.slice(0,keep);
+
+      for(var j=0;j<bullets.length;j++){
+        var b = fill(bullets[j],t,r);
+        html += '<li>'+esc(b)+'</li>';
+        txt += "    - "+b+"\n";
+      }
+      html += '</ul></div>';
+    }
+
+    /* Bonus */
+    var bonus = fill(BONUSES[Math.floor(Math.random()*BONUSES.length)],t,r);
+    html += '<div class="extra"><div class="xlabel">Bonus idea</div><p>'+esc(bonus)+'</p></div>';
+    txt += "\nBONUS: "+bonus+"\n";
+
+    /* Price suggestion scales gently with module count */
+    var prices = {3:"$17",4:"$27",5:"$37",6:"$47"};
+    var price = prices[n] || "$27";
+    html += '<div class="price"><div class="plabel">Suggested price</div>'
+          + '<div class="pval">'+price+'</div>'
+          + '<div class="pnote">Beginner-friendly &amp; brave — start here, raise it later.</div></div>';
+    txt += "\nSUGGESTED PRICE: "+price+"\nBeginner-friendly & brave - start here, raise it later.\n";
+
+    txt += "\nJust Start. Perfect Not Required. 💛";
+
+    html += '</div>';
+
+    last = txt;
+    var out = document.getElementById('out');
+    out.className='';
+    out.style.marginTop='';
+    out.innerHTML = html;
+    document.getElementById('copy').style.display='block';
+    document.getElementById('copy').textContent='Copy Outline';
+    document.getElementById('reset').style.display='block';
+  }
+
+  function esc(s){
+    return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+  }
+
+  function copyOutline(){
+    if(!last) return;
+    var btn = document.getElementById('copy');
+    function done(){ btn.textContent='Copied! 💛'; setTimeout(function(){ btn.textContent='Copy Outline'; },2000); }
+    if(navigator.clipboard && navigator.clipboard.writeText){
+      navigator.clipboard.writeText(last).then(done,function(){ fallback(); });
+    } else { fallback(); }
+    function fallback(){
+      var ta=document.createElement('textarea');
+      ta.value=last; document.body.appendChild(ta); ta.select();
+      try{ document.execCommand('copy'); done(); }catch(e){}
+      document.body.removeChild(ta);
+    }
+  }
+
+  function reset(){
+    document.getElementById('topic').value='';
+    document.getElementById('result').value='';
+    document.getElementById('modules').value='4';
+    last=null;
+    var out=document.getElementById('out');
+    out.className='empty';
+    out.style.marginTop='18px';
+    out.textContent='Your idea is enough to start. Pop it in above and watch it become a real course. 💛';
+    document.getElementById('copy').style.display='none';
+    document.getElementById('reset').style.display='none';
+    document.getElementById('topic').focus();
+  }
+
+  document.getElementById('go').addEventListener('click',build);
+  document.getElementById('copy').addEventListener('click',copyOutline);
+  document.getElementById('reset').addEventListener('click',reset);
+</script>
+</body>
+</html>

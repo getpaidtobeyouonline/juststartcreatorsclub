@@ -1,0 +1,321 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Seasonal Product Calendar — Just Start Creators Club</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;600;700&family=Lora:ital,wght@0,400;0,500;1,400&family=Quicksand:wght@400;500;600;700&display=swap" rel="stylesheet" />
+<style>
+  :root{
+    --blush:#E3A9A1;--blush-soft:#F4DAD6;--cream:#FBF6EF;--mint:#B9DDC9;
+    --lilac:#CDB9DE;--taupe:#BCA890;--gold:#C9A53D;--charcoal:#403B38;
+    --serif:'Playfair Display',Georgia,serif;--serif-body:'Lora',Georgia,serif;
+    --sans:'Quicksand',-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;
+    --radius:16px;--radius-lg:20px;
+    --shadow:0 6px 20px rgba(64,59,56,.08);--shadow-lg:0 12px 32px rgba(64,59,56,.12);
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{font-family:var(--sans);color:var(--charcoal);background:var(--cream);line-height:1.6;-webkit-font-smoothing:antialiased}
+  .wrap{max-width:620px;margin:0 auto;padding:20px 18px 56px}
+  .app-header{background:linear-gradient(135deg,var(--blush-soft) 0%,var(--lilac) 55%,var(--blush) 100%);border-radius:var(--radius-lg);padding:24px 22px;box-shadow:var(--shadow);text-align:center;position:relative;overflow:hidden}
+  .app-header::after{content:"";position:absolute;top:-40px;right:-40px;width:130px;height:130px;background:radial-gradient(circle,rgba(201,165,61,.35),transparent 70%)}
+  .wordmark{font-weight:700;letter-spacing:.12em;text-transform:uppercase;font-size:.68rem;color:var(--charcoal);opacity:.75}
+  .app-header h1{font-family:var(--serif);font-weight:700;font-size:1.7rem;margin:6px 0 2px}
+  .app-header .sub{font-family:var(--serif-body);font-style:italic;opacity:.82;font-size:.98rem}
+  .desc{text-align:center;font-family:var(--serif-body);opacity:.85;margin:18px 4px 8px}
+  .card{background:#fff;border-radius:var(--radius);padding:22px;box-shadow:var(--shadow);border:1px solid rgba(188,168,144,.18);margin-top:20px}
+  label{display:block;font-weight:600;font-size:.9rem;margin:12px 0 6px}
+  select{width:100%;font-family:var(--sans);font-size:1rem;color:var(--charcoal);padding:13px 15px;border:1.5px solid rgba(188,168,144,.45);border-radius:12px;background:#fff}
+  select:focus{outline:none;border-color:var(--blush);box-shadow:0 0 0 3px var(--blush-soft)}
+  .btn{font-family:var(--sans);font-weight:600;font-size:1rem;border:none;cursor:pointer;padding:14px 24px;border-radius:999px;transition:transform .15s,box-shadow .15s;box-shadow:var(--shadow);width:100%}
+  .btn:hover{transform:translateY(-2px);box-shadow:var(--shadow-lg)}
+  .btn:active{transform:translateY(0)}
+  .btn-primary{background:var(--gold);color:#fff;margin-top:18px}
+  .btn-ghost{background:transparent;border:2px solid var(--taupe);color:var(--charcoal);box-shadow:none;margin-top:10px}
+
+  /* month chips */
+  .months{display:flex;flex-wrap:wrap;gap:7px;margin-top:6px}
+  .chip{font-family:var(--sans);font-weight:600;font-size:.82rem;cursor:pointer;border:1.5px solid rgba(188,168,144,.45);background:#fff;color:var(--charcoal);padding:8px 12px;border-radius:999px;transition:transform .12s,box-shadow .12s,background .12s}
+  .chip:hover{transform:translateY(-1px);box-shadow:var(--shadow)}
+  .chip.active{background:var(--gold);color:#fff;border-color:var(--gold)}
+  .chip.upnext{border-color:var(--blush);background:var(--blush-soft)}
+  .chip.active.upnext{background:var(--gold);color:#fff}
+
+  .upnext-note{margin-top:14px;background:linear-gradient(135deg,var(--cream),var(--mint));border-radius:12px;padding:12px 15px;font-family:var(--serif-body);font-size:.9rem;border:1px solid rgba(188,168,144,.25)}
+  .upnext-note strong{font-family:var(--sans)}
+
+  /* result plan */
+  .plan{margin-top:20px;background:linear-gradient(135deg,var(--cream),var(--blush-soft));border-radius:var(--radius);padding:24px;border:1px solid rgba(188,168,144,.25)}
+  .plan .tag{display:inline-block;background:var(--gold);color:#fff;font-weight:600;font-size:.72rem;letter-spacing:.08em;text-transform:uppercase;padding:5px 13px;border-radius:999px;margin-bottom:12px}
+  .plan h2{font-family:var(--serif);font-size:1.5rem;margin-bottom:4px}
+  .plan .themes{font-family:var(--serif-body);font-style:italic;opacity:.88;margin-bottom:16px}
+  .plan h3{font-family:var(--sans);font-weight:700;font-size:.78rem;letter-spacing:.08em;text-transform:uppercase;opacity:.7;margin:18px 0 8px}
+  .ideas{list-style:none}
+  .ideas li{background:#fff;border-radius:12px;padding:12px 15px;margin-bottom:8px;font-family:var(--serif-body);box-shadow:var(--shadow);border:1px solid rgba(188,168,144,.18);display:flex;gap:10px;align-items:flex-start}
+  .ideas li .dot{color:var(--gold);font-weight:700;flex:none}
+  .leadtip{margin-top:18px;background:var(--mint);border-radius:12px;padding:14px 16px;font-family:var(--serif-body);font-size:.92rem;border:1px solid rgba(188,168,144,.3)}
+  .leadtip strong{font-family:var(--sans);display:block;font-size:.74rem;letter-spacing:.07em;text-transform:uppercase;margin-bottom:4px;opacity:.75}
+  .empty{font-family:var(--serif-body);font-style:italic;opacity:.8;text-align:center;padding:8px 0}
+
+  .copied{text-align:center;margin-top:12px;font-size:.85rem;font-weight:600;color:var(--gold);min-height:1em;transition:opacity .3s}
+
+  .app-footer{margin-top:38px;text-align:center;font-family:var(--serif-body);font-style:italic;opacity:.8;border-top:1px solid rgba(188,168,144,.3);padding-top:20px;font-size:.92rem}
+  .app-footer a{color:var(--gold);font-family:var(--sans);font-style:normal;font-weight:600;text-decoration:none}
+  @media (max-width:520px){.app-header h1{font-size:1.45rem}}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header class="app-header">
+    <div class="wordmark">Just Start Creators Club</div>
+    <h1>Seasonal Product Calendar</h1>
+    <div class="sub">See what to create and sell for upcoming holidays</div>
+  </header>
+
+  <p class="desc">Every month is a fresh reason for someone to buy. Pick a month and I'll show you what to make — and when to start, so you're never scrambling. 💛</p>
+
+  <div class="card">
+    <label for="month">Jump to a month</label>
+    <select id="month"></select>
+
+    <div class="months" id="chips"></div>
+
+    <div class="upnext-note" id="upnext"></div>
+
+    <div id="out"><div class="empty" style="margin-top:18px">Pick a month above and let's plan something lovely. 💛</div></div>
+
+    <button class="btn btn-ghost" id="copy" style="display:none">📋 Copy This Month's Plan</button>
+    <div class="copied" id="copied"></div>
+  </div>
+
+  <footer class="app-footer">
+    Just Start. Perfect Not Required. 💛<br />
+    Just Start Creators Club
+  </footer>
+
+</div>
+
+<script>
+  var MONTHS = [
+    {
+      name:"January", emoji:"🌅",
+      themes:"New Year, fresh starts, goal-setting, Veganuary, Dry January, cosy hibernation",
+      ideas:[
+        "A printable goal-setting or vision-board kit",
+        "A '12-month planner' or habit tracker (digital or print)",
+        "Word-of-the-year journaling prompts + affirmation cards",
+        "A cosy candle, mug, or 'new year, new me' gift set"
+      ],
+      lead:"Goal & planner products sell best Dec 26–Jan 10. Have them finished and listed by mid-December — buyers shop the moment the new year hits."
+    },
+    {
+      name:"February", emoji:"💕",
+      themes:"Valentine's Day, Galentine's, self-love, Random Acts of Kindness Day",
+      ideas:[
+        "Love-note cards, printable Valentines, or 'open when' notes",
+        "A couples or self-love date-night kit",
+        "Personalised gifts (mugs, keyrings, prints) for partners or besties",
+        "Galentine's party printables and friendship gifts"
+      ],
+      lead:"Valentine's shoppers buy 1–2 weeks ahead, but shipped/physical items need listing by mid-January. Start creating early-to-mid January."
+    },
+    {
+      name:"March", emoji:"🌷",
+      themes:"Spring, Mother's Day (UK), St Patrick's Day, Easter prep, International Women's Day",
+      ideas:[
+        "Mother's Day cards, prints, and pampering gift bundles",
+        "Spring-refresh printables (cleaning checklists, meal plans)",
+        "Easter craft kits, printables, and treat-bag tags",
+        "Empowering 'women supporting women' designs for Mar 8"
+      ],
+      lead:"UK Mother's Day is mid-March — create in late January/early February so listings are live a full month before."
+    },
+    {
+      name:"April", emoji:"🐣",
+      themes:"Easter, spring, Earth Day, allergy/garden season, Ramadan & Eid (date varies)",
+      ideas:[
+        "Easter printables, egg-hunt clues, and basket tags",
+        "Garden planner, seed-starting, or spring-cleaning kits",
+        "Eco-friendly or Earth Day themed designs and printables",
+        "Eid greeting cards, decorations, and gift sets"
+      ],
+      lead:"Easter shifts each year — check the date and have products ready 4 weeks ahead. Eid items: start as Ramadan begins."
+    },
+    {
+      name:"May", emoji:"🌸",
+      themes:"Mother's Day (US), Teacher Appreciation, weddings, graduations, end-of-school",
+      ideas:[
+        "US Mother's Day gifts, cards, and printable coupons",
+        "Teacher thank-you cards, mugs, and gift-tag bundles",
+        "Wedding printables (invites, signage, favour tags)",
+        "Graduation cards, gifts, and milestone keepsakes"
+      ],
+      lead:"US Mother's Day is the 2nd Sunday of May — list by mid-April. Wedding & grad season peaks now, so prep designs in March."
+    },
+    {
+      name:"June", emoji:"☀️",
+      themes:"Father's Day, Pride, summer, weddings, end-of-school-year, graduations",
+      ideas:[
+        "Father's Day cards, mugs, and 'best dad' gift sets",
+        "Pride-themed designs, prints, and accessories",
+        "Summer activity kits, travel checklists, and bucket lists",
+        "End-of-year teacher gifts and 'school's out' printables"
+      ],
+      lead:"Father's Day is the 3rd Sunday of June — have listings live by late May. Create Pride items in early May to catch the full month."
+    },
+    {
+      name:"July", emoji:"🎆",
+      themes:"Summer holidays, 4th of July (US), road trips, BBQs, Christmas-in-July sales",
+      ideas:[
+        "Patriotic / 4th of July printables and party packs",
+        "Summer travel planners, packing lists, and kids' boredom busters",
+        "BBQ & picnic printables, menus, and games",
+        "A 'Christmas in July' early-bird holiday product drop"
+      ],
+      lead:"4th of July items need listing by mid-June. Smart move: this is the perfect month to QUIETLY start your Christmas products."
+    },
+    {
+      name:"August", emoji:"🍎",
+      themes:"Back to school, end of summer, organisation, prepping for autumn",
+      ideas:[
+        "Back-to-school printables (labels, timetables, lunch ideas)",
+        "Student & teacher planners and organisation kits",
+        "Homeschool resources and learning-activity packs",
+        "First-day-of-school photo props and milestone cards"
+      ],
+      lead:"Back-to-school shopping starts late July and peaks in August — have everything ready and listed by mid-July."
+    },
+    {
+      name:"September", emoji:"🍂",
+      themes:"Autumn/fall, cosy season, harvest, Hispanic Heritage, settling into routine",
+      ideas:[
+        "Autumn home printables, recipe cards, and decor designs",
+        "Cosy season products — candles, mugs, soft prints",
+        "Fall bucket lists, leaf-craft kits, and family activities",
+        "Routine & habit reset planners for the 'second new year'"
+      ],
+      lead:"Cosy-season buyers start in early September. Create in August — and remember, Halloween & Christmas prep starts NOW."
+    },
+    {
+      name:"October", emoji:"🎃",
+      themes:"Halloween, autumn peak, Breast Cancer Awareness, Diwali, harvest",
+      ideas:[
+        "Halloween printables, costumes, party packs, and decor",
+        "Spooky-cute designs for mugs, shirts, and stickers",
+        "Pink/awareness designs and fundraiser printables",
+        "Diwali cards, rangoli templates, and gift sets"
+      ],
+      lead:"Halloween shoppers buy through September and early October — list by mid-September. Christmas products MUST be ready this month."
+    },
+    {
+      name:"November", emoji:"🦃",
+      themes:"Thanksgiving (US), gratitude, Black Friday/Cyber Monday, early Christmas shopping",
+      ideas:[
+        "Thanksgiving printables, place cards, and gratitude journals",
+        "Black Friday bundles and discounted gift sets",
+        "Advent calendars, Christmas countdowns, and planners",
+        "Holiday gift guides and 'shop small' designs"
+      ],
+      lead:"Black Friday is your biggest sales day — have bundles and Christmas items fully listed by early November. The work was done weeks ago!"
+    },
+    {
+      name:"December", emoji:"🎄",
+      themes:"Christmas, Hanukkah, holidays, year-end reflection, New Year prep",
+      ideas:[
+        "Christmas cards, gift tags, and printable wrapping",
+        "Last-minute digital gifts (instant downloads shine now!)",
+        "Hanukkah and inclusive winter-holiday designs",
+        "Year-end reflection journals + next year's goal kits"
+      ],
+      lead:"Physical gifts need listing by mid-November. December is the moment for INSTANT digital downloads — buyers want gifts NOW. Then prep January's planners!"
+    }
+  ];
+
+  var monthSel = document.getElementById('month');
+  var chipsBox = document.getElementById('chips');
+  var out = document.getElementById('out');
+  var copyBtn = document.getElementById('copy');
+  var copiedMsg = document.getElementById('copied');
+
+  var nowMonth = new Date().getMonth(); // 0-11
+  var nextMonths = [(nowMonth+1)%12, (nowMonth+2)%12]; // the next couple of upcoming months
+
+  // build dropdown + chips
+  MONTHS.forEach(function(m,i){
+    var opt = document.createElement('option');
+    opt.value = i;
+    opt.textContent = m.emoji + " " + m.name + (i===nowMonth ? " (this month)" : "");
+    monthSel.appendChild(opt);
+
+    var chip = document.createElement('button');
+    chip.className = 'chip';
+    chip.type = 'button';
+    chip.dataset.i = i;
+    chip.textContent = m.name.slice(0,3);
+    if(nextMonths.indexOf(i)>-1){ chip.classList.add('upnext'); }
+    chip.addEventListener('click', function(){ render(i); });
+    chipsBox.appendChild(chip);
+  });
+
+  // up-next nudge
+  var upBox = document.getElementById('upnext');
+  upBox.innerHTML = "🌟 <strong>Coming up:</strong> " +
+    MONTHS[nextMonths[0]].name + " and " + MONTHS[nextMonths[1]].name +
+    " are next — and you'll want products ready 6–8 weeks ahead. Tap one of the highlighted months below to start now.";
+
+  function render(i){
+    var m = MONTHS[i];
+    monthSel.value = i;
+
+    // active chip state
+    var chips = chipsBox.querySelectorAll('.chip');
+    chips.forEach(function(c){ c.classList.toggle('active', +c.dataset.i === i); });
+
+    var ideasHtml = m.ideas.map(function(idea){
+      return '<li><span class="dot">✦</span><span>'+idea+'</span></li>';
+    }).join('');
+
+    out.innerHTML =
+      '<div class="plan">'+
+        '<span class="tag">'+m.emoji+' '+m.name+' Plan</span>'+
+        '<h2>'+m.name+'</h2>'+
+        '<div class="themes">'+m.themes+'</div>'+
+        '<h3>Make these &amp; sell them</h3>'+
+        '<ul class="ideas">'+ideasHtml+'</ul>'+
+        '<div class="leadtip"><strong>⏰ Make it now — lead time</strong>'+m.lead+'</div>'+
+      '</div>';
+
+    copyBtn.style.display = 'block';
+    copiedMsg.textContent = '';
+    copyBtn.dataset.i = i;
+  }
+
+  monthSel.addEventListener('change', function(){ render(+monthSel.value); });
+
+  copyBtn.addEventListener('click', function(){
+    var m = MONTHS[+copyBtn.dataset.i];
+    var text =
+      m.name.toUpperCase()+" — Seasonal Product Plan\n"+
+      "Themes: "+m.themes+"\n\n"+
+      "Make these & sell them:\n"+
+      m.ideas.map(function(x){ return "  • "+x; }).join("\n")+"\n\n"+
+      "Lead time: "+m.lead+"\n\n"+
+      "— Just Start Creators Club 💛";
+    function done(){ copiedMsg.textContent = "Copied! Now go make it. 💛"; setTimeout(function(){copiedMsg.textContent='';},2600); }
+    if(navigator.clipboard && navigator.clipboard.writeText){
+      navigator.clipboard.writeText(text).then(done, fallback);
+    } else { fallback(); }
+    function fallback(){
+      var ta=document.createElement('textarea'); ta.value=text; document.body.appendChild(ta);
+      ta.select(); try{document.execCommand('copy');}catch(e){} document.body.removeChild(ta); done();
+    }
+  });
+
+  // start on the first upcoming month so it feels timely
+  render(nextMonths[0]);
+</script>
+</body>
+</html>

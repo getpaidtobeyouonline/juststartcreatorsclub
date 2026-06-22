@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Bio &amp; Link Optimizer — Just Start Creators Club</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;600;700&family=Lora:ital,wght@0,400;0,500;1,400&family=Quicksand:wght@400;500;600;700&display=swap" rel="stylesheet" />
+<style>
+  :root{
+    --blush:#E3A9A1;--blush-soft:#F4DAD6;--cream:#FBF6EF;--mint:#B9DDC9;
+    --lilac:#CDB9DE;--taupe:#BCA890;--gold:#C9A53D;--charcoal:#403B38;
+    --serif:'Playfair Display',Georgia,serif;--serif-body:'Lora',Georgia,serif;
+    --sans:'Quicksand',-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;
+    --radius:16px;--radius-lg:20px;
+    --shadow:0 6px 20px rgba(64,59,56,.08);--shadow-lg:0 12px 32px rgba(64,59,56,.12);
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{font-family:var(--sans);color:var(--charcoal);background:var(--cream);line-height:1.6;-webkit-font-smoothing:antialiased}
+  .wrap{max-width:620px;margin:0 auto;padding:20px 18px 56px}
+  .app-header{background:linear-gradient(135deg,var(--blush-soft) 0%,var(--lilac) 55%,var(--blush) 100%);border-radius:var(--radius-lg);padding:24px 22px;box-shadow:var(--shadow);text-align:center;position:relative;overflow:hidden}
+  .app-header::after{content:"";position:absolute;top:-40px;right:-40px;width:130px;height:130px;background:radial-gradient(circle,rgba(201,165,61,.35),transparent 70%)}
+  .wordmark{font-weight:700;letter-spacing:.12em;text-transform:uppercase;font-size:.68rem;color:var(--charcoal);opacity:.75}
+  .app-header h1{font-family:var(--serif);font-weight:700;font-size:1.7rem;margin:6px 0 2px}
+  .app-header .sub{font-family:var(--serif-body);font-style:italic;opacity:.82;font-size:.98rem}
+  .desc{text-align:center;font-family:var(--serif-body);opacity:.85;margin:18px 4px 8px}
+  .card{background:#fff;border-radius:var(--radius);padding:22px;box-shadow:var(--shadow);border:1px solid rgba(188,168,144,.18);margin-top:20px}
+  label{display:block;font-weight:600;font-size:.9rem;margin:12px 0 6px}
+  select,input,textarea{width:100%;font-family:var(--sans);font-size:1rem;color:var(--charcoal);padding:13px 15px;border:1.5px solid rgba(188,168,144,.45);border-radius:12px;background:#fff;resize:vertical}
+  select:focus,input:focus,textarea:focus{outline:none;border-color:var(--blush);box-shadow:0 0 0 3px var(--blush-soft)}
+  .hint{font-size:.78rem;font-family:var(--serif-body);font-style:italic;opacity:.7;margin-top:4px}
+  .btn{font-family:var(--sans);font-weight:600;font-size:1rem;border:none;cursor:pointer;padding:14px 24px;border-radius:999px;transition:transform .15s,box-shadow .15s;box-shadow:var(--shadow);width:100%}
+  .btn:hover{transform:translateY(-2px);box-shadow:var(--shadow-lg)}
+  .btn:active{transform:translateY(0)}
+  .btn-primary{background:var(--gold);color:#fff;margin-top:18px}
+  .btn-ghost{background:transparent;border:2px solid var(--taupe);color:var(--charcoal);box-shadow:none;margin-top:10px}
+  .empty{font-family:var(--serif-body);font-style:italic;opacity:.8;text-align:center;padding:8px 0}
+  .results{margin-top:8px}
+  .bio-card{margin-top:18px;background:linear-gradient(135deg,var(--cream),var(--blush-soft));border-radius:var(--radius);padding:20px;border:1px solid rgba(188,168,144,.25)}
+  .bio-head{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-bottom:12px}
+  .bio-tag{display:inline-block;background:var(--gold);color:#fff;font-weight:600;font-size:.72rem;letter-spacing:.08em;text-transform:uppercase;padding:5px 13px;border-radius:999px}
+  .char{font-size:.78rem;font-weight:600;opacity:.75}
+  .char.over{color:#b4453a;opacity:1}
+  .bio-text{font-family:var(--serif-body);white-space:pre-wrap;background:#fff;border-radius:12px;padding:16px;border:1px solid rgba(188,168,144,.25);line-height:1.65}
+  .cta-line{margin-top:12px;font-size:.9rem}
+  .cta-line strong{font-family:var(--sans);font-weight:600;color:var(--charcoal)}
+  .cta-line .cta-text{font-family:var(--serif-body);font-style:italic;opacity:.92}
+  .copy-btn{font-family:var(--sans);font-weight:600;font-size:.85rem;border:2px solid var(--taupe);background:#fff;color:var(--charcoal);cursor:pointer;padding:9px 18px;border-radius:999px;margin-top:14px;transition:background .15s,color .15s,border-color .15s}
+  .copy-btn:hover{background:var(--taupe);color:#fff}
+  .copy-btn.copied{background:var(--mint);border-color:var(--mint);color:var(--charcoal)}
+  .app-footer{margin-top:38px;text-align:center;font-family:var(--serif-body);font-style:italic;opacity:.8;border-top:1px solid rgba(188,168,144,.3);padding-top:20px;font-size:.92rem}
+  .app-footer a{color:var(--gold);font-family:var(--sans);font-style:normal;font-weight:600;text-decoration:none}
+  @media (max-width:520px){.app-header h1{font-size:1.45rem}}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header class="app-header">
+    <div class="wordmark">Just Start Creators Club</div>
+    <h1>Bio &amp; Link Optimizer</h1>
+    <div class="sub">Write a clear, converting social bio</div>
+  </header>
+
+  <p class="desc">Tell me a little about you and I'll write a few bios you can copy straight onto Instagram, TikTok, or your link page. Pick your favorite. 💛</p>
+
+  <div class="card">
+    <label for="who">Who do you help?</label>
+    <input id="who" type="text" placeholder="e.g. busy moms, new creators, small biz owners" />
+    <div class="hint">The people you most want to reach.</div>
+
+    <label for="offer">What do you offer or help them do?</label>
+    <input id="offer" type="text" placeholder="e.g. start a digital product business" />
+    <div class="hint">The result or transformation you give them.</div>
+
+    <label for="personality">A personality detail (optional)</label>
+    <input id="personality" type="text" placeholder="e.g. coffee lover, mom of 3, faith-led" />
+    <div class="hint">A little human touch makes you memorable.</div>
+
+    <label for="link">Your main link or call-to-action</label>
+    <input id="link" type="text" placeholder="e.g. Free starter guide below" />
+    <div class="hint">What you want people to click or do.</div>
+
+    <button class="btn btn-primary" id="go">Write My Bios</button>
+    <button class="btn btn-ghost" id="more" style="display:none">Generate More</button>
+    <button class="btn btn-ghost" id="reset" style="display:none">Reset</button>
+
+    <div id="out" class="results">
+      <div class="empty">Your bios will appear here, one for every kind of vibe. Fill in what you can and let's start. 💛</div>
+    </div>
+  </div>
+
+  <footer class="app-footer">
+    Just Start. Perfect Not Required. 💛<br />
+    Just Start Creators Club
+  </footer>
+
+</div>
+
+<script>
+  var $=function(id){return document.getElementById(id);};
+
+  function cap(s){ s=(s||'').trim(); return s? s.charAt(0).toUpperCase()+s.slice(1) : s; }
+
+  /* Build style variants. Each returns an array of lines (joined with newlines). */
+  function buildBios(d){
+    var who=d.who, offer=d.offer, person=d.person, link=d.link;
+    var whoCap=cap(who), offerCap=cap(offer), personCap=cap(person);
+
+    var clearLines=[
+      'I help '+who+' '+offer+'.',
+      person? person+' ✨' : 'Here to make it simple ✨',
+      '👇 '+link
+    ];
+
+    var warmLines=[
+      'Hey, I\'m so glad you\'re here 💛',
+      'Helping '+who+' '+offer+'.',
+      person? (personCap+' too 🌿') : 'One small step at a time 🌿',
+      '👇 '+link
+    ];
+
+    var punchyKeys=[
+      offerCap+' 🚀',
+      'For '+who,
+      person? person : 'No fluff, just progress',
+      '✨ '+link
+    ];
+
+    var faithLines=[
+      'Faith-led '+(person?(person+' '):'creator '),
+      'Helping '+who+' '+offer+' 🙏',
+      'Rooted in grace, not perfection 💛',
+      '👇 '+link
+    ];
+
+    return [
+      {tag:'Clear & Professional', lines:clearLines},
+      {tag:'Warm & Personal', lines:warmLines},
+      {tag:'Punchy / Keyword', lines:punchyKeys},
+      {tag:'Faith-Led', lines:faithLines}
+    ];
+  }
+
+  /* A few CTA line suggestions to rotate through */
+  var CTAS=[
+    'Tap the link to get started 👇',
+    'Grab it below — it\'s free 💛',
+    'Click the link, your next step is waiting ✨',
+    'Start here 👉 link below',
+    'Everything you need is one tap away 👇'
+  ];
+
+  var lastBios=null, ctaIdx=0;
+
+  function getData(){
+    var who=$('who').value.trim()||'women creators';
+    var offer=$('offer').value.trim()||'start something they\'re proud of';
+    var person=$('personality').value.trim();
+    var link=$('link').value.trim()||'Free starter guide below';
+    return {who:who, offer:offer, person:person, link:link};
+  }
+
+  function escapeHtml(s){
+    return s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+  }
+
+  function render(reshuffle){
+    var d=getData();
+    var bios=buildBios(d);
+
+    // rotate CTA suggestion
+    if(reshuffle){ ctaIdx=(ctaIdx+1)%CTAS.length; }
+    var cta=CTAS[ctaIdx];
+
+    // light reshuffle: rotate which styles show first so "more" feels fresh
+    if(reshuffle){ bios.push(bios.shift()); }
+    lastBios=bios;
+
+    var html='';
+    for(var i=0;i<bios.length;i++){
+      var b=bios[i];
+      var text=b.lines.join('\n');
+      var count=text.length;
+      var over=count>150;
+      html+='<div class="bio-card">'
+        + '<div class="bio-head"><span class="bio-tag">'+b.tag+'</span>'
+        + '<span class="char'+(over?' over':'')+'">'+count+' / 150</span></div>'
+        + '<div class="bio-text" id="bio'+i+'">'+escapeHtml(text)+'</div>'
+        + '<div class="cta-line"><strong>Link CTA: </strong><span class="cta-text">'+escapeHtml(cta)+'</span></div>'
+        + '<button class="copy-btn" data-i="'+i+'">Copy this bio</button>'
+        + '</div>';
+    }
+    $('out').innerHTML=html;
+    $('more').style.display='block';
+    $('reset').style.display='block';
+
+    // wire copy buttons
+    var btns=$('out').querySelectorAll('.copy-btn');
+    for(var j=0;j<btns.length;j++){
+      btns[j].addEventListener('click',function(){
+        var idx=this.getAttribute('data-i');
+        var txt=$('bio'+idx).textContent;
+        var self=this;
+        copyText(txt,function(){
+          var orig='Copy this bio';
+          self.textContent='Copied! 💛';
+          self.classList.add('copied');
+          setTimeout(function(){ self.textContent=orig; self.classList.remove('copied'); },1800);
+        });
+      });
+    }
+  }
+
+  function copyText(txt,done){
+    if(navigator.clipboard && navigator.clipboard.writeText){
+      navigator.clipboard.writeText(txt).then(done,function(){ fallbackCopy(txt,done); });
+    } else { fallbackCopy(txt,done); }
+  }
+  function fallbackCopy(txt,done){
+    try{
+      var ta=document.createElement('textarea');
+      ta.value=txt; ta.style.position='fixed'; ta.style.opacity='0';
+      document.body.appendChild(ta); ta.focus(); ta.select();
+      document.execCommand('copy');
+      document.body.removeChild(ta);
+      done();
+    }catch(e){ done(); }
+  }
+
+  function reset(){
+    $('who').value=''; $('offer').value=''; $('personality').value=''; $('link').value='';
+    ctaIdx=0; lastBios=null;
+    $('out').innerHTML='<div class="empty">Your bios will appear here, one for every kind of vibe. Fill in what you can and let’s start. 💛</div>';
+    $('more').style.display='none';
+    $('reset').style.display='none';
+    $('who').focus();
+  }
+
+  $('go').addEventListener('click',function(){ render(false); });
+  $('more').addEventListener('click',function(){ render(true); });
+  $('reset').addEventListener('click',reset);
+</script>
+</body>
+</html>

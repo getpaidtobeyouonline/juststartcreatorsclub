@@ -1,0 +1,324 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Daily Confidence Tracker — Just Start Creators Club</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;600;700&family=Lora:ital,wght@0,400;0,500;1,400&family=Quicksand:wght@400;500;600;700&display=swap" rel="stylesheet" />
+<style>
+  :root{
+    --blush:#E3A9A1;--blush-soft:#F4DAD6;--cream:#FBF6EF;--mint:#B9DDC9;
+    --lilac:#CDB9DE;--taupe:#BCA890;--gold:#C9A53D;--charcoal:#403B38;
+    --serif:'Playfair Display',Georgia,serif;--serif-body:'Lora',Georgia,serif;
+    --sans:'Quicksand',-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;
+    --radius:16px;--radius-lg:20px;
+    --shadow:0 6px 20px rgba(64,59,56,.08);--shadow-lg:0 12px 32px rgba(64,59,56,.12);
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{font-family:var(--sans);color:var(--charcoal);background:var(--cream);line-height:1.6;-webkit-font-smoothing:antialiased}
+  .wrap{max-width:620px;margin:0 auto;padding:20px 18px 56px}
+  .app-header{background:linear-gradient(135deg,var(--blush-soft) 0%,var(--lilac) 55%,var(--blush) 100%);border-radius:var(--radius-lg);padding:24px 22px;box-shadow:var(--shadow);text-align:center;position:relative;overflow:hidden}
+  .app-header::after{content:"";position:absolute;top:-40px;right:-40px;width:130px;height:130px;background:radial-gradient(circle,rgba(201,165,61,.35),transparent 70%)}
+  .wordmark{font-weight:700;letter-spacing:.12em;text-transform:uppercase;font-size:.68rem;color:var(--charcoal);opacity:.75}
+  .app-header h1{font-family:var(--serif);font-weight:700;font-size:1.7rem;margin:6px 0 2px}
+  .app-header .sub{font-family:var(--serif-body);font-style:italic;opacity:.82;font-size:.98rem}
+  .desc{text-align:center;font-family:var(--serif-body);opacity:.85;margin:18px 4px 8px}
+  .card{background:#fff;border-radius:var(--radius);padding:22px;box-shadow:var(--shadow);border:1px solid rgba(188,168,144,.18);margin-top:20px}
+  label{display:block;font-weight:600;font-size:.9rem;margin:12px 0 6px}
+  select,input,textarea{width:100%;font-family:var(--sans);font-size:1rem;color:var(--charcoal);padding:13px 15px;border:1.5px solid rgba(188,168,144,.45);border-radius:12px;background:#fff;resize:vertical}
+  select:focus,input:focus,textarea:focus{outline:none;border-color:var(--blush);box-shadow:0 0 0 3px var(--blush-soft)}
+  .btn{font-family:var(--sans);font-weight:600;font-size:1rem;border:none;cursor:pointer;padding:14px 24px;border-radius:999px;transition:transform .15s,box-shadow .15s;box-shadow:var(--shadow);width:100%}
+  .btn:hover{transform:translateY(-2px);box-shadow:var(--shadow-lg)}
+  .btn:active{transform:translateY(0)}
+  .btn-primary{background:var(--gold);color:#fff;margin-top:18px}
+  .btn-ghost{background:transparent;border:2px solid var(--taupe);color:var(--charcoal);box-shadow:none;margin-top:10px}
+  .result{margin-top:20px;background:linear-gradient(135deg,var(--cream),var(--blush-soft));border-radius:var(--radius);padding:24px;text-align:center;border:1px solid rgba(188,168,144,.25)}
+  .result .tag{display:inline-block;background:var(--gold);color:#fff;font-weight:600;font-size:.72rem;letter-spacing:.08em;text-transform:uppercase;padding:5px 13px;border-radius:999px;margin-bottom:12px}
+  .result h2{font-family:var(--serif);font-size:1.45rem;margin-bottom:8px}
+  .result p{font-family:var(--serif-body);opacity:.9}
+  .result .why{margin-top:12px;font-size:.9rem;font-style:italic;opacity:.8}
+  .empty{font-family:var(--serif-body);font-style:italic;opacity:.8;text-align:center;padding:8px 0}
+  .streak{text-align:center;margin-top:16px;font-size:.9rem;font-weight:600;color:var(--charcoal)}
+  .streak span{color:var(--gold)}
+  .app-footer{margin-top:38px;text-align:center;font-family:var(--serif-body);font-style:italic;opacity:.8;border-top:1px solid rgba(188,168,144,.3);padding-top:20px;font-size:.92rem}
+  .app-footer a{color:var(--gold);font-family:var(--sans);font-style:normal;font-weight:600;text-decoration:none}
+  @media (max-width:520px){.app-header h1{font-size:1.45rem}}
+
+  /* —— tracker-specific —— */
+  .mood-row{display:flex;gap:8px;margin-top:6px}
+  .mood{flex:1;background:#fff;border:1.5px solid rgba(188,168,144,.45);border-radius:14px;padding:10px 4px;text-align:center;cursor:pointer;transition:transform .12s,border-color .12s,background .12s}
+  .mood .emoji{font-size:1.5rem;display:block;line-height:1.2}
+  .mood .lbl{font-size:.62rem;font-weight:600;text-transform:uppercase;letter-spacing:.04em;opacity:.7;margin-top:3px}
+  .mood:hover{transform:translateY(-2px)}
+  .mood.active{border-color:var(--gold);background:var(--blush-soft);box-shadow:0 0 0 3px var(--blush-soft)}
+  .section-title{font-family:var(--serif);font-size:1.15rem;margin:0 0 4px}
+  .today-entry{margin-top:8px;background:linear-gradient(135deg,var(--cream),var(--mint));border-radius:var(--radius);padding:18px;border:1px solid rgba(188,168,144,.25)}
+  .today-entry .te-mood{font-size:1.6rem}
+  .today-entry .te-win{font-family:var(--serif-body);margin-top:6px}
+  .history-item{display:flex;align-items:flex-start;gap:12px;padding:12px 0;border-bottom:1px solid rgba(188,168,144,.22)}
+  .history-item:last-child{border-bottom:none}
+  .history-item .hi-emoji{font-size:1.4rem;flex-shrink:0}
+  .history-item .hi-body{flex:1;min-width:0}
+  .history-item .hi-date{font-size:.72rem;font-weight:600;text-transform:uppercase;letter-spacing:.05em;opacity:.6}
+  .history-item .hi-win{font-family:var(--serif-body);font-size:.95rem}
+  .trend{display:flex;align-items:flex-end;gap:8px;height:96px;margin-top:14px;padding-top:6px}
+  .trend .col{flex:1;display:flex;flex-direction:column;align-items:center;gap:5px;height:100%;justify-content:flex-end}
+  .trend .bar{width:100%;max-width:30px;border-radius:8px 8px 4px 4px;background:linear-gradient(180deg,var(--gold),var(--blush));min-height:4px;transition:height .3s}
+  .trend .bar.empty{background:rgba(188,168,144,.22)}
+  .trend .day{font-size:.62rem;font-weight:600;text-transform:uppercase;opacity:.6}
+  .quote{margin-top:18px;font-family:var(--serif-body);font-style:italic;text-align:center;opacity:.9;background:var(--blush-soft);border-radius:var(--radius);padding:16px 18px}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header class="app-header">
+    <div class="wordmark">Just Start Creators Club</div>
+    <h1>Daily Confidence Tracker</h1>
+    <div class="sub">Small wins, logged daily — that's how real momentum is built</div>
+  </header>
+
+  <p class="desc">Log one little win and rate how you're feeling. Watch your courage stack up, day by day. 💛</p>
+
+  <div class="card">
+    <h3 class="section-title">Today's Check-In</h3>
+    <p style="font-family:var(--serif-body);opacity:.8;font-size:.92rem">What's one small win you can claim today? No win is too small, sis. 💛</p>
+
+    <label for="win">My small win today</label>
+    <textarea id="win" rows="2" placeholder="e.g. I opened Canva and made my cover page."></textarea>
+
+    <label>How confident did you feel?</label>
+    <div class="mood-row" id="moodRow">
+      <div class="mood" data-score="1"><span class="emoji">😣</span><span class="lbl">Wobbly</span></div>
+      <div class="mood" data-score="2"><span class="emoji">😟</span><span class="lbl">Unsure</span></div>
+      <div class="mood" data-score="3"><span class="emoji">🙂</span><span class="lbl">Okay</span></div>
+      <div class="mood" data-score="4"><span class="emoji">😄</span><span class="lbl">Strong</span></div>
+      <div class="mood" data-score="5"><span class="emoji">🤩</span><span class="lbl">Unstoppable</span></div>
+    </div>
+
+    <button class="btn btn-primary" id="save">Save Today's Win</button>
+
+    <div class="streak" id="streak"></div>
+  </div>
+
+  <div class="card">
+    <h3 class="section-title">Today So Far</h3>
+    <div id="todayBox">
+      <div class="empty">Nothing logged yet today. Take a breath — one small win is all it takes to start. 💛</div>
+    </div>
+  </div>
+
+  <div class="card">
+    <h3 class="section-title">Your Confidence This Week</h3>
+    <div id="trendBox">
+      <div class="empty">Your weekly trend will bloom here once you log a few days. 🌸</div>
+    </div>
+  </div>
+
+  <div class="card">
+    <h3 class="section-title">Recent Wins</h3>
+    <div id="historyBox">
+      <div class="empty">Your wins will gather here — a little gallery of how far you've come. 💛</div>
+    </div>
+    <button class="btn btn-ghost" id="reset" style="display:none">Clear All Entries</button>
+  </div>
+
+  <footer class="app-footer">
+    Just Start. Perfect Not Required. 💛<br />
+    Just Start Creators Club
+  </footer>
+
+</div>
+
+<script>
+  var KEY='jscc_confidence_tracker';
+  var EMOJI={1:'😣',2:'😟',3:'🙂',4:'😄',5:'🤩'};
+  var DAYNAMES=['Sun','Mon','Tue','Wed','Thu','Fri','Sat'];
+  var selectedScore=0;
+
+  var ENCOURAGE={
+    1:["Showing up on a wobbly day takes the most courage of all. Proud of you. 💛","Hard days count too — you logged it anyway. That's strength."],
+    2:["Unsure is okay. You still showed up, and that's the whole game. 💛","Brave isn't the absence of doubt — it's moving anyway. You did."],
+    3:["Steady wins build empires. Keep stacking these okay days. 💛","Right where you need to be. One small win at a time."],
+    4:["Look at you, feeling strong! Ride that wave, Craft Diva. 💛","Yes! That's the momentum talking. Keep it rolling."],
+    5:["UNSTOPPABLE. Bottle this feeling — you earned every bit. 💛","This is your moment. Remember this feeling on the wobbly days. 🌟"]
+  };
+
+  function todayKey(){ return new Date().toISOString().slice(0,10); }
+
+  function load(){
+    try{ return JSON.parse(localStorage.getItem(KEY)||'{}'); }
+    catch(e){ return {}; }
+  }
+  function save(data){
+    try{ localStorage.setItem(KEY,JSON.stringify(data)); return true; }
+    catch(e){ return false; }
+  }
+
+  /* —— mood selection —— */
+  var moods=document.querySelectorAll('.mood');
+  for(var i=0;i<moods.length;i++){
+    moods[i].addEventListener('click',function(){
+      for(var j=0;j<moods.length;j++){ moods[j].classList.remove('active'); }
+      this.classList.add('active');
+      selectedScore=parseInt(this.getAttribute('data-score'),10);
+    });
+  }
+
+  function fmtDate(iso){
+    var p=iso.split('-');
+    var d=new Date(parseInt(p[0],10),parseInt(p[1],10)-1,parseInt(p[2],10));
+    var t=todayKey();
+    var y=new Date(Date.now()-86400000).toISOString().slice(0,10);
+    if(iso===t) return 'Today';
+    if(iso===y) return 'Yesterday';
+    return DAYNAMES[d.getDay()]+', '+d.toLocaleDateString(undefined,{month:'short',day:'numeric'});
+  }
+
+  /* —— streak —— */
+  function computeStreak(entries){
+    var streak=0;
+    var cursor=new Date();
+    for(;;){
+      var k=cursor.toISOString().slice(0,10);
+      if(entries[k]){ streak++; cursor=new Date(cursor.getTime()-86400000); }
+      else{ break; }
+    }
+    return streak;
+  }
+
+  /* —— render —— */
+  function render(){
+    var data=load();
+    var entries=data.entries||{};
+    var keys=Object.keys(entries).sort();
+    var hasAny=keys.length>0;
+
+    // streak
+    var streak=computeStreak(entries);
+    document.getElementById('streak').innerHTML = streak
+      ? '🔥 You’ve shown up <span>'+streak+' day'+(streak>1?'s':'')+'</span> in a row. Keep going!'
+      : '';
+
+    // today box
+    var t=todayKey();
+    var tb=document.getElementById('todayBox');
+    if(entries[t]){
+      var e=entries[t];
+      tb.innerHTML='<div class="today-entry"><span class="te-mood">'+EMOJI[e.score]+'</span>'+
+        '<div class="te-win">'+escapeHtml(e.win)+'</div></div>'+
+        '<div class="quote">'+pickQuote(e.score)+'</div>';
+    } else {
+      tb.innerHTML='<div class="empty">Nothing logged yet today. Take a breath — one small win is all it takes to start. 💛</div>';
+    }
+
+    // weekly trend (last 7 days, oldest -> newest)
+    var trBox=document.getElementById('trendBox');
+    if(hasAny){
+      var cols='';
+      for(var d=6;d>=0;d--){
+        var key=new Date(Date.now()-d*86400000).toISOString().slice(0,10);
+        var dayDate=new Date(Date.now()-d*86400000);
+        var ent=entries[key];
+        var score=ent?ent.score:0;
+        var h=score?Math.round((score/5)*84+8):0;
+        var barCls=score?'bar':'bar empty';
+        var style=score?('height:'+h+'px'):'height:4px';
+        cols+='<div class="col"><div class="'+barCls+'" style="'+style+'" title="'+(score?score+'/5':'no entry')+'"></div>'+
+              '<div class="day">'+DAYNAMES[dayDate.getDay()].charAt(0)+'</div></div>';
+      }
+      trBox.innerHTML='<div class="trend">'+cols+'</div>';
+    } else {
+      trBox.innerHTML='<div class="empty">Your weekly trend will bloom here once you log a few days. 🌸</div>';
+    }
+
+    // history (most recent first, up to 10)
+    var hb=document.getElementById('historyBox');
+    if(hasAny){
+      var recent=keys.slice().reverse().slice(0,10);
+      var html='';
+      for(var r=0;r<recent.length;r++){
+        var k=recent[r], en=entries[k];
+        html+='<div class="history-item"><span class="hi-emoji">'+EMOJI[en.score]+'</span>'+
+          '<div class="hi-body"><div class="hi-date">'+fmtDate(k)+'</div>'+
+          '<div class="hi-win">'+escapeHtml(en.win)+'</div></div></div>';
+      }
+      hb.innerHTML=html;
+      document.getElementById('reset').style.display='block';
+    } else {
+      hb.innerHTML='<div class="empty">Your wins will gather here — a little gallery of how far you’ve come. 💛</div>';
+      document.getElementById('reset').style.display='none';
+    }
+
+    // prefill today's selection if already logged
+    if(entries[t]){
+      selectedScore=entries[t].score;
+      for(var m=0;m<moods.length;m++){
+        moods[m].classList.toggle('active',parseInt(moods[m].getAttribute('data-score'),10)===selectedScore);
+      }
+      document.getElementById('win').value=entries[t].win;
+      document.getElementById('save').textContent='Update Today’s Win';
+    }
+  }
+
+  function pickQuote(score){
+    var arr=ENCOURAGE[score]||ENCOURAGE[3];
+    return arr[Math.floor(Math.random()*arr.length)];
+  }
+
+  function escapeHtml(s){
+    return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;')
+      .replace(/"/g,'&quot;').replace(/'/g,'&#39;');
+  }
+
+  /* —— save handler —— */
+  document.getElementById('save').addEventListener('click',function(){
+    var win=document.getElementById('win').value.trim();
+    var btn=this;
+    if(!win){
+      document.getElementById('win').focus();
+      flash(btn,'Tell me one small win 💛');
+      return;
+    }
+    if(!selectedScore){
+      flash(btn,'Pick how you felt 💛');
+      return;
+    }
+    var data=load();
+    if(!data.entries) data.entries={};
+    data.entries[todayKey()]={win:win,score:selectedScore,ts:Date.now()};
+    var ok=save(data);
+    if(!ok){
+      flash(btn,'Couldn’t save — storage blocked');
+      return;
+    }
+    render();
+    document.getElementById('todayBox').scrollIntoView({behavior:'smooth',block:'nearest'});
+  });
+
+  var flashTimer=null;
+  function flash(btn,msg){
+    var orig=btn.getAttribute('data-orig')||btn.textContent;
+    btn.setAttribute('data-orig',orig);
+    btn.textContent=msg;
+    if(flashTimer) clearTimeout(flashTimer);
+    flashTimer=setTimeout(function(){ btn.textContent=btn.getAttribute('data-orig'); },1800);
+  }
+
+  /* —— reset —— */
+  document.getElementById('reset').addEventListener('click',function(){
+    if(!confirm('Clear all your logged wins? This can’t be undone.')) return;
+    try{ localStorage.removeItem(KEY); }catch(e){}
+    selectedScore=0;
+    document.getElementById('win').value='';
+    document.getElementById('save').textContent='Save Today’s Win';
+    for(var m=0;m<moods.length;m++){ moods[m].classList.remove('active'); }
+    render();
+  });
+
+  render();
+</script>
+</body>
+</html>

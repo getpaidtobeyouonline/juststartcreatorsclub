@@ -1,0 +1,327 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>AI Caption Helper — Just Start Creators Club</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;600;700&family=Lora:ital,wght@0,400;0,500;1,400&family=Quicksand:wght@400;500;600;700&display=swap" rel="stylesheet" />
+<style>
+  :root{
+    --blush:#E3A9A1;--blush-soft:#F4DAD6;--cream:#FBF6EF;--mint:#B9DDC9;
+    --lilac:#CDB9DE;--taupe:#BCA890;--gold:#C9A53D;--charcoal:#403B38;
+    --serif:'Playfair Display',Georgia,serif;--serif-body:'Lora',Georgia,serif;
+    --sans:'Quicksand',-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;
+    --radius:16px;--radius-lg:20px;
+    --shadow:0 6px 20px rgba(64,59,56,.08);--shadow-lg:0 12px 32px rgba(64,59,56,.12);
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{font-family:var(--sans);color:var(--charcoal);background:var(--cream);line-height:1.6;-webkit-font-smoothing:antialiased}
+  .wrap{max-width:620px;margin:0 auto;padding:20px 18px 56px}
+  .app-header{background:linear-gradient(135deg,var(--blush-soft) 0%,var(--lilac) 55%,var(--blush) 100%);border-radius:var(--radius-lg);padding:24px 22px;box-shadow:var(--shadow);text-align:center;position:relative;overflow:hidden}
+  .app-header::after{content:"";position:absolute;top:-40px;right:-40px;width:130px;height:130px;background:radial-gradient(circle,rgba(201,165,61,.35),transparent 70%)}
+  .wordmark{font-weight:700;letter-spacing:.12em;text-transform:uppercase;font-size:.68rem;color:var(--charcoal);opacity:.75}
+  .app-header h1{font-family:var(--serif);font-weight:700;font-size:1.7rem;margin:6px 0 2px}
+  .app-header .sub{font-family:var(--serif-body);font-style:italic;opacity:.82;font-size:.98rem}
+  .desc{text-align:center;font-family:var(--serif-body);opacity:.85;margin:18px 4px 8px}
+  .card{background:#fff;border-radius:var(--radius);padding:22px;box-shadow:var(--shadow);border:1px solid rgba(188,168,144,.18);margin-top:20px}
+  label{display:block;font-weight:600;font-size:.9rem;margin:12px 0 6px}
+  select,input,textarea{width:100%;font-family:var(--sans);font-size:1rem;color:var(--charcoal);padding:13px 15px;border:1.5px solid rgba(188,168,144,.45);border-radius:12px;background:#fff}
+  textarea{resize:vertical;min-height:74px;line-height:1.5}
+  select:focus,input:focus,textarea:focus{outline:none;border-color:var(--blush);box-shadow:0 0 0 3px var(--blush-soft)}
+  .row{display:flex;gap:12px}
+  .row > div{flex:1;min-width:0}
+  .btn{font-family:var(--sans);font-weight:600;font-size:1rem;border:none;cursor:pointer;padding:14px 24px;border-radius:999px;transition:transform .15s,box-shadow .15s;box-shadow:var(--shadow);width:100%}
+  .btn:hover{transform:translateY(-2px);box-shadow:var(--shadow-lg)}
+  .btn:active{transform:translateY(0)}
+  .btn-primary{background:var(--gold);color:#fff;margin-top:18px}
+  .btn-ghost{background:transparent;border:2px solid var(--taupe);color:var(--charcoal);box-shadow:none;margin-top:10px}
+  .btnrow{display:flex;gap:10px;margin-top:18px}
+  .btnrow .btn{margin-top:0}
+  .tabs{display:flex;gap:8px;margin-top:20px;background:var(--blush-soft);padding:6px;border-radius:999px}
+  .tab{flex:1;font-family:var(--sans);font-weight:600;font-size:.9rem;border:none;cursor:pointer;padding:11px 8px;border-radius:999px;background:transparent;color:var(--charcoal);opacity:.7;transition:all .15s}
+  .tab.active{background:#fff;opacity:1;box-shadow:var(--shadow)}
+  .empty{font-family:var(--serif-body);font-style:italic;opacity:.8;text-align:center;padding:14px 6px}
+  .cap{margin-top:16px;background:linear-gradient(135deg,var(--cream),var(--blush-soft));border-radius:var(--radius);padding:18px;border:1px solid rgba(188,168,144,.25);position:relative}
+  .cap .tag{display:inline-block;background:var(--gold);color:#fff;font-weight:600;font-size:.68rem;letter-spacing:.07em;text-transform:uppercase;padding:4px 11px;border-radius:999px;margin-bottom:10px}
+  .cap .txt{font-family:var(--serif-body);white-space:pre-wrap;line-height:1.65}
+  .cap .tags{margin-top:10px;font-size:.86rem;color:var(--taupe);font-weight:600;word-break:break-word}
+  .copy{font-family:var(--sans);font-weight:600;font-size:.82rem;border:1.5px solid var(--taupe);background:#fff;color:var(--charcoal);cursor:pointer;padding:8px 16px;border-radius:999px;margin-top:14px;transition:all .15s}
+  .copy:hover{background:var(--mint);border-color:var(--mint)}
+  .copy.done{background:var(--mint);border-color:var(--mint)}
+  .prompt-box{margin-top:16px;background:var(--charcoal);color:#FBF6EF;border-radius:var(--radius);padding:20px 18px}
+  .prompt-box .txt{font-family:var(--serif-body);white-space:pre-wrap;line-height:1.6;font-size:.95rem}
+  .prompt-box .copy{background:transparent;color:#FBF6EF;border-color:rgba(251,246,239,.5)}
+  .prompt-box .copy:hover,.prompt-box .copy.done{background:var(--gold);border-color:var(--gold);color:#fff}
+  .hint{font-family:var(--serif-body);font-style:italic;font-size:.88rem;opacity:.78;margin-top:12px;text-align:center}
+  .app-footer{margin-top:38px;text-align:center;font-family:var(--serif-body);font-style:italic;opacity:.8;border-top:1px solid rgba(188,168,144,.3);padding-top:20px;font-size:.92rem}
+  .app-footer a{color:var(--gold);font-family:var(--sans);font-style:normal;font-weight:600;text-decoration:none}
+  @media (max-width:520px){.app-header h1{font-size:1.45rem}.row{flex-direction:column;gap:0}}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header class="app-header">
+    <div class="wordmark">Just Start Creators Club</div>
+    <h1>AI Caption Helper</h1>
+    <div class="sub">Captions that sound like you — not a robot</div>
+  </header>
+
+  <p class="desc">Get captions (or a caption prompt) in your own voice. 💛</p>
+
+  <div class="card">
+    <label for="topic">What's your post about?</label>
+    <textarea id="topic" placeholder="e.g. Behind the scenes of making my first digital planner... and the doubts I had to push through."></textarea>
+
+    <div class="row">
+      <div>
+        <label for="vibe">Pick a vibe</label>
+        <select id="vibe">
+          <option value="encouraging">Encouraging</option>
+          <option value="faith">Faith</option>
+          <option value="relatable">Relatable</option>
+          <option value="salesy">Salesy-but-soft</option>
+          <option value="funny">Funny</option>
+        </select>
+      </div>
+      <div>
+        <label for="voice">Your voice style</label>
+        <select id="voice">
+          <option value="warm">Warm &amp; cozy</option>
+          <option value="bold">Bold &amp; confident</option>
+          <option value="gentle">Soft &amp; gentle</option>
+          <option value="playful">Playful &amp; fun</option>
+          <option value="real">Honest &amp; real</option>
+        </select>
+      </div>
+    </div>
+
+    <div class="tabs">
+      <button class="tab active" id="tab1" data-tab="instant">✨ Instant captions</button>
+      <button class="tab" id="tab2" data-tab="prompt">📋 Prompt to copy</button>
+    </div>
+
+    <div class="btnrow">
+      <button class="btn btn-primary" id="go">Help Me Caption This</button>
+    </div>
+    <button class="btn btn-ghost" id="more" style="display:none">🔀 Generate more</button>
+    <button class="btn btn-ghost" id="reset" style="display:none">Start over</button>
+
+    <div id="out" class="empty">No blank-page panic here, friend. Drop your idea above, pick your vibe, and I'll help you sound like you. 💛</div>
+  </div>
+
+  <footer class="app-footer">
+    Just Start. Perfect Not Required. 💛<br />
+    Just Start Creators Club
+  </footer>
+
+</div>
+
+<script>
+  var VIBES={
+    encouraging:{label:'Encouraging',tone:'warm, uplifting, cheering her reader on'},
+    faith:{label:'Faith',tone:'faith-led, hopeful, gently grounded in trust'},
+    relatable:{label:'Relatable',tone:'honest, down-to-earth, "me too" energy'},
+    salesy:{label:'Salesy-but-soft',tone:'inviting and clear without pushy hype'},
+    funny:{label:'Funny',tone:'light, playful, a little cheeky'}
+  };
+  var VOICES={
+    warm:'warm and cozy, like a hug in words',
+    bold:'bold and confident, owning her message',
+    gentle:'soft and gentle, calm and reassuring',
+    playful:'playful and fun, full of personality',
+    real:'honest and real, no fluff, straight from the heart'
+  };
+
+  /* Hooks, bodies, and CTAs by vibe. {t} = topic. */
+  var HOOKS={
+    encouraging:["Friend, can I tell you something?","You are SO much closer than you think.","This is your reminder today:","Reading this is your sign to keep going.","Let's normalise starting before you feel ready."],
+    faith:["He didn't bring you this far to leave you.","Trusting the process (and Him) today.","Praying over this season and showing up anyway.","Faith over fear — every single time.","Even the small steps are holy."],
+    relatable:["Okay, real talk…","Nobody warned me about this part 😅","If you've ever felt this — you're not alone.","Can we be honest for a sec?","Me, every single time:"],
+    salesy:["I made something for you. 💛","Quietly excited to share this…","If you've been waiting for a sign — here it is.","This is the part where I tell you it's here.","Pssst… something new just dropped."],
+    funny:["Plot twist: I actually did the thing.","My to-do list and I are not on speaking terms.","Send snacks and encouragement. 😂","Currently: 90% coffee, 10% determination.","Nobody:  …  Me:"]
+  };
+  var BODIES={
+    encouraging:["I know {t} can feel like a lot. But you don't have to do it perfectly — you just have to start. One small step today counts more than a perfect plan someday.","{t} reminded me that progress hides in the messy middle. Keep showing up. Future you is already proud."],
+    faith:["{t} has been teaching me to trust the timing of things. When it feels slow, I'm reminding myself that nothing is wasted — every step is being used.","I'm bringing {t} to God before I bring it to anyone else. Showing up faithfully, even when I can't see the whole staircase."],
+    relatable:["{t} looked so glamorous in my head and so… chaotic in real life. 😅 But here we are, doing it anyway, one imperfect step at a time.","Real talk: {t} came with way more doubt than I expected. If you're in it too — we've got this together."],
+    salesy:["{t} is finally here, and I made it with YOU in mind. Simple, doable, and made to actually help — no overwhelm, I promise.","I poured a lot of heart into {t}. If it's been on your mind, this is your gentle nudge to grab it. 💛"],
+    funny:["{t}: a love story in three acts — excitement, mild panic, and snacks. 😂 But hey, it's done and I'm calling that a win.","They said {t} would be easy. They lied. I did it anyway. Someone get me a medal (or a nap)."]
+  };
+  var CTAS={
+    encouraging:["What's ONE small step you're taking today? Tell me below 👇","Save this for the day you need it. 💛","Tag a friend who needs to hear this today."],
+    faith:["Drop a 🙏 if you're trusting the process too.","Save this and come back when the doubt creeps in. 💛","What are you believing for this season? Share below."],
+    relatable:["Tell me I'm not the only one 😅 — comment below!","Save this so you remember you're not alone.","Tag your partner-in-chaos. 💛"],
+    salesy:["Link's in my bio — go take a peek. 💛","Comment 'YES' and I'll send you the details.","Grab it before this lil' season ends. Link in bio 👆"],
+    funny:["Drop a 😂 if you felt this in your soul.","Tag someone who NEEDS to see this.","Save this for your next 'why did I start' moment. 💛"]
+  };
+  var HASHTAGS={
+    encouraging:"#juststart #womeninbusiness #smallsteps #showup #creatorlife",
+    faith:"#faithledbusiness #trusttheprocess #womenoffaith #faithoverfear #christianentrepreneur",
+    relatable:"#realtalk #behindthescenes #creatorlife #notalone #keepgoing",
+    salesy:"#newdrop #smallbusiness #shopsmall #digitalproducts #treatyourself",
+    funny:"#relatable #entrepreneurlife #smallbizhumor #juststart #sendcoffee"
+  };
+
+  var EMOJIS={encouraging:"💛",faith:"🙏",relatable:"😅",salesy:"✨",funny:"😂"};
+
+  var state={tab:'instant'};
+
+  function topicText(){
+    var t=document.getElementById('topic').value.trim();
+    return t || 'this new thing I\'m working on';
+  }
+  function shortTopic(){
+    var t=topicText();
+    return t.length>60 ? t.slice(0,57)+'…' : t;
+  }
+
+  function shuffle(arr){
+    var a=arr.slice();
+    for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1));var x=a[i];a[i]=a[j];a[j]=x;}
+    return a;
+  }
+  function escapeHtml(s){return s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');}
+
+  function buildCaptions(){
+    var vibe=document.getElementById('vibe').value;
+    var topic=shortTopic();
+    var hooks=shuffle(HOOKS[vibe]);
+    var bodies=shuffle(BODIES[vibe]);
+    var ctas=shuffle(CTAS[vibe]);
+    var emoji=EMOJIS[vibe];
+    var n=4; // 3-5 captions
+    var caps=[];
+    for(var i=0;i<n;i++){
+      var hook=hooks[i%hooks.length];
+      var body=bodies[i%bodies.length].replace(/\{t\}/g,topic);
+      var cta=ctas[i%ctas.length];
+      caps.push(hook+' '+emoji+'\n\n'+body+'\n\n'+cta);
+    }
+    return caps;
+  }
+
+  function renderInstant(){
+    var vibe=document.getElementById('vibe').value;
+    var caps=buildCaptions();
+    var tags=HASHTAGS[vibe];
+    var html='';
+    for(var i=0;i<caps.length;i++){
+      var id='cap'+i;
+      html+='<div class="cap">'
+        +'<span class="tag">Caption '+(i+1)+'</span>'
+        +'<div class="txt" id="'+id+'">'+escapeHtml(caps[i])+'</div>'
+        +'<div class="tags">'+escapeHtml(tags)+'</div>'
+        +'<button class="copy" data-copy="'+id+'" data-tags="'+escapeHtml(tags)+'">Copy caption 📋</button>'
+        +'</div>';
+    }
+    html+='<p class="hint">Tweak any line so it sounds 100% like you — these are your starting point, not your ceiling. 💛</p>';
+    document.getElementById('out').className='';
+    document.getElementById('out').innerHTML=html;
+    wireCopy();
+    document.getElementById('more').style.display='block';
+    document.getElementById('reset').style.display='block';
+  }
+
+  function buildPrompt(){
+    var vibe=document.getElementById('vibe').value;
+    var voice=document.getElementById('voice').value;
+    var topic=topicText();
+    var p=
+'You are my friendly social media caption writer. Write captions that sound like ME, not a generic brand.\n\n'
++'MY POST IS ABOUT:\n'+topic+'\n\n'
++'THE VIBE I WANT: '+VIBES[vibe].label+' — '+VIBES[vibe].tone+'.\n'
++'MY VOICE: '+VOICES[voice]+'.\n\n'
++'PLEASE GIVE ME:\n'
++'1. Write 5 caption options I can choose from.\n'
++'2. Each caption should have: a scroll-stopping hook (first line), a short body (2-4 sentences), and one clear call-to-action.\n'
++'3. Keep the language simple, kind, and beginner-friendly. No corporate jargon or hype.\n'
++'4. Add 1-2 well-placed emojis per caption (not too many).\n'
++'5. After the captions, suggest 8-10 relevant hashtags.\n\n'
++'IMPORTANT: Make it feel human and a little imperfect — like a real woman sharing her heart, not a marketing team.';
+    return p;
+  }
+
+  function renderPrompt(){
+    var p=buildPrompt();
+    var html=''
+      +'<div class="prompt-box">'
+      +'<span class="tag" style="background:var(--gold);color:#fff;display:inline-block;font-weight:600;font-size:.68rem;letter-spacing:.07em;text-transform:uppercase;padding:4px 11px;border-radius:999px;margin-bottom:10px">Your AI prompt</span>'
+      +'<div class="txt" id="promptText">'+escapeHtml(p)+'</div>'
+      +'<button class="copy" data-copy="promptText">Copy prompt 📋</button>'
+      +'</div>'
+      +'<p class="hint">Paste this into ChatGPT, Claude, or Gemini — and out come captions in YOUR voice. 💛</p>';
+    document.getElementById('out').className='';
+    document.getElementById('out').innerHTML=html;
+    wireCopy();
+    document.getElementById('more').style.display='none';
+    document.getElementById('reset').style.display='block';
+  }
+
+  function wireCopy(){
+    var btns=document.querySelectorAll('.copy');
+    for(var i=0;i<btns.length;i++){
+      btns[i].addEventListener('click',function(){
+        var src=document.getElementById(this.getAttribute('data-copy'));
+        var text=src.textContent;
+        var extraTags=this.getAttribute('data-tags');
+        if(extraTags){ text=text+'\n\n'+extraTags; }
+        var btn=this;
+        copyText(text,function(){
+          var orig=btn.getAttribute('data-orig')||btn.textContent;
+          btn.setAttribute('data-orig',orig);
+          btn.textContent='Copied! 💛';
+          btn.classList.add('done');
+          setTimeout(function(){ btn.textContent=orig; btn.classList.remove('done'); },1800);
+        });
+      });
+    }
+  }
+
+  function copyText(text,onDone){
+    if(navigator.clipboard && navigator.clipboard.writeText){
+      navigator.clipboard.writeText(text).then(onDone,function(){ fallbackCopy(text,onDone); });
+    } else { fallbackCopy(text,onDone); }
+  }
+  function fallbackCopy(text,onDone){
+    try{
+      var ta=document.createElement('textarea');
+      ta.value=text; ta.style.position='fixed'; ta.style.opacity='0';
+      document.body.appendChild(ta); ta.focus(); ta.select();
+      document.execCommand('copy'); document.body.removeChild(ta);
+      onDone();
+    }catch(e){}
+  }
+
+  function generate(){
+    if(state.tab==='instant'){ renderInstant(); } else { renderPrompt(); }
+  }
+
+  function setTab(tab){
+    state.tab=tab;
+    document.getElementById('tab1').classList.toggle('active',tab==='instant');
+    document.getElementById('tab2').classList.toggle('active',tab==='prompt');
+    // regenerate if we've already produced something
+    if(!document.getElementById('out').classList.contains('empty')){ generate(); }
+  }
+
+  function reset(){
+    document.getElementById('topic').value='';
+    document.getElementById('vibe').selectedIndex=0;
+    document.getElementById('voice').selectedIndex=0;
+    document.getElementById('out').className='empty';
+    document.getElementById('out').innerHTML='No blank-page panic here, friend. Drop your idea above, pick your vibe, and I’ll help you sound like you. 💛';
+    document.getElementById('more').style.display='none';
+    document.getElementById('reset').style.display='none';
+  }
+
+  document.getElementById('go').addEventListener('click',generate);
+  document.getElementById('more').addEventListener('click',renderInstant);
+  document.getElementById('reset').addEventListener('click',reset);
+  document.getElementById('tab1').addEventListener('click',function(){ setTab('instant'); });
+  document.getElementById('tab2').addEventListener('click',function(){ setTab('prompt'); });
+</script>
+</body>
+</html>

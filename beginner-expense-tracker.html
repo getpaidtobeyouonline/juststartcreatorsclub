@@ -1,0 +1,291 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Beginner Expense Tracker — Just Start Creators Club</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;600;700&family=Lora:ital,wght@0,400;0,500;1,400&family=Quicksand:wght@400;500;600;700&display=swap" rel="stylesheet" />
+<style>
+  :root{
+    --blush:#E3A9A1;--blush-soft:#F4DAD6;--cream:#FBF6EF;--mint:#B9DDC9;
+    --lilac:#CDB9DE;--taupe:#BCA890;--gold:#C9A53D;--charcoal:#403B38;
+    --serif:'Playfair Display',Georgia,serif;--serif-body:'Lora',Georgia,serif;
+    --sans:'Quicksand',-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;
+    --radius:16px;--radius-lg:20px;
+    --shadow:0 6px 20px rgba(64,59,56,.08);--shadow-lg:0 12px 32px rgba(64,59,56,.12);
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{font-family:var(--sans);color:var(--charcoal);background:var(--cream);line-height:1.6;-webkit-font-smoothing:antialiased}
+  .wrap{max-width:620px;margin:0 auto;padding:20px 18px 56px}
+  .app-header{background:linear-gradient(135deg,var(--blush-soft) 0%,var(--lilac) 55%,var(--blush) 100%);border-radius:var(--radius-lg);padding:24px 22px;box-shadow:var(--shadow);text-align:center;position:relative;overflow:hidden}
+  .app-header::after{content:"";position:absolute;top:-40px;right:-40px;width:130px;height:130px;background:radial-gradient(circle,rgba(201,165,61,.35),transparent 70%)}
+  .wordmark{font-weight:700;letter-spacing:.12em;text-transform:uppercase;font-size:.68rem;color:var(--charcoal);opacity:.75}
+  .app-header h1{font-family:var(--serif);font-weight:700;font-size:1.7rem;margin:6px 0 2px}
+  .app-header .sub{font-family:var(--serif-body);font-style:italic;opacity:.82;font-size:.98rem}
+  .desc{text-align:center;font-family:var(--serif-body);opacity:.85;margin:18px 4px 8px}
+  .card{background:#fff;border-radius:var(--radius);padding:22px;box-shadow:var(--shadow);border:1px solid rgba(188,168,144,.18);margin-top:20px}
+  label{display:block;font-weight:600;font-size:.9rem;margin:12px 0 6px}
+  select,input{width:100%;font-family:var(--sans);font-size:1rem;color:var(--charcoal);padding:13px 15px;border:1.5px solid rgba(188,168,144,.45);border-radius:12px;background:#fff}
+  select:focus,input:focus{outline:none;border-color:var(--blush);box-shadow:0 0 0 3px var(--blush-soft)}
+  .row{display:flex;gap:12px}
+  .row > div{flex:1}
+  .btn{font-family:var(--sans);font-weight:600;font-size:1rem;border:none;cursor:pointer;padding:14px 24px;border-radius:999px;transition:transform .15s,box-shadow .15s;box-shadow:var(--shadow);width:100%}
+  .btn:hover{transform:translateY(-2px);box-shadow:var(--shadow-lg)}
+  .btn:active{transform:translateY(0)}
+  .btn-primary{background:var(--gold);color:#fff;margin-top:18px}
+  .btn-ghost{background:transparent;border:2px solid var(--taupe);color:var(--charcoal);box-shadow:none;margin-top:10px}
+  /* Totals */
+  .totals{display:flex;gap:12px;margin-top:20px}
+  .stat{flex:1;background:linear-gradient(135deg,var(--cream),var(--blush-soft));border-radius:var(--radius);padding:18px 14px;text-align:center;border:1px solid rgba(188,168,144,.25)}
+  .stat .lbl{font-size:.7rem;letter-spacing:.06em;text-transform:uppercase;font-weight:600;opacity:.7}
+  .stat .num{font-family:var(--serif);font-size:1.5rem;font-weight:700;margin-top:4px;color:var(--charcoal)}
+  /* Expense list */
+  .list{margin-top:8px;list-style:none}
+  .item{display:flex;align-items:center;gap:10px;padding:13px 4px;border-bottom:1px solid rgba(188,168,144,.22)}
+  .item:last-child{border-bottom:none}
+  .item .info{flex:1;min-width:0}
+  .item .name{font-weight:600;font-size:.98rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .item .meta{font-size:.78rem;opacity:.7;margin-top:1px}
+  .cat-pill{display:inline-block;font-size:.66rem;font-weight:600;letter-spacing:.04em;text-transform:uppercase;padding:2px 9px;border-radius:999px;background:var(--mint);color:var(--charcoal);margin-right:6px}
+  .item .amt{font-family:var(--serif-body);font-weight:600;font-size:1rem;white-space:nowrap}
+  .del{flex:0 0 auto;background:none;border:none;cursor:pointer;font-size:1.1rem;line-height:1;color:var(--blush);padding:6px;border-radius:8px;transition:background .15s}
+  .del:hover{background:var(--blush-soft)}
+  /* Breakdown bars */
+  .breakdown{margin-top:8px}
+  .brk-row{margin-top:12px}
+  .brk-top{display:flex;justify-content:space-between;font-size:.85rem;font-weight:600;margin-bottom:5px}
+  .brk-top .pct{opacity:.65;font-weight:500}
+  .bar{height:10px;background:rgba(188,168,144,.18);border-radius:999px;overflow:hidden}
+  .bar span{display:block;height:100%;border-radius:999px;background:linear-gradient(90deg,var(--lilac),var(--blush))}
+  .section-title{font-family:var(--serif);font-size:1.15rem;margin:24px 4px 2px}
+  .empty{font-family:var(--serif-body);font-style:italic;opacity:.8;text-align:center;padding:14px 0}
+  .tip{margin-top:16px;font-family:var(--serif-body);font-style:italic;font-size:.86rem;opacity:.8;text-align:center;background:var(--cream);border-radius:12px;padding:12px 14px;border:1px dashed rgba(188,168,144,.4)}
+  .app-footer{margin-top:38px;text-align:center;font-family:var(--serif-body);font-style:italic;opacity:.8;border-top:1px solid rgba(188,168,144,.3);padding-top:20px;font-size:.92rem}
+  .app-footer a{color:var(--gold);font-family:var(--sans);font-style:normal;font-weight:600;text-decoration:none}
+  @media (max-width:520px){.app-header h1{font-size:1.45rem}.row{flex-direction:column;gap:0}.totals{flex-direction:column}}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header class="app-header">
+    <div class="wordmark">Just Start Creators Club</div>
+    <h1>Beginner Expense Tracker</h1>
+    <div class="sub">Track your simple business costs without the stress</div>
+  </header>
+
+  <p class="desc">Pop in what you spent, and we'll keep the running totals for you. No spreadsheets, no overwhelm. 💛</p>
+
+  <div class="card">
+    <label for="name">What did you spend on?</label>
+    <input id="name" type="text" placeholder="e.g. Canva Pro subscription" maxlength="60" />
+
+    <div class="row">
+      <div>
+        <label for="amount">Amount ($)</label>
+        <input id="amount" type="number" inputmode="decimal" min="0" step="0.01" placeholder="0.00" />
+      </div>
+      <div>
+        <label for="category">Category (optional)</label>
+        <select id="category">
+          <option value="">— none —</option>
+          <option value="Tools">Tools</option>
+          <option value="Subscriptions">Subscriptions</option>
+          <option value="Ads">Ads</option>
+          <option value="Supplies">Supplies</option>
+          <option value="Other">Other</option>
+        </select>
+      </div>
+    </div>
+
+    <label for="date">Date</label>
+    <input id="date" type="date" />
+
+    <button class="btn btn-primary" id="add">Add Expense</button>
+  </div>
+
+  <div class="totals">
+    <div class="stat"><div class="lbl">All Time</div><div class="num" id="totalAll">$0</div></div>
+    <div class="stat"><div class="lbl">This Month</div><div class="num" id="totalMonth">$0</div></div>
+  </div>
+
+  <div class="card">
+    <h3 class="section-title">Your Expenses</h3>
+    <ul class="list" id="list"></ul>
+    <div class="empty" id="emptyList">No expenses yet — and that's perfectly okay. Add your first one above and watch your numbers come to life. You've got this. 💛</div>
+  </div>
+
+  <div class="card" id="breakdownCard" style="display:none">
+    <h3 class="section-title">Where It's Going</h3>
+    <div class="breakdown" id="breakdown"></div>
+  </div>
+
+  <button class="btn btn-ghost" id="clear" style="display:none">Clear All Expenses</button>
+
+  <p class="tip">💡 Little tip from your big sister: keep your receipts (a quick phone photo works!) so tax time feels calm, not chaotic.</p>
+
+  <footer class="app-footer">
+    Just Start. Perfect Not Required. 💛<br />
+    Just Start Creators Club
+  </footer>
+
+</div>
+
+<script>
+  var KEY='jscc_expenses';
+  var expenses=[];
+
+  function load(){
+    try{
+      var raw=localStorage.getItem(KEY);
+      expenses=raw?JSON.parse(raw):[];
+      if(!Array.isArray(expenses)) expenses=[];
+    }catch(e){ expenses=[]; }
+  }
+  function save(){
+    try{ localStorage.setItem(KEY,JSON.stringify(expenses)); }catch(e){}
+  }
+
+  function money(n){
+    return '$'+(Math.round(n*100)/100).toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2});
+  }
+  function fmtDate(iso){
+    if(!iso) return '';
+    var d=new Date(iso+'T00:00:00');
+    if(isNaN(d)) return iso;
+    return d.toLocaleDateString('en-US',{month:'short',day:'numeric',year:'numeric'});
+  }
+  function esc(s){
+    return String(s).replace(/[&<>"']/g,function(c){
+      return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];
+    });
+  }
+
+  function render(){
+    var list=document.getElementById('list');
+    var empty=document.getElementById('emptyList');
+    var clearBtn=document.getElementById('clear');
+    list.innerHTML='';
+
+    // newest first
+    var sorted=expenses.slice().sort(function(a,b){
+      return (b.date||'').localeCompare(a.date||'') || b.created-a.created;
+    });
+
+    if(expenses.length===0){
+      empty.style.display='block';
+      clearBtn.style.display='none';
+    }else{
+      empty.style.display='none';
+      clearBtn.style.display='block';
+      sorted.forEach(function(e){
+        var li=document.createElement('li');
+        li.className='item';
+        var pill=e.category?'<span class="cat-pill">'+esc(e.category)+'</span>':'';
+        li.innerHTML=
+          '<div class="info"><div class="name">'+esc(e.name)+'</div>'+
+          '<div class="meta">'+pill+fmtDate(e.date)+'</div></div>'+
+          '<div class="amt">'+money(e.amount)+'</div>'+
+          '<button class="del" title="Remove" aria-label="Remove">✕</button>';
+        li.querySelector('.del').addEventListener('click',function(){ remove(e.id); });
+        list.appendChild(li);
+      });
+    }
+
+    // totals
+    var all=0,month=0;
+    var now=new Date();
+    var ym=now.getFullYear()+'-'+String(now.getMonth()+1).padStart(2,'0');
+    expenses.forEach(function(e){
+      all+=e.amount;
+      if((e.date||'').slice(0,7)===ym) month+=e.amount;
+    });
+    document.getElementById('totalAll').textContent=money(all);
+    document.getElementById('totalMonth').textContent=money(month);
+
+    renderBreakdown(all);
+  }
+
+  function renderBreakdown(total){
+    var card=document.getElementById('breakdownCard');
+    var wrap=document.getElementById('breakdown');
+    var cats={};
+    expenses.forEach(function(e){
+      var c=e.category||'Uncategorised';
+      cats[c]=(cats[c]||0)+e.amount;
+    });
+    var keys=Object.keys(cats);
+    if(keys.length===0 || total<=0){ card.style.display='none'; return; }
+    card.style.display='block';
+    keys.sort(function(a,b){ return cats[b]-cats[a]; });
+    wrap.innerHTML='';
+    keys.forEach(function(k){
+      var amt=cats[k];
+      var pct=Math.round(amt/total*100);
+      var row=document.createElement('div');
+      row.className='brk-row';
+      row.innerHTML=
+        '<div class="brk-top"><span>'+esc(k)+'</span><span class="pct">'+money(amt)+' &middot; '+pct+'%</span></div>'+
+        '<div class="bar"><span style="width:'+pct+'%"></span></div>';
+      wrap.appendChild(row);
+    });
+  }
+
+  function addExpense(){
+    var nameEl=document.getElementById('name');
+    var amtEl=document.getElementById('amount');
+    var catEl=document.getElementById('category');
+    var dateEl=document.getElementById('date');
+
+    var name=nameEl.value.trim();
+    var amount=parseFloat(amtEl.value);
+
+    if(!name){ nameEl.focus(); nameEl.style.borderColor='var(--blush)'; return; }
+    if(isNaN(amount) || amount<=0){ amtEl.focus(); amtEl.style.borderColor='var(--blush)'; return; }
+    nameEl.style.borderColor=''; amtEl.style.borderColor='';
+
+    expenses.push({
+      id:Date.now()+'-'+Math.random().toString(36).slice(2,7),
+      created:Date.now(),
+      name:name,
+      amount:amount,
+      category:catEl.value,
+      date:dateEl.value||new Date().toISOString().slice(0,10)
+    });
+    save();
+    render();
+
+    nameEl.value=''; amtEl.value=''; catEl.value='';
+    dateEl.value=new Date().toISOString().slice(0,10);
+    nameEl.focus();
+  }
+
+  function remove(id){
+    expenses=expenses.filter(function(e){ return e.id!==id; });
+    save();
+    render();
+  }
+
+  function clearAll(){
+    if(expenses.length===0) return;
+    if(confirm('Clear all your expenses? This can’t be undone, lovely.')){
+      expenses=[];
+      save();
+      render();
+    }
+  }
+
+  document.getElementById('add').addEventListener('click',addExpense);
+  document.getElementById('clear').addEventListener('click',clearAll);
+  document.getElementById('amount').addEventListener('keydown',function(e){ if(e.key==='Enter') addExpense(); });
+  document.getElementById('name').addEventListener('keydown',function(e){ if(e.key==='Enter') document.getElementById('amount').focus(); });
+
+  // init
+  load();
+  document.getElementById('date').value=new Date().toISOString().slice(0,10);
+  render();
+</script>
+</body>
+</html>

@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Content Repurposer — Just Start Creators Club</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;600;700&family=Lora:ital,wght@0,400;0,500;1,400&family=Quicksand:wght@400;500;600;700&display=swap" rel="stylesheet" />
+<style>
+  :root{
+    --blush:#E3A9A1;--blush-soft:#F4DAD6;--cream:#FBF6EF;--mint:#B9DDC9;
+    --lilac:#CDB9DE;--taupe:#BCA890;--gold:#C9A53D;--charcoal:#403B38;
+    --serif:'Playfair Display',Georgia,serif;--serif-body:'Lora',Georgia,serif;
+    --sans:'Quicksand',-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;
+    --radius:16px;--radius-lg:20px;
+    --shadow:0 6px 20px rgba(64,59,56,.08);--shadow-lg:0 12px 32px rgba(64,59,56,.12);
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{font-family:var(--sans);color:var(--charcoal);background:var(--cream);line-height:1.6;-webkit-font-smoothing:antialiased}
+  .wrap{max-width:620px;margin:0 auto;padding:20px 18px 56px}
+  .app-header{background:linear-gradient(135deg,var(--blush-soft) 0%,var(--lilac) 55%,var(--blush) 100%);border-radius:var(--radius-lg);padding:24px 22px;box-shadow:var(--shadow);text-align:center;position:relative;overflow:hidden}
+  .app-header::after{content:"";position:absolute;top:-40px;right:-40px;width:130px;height:130px;background:radial-gradient(circle,rgba(201,165,61,.35),transparent 70%)}
+  .wordmark{font-weight:700;letter-spacing:.12em;text-transform:uppercase;font-size:.68rem;color:var(--charcoal);opacity:.75}
+  .app-header h1{font-family:var(--serif);font-weight:700;font-size:1.7rem;margin:6px 0 2px}
+  .app-header .sub{font-family:var(--serif-body);font-style:italic;opacity:.82;font-size:.98rem}
+  .desc{text-align:center;font-family:var(--serif-body);opacity:.85;margin:18px 4px 8px}
+  .card{background:#fff;border-radius:var(--radius);padding:22px;box-shadow:var(--shadow);border:1px solid rgba(188,168,144,.18);margin-top:20px}
+  label{display:block;font-weight:600;font-size:.9rem;margin:12px 0 6px}
+  select,input,textarea{width:100%;font-family:var(--sans);font-size:1rem;color:var(--charcoal);padding:13px 15px;border:1.5px solid rgba(188,168,144,.45);border-radius:12px;background:#fff}
+  textarea{resize:vertical;min-height:110px;line-height:1.5}
+  select:focus,input:focus,textarea:focus{outline:none;border-color:var(--blush);box-shadow:0 0 0 3px var(--blush-soft)}
+  .btn{font-family:var(--sans);font-weight:600;font-size:1rem;border:none;cursor:pointer;padding:14px 24px;border-radius:999px;transition:transform .15s,box-shadow .15s;box-shadow:var(--shadow);width:100%}
+  .btn:hover{transform:translateY(-2px);box-shadow:var(--shadow-lg)}
+  .btn:active{transform:translateY(0)}
+  .btn-primary{background:var(--gold);color:#fff;margin-top:18px}
+  .btn-ghost{background:transparent;border:2px solid var(--taupe);color:var(--charcoal);box-shadow:none;margin-top:10px}
+  .result{margin-top:20px;background:linear-gradient(135deg,var(--cream),var(--blush-soft));border-radius:var(--radius);padding:22px;border:1px solid rgba(188,168,144,.25)}
+  .result .tag{display:inline-block;background:var(--gold);color:#fff;font-weight:600;font-size:.72rem;letter-spacing:.08em;text-transform:uppercase;padding:5px 13px;border-radius:999px;margin-bottom:14px}
+  .result h2{font-family:var(--serif);font-size:1.4rem;margin-bottom:6px;text-align:center}
+  .result .lead{font-family:var(--serif-body);opacity:.9;text-align:center;margin-bottom:6px}
+  .plan-item{background:#fff;border-radius:14px;padding:15px 16px;margin-top:12px;box-shadow:var(--shadow);border:1px solid rgba(188,168,144,.18)}
+  .plan-item .fmt{display:flex;align-items:center;gap:8px;font-weight:700;font-size:1rem}
+  .plan-item .fmt .ico{font-size:1.15rem}
+  .plan-item .fmt .num{margin-left:auto;background:var(--mint);color:var(--charcoal);font-size:.7rem;font-weight:700;padding:3px 9px;border-radius:999px}
+  .plan-item .how{font-family:var(--serif-body);font-size:.95rem;margin-top:7px;opacity:.92}
+  .prompt-box{margin-top:18px;background:var(--charcoal);color:var(--cream);border-radius:14px;padding:16px 17px}
+  .prompt-box .ph{font-weight:700;font-size:.82rem;letter-spacing:.05em;text-transform:uppercase;color:var(--gold);margin-bottom:8px;display:flex;align-items:center;gap:7px}
+  .prompt-box pre{white-space:pre-wrap;font-family:var(--serif-body);font-size:.9rem;line-height:1.55;opacity:.95}
+  .prompt-box .btn{margin-top:14px;background:var(--gold);color:#fff}
+  .empty{font-family:var(--serif-body);font-style:italic;opacity:.8;text-align:center;padding:8px 0}
+  .toast{text-align:center;margin-top:14px;font-size:.92rem;font-weight:600;color:var(--gold);min-height:1.2em}
+  .app-footer{margin-top:38px;text-align:center;font-family:var(--serif-body);font-style:italic;opacity:.8;border-top:1px solid rgba(188,168,144,.3);padding-top:20px;font-size:.92rem}
+  .app-footer a{color:var(--gold);font-family:var(--sans);font-style:normal;font-weight:600;text-decoration:none}
+  @media (max-width:520px){.app-header h1{font-size:1.45rem}}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header class="app-header">
+    <div class="wordmark">Just Start Creators Club</div>
+    <h1>Content Repurposer</h1>
+    <div class="sub">Turn one post into a whole week of content</div>
+  </header>
+
+  <p class="desc">Got one good idea? Beautiful. Let's stretch it into 7 days of content — no new ideas required. 💛</p>
+
+  <div class="card">
+    <label for="topic">What's the main topic? (a few words)</label>
+    <input id="topic" type="text" placeholder="e.g. how I started my candle shop" />
+
+    <label for="content">Your one post or idea (paste a caption, or just jot the gist)</label>
+    <textarea id="content" placeholder="e.g. Today I shipped my very first order! I almost didn't start because I felt unready — but done beats perfect. Here's what I learned..."></textarea>
+
+    <button class="btn btn-primary" id="go">Make My Week of Content</button>
+    <button class="btn btn-ghost" id="reset" style="display:none">Start Over</button>
+
+    <div id="out" class="empty" style="margin-top:18px">One idea is plenty to start. Drop it above and I'll spin it 7 ways. 💛</div>
+    <div class="toast" id="toast"></div>
+  </div>
+
+  <footer class="app-footer">
+    Just Start. Perfect Not Required. 💛<br />
+    Just Start Creators Club
+  </footer>
+
+</div>
+
+<script>
+  var FORMATS = [
+    {ico:"🎠",name:"Carousel post",
+      how:function(t){return "Break "+t+" into 5–7 slides. Slide 1 is a bold hook, the middle slides give one tip each, and the last slide says 'Save this for later 💛'.";}},
+    {ico:"🎬",name:"Reel script idea",
+      how:function(t){return "Film a quick 15-second talking-head: 'I used to think ___ about "+t+"… here's what actually worked.' Speak to the camera like you're telling a friend.";}},
+    {ico:"🗳️",name:"Story poll",
+      how:function(t){return "Post a Story with a poll: 'Have you tried "+t+" yet? 👉 Yes / Not yet'. Then reply to voters in DMs — that's where connection (and sales) happen.";}},
+    {ico:"💬",name:"Quote graphic",
+      how:function(t){return "Pull the one sentence from your post that gave you chills and put it on a clean cream-and-gold Canva graphic. Caption it with the story behind "+t+".";}},
+    {ico:"💌",name:"Email to your list",
+      how:function(t){return "Open with a personal moment, share your take on "+t+", then end with one gentle invite (reply, click, or join the Club). Keep it short and warm.";}},
+    {ico:"📌",name:"Pinterest pin",
+      how:function(t){return "Make a tall 1000×1500 pin titled with a searchable promise like 'How to "+t+"'. Link it back to your post, freebie, or shop.";}},
+    {ico:"✨",name:"Short tip post",
+      how:function(t){return "Strip "+t+" down to ONE quick win and post it on its own: 'Quick tip 👇' + one actionable line. Easy to write, easy to save.";}}
+  ];
+
+  function cleanTopic(raw){
+    var t=(raw||"").trim();
+    if(!t) return "your topic";
+    t=t.replace(/[.!?]+$/,"");
+    return t.toLowerCase();
+  }
+
+  function buildPrompt(topic, content){
+    var c=(content||"").trim();
+    var snippet=c? c : "(my original idea about "+topic+")";
+    return "You're my warm, encouraging content coach. Take this ONE piece of content and repurpose it into a full week of posts.\n\n"+
+      "TOPIC: "+topic+"\n"+
+      "ORIGINAL CONTENT:\n"+snippet+"\n\n"+
+      "Write me ready-to-post drafts for each of these 7 formats:\n"+
+      "1) A 5–7 slide carousel (with each slide's text)\n"+
+      "2) A 15-second reel script (spoken word)\n"+
+      "3) A Story poll question + 2 options\n"+
+      "4) A quote-graphic line + its caption\n"+
+      "5) A short, personal email to my list\n"+
+      "6) A Pinterest pin title + description\n"+
+      "7) A one-line quick-tip post\n\n"+
+      "Keep the voice friendly, beginner-friendly, and faith-led. Make it sound like me, not a robot.";
+  }
+
+  function escapeHtml(s){
+    return (s||"").replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;");
+  }
+
+  var lastPlanText="";
+
+  function generate(){
+    var rawTopic=document.getElementById('topic').value;
+    var content=document.getElementById('content').value;
+    var topic=cleanTopic(rawTopic);
+
+    if(!rawTopic.trim() && !content.trim()){
+      toast("Pop in a topic or a post first, lovely 💛");
+      return;
+    }
+
+    var html='<div class="result"><div style="text-align:center"><span class="tag">Your Week of Content</span></div>'+
+      '<h2>One idea → 7 ways to show up</h2>'+
+      '<p class="lead">Here’s how '+escapeHtml(topic)+' becomes a whole week, one easy post at a time:</p>';
+
+    var planLines=["MY WEEK OF CONTENT — topic: "+topic,""];
+
+    for(var i=0;i<FORMATS.length;i++){
+      var f=FORMATS[i];
+      var how=f.how(topic);
+      html+='<div class="plan-item"><div class="fmt"><span class="ico">'+f.ico+'</span>'+
+        escapeHtml(f.name)+'<span class="num">Day '+(i+1)+'</span></div>'+
+        '<div class="how">'+escapeHtml(how)+'</div></div>';
+      planLines.push("Day "+(i+1)+" — "+f.name);
+      planLines.push("  "+how);
+      planLines.push("");
+    }
+
+    var prompt=buildPrompt(topic, content);
+    html+='<div class="prompt-box"><div class="ph">🤖 Want full drafts? Copy this prompt</div>'+
+      '<pre id="promptText">'+escapeHtml(prompt)+'</pre>'+
+      '<button class="btn" id="copyPrompt">Copy Prompt for ChatGPT / Claude</button></div>';
+
+    html+='<button class="btn btn-primary" id="copyPlan" style="margin-top:16px">Copy Plan</button>';
+    html+='</div>';
+
+    var out=document.getElementById('out');
+    out.className='';
+    out.innerHTML=html;
+
+    planLines.push("--- Prompt for ChatGPT / Claude ---");
+    planLines.push(prompt);
+    lastPlanText=planLines.join("\n");
+
+    document.getElementById('reset').style.display='block';
+    document.getElementById('copyPlan').addEventListener('click',function(){
+      copy(lastPlanText,"Copied! 💛");
+    });
+    document.getElementById('copyPrompt').addEventListener('click',function(){
+      copy(prompt,"Prompt copied! 💛");
+    });
+  }
+
+  function copy(text,msg){
+    if(navigator.clipboard && navigator.clipboard.writeText){
+      navigator.clipboard.writeText(text).then(function(){toast(msg);},function(){fallbackCopy(text,msg);});
+    }else{
+      fallbackCopy(text,msg);
+    }
+  }
+  function fallbackCopy(text,msg){
+    try{
+      var ta=document.createElement('textarea');
+      ta.value=text;ta.style.position='fixed';ta.style.opacity='0';
+      document.body.appendChild(ta);ta.focus();ta.select();
+      document.execCommand('copy');document.body.removeChild(ta);
+      toast(msg);
+    }catch(e){toast("Couldn't copy — long-press to select 💛");}
+  }
+
+  var toastTimer;
+  function toast(msg){
+    var t=document.getElementById('toast');
+    t.textContent=msg;
+    clearTimeout(toastTimer);
+    toastTimer=setTimeout(function(){t.textContent="";},2600);
+  }
+
+  function reset(){
+    document.getElementById('topic').value="";
+    document.getElementById('content').value="";
+    var out=document.getElementById('out');
+    out.className='empty';
+    out.style.marginTop='18px';
+    out.innerHTML="One idea is plenty to start. Drop it above and I’ll spin it 7 ways. 💛";
+    document.getElementById('reset').style.display='none';
+    lastPlanText="";
+    toast("");
+    document.getElementById('topic').focus();
+  }
+
+  document.getElementById('go').addEventListener('click',generate);
+  document.getElementById('reset').addEventListener('click',reset);
+</script>
+</body>
+</html>

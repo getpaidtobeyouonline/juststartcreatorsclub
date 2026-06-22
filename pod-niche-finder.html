@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>POD Niche Finder — Just Start Creators Club</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;600;700&family=Lora:ital,wght@0,400;0,500;1,400&family=Quicksand:wght@400;500;600;700&display=swap" rel="stylesheet" />
+<style>
+  :root{
+    --blush:#E3A9A1;--blush-soft:#F4DAD6;--cream:#FBF6EF;--mint:#B9DDC9;
+    --lilac:#CDB9DE;--taupe:#BCA890;--gold:#C9A53D;--charcoal:#403B38;
+    --serif:'Playfair Display',Georgia,serif;--serif-body:'Lora',Georgia,serif;
+    --sans:'Quicksand',-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;
+    --radius:16px;--radius-lg:20px;
+    --shadow:0 6px 20px rgba(64,59,56,.08);--shadow-lg:0 12px 32px rgba(64,59,56,.12);
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{font-family:var(--sans);color:var(--charcoal);background:var(--cream);line-height:1.6;-webkit-font-smoothing:antialiased}
+  .wrap{max-width:620px;margin:0 auto;padding:20px 18px 56px}
+  .app-header{background:linear-gradient(135deg,var(--blush-soft) 0%,var(--lilac) 55%,var(--blush) 100%);border-radius:var(--radius-lg);padding:24px 22px;box-shadow:var(--shadow);text-align:center;position:relative;overflow:hidden}
+  .app-header::after{content:"";position:absolute;top:-40px;right:-40px;width:130px;height:130px;background:radial-gradient(circle,rgba(201,165,61,.35),transparent 70%)}
+  .wordmark{font-weight:700;letter-spacing:.12em;text-transform:uppercase;font-size:.68rem;color:var(--charcoal);opacity:.75}
+  .app-header h1{font-family:var(--serif);font-weight:700;font-size:1.7rem;margin:6px 0 2px}
+  .app-header .sub{font-family:var(--serif-body);font-style:italic;opacity:.82;font-size:.98rem}
+  .desc{text-align:center;font-family:var(--serif-body);opacity:.85;margin:18px 4px 8px}
+  .card{background:#fff;border-radius:var(--radius);padding:22px;box-shadow:var(--shadow);border:1px solid rgba(188,168,144,.18);margin-top:20px}
+  label{display:block;font-weight:600;font-size:.9rem;margin:12px 0 6px}
+  select,input{width:100%;font-family:var(--sans);font-size:1rem;color:var(--charcoal);padding:13px 15px;border:1.5px solid rgba(188,168,144,.45);border-radius:12px;background:#fff}
+  select:focus,input:focus{outline:none;border-color:var(--blush);box-shadow:0 0 0 3px var(--blush-soft)}
+  .chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:6px}
+  .chip{font-family:var(--sans);font-weight:600;font-size:.85rem;color:var(--charcoal);background:var(--cream);border:1.5px solid rgba(188,168,144,.45);border-radius:999px;padding:9px 15px;cursor:pointer;transition:transform .12s,background .15s,border-color .15s}
+  .chip:hover{transform:translateY(-1px)}
+  .chip[aria-pressed="true"]{background:var(--lilac);border-color:var(--lilac);color:var(--charcoal)}
+  .btn{font-family:var(--sans);font-weight:600;font-size:1rem;border:none;cursor:pointer;padding:14px 24px;border-radius:999px;transition:transform .15s,box-shadow .15s;box-shadow:var(--shadow);width:100%}
+  .btn:hover{transform:translateY(-2px);box-shadow:var(--shadow-lg)}
+  .btn:active{transform:translateY(0)}
+  .btn-primary{background:var(--gold);color:#fff;margin-top:18px}
+  .btn-ghost{background:transparent;border:2px solid var(--taupe);color:var(--charcoal);box-shadow:none;margin-top:10px}
+  .empty{font-family:var(--serif-body);font-style:italic;opacity:.8;text-align:center;padding:14px 6px}
+  .niche{margin-top:18px;background:linear-gradient(135deg,var(--cream),var(--blush-soft));border-radius:var(--radius);padding:20px;border:1px solid rgba(188,168,144,.25)}
+  .niche .tag{display:inline-block;background:var(--gold);color:#fff;font-weight:600;font-size:.7rem;letter-spacing:.07em;text-transform:uppercase;padding:5px 12px;border-radius:999px;margin-bottom:10px}
+  .niche h2{font-family:var(--serif);font-size:1.3rem;margin-bottom:4px}
+  .niche .who{font-family:var(--serif-body);font-style:italic;opacity:.85;font-size:.92rem;margin-bottom:12px}
+  .niche .label{font-weight:700;font-size:.74rem;letter-spacing:.06em;text-transform:uppercase;color:var(--taupe);margin-bottom:5px}
+  .niche ul{list-style:none;margin-bottom:12px}
+  .niche li{position:relative;padding-left:20px;font-family:var(--serif-body);margin-bottom:4px;font-size:.95rem}
+  .niche li::before{content:"✦";position:absolute;left:0;color:var(--gold)}
+  .niche .phrase{background:#fff;border-radius:12px;padding:12px 14px;font-family:var(--serif-body);font-style:italic;border:1px dashed rgba(188,168,144,.5);margin-bottom:14px}
+  .niche .phrase strong{font-style:normal;font-family:var(--sans);display:block;font-size:.72rem;letter-spacing:.06em;text-transform:uppercase;color:var(--taupe);margin-bottom:3px}
+  .copy{font-family:var(--sans);font-weight:600;font-size:.85rem;cursor:pointer;background:#fff;border:1.5px solid var(--taupe);color:var(--charcoal);border-radius:999px;padding:8px 18px;transition:background .15s}
+  .copy:hover{background:var(--blush-soft)}
+  .copy.done{background:var(--mint);border-color:var(--mint)}
+  .app-footer{margin-top:38px;text-align:center;font-family:var(--serif-body);font-style:italic;opacity:.8;border-top:1px solid rgba(188,168,144,.3);padding-top:20px;font-size:.92rem}
+  .app-footer a{color:var(--gold);font-family:var(--sans);font-style:normal;font-weight:600;text-decoration:none}
+  @media (max-width:520px){.app-header h1{font-size:1.45rem}}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header class="app-header">
+    <div class="wordmark">Just Start Creators Club</div>
+    <h1>POD Niche Finder</h1>
+    <div class="sub">Discover profitable print-on-demand niches for beginners</div>
+  </header>
+
+  <p class="desc">Tap what you love, pick a product, and we'll hand you ready-to-make niche ideas. No experience needed — just start. 💛</p>
+
+  <div class="card">
+    <label>What are you drawn to? <span style="font-weight:400;opacity:.7">(pick any)</span></label>
+    <div class="chips" id="interests"></div>
+
+    <label for="product" style="margin-top:18px">What do you want to make?</label>
+    <select id="product">
+      <option value="any">Surprise me — any product</option>
+      <option value="t-shirts">T-shirts</option>
+      <option value="mugs">Mugs</option>
+      <option value="tote bags">Tote bags</option>
+      <option value="wall art">Wall art</option>
+      <option value="stickers">Stickers</option>
+    </select>
+
+    <button class="btn btn-primary" id="go">Find My Niches</button>
+    <button class="btn btn-ghost" id="more" style="display:none">Show Me More Niches</button>
+    <button class="btn btn-ghost" id="reset" style="display:none">Reset</button>
+
+    <div id="out"><div class="empty">Pick a passion or two above — your perfect little niche is waiting, and it's easier than you think. 💛</div></div>
+  </div>
+
+  <footer class="app-footer">
+    Just Start. Perfect Not Required. 💛<br />
+    Just Start Creators Club
+  </footer>
+
+</div>
+
+<script>
+  var INTERESTS = ["faith","motherhood","teachers","nurses","pets","hobbies","fitness","mental health","coffee","plant lovers","book lovers","travel"];
+
+  /* Niche library. Each entry: tags, niche name, who buys it, design angles, sample phrase. */
+  var LIBRARY = [
+    {tags:["faith"],products:["t-shirts","tote bags","mugs"],niche:"Faith-Filled Everyday Wear",who:"Women who want to carry their faith gently into ordinary days.",angles:["Soft hand-lettered scripture in muted tones","'But first, prayer' coffee-and-faith mashups","Minimal cross + a single grounding word"],phrase:"She is clothed in strength & dignity."},
+    {tags:["faith"],products:["wall art","stickers"],niche:"Scripture for the Home",who:"Christian homemakers decorating cozy, intentional spaces.",angles:["Bible verse over a soft watercolor wash","Vintage farmhouse 'as for me & my house'","Tiny scripture stickers for journals & planners"],phrase:"This home runs on love & a little Jesus."},
+    {tags:["faith","mental health"],products:["t-shirts","mugs"],niche:"Faith Over Fear",who:"Believers walking through anxiety who want quiet daily reminders.",angles:["'Be still' with a calming wave or mountain","Breathe-in / breathe-out prayer rhythm","Sun-breaking-through-clouds hope motif"],phrase:"Faith over fear, one day at a time."},
+    {tags:["motherhood"],products:["t-shirts","tote bags"],niche:"Honest Mom Life",who:"Real, tired, loving moms who laugh through the chaos.",angles:["'Running on coffee & chaos' typography","Mama bear + little cubs silhouette","Sarcastic-but-sweet drop-off-line humor"],phrase:"Mom of the year… ask my kids later."},
+    {tags:["motherhood"],products:["mugs","wall art"],niche:"New Mama Keepsakes",who:"First-time moms & the people gifting them.",angles:["'Est. [year]' mama milestone design","Soft pastel nursery word art","Tiny footprints + a heartfelt line"],phrase:"The day I became Mama."},
+    {tags:["teachers"],products:["t-shirts","tote bags","mugs"],niche:"Teacher Appreciation",who:"Teachers & parents shopping for end-of-year gifts.",angles:["'Teach. Love. Inspire.' clean script","Apple + crayon doodle illustrations","Subject-specific puns (math, reading, art)"],phrase:"Caffeinate & educate."},
+    {tags:["teachers"],products:["stickers","wall art"],niche:"Classroom Joy",who:"Teachers decorating classrooms & rewarding students.",angles:["Motivational growth-mindset posters","Cute reward sticker sheets","'You are capable' affirmation strips"],phrase:"Mistakes are proof you are trying."},
+    {tags:["nurses"],products:["t-shirts","mugs","tote bags"],niche:"Nurse Life Pride",who:"Nurses & nursing students who wear their calling with humor.",angles:["Stethoscope + heartbeat line art","'Running on coffee & compassion'","Scrub-life inside jokes & shift humor"],phrase:"Saving lives, one shift at a time."},
+    {tags:["nurses","mental health"],products:["mugs","wall art"],niche:"Caregiver Encouragement",who:"Healthcare workers who pour out & need refilling.",angles:["'You can't pour from an empty cup' art","Gentle self-care reminder typography","Hands-holding-heart caregiver motif"],phrase:"Care for others. Don't forget you."},
+    {tags:["pets"],products:["t-shirts","mugs","tote bags"],niche:"Proud Dog Mom",who:"Dog lovers who treat their pup like family.",angles:["Breed-specific silhouette line art","'Dog hair, don't care' humor","Paw print + heart minimal design"],phrase:"My kids have paws."},
+    {tags:["pets"],products:["stickers","wall art"],niche:"Cat People",who:"Cat owners who love quirky, cozy decor.",angles:["Sleepy cat-in-window illustration","'Home is where the cat is'","Funny cat-attitude one-liners"],phrase:"In a meowingful relationship."},
+    {tags:["hobbies"],products:["t-shirts","tote bags","mugs"],niche:"Crafty & Crochet Obsessed",who:"Makers, knitters & crocheters who live for yarn.",angles:["'Yarn over everything' playful type","Ball of yarn + hook doodles","'Hooked on crochet' puns"],phrase:"Will crochet for happiness."},
+    {tags:["hobbies"],products:["t-shirts","stickers"],niche:"Gardening Lovers",who:"Backyard gardeners with soil under their nails.",angles:["'Plant lady' vintage seed-packet style","Cute veggie + sun illustrations","'Grow through what you go through'"],phrase:"I'm rooting for you."},
+    {tags:["fitness"],products:["t-shirts","tote bags","mugs"],niche:"Strong & Sweaty",who:"Gym lovers & weekend warriors who want motivation on them.",angles:["Bold 'stronger every day' lettering","Dumbbell + sunrise minimal icon","Funny 'sweat now, shine later' lines"],phrase:"Strong is the new pretty."},
+    {tags:["fitness","mental health"],products:["t-shirts","wall art"],niche:"Run for the Mind",who:"Runners & walkers who move to clear their heads.",angles:["'Running is my therapy' clean type","Trail + horizon silhouette art","Mile-marker milestone designs"],phrase:"Outrun yesterday."},
+    {tags:["mental health"],products:["t-shirts","stickers","tote bags"],niche:"Gentle Mental Health",who:"People healing who want soft, normalizing reminders.",angles:["'It's okay to rest' calming pastel type","Tiny daisy + 'you matter' stickers","Breathe / pause / begin again motifs"],phrase:"You are doing better than you think."},
+    {tags:["mental health"],products:["wall art","mugs"],niche:"Affirmation Corner",who:"Anyone building a calm, intentional space.",angles:["Single-word power posters (calm, brave)","Mirror affirmation 'I am enough'","Morning-routine encouragement art"],phrase:"Inhale calm, exhale doubt."},
+    {tags:["coffee"],products:["mugs","t-shirts","tote bags"],niche:"But First, Coffee",who:"Coffee-obsessed humans who run on caffeine & humor.",angles:["'Don't talk to me until I've had coffee'","Coffee cup + steam doodle art","Days-of-the-week coffee mood designs"],phrase:"Powered by coffee & determination."},
+    {tags:["coffee","faith"],products:["mugs","wall art"],niche:"Coffee & Quiet Time",who:"Women who pair their morning brew with reflection.",angles:["'Coffee in one hand, faith in the other'","Cozy mug + open Bible flat-lay art","Soft 'morning ritual' typography"],phrase:"Grace, gratitude & a good cup."},
+    {tags:["plant lovers"],products:["t-shirts","tote bags","stickers"],niche:"Plant Parent Pride",who:"Houseplant collectors with too many pots (and zero regret).",angles:["'Crazy plant lady' retro lettering","Monstera + pothos leaf line art","'But did you water your plants?' humor"],phrase:"Plant therapy in progress."},
+    {tags:["plant lovers"],products:["wall art","mugs"],niche:"Botanical Calm",who:"Lovers of greenery-inspired, peaceful decor.",angles:["Minimal single-leaf botanical prints","'Grow at your own pace' typography","Pressed-flower watercolor style"],phrase:"Bloom where you are planted."},
+    {tags:["book lovers"],products:["t-shirts","tote bags","mugs"],niche:"Bookworm Life",who:"Readers who'd rather be lost in a story.",angles:["'One more chapter' cozy type","Stack-of-books + coffee illustration","'Currently reading: everything' humor"],phrase:"So many books, so little time."},
+    {tags:["book lovers"],products:["stickers","wall art"],niche:"Reader's Nook",who:"Readers decorating shelves, journals & reading corners.",angles:["Tiny book-spine sticker sheets","'This space reserved for reading' art","Literary-quote minimalist prints"],phrase:"Just one more page."},
+    {tags:["travel"],products:["t-shirts","tote bags","stickers"],niche:"Wanderlust Souls",who:"Travel dreamers & adventurers collecting memories.",angles:["'Adventure awaits' compass design","Map + airplane dotted-line route","Passport-stamp sticker collections"],phrase:"Not all who wander are lost."},
+    {tags:["travel","faith"],products:["mugs","wall art"],niche:"Faithful Journey",who:"People who see life & travel as a guided journey.",angles:["'Trust the journey' map + scripture","Mountain horizon + hopeful verse","'Walk by faith' footprint trail art"],phrase:"The journey is part of the gift."},
+    {tags:["hobbies","coffee"],products:["mugs","t-shirts"],niche:"Weekend Baker",who:"Home bakers who flour-up the kitchen for fun.",angles:["'Sprinkle kindness like confetti'","Whisk + rolling-pin doodle art","'Baking is my love language' type"],phrase:"Made with love (and a lot of butter)."},
+    {tags:["fitness","motherhood"],products:["t-shirts","tote bags"],niche:"Strong Mama",who:"Moms reclaiming their strength & 'me' time.",angles:["'Lifting kids & weights' humor","Mama + barbell minimal icon","'Strong for them, stronger for me'"],phrase:"Raising kids & raising the bar."}
+  ];
+
+  // ---- interest chips ----
+  var selected = {};
+  var chipBox = document.getElementById('interests');
+  INTERESTS.forEach(function(name){
+    var b = document.createElement('button');
+    b.type = 'button';
+    b.className = 'chip';
+    b.textContent = name;
+    b.setAttribute('aria-pressed','false');
+    b.addEventListener('click', function(){
+      var on = b.getAttribute('aria-pressed') === 'true';
+      b.setAttribute('aria-pressed', on ? 'false' : 'true');
+      if(on){ delete selected[name]; } else { selected[name] = true; }
+    });
+    chipBox.appendChild(b);
+  });
+
+  // ---- matching ----
+  function getMatches(){
+    var product = document.getElementById('product').value;
+    var ints = Object.keys(selected);
+    var pool = LIBRARY.filter(function(item){
+      var prodOk = product === 'any' || item.products.indexOf(product) !== -1;
+      if(!prodOk) return false;
+      if(ints.length === 0) return true;
+      return item.tags.some(function(t){ return ints.indexOf(t) !== -1; });
+    });
+    return pool;
+  }
+
+  function shuffle(a){
+    a = a.slice();
+    for(var i=a.length-1;i>0;i--){ var j=Math.floor(Math.random()*(i+1)); var t=a[i];a[i]=a[j];a[j]=t; }
+    return a;
+  }
+
+  function esc(s){ return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;'); }
+
+  function render(){
+    var matches = getMatches();
+    var out = document.getElementById('out');
+    if(matches.length === 0){
+      out.innerHTML = '<div class="empty">Hmm, no niches matched that exact combo yet — try picking another passion or switching to "any product." There\'s a sweet spot here for you. 💛</div>';
+      document.getElementById('more').style.display = 'none';
+      document.getElementById('reset').style.display = 'block';
+      return;
+    }
+    var picks = shuffle(matches).slice(0, 3);
+    out.innerHTML = picks.map(function(item){
+      var prodLine = item.products.slice(0,3).join(', ');
+      var copyText = item.niche + '\n\nWho buys it: ' + item.who + '\n\nDesign angles:\n- ' + item.angles.join('\n- ') + '\n\nSample phrase: "' + item.phrase + '"\n\nGreat for: ' + prodLine;
+      return '<div class="niche" data-copy="'+esc(copyText)+'">'
+        + '<span class="tag">POD Niche</span>'
+        + '<h2>'+esc(item.niche)+'</h2>'
+        + '<div class="who">'+esc(item.who)+'</div>'
+        + '<div class="label">Design angles</div>'
+        + '<ul>'+item.angles.map(function(a){return '<li>'+esc(a)+'</li>';}).join('')+'</ul>'
+        + '<div class="phrase"><strong>Sample phrase</strong>"'+esc(item.phrase)+'"</div>'
+        + '<button class="copy" type="button">Copy this niche</button>'
+        + '</div>';
+    }).join('');
+
+    // wire copy buttons
+    Array.prototype.forEach.call(out.querySelectorAll('.copy'), function(btn){
+      btn.addEventListener('click', function(){
+        var text = btn.parentNode.getAttribute('data-copy');
+        var done = function(){ btn.textContent = 'Copied! 💛'; btn.className = 'copy done'; setTimeout(function(){ btn.textContent='Copy this niche'; btn.className='copy'; }, 1800); };
+        if(navigator.clipboard && navigator.clipboard.writeText){
+          navigator.clipboard.writeText(text).then(done, function(){ fallbackCopy(text); done(); });
+        } else { fallbackCopy(text); done(); }
+      });
+    });
+
+    document.getElementById('more').style.display = matches.length > 3 ? 'block' : 'none';
+    document.getElementById('reset').style.display = 'block';
+  }
+
+  function fallbackCopy(text){
+    var ta = document.createElement('textarea');
+    ta.value = text; ta.style.position='fixed'; ta.style.opacity='0';
+    document.body.appendChild(ta); ta.select();
+    try{ document.execCommand('copy'); }catch(e){}
+    document.body.removeChild(ta);
+  }
+
+  document.getElementById('go').addEventListener('click', render);
+  document.getElementById('more').addEventListener('click', render);
+  document.getElementById('reset').addEventListener('click', function(){
+    selected = {};
+    Array.prototype.forEach.call(chipBox.querySelectorAll('.chip'), function(c){ c.setAttribute('aria-pressed','false'); });
+    document.getElementById('product').value = 'any';
+    document.getElementById('out').innerHTML = '<div class="empty">Pick a passion or two above — your perfect little niche is waiting, and it\'s easier than you think. 💛</div>';
+    document.getElementById('more').style.display = 'none';
+    document.getElementById('reset').style.display = 'none';
+  });
+</script>
+</body>
+</html>

@@ -1,0 +1,319 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Etsy Listing Optimizer — Just Start Creators Club</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;600;700&family=Lora:ital,wght@0,400;0,500;1,400&family=Quicksand:wght@400;500;600;700&display=swap" rel="stylesheet" />
+<style>
+  :root{
+    --blush:#E3A9A1;--blush-soft:#F4DAD6;--cream:#FBF6EF;--mint:#B9DDC9;
+    --lilac:#CDB9DE;--taupe:#BCA890;--gold:#C9A53D;--charcoal:#403B38;
+    --serif:'Playfair Display',Georgia,serif;--serif-body:'Lora',Georgia,serif;
+    --sans:'Quicksand',-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;
+    --radius:16px;--radius-lg:20px;
+    --shadow:0 6px 20px rgba(64,59,56,.08);--shadow-lg:0 12px 32px rgba(64,59,56,.12);
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{font-family:var(--sans);color:var(--charcoal);background:var(--cream);line-height:1.6;-webkit-font-smoothing:antialiased}
+  .wrap{max-width:620px;margin:0 auto;padding:20px 18px 56px}
+  .app-header{background:linear-gradient(135deg,var(--blush-soft) 0%,var(--lilac) 55%,var(--blush) 100%);border-radius:var(--radius-lg);padding:24px 22px;box-shadow:var(--shadow);text-align:center;position:relative;overflow:hidden}
+  .app-header::after{content:"";position:absolute;top:-40px;right:-40px;width:130px;height:130px;background:radial-gradient(circle,rgba(201,165,61,.35),transparent 70%)}
+  .wordmark{font-weight:700;letter-spacing:.12em;text-transform:uppercase;font-size:.68rem;color:var(--charcoal);opacity:.75}
+  .app-header h1{font-family:var(--serif);font-weight:700;font-size:1.7rem;margin:6px 0 2px}
+  .app-header .sub{font-family:var(--serif-body);font-style:italic;opacity:.82;font-size:.98rem}
+  .desc{text-align:center;font-family:var(--serif-body);opacity:.85;margin:18px 4px 8px}
+  .card{background:#fff;border-radius:var(--radius);padding:22px;box-shadow:var(--shadow);border:1px solid rgba(188,168,144,.18);margin-top:20px}
+  label{display:block;font-weight:600;font-size:.9rem;margin:12px 0 6px}
+  select,input,textarea{width:100%;font-family:var(--sans);font-size:1rem;color:var(--charcoal);padding:13px 15px;border:1.5px solid rgba(188,168,144,.45);border-radius:12px;background:#fff}
+  textarea{resize:vertical;min-height:70px;line-height:1.5}
+  select:focus,input:focus,textarea:focus{outline:none;border-color:var(--blush);box-shadow:0 0 0 3px var(--blush-soft)}
+  .hint{font-size:.78rem;font-family:var(--serif-body);font-style:italic;opacity:.7;margin-top:5px}
+  .btn{font-family:var(--sans);font-weight:600;font-size:1rem;border:none;cursor:pointer;padding:14px 24px;border-radius:999px;transition:transform .15s,box-shadow .15s;box-shadow:var(--shadow);width:100%}
+  .btn:hover{transform:translateY(-2px);box-shadow:var(--shadow-lg)}
+  .btn:active{transform:translateY(0)}
+  .btn-primary{background:var(--gold);color:#fff;margin-top:18px}
+  .btn-ghost{background:transparent;border:2px solid var(--taupe);color:var(--charcoal);box-shadow:none;margin-top:10px}
+  .empty{font-family:var(--serif-body);font-style:italic;opacity:.8;text-align:center;padding:8px 0}
+  /* results */
+  .results{margin-top:8px}
+  .block{margin-top:18px;background:linear-gradient(135deg,var(--cream),var(--blush-soft));border-radius:var(--radius);padding:18px 18px 16px;border:1px solid rgba(188,168,144,.25)}
+  .block-head{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:10px}
+  .block-head h3{font-family:var(--serif);font-size:1.12rem}
+  .block .tag{display:inline-block;background:var(--gold);color:#fff;font-weight:600;font-size:.66rem;letter-spacing:.07em;text-transform:uppercase;padding:4px 11px;border-radius:999px}
+  .copy{font-family:var(--sans);font-weight:600;font-size:.78rem;cursor:pointer;border:1.5px solid var(--taupe);background:#fff;color:var(--charcoal);padding:6px 13px;border-radius:999px;transition:background .15s,color .15s,border-color .15s;white-space:nowrap}
+  .copy:hover{background:var(--gold);border-color:var(--gold);color:#fff}
+  .copy.done{background:var(--mint);border-color:var(--mint);color:var(--charcoal)}
+  .out-text{background:#fff;border-radius:12px;padding:13px 15px;font-family:var(--serif-body);white-space:pre-wrap;border:1px solid rgba(188,168,144,.25);font-size:.97rem}
+  .meter{font-size:.78rem;font-weight:600;margin-top:8px;opacity:.85}
+  .meter.good{color:#3f8f5f}.meter.warn{color:#b07d1a}.meter.over{color:#c0584f}
+  .tags{display:flex;flex-wrap:wrap;gap:8px}
+  .chip{background:#fff;border:1px solid rgba(188,168,144,.35);border-radius:999px;padding:6px 12px;font-size:.85rem;font-family:var(--sans);font-weight:500}
+  .chip small{opacity:.55;font-weight:600;margin-left:4px}
+  .tips{margin-top:20px;background:#fff;border-radius:var(--radius);padding:18px 20px;border:1px solid rgba(188,168,144,.2);box-shadow:var(--shadow)}
+  .tips h3{font-family:var(--serif);font-size:1.05rem;margin-bottom:8px}
+  .tips ul{list-style:none;font-family:var(--serif-body);font-size:.92rem}
+  .tips li{padding:5px 0 5px 22px;position:relative}
+  .tips li::before{content:"💛";position:absolute;left:0;top:5px;font-size:.85rem}
+  .app-footer{margin-top:38px;text-align:center;font-family:var(--serif-body);font-style:italic;opacity:.8;border-top:1px solid rgba(188,168,144,.3);padding-top:20px;font-size:.92rem}
+  .app-footer a{color:var(--gold);font-family:var(--sans);font-style:normal;font-weight:600;text-decoration:none}
+  @media (max-width:520px){.app-header h1{font-size:1.45rem}}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header class="app-header">
+    <div class="wordmark">Just Start Creators Club</div>
+    <h1>Etsy Listing Optimizer</h1>
+    <div class="sub">Improve your Etsy titles, tags, and descriptions for visibility</div>
+  </header>
+
+  <p class="desc">Tell me about your product and I'll polish it into a search-friendly title, 13 tags, and a description that converts. You've got this. 💛</p>
+
+  <div class="card">
+    <label for="name">Product name</label>
+    <input id="name" type="text" placeholder="e.g. Lavender Soy Candle" />
+
+    <label for="what">What is it? (type / category)</label>
+    <input id="what" type="text" placeholder="e.g. hand-poured scented candle" />
+
+    <label for="features">Key features (separate with commas)</label>
+    <textarea id="features" placeholder="e.g. natural soy wax, lavender essential oil, 50-hour burn, reusable jar"></textarea>
+
+    <label for="buyer">Who's it for? (target buyer / occasion)</label>
+    <input id="buyer" type="text" placeholder="e.g. cozy home lovers, self-care gift" />
+
+    <button class="btn btn-primary" id="go">Optimize My Listing</button>
+    <button class="btn btn-ghost" id="reset" style="display:none">Start Over</button>
+
+    <div id="empty" class="empty" style="margin-top:18px">Fill in a few details above and I'll do the heavy lifting. Perfect not required. 💛</div>
+  </div>
+
+  <div id="results" class="results" style="display:none">
+
+    <div class="block">
+      <div class="block-head">
+        <h3>Optimized Title</h3>
+        <button class="copy" data-target="r-title">Copy</button>
+      </div>
+      <div class="out-text" id="r-title"></div>
+      <div class="meter" id="title-meter"></div>
+    </div>
+
+    <div class="block">
+      <div class="block-head">
+        <h3>13 Tags</h3>
+        <button class="copy" data-target="r-tags-raw">Copy</button>
+      </div>
+      <div class="tags" id="r-tags"></div>
+      <div class="meter" id="tags-meter"></div>
+      <textarea id="r-tags-raw" style="position:absolute;left:-9999px;top:-9999px" aria-hidden="true"></textarea>
+    </div>
+
+    <div class="block">
+      <div class="block-head">
+        <h3>Optimized Description</h3>
+        <button class="copy" data-target="r-desc">Copy</button>
+      </div>
+      <div class="out-text" id="r-desc"></div>
+    </div>
+
+  </div>
+
+  <div class="tips">
+    <h3>Quick Etsy Wins</h3>
+    <ul>
+      <li>Front-load your most important keyword — shoppers and search both read left to right.</li>
+      <li>Use all 13 tags. Empty tag slots are missed chances to be found.</li>
+      <li>Make tags multi-word phrases ("personalized gift" beats "gift").</li>
+      <li>Your first description line shows in Google — make it count.</li>
+      <li>Write for a real person first, then sprinkle in keywords naturally.</li>
+    </ul>
+  </div>
+
+  <footer class="app-footer">
+    Just Start. Perfect Not Required. 💛<br />
+    Just Start Creators Club
+  </footer>
+
+</div>
+
+<script>
+  var STOP = {a:1,an:1,the:1,and:1,or:1,of:1,for:1,with:1,to:1,in:1,on:1,by:1,is:1,it:1,your:1,you:1,my:1,this:1,that:1,from:1,as:1,at:1,'&':1};
+
+  function words(str){
+    return (str||'').toLowerCase()
+      .replace(/[^a-z0-9\s-]/g,' ')
+      .split(/\s+/)
+      .filter(function(w){return w && !STOP[w];});
+  }
+  function titleCase(str){
+    return str.replace(/\w\S*/g,function(t){return t.charAt(0).toUpperCase()+t.slice(1);});
+  }
+  function clean(str){ return (str||'').trim().replace(/\s+/g,' '); }
+
+  function buildTitle(name,what,features,buyer){
+    var parts=[];
+    if(name) parts.push(titleCase(clean(name)));
+    if(what) parts.push(titleCase(clean(what)));
+    // pull a couple of strong feature/buyer keywords
+    var extra=[];
+    var fw=clean(features).split(',').map(clean).filter(Boolean);
+    fw.slice(0,2).forEach(function(f){ extra.push(titleCase(f)); });
+    if(buyer) extra.push(titleCase(clean(buyer).split(',')[0].trim()));
+    var title=parts.join(' | ');
+    if(extra.length) title += ' | ' + extra.join(' ');
+    // keep guidance around 140 chars
+    if(title.length>140){ title=title.slice(0,140).replace(/[\s|]+$/,''); }
+    return title;
+  }
+
+  function buildTags(name,what,features,buyer){
+    var seen={}, tags=[];
+    function add(t){
+      t=clean(t).toLowerCase();
+      if(!t || t.length>20 || seen[t]) return;
+      seen[t]=1; tags.push(t);
+    }
+    // multi-word phrases first (stronger SEO)
+    var fw=clean(features).split(',').map(clean).filter(Boolean);
+    var nm=clean(name).toLowerCase();
+    var wt=clean(what).toLowerCase();
+    var by=clean(buyer).split(',').map(clean).filter(Boolean);
+
+    if(wt) add(wt);
+    fw.forEach(add);
+    if(nm) add(nm);
+    by.forEach(function(b){ add(b); add(b+' gift'); });
+    if(wt){ add('handmade '+wt); add(wt+' gift'); add('custom '+wt); add('personalized '+wt); }
+
+    // single strong keywords from everything
+    var all=words(name+' '+what+' '+features+' '+buyer);
+    all.forEach(function(w){ if(w.length>2) add(w); });
+
+    // helpful generic fillers if still short
+    var fillers=['handmade gift','gift for her','unique gift','small batch','made to order',
+                 'gift idea','home decor','custom order','best seller','new shop','eco friendly'];
+    var fi=0;
+    while(tags.length<13 && fi<fillers.length){ add(fillers[fi]); fi++; }
+
+    return tags.slice(0,13);
+  }
+
+  function buildDesc(name,what,features,buyer){
+    var n=clean(name)||'this piece';
+    var w=clean(what)||'handmade creation';
+    var fw=clean(features).split(',').map(clean).filter(Boolean);
+    var b=clean(buyer);
+
+    var first='Meet '+titleCase(n)+' — a '+w.toLowerCase()+
+              (b?' made with '+b.toLowerCase()+' in mind.':' made with love and care.');
+
+    var body='\n\nWhy you\'ll love it:';
+    if(fw.length){
+      fw.forEach(function(f){ body+='\n • '+titleCase(f); });
+    }else{
+      body+='\n • Thoughtfully crafted, just for you\n • Made in small batches with care';
+    }
+
+    var trust='\n\nEvery order is made with attention to the little details, '+
+              'so it arrives ready to enjoy or gift.';
+
+    var cta='\n\n💛 Ready to make it yours? Add it to your cart today — and message me anytime with questions. I\'d love to help.';
+
+    return first+body+trust+cta;
+  }
+
+  function setMeter(el,len,lo,hi){
+    var cls='good', msg='';
+    if(len<lo){ cls='warn'; msg=' — room to add more keywords'; }
+    else if(len>hi){ cls='over'; msg=' — a little long, trim if you can'; }
+    else { msg=' — nice length!'; }
+    el.className='meter '+cls;
+    el.textContent=len+' / '+hi+' characters'+msg;
+  }
+
+  function optimize(){
+    var name=document.getElementById('name').value;
+    var what=document.getElementById('what').value;
+    var features=document.getElementById('features').value;
+    var buyer=document.getElementById('buyer').value;
+
+    if(!clean(name) && !clean(what)){
+      var e=document.getElementById('empty');
+      e.textContent='Add at least a product name or what it is, and I\'ll take it from there. 💛';
+      e.style.display='block';
+      return;
+    }
+
+    var title=buildTitle(name,what,features,buyer);
+    var tags=buildTags(name,what,features,buyer);
+    var desc=buildDesc(name,what,features,buyer);
+
+    document.getElementById('r-title').textContent=title;
+    setMeter(document.getElementById('title-meter'),title.length,40,140);
+
+    var tagBox=document.getElementById('r-tags');
+    tagBox.innerHTML='';
+    tags.forEach(function(t){
+      var c=document.createElement('span');
+      c.className='chip';
+      c.innerHTML=t+'<small>'+t.length+'</small>';
+      tagBox.appendChild(c);
+    });
+    document.getElementById('r-tags-raw').value=tags.join(', ');
+    var tm=document.getElementById('tags-meter');
+    tm.className='meter '+(tags.length>=13?'good':'warn');
+    tm.textContent=tags.length+' / 13 tags used (each ≤ 20 chars)'+(tags.length>=13?' — all slots filled!':' — add details for more');
+
+    document.getElementById('r-desc').textContent=desc;
+
+    document.getElementById('empty').style.display='none';
+    document.getElementById('results').style.display='block';
+    document.getElementById('reset').style.display='block';
+    document.getElementById('results').scrollIntoView({behavior:'smooth',block:'start'});
+  }
+
+  function copyFrom(target,btn){
+    var el=document.getElementById(target);
+    var text=('value' in el && el.tagName!=='DIV')?el.value:el.textContent;
+    function done(){
+      var orig=btn.textContent;
+      btn.textContent='Copied! 💛';
+      btn.classList.add('done');
+      setTimeout(function(){ btn.textContent=orig; btn.classList.remove('done'); },1600);
+    }
+    if(navigator.clipboard && navigator.clipboard.writeText){
+      navigator.clipboard.writeText(text).then(done,function(){ fallback(text,done); });
+    }else{ fallback(text,done); }
+  }
+  function fallback(text,cb){
+    var ta=document.createElement('textarea');
+    ta.value=text; ta.style.position='fixed'; ta.style.left='-9999px';
+    document.body.appendChild(ta); ta.select();
+    try{ document.execCommand('copy'); }catch(e){}
+    document.body.removeChild(ta); cb();
+  }
+
+  function reset(){
+    ['name','what','features','buyer'].forEach(function(id){ document.getElementById(id).value=''; });
+    document.getElementById('results').style.display='none';
+    document.getElementById('reset').style.display='none';
+    var e=document.getElementById('empty');
+    e.textContent='Fill in a few details above and I\'ll do the heavy lifting. Perfect not required. 💛';
+    e.style.display='block';
+    document.getElementById('name').focus();
+    window.scrollTo({top:0,behavior:'smooth'});
+  }
+
+  document.getElementById('go').addEventListener('click',optimize);
+  document.getElementById('reset').addEventListener('click',reset);
+  document.querySelectorAll('.copy').forEach(function(btn){
+    btn.addEventListener('click',function(){ copyFrom(btn.getAttribute('data-target'),btn); });
+  });
+</script>
+</body>
+</html>

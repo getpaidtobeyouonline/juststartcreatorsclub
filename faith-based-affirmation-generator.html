@@ -1,0 +1,313 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Faith-Based Affirmation Generator — Just Start Creators Club</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;600;700&family=Lora:ital,wght@0,400;0,500;1,400&family=Quicksand:wght@400;500;600;700&display=swap" rel="stylesheet" />
+<style>
+  :root{
+    --blush:#E3A9A1;--blush-soft:#F4DAD6;--cream:#FBF6EF;--mint:#B9DDC9;
+    --lilac:#CDB9DE;--taupe:#BCA890;--gold:#C9A53D;--charcoal:#403B38;
+    --serif:'Playfair Display',Georgia,serif;--serif-body:'Lora',Georgia,serif;
+    --sans:'Quicksand',-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;
+    --radius:16px;--radius-lg:20px;
+    --shadow:0 6px 20px rgba(64,59,56,.08);--shadow-lg:0 12px 32px rgba(64,59,56,.12);
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{font-family:var(--sans);color:var(--charcoal);background:var(--cream);line-height:1.6;-webkit-font-smoothing:antialiased}
+  .wrap{max-width:620px;margin:0 auto;padding:20px 18px 56px}
+  .app-header{background:linear-gradient(135deg,var(--blush-soft) 0%,var(--lilac) 55%,var(--blush) 100%);border-radius:var(--radius-lg);padding:24px 22px;box-shadow:var(--shadow);text-align:center;position:relative;overflow:hidden}
+  .app-header::after{content:"";position:absolute;top:-40px;right:-40px;width:130px;height:130px;background:radial-gradient(circle,rgba(201,165,61,.35),transparent 70%)}
+  .wordmark{font-weight:700;letter-spacing:.12em;text-transform:uppercase;font-size:.68rem;color:var(--charcoal);opacity:.75}
+  .app-header h1{font-family:var(--serif);font-weight:700;font-size:1.7rem;margin:6px 0 2px}
+  .app-header .sub{font-family:var(--serif-body);font-style:italic;opacity:.82;font-size:.98rem}
+  .desc{text-align:center;font-family:var(--serif-body);opacity:.85;margin:18px 4px 8px}
+  .card{background:#fff;border-radius:var(--radius);padding:22px;box-shadow:var(--shadow);border:1px solid rgba(188,168,144,.18);margin-top:20px}
+  label{display:block;font-weight:600;font-size:.9rem;margin:12px 0 6px}
+  select,input{width:100%;font-family:var(--sans);font-size:1rem;color:var(--charcoal);padding:13px 15px;border:1.5px solid rgba(188,168,144,.45);border-radius:12px;background:#fff}
+  select:focus,input:focus{outline:none;border-color:var(--blush);box-shadow:0 0 0 3px var(--blush-soft)}
+  .btn{font-family:var(--sans);font-weight:600;font-size:1rem;border:none;cursor:pointer;padding:14px 24px;border-radius:999px;transition:transform .15s,box-shadow .15s;box-shadow:var(--shadow);width:100%}
+  .btn:hover{transform:translateY(-2px);box-shadow:var(--shadow-lg)}
+  .btn:active{transform:translateY(0)}
+  .btn-primary{background:var(--gold);color:#fff;margin-top:18px}
+  .btn-ghost{background:transparent;border:2px solid var(--taupe);color:var(--charcoal);box-shadow:none;margin-top:10px}
+  .btn-row{display:flex;gap:10px;margin-top:10px}
+  .btn-row .btn{margin-top:0}
+  .btn-soft{background:var(--mint);color:var(--charcoal)}
+  .result{margin-top:20px;background:linear-gradient(135deg,var(--cream),var(--blush-soft));border-radius:var(--radius);padding:24px;text-align:center;border:1px solid rgba(188,168,144,.25)}
+  .result .tag{display:inline-block;background:var(--gold);color:#fff;font-weight:600;font-size:.72rem;letter-spacing:.08em;text-transform:uppercase;padding:5px 13px;border-radius:999px;margin-bottom:12px}
+  .result h2{font-family:var(--serif);font-size:1.4rem;line-height:1.4;margin-bottom:8px}
+  .result p{font-family:var(--serif-body);opacity:.9}
+  .result .why{margin-top:12px;font-size:.9rem;font-style:italic;opacity:.8}
+  .empty{font-family:var(--serif-body);font-style:italic;opacity:.8;text-align:center;padding:8px 0}
+  .toast{text-align:center;margin-top:12px;font-size:.9rem;font-weight:600;color:var(--gold);min-height:1.2em;transition:opacity .3s;opacity:0}
+  .toast.show{opacity:1}
+  .favs{margin-top:22px}
+  .favs h3{font-family:var(--serif);font-size:1.05rem;margin-bottom:4px}
+  .favs .hint{font-family:var(--serif-body);font-style:italic;font-size:.85rem;opacity:.7;margin-bottom:10px}
+  .fav-item{background:#fff;border:1px solid rgba(188,168,144,.3);border-radius:12px;padding:13px 15px;margin-top:10px;font-family:var(--serif-body);font-size:.95rem;position:relative;box-shadow:var(--shadow)}
+  .fav-item .area{display:block;font-family:var(--sans);font-weight:600;font-size:.68rem;letter-spacing:.06em;text-transform:uppercase;color:var(--gold);margin-bottom:5px}
+  .fav-item .rm{position:absolute;top:10px;right:12px;background:none;border:none;cursor:pointer;font-size:1rem;color:var(--taupe);line-height:1}
+  .fav-item .rm:hover{color:var(--blush)}
+  .app-footer{margin-top:38px;text-align:center;font-family:var(--serif-body);font-style:italic;opacity:.8;border-top:1px solid rgba(188,168,144,.3);padding-top:20px;font-size:.92rem}
+  .app-footer a{color:var(--gold);font-family:var(--sans);font-style:normal;font-weight:600;text-decoration:none}
+  @media (max-width:520px){.app-header h1{font-size:1.45rem}.result h2{font-size:1.25rem}.btn-row{flex-direction:column}}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header class="app-header">
+    <div class="wordmark">Just Start Creators Club</div>
+    <h1>Faith-Based Affirmation Generator</h1>
+    <div class="sub">Generate uplifting, faith-rooted encouragement on demand</div>
+  </header>
+
+  <p class="desc">Pick what your heart needs today, tap the button, and receive a gentle word of encouragement made just for this moment. 💛</p>
+
+  <div class="card">
+    <label for="area">What does your heart need today?</label>
+    <select id="area">
+      <option value="any">Surprise me — whatever I need</option>
+      <option value="courage">Courage — I need to be brave</option>
+      <option value="patience">Patience — I'm waiting on something</option>
+      <option value="provision">Provision — I'm trusting for enough</option>
+      <option value="identity">Identity &amp; Worth — remind me who I am</option>
+      <option value="perseverance">Perseverance — I want to keep going</option>
+      <option value="peace">Peace — I'm feeling anxious</option>
+      <option value="purpose">Purpose — show me my why</option>
+    </select>
+
+    <button class="btn btn-primary" id="go">Give Me Encouragement</button>
+    <button class="btn btn-ghost" id="again" style="display:none">Give Me Another</button>
+
+    <div class="btn-row" id="actions" style="display:none">
+      <button class="btn btn-soft" id="copy">Copy 💛</button>
+      <button class="btn btn-soft" id="save">Save to Favorites</button>
+    </div>
+
+    <button class="btn btn-ghost" id="reset" style="display:none">Reset</button>
+
+    <div id="out" class="empty" style="margin-top:18px">Take a slow breath, sweet friend. You are held, you are loved, and you are right where you need to be. Let's find your word. 💛</div>
+    <div class="toast" id="toast"></div>
+  </div>
+
+  <div class="favs" id="favsBox" style="display:none">
+    <h3>Your Saved Favorites 💛</h3>
+    <div class="hint">The words you want to come back to.</div>
+    <div id="favsList"></div>
+  </div>
+
+  <footer class="app-footer">
+    Just Start. Perfect Not Required. 💛<br />
+    Just Start Creators Club
+  </footer>
+
+</div>
+
+<script>
+  var AREAS = {
+    courage:{label:"Courage",lines:[
+      "You don't have to feel fearless to be brave — you only have to take the next small step while trembling. Strength was placed in you long before this moment, and it's enough.",
+      "The same grace that holds the morning together is holding you. Step forward; you are not walking into this alone.",
+      "Fear shouts loudly, but it is not your boss. You were made with a quiet, steady courage that rises every single time you choose to begin.",
+      "You are braver than the voice that tells you to shrink. Lift your head, take one honest step, and watch your courage grow as you go.",
+      "Do not let what scares you decide who you become. You were created on purpose, for a purpose, and that purpose is bigger than your fear.",
+      "Even a small act of obedience to your calling is holy bravery. Start before you feel ready — readiness often arrives on the way.",
+      "The bravest thing you can do today is simply not give up on yourself. Heaven is cheering you on, and so am I.",
+      "You carry a courage that isn't loud or flashy — it's the quiet kind that keeps showing up. That's the kind that changes everything."
+    ]},
+    patience:{label:"Patience",lines:[
+      "What feels like waiting is often growing. Roots are deepening in you that the season above the soil cannot yet show. Trust the timing; nothing meant for you will pass you by.",
+      "Your season has not been forgotten. Like seeds beneath the winter ground, what's quiet now is being prepared for its right and perfect bloom.",
+      "Slow is not the same as stuck. You are being made ready, and readiness is a gift that hurried hands could never hold.",
+      "The delay you're walking through is not a denial. Keep your heart soft and your hope alive — good things are being woven for you in the unseen.",
+      "Breathe. You don't have to rush what is being built to last. Faithful waiting is its own kind of strength, and you are doing it beautifully.",
+      "Every prayer prayed in the waiting is heard. Nothing whispered in hope is ever wasted. Hold on a little longer, dear one.",
+      "Patience is not passive — it's an active trust that goodness is on its way. You are not behind; you are right on time for your story.",
+      "The harvest always comes after the planting and the patient tending. Keep watering what matters. Your yes is on the way."
+    ]},
+    provision:{label:"Provision",lines:[
+      "You have always been provided for, even on the days you couldn't see how. The same care that has carried you this far is not about to drop you now.",
+      "Look how the birds are fed and the wildflowers are dressed without a single worry. How much more tenderly are you watched over and supplied?",
+      "What you need will meet you on the road — sometimes just in time, but always right on time. Release the grip of worry; your needs are seen.",
+      "Enough is on its way. Open your hands, soften your shoulders, and trust that you are cared for down to the smallest detail.",
+      "You are not the source of your supply — you are simply the steward of it. The pressure to provide everything was never yours to carry alone.",
+      "Provision often comes through unexpected doors. Keep showing up faithfully, and watch how creatively your needs are met.",
+      "There is more than enough grace, more than enough mercy, and more than enough provision to carry you through this day. Receive it.",
+      "Your worth is never measured by your bank account. You are richly loved, deeply valued, and gently provided for, exactly as you are."
+    ]},
+    identity:{label:"Identity & Worth",lines:[
+      "You are not a mistake or an afterthought. You were dreamed up on purpose, knitted together with intention, and called good before you ever did a single thing.",
+      "Your worth was settled long before today and will not be shaken by one hard day. You are loved completely, just as you are, right now.",
+      "You don't have to earn your place — you already belong. Stop striving to be enough; you were made enough from the very beginning.",
+      "The labels others put on you do not get the final word. You are chosen, cherished, and called by a name written in love.",
+      "You are a masterpiece in progress, and the One who started this good work in you is faithful to finish it. Be gentle with the in-between.",
+      "Comparison is a thief that whispers you're behind. But there is no one else who can be you — your light was never meant to be a copy.",
+      "You are seen in your fullness — the bright parts and the tender, hidden ones — and you are loved through every bit of it. Nothing is too much.",
+      "Hold your head up, beautiful soul. You carry something the world has never seen and deeply needs. That is no accident."
+    ]},
+    perseverance:{label:"Perseverance",lines:[
+      "You have not come this far to only come this far. Every step that brought you here was preparation for the steps still ahead. Keep going.",
+      "The race you're running is not a sprint, and it was never meant to be run perfectly — only faithfully, one weary, beautiful step at a time.",
+      "Weeping may linger for a long night, but joy has a way of finding the morning. Hold on; your sunrise is closer than it feels.",
+      "Don't grow tired of doing good. There is a harvest waiting at the end of your faithfulness — keep planting, keep showing up, keep believing.",
+      "Falling down is not failing — staying down is. And you, dear heart, have always known how to rise. Get up gently and begin again.",
+      "Your perseverance is building something in you that comfort never could. The strength you're forging now will carry you for years.",
+      "Even when progress is invisible, it is still happening. Trust the slow, faithful work. You are closer to the breakthrough than you know.",
+      "The story isn't over. This hard chapter is not the ending — it's the part where the heroine decides to keep going. And you are that heroine."
+    ]},
+    peace:{label:"Peace",lines:[
+      "You can lay it down now. The weight you've been carrying was never meant to live on your shoulders. Breathe, and let peace settle over you like a soft blanket.",
+      "There is a stillness available to you that does not depend on everything being fixed. Step into it. You are safe, you are held, you are okay.",
+      "Anxiety has been speaking louder than the truth. The truth is: you are watched over, you are loved, and this moment will not undo you.",
+      "Quiet your racing heart, dear one. You don't have to solve it all tonight. Rest is not falling behind — it's how you keep going.",
+      "Peace is not the absence of storms; it's the calm that holds you steady within them. That calm is yours to keep. Let it in.",
+      "Give the worry that's too heavy to hold over to hands far stronger than yours. You were never meant to carry tomorrow's weight today.",
+      "Let your shoulders drop. Let your jaw soften. You are exactly where you need to be, and grace is meeting you here in the stillness.",
+      "The same peace that quiets oceans is reaching for your heart right now. Be still, beloved. All is held, and so are you."
+    ]},
+    purpose:{label:"Purpose",lines:[
+      "You were placed here, in this exact moment, with these exact gifts, for a reason no one else could fulfill. Your purpose is not a maybe — it's a calling.",
+      "The thing that lights you up and won't leave you alone is not random. It's a clue. Follow it gently; it's pointing toward your why.",
+      "You don't have to have it all figured out to begin. Purpose is revealed in the walking, not in the waiting. Take one faithful step.",
+      "Your story — every chapter, even the painful ones — is being woven into something meaningful. Nothing about you is being wasted.",
+      "The world doesn't need a perfect version of you. It needs the real, brave, called version who simply starts. That woman is you.",
+      "You were made to create, to give, to bless — and the gifts in your hands were never meant to stay hidden. Bring them into the light.",
+      "Small, faithful obedience today is how big purpose unfolds tomorrow. Don't despise the humble beginnings; they are holy ground.",
+      "There is a reason your heart beats for what it beats for. Trust that pull. You are being led somewhere good, and your purpose is unfolding."
+    ]}
+  };
+
+  var order=["courage","patience","provision","identity","perseverance","peace","purpose"];
+
+  var current=null; // {area,label,text}
+  var lastKey="";
+
+  function buildPool(area){
+    if(area==='any'){
+      var all=[];
+      order.forEach(function(k){
+        AREAS[k].lines.forEach(function(line){ all.push({area:k,label:AREAS[k].label,text:line}); });
+      });
+      return all;
+    }
+    return AREAS[area].lines.map(function(line){ return {area:area,label:AREAS[area].label,text:line}; });
+  }
+
+  function pick(){
+    var area=document.getElementById('area').value;
+    var p=buildPool(area);
+    var i=Math.floor(Math.random()*p.length);
+    if(p.length>1){
+      var guard=0;
+      while((p[i].text===lastKey) && guard<30){ i=Math.floor(Math.random()*p.length); guard++; }
+    }
+    current=p[i];
+    lastKey=current.text;
+    render();
+  }
+
+  function render(){
+    var out=document.getElementById('out');
+    out.className='';
+    out.innerHTML='<div class="result"><span class="tag">'+current.label+'</span><h2>'+current.text+'</h2><p class="why">A gentle word for your heart today. 💛</p></div>';
+    document.getElementById('again').style.display='block';
+    document.getElementById('actions').style.display='flex';
+    document.getElementById('reset').style.display='block';
+  }
+
+  /* toast */
+  var toastTimer=null;
+  function toast(msg){
+    var t=document.getElementById('toast');
+    t.textContent=msg;
+    t.classList.add('show');
+    if(toastTimer) clearTimeout(toastTimer);
+    toastTimer=setTimeout(function(){ t.classList.remove('show'); },2200);
+  }
+
+  /* copy */
+  function copyText(){
+    if(!current) return;
+    var text=current.text+' — '+current.label;
+    function fallback(){
+      try{
+        var ta=document.createElement('textarea');
+        ta.value=text; ta.style.position='fixed'; ta.style.opacity='0';
+        document.body.appendChild(ta); ta.select();
+        document.execCommand('copy'); document.body.removeChild(ta);
+        toast('Copied! 💛');
+      }catch(e){ toast('Copy not available — long-press to copy.'); }
+    }
+    if(navigator.clipboard && navigator.clipboard.writeText){
+      navigator.clipboard.writeText(text).then(function(){ toast('Copied! 💛'); },fallback);
+    }else{ fallback(); }
+  }
+
+  /* favorites */
+  var FAV_KEY='jscc_faith_affirmations';
+  function getFavs(){
+    try{ return JSON.parse(localStorage.getItem(FAV_KEY)||'[]'); }catch(e){ return []; }
+  }
+  function setFavs(arr){
+    try{ localStorage.setItem(FAV_KEY,JSON.stringify(arr)); }catch(e){}
+  }
+  function saveFav(){
+    if(!current) return;
+    var favs=getFavs();
+    for(var i=0;i<favs.length;i++){
+      if(favs[i].text===current.text){ toast('Already in your favorites 💛'); return; }
+    }
+    favs.unshift({area:current.area,label:current.label,text:current.text});
+    setFavs(favs);
+    renderFavs();
+    toast('Saved! 💛');
+  }
+  function removeFav(idx){
+    var favs=getFavs();
+    favs.splice(idx,1);
+    setFavs(favs);
+    renderFavs();
+  }
+  function renderFavs(){
+    var favs=getFavs();
+    var box=document.getElementById('favsBox');
+    var list=document.getElementById('favsList');
+    if(!favs.length){ box.style.display='none'; list.innerHTML=''; return; }
+    box.style.display='block';
+    list.innerHTML='';
+    favs.forEach(function(f,idx){
+      var div=document.createElement('div');
+      div.className='fav-item';
+      div.innerHTML='<span class="area">'+f.label+'</span>'+f.text+'<button class="rm" title="Remove" aria-label="Remove">✕</button>';
+      div.querySelector('.rm').addEventListener('click',function(){ removeFav(idx); });
+      list.appendChild(div);
+    });
+  }
+
+  /* reset */
+  function reset(){
+    current=null; lastKey='';
+    document.getElementById('area').value='any';
+    var out=document.getElementById('out');
+    out.className='empty';
+    out.innerHTML='Take a slow breath, sweet friend. You are held, you are loved, and you are right where you need to be. Let’s find your word. 💛';
+    document.getElementById('again').style.display='none';
+    document.getElementById('actions').style.display='none';
+    document.getElementById('reset').style.display='none';
+    document.getElementById('toast').classList.remove('show');
+  }
+
+  document.getElementById('go').addEventListener('click',pick);
+  document.getElementById('again').addEventListener('click',pick);
+  document.getElementById('copy').addEventListener('click',copyText);
+  document.getElementById('save').addEventListener('click',saveFav);
+  document.getElementById('reset').addEventListener('click',reset);
+  renderFavs();
+</script>
+</body>
+</html>

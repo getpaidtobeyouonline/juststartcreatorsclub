@@ -1,0 +1,400 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Craft-to-Digital Converter — Just Start Creators Club</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;600;700&family=Lora:ital,wght@0,400;0,500;1,400&family=Quicksand:wght@400;500;600;700&display=swap" rel="stylesheet" />
+<style>
+  :root{
+    --blush:#E3A9A1;--blush-soft:#F4DAD6;--cream:#FBF6EF;--mint:#B9DDC9;
+    --lilac:#CDB9DE;--taupe:#BCA890;--gold:#C9A53D;--charcoal:#403B38;
+    --serif:'Playfair Display',Georgia,serif;--serif-body:'Lora',Georgia,serif;
+    --sans:'Quicksand',-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;
+    --radius:16px;--radius-lg:20px;
+    --shadow:0 6px 20px rgba(64,59,56,.08);--shadow-lg:0 12px 32px rgba(64,59,56,.12);
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{font-family:var(--sans);color:var(--charcoal);background:var(--cream);line-height:1.6;-webkit-font-smoothing:antialiased}
+  .wrap{max-width:620px;margin:0 auto;padding:20px 18px 56px}
+  .app-header{background:linear-gradient(135deg,var(--blush-soft) 0%,var(--lilac) 55%,var(--blush) 100%);border-radius:var(--radius-lg);padding:24px 22px;box-shadow:var(--shadow);text-align:center;position:relative;overflow:hidden}
+  .app-header::after{content:"";position:absolute;top:-40px;right:-40px;width:130px;height:130px;background:radial-gradient(circle,rgba(201,165,61,.35),transparent 70%)}
+  .wordmark{font-weight:700;letter-spacing:.12em;text-transform:uppercase;font-size:.68rem;color:var(--charcoal);opacity:.75}
+  .app-header h1{font-family:var(--serif);font-weight:700;font-size:1.7rem;margin:6px 0 2px}
+  .app-header .sub{font-family:var(--serif-body);font-style:italic;opacity:.82;font-size:.98rem}
+  .desc{text-align:center;font-family:var(--serif-body);opacity:.85;margin:18px 4px 8px}
+  .card{background:#fff;border-radius:var(--radius);padding:22px;box-shadow:var(--shadow);border:1px solid rgba(188,168,144,.18);margin-top:20px}
+  label{display:block;font-weight:600;font-size:.9rem;margin:12px 0 6px}
+  select,input{width:100%;font-family:var(--sans);font-size:1rem;color:var(--charcoal);padding:13px 15px;border:1.5px solid rgba(188,168,144,.45);border-radius:12px;background:#fff}
+  select:focus,input:focus{outline:none;border-color:var(--blush);box-shadow:0 0 0 3px var(--blush-soft)}
+  .btn{font-family:var(--sans);font-weight:600;font-size:1rem;border:none;cursor:pointer;padding:14px 24px;border-radius:999px;transition:transform .15s,box-shadow .15s;box-shadow:var(--shadow);width:100%}
+  .btn:hover{transform:translateY(-2px);box-shadow:var(--shadow-lg)}
+  .btn:active{transform:translateY(0)}
+  .btn-primary{background:var(--gold);color:#fff;margin-top:18px}
+  .btn-ghost{background:transparent;border:2px solid var(--taupe);color:var(--charcoal);box-shadow:none;margin-top:10px}
+  .result{margin-top:20px;background:linear-gradient(135deg,var(--cream),var(--blush-soft));border-radius:var(--radius);padding:24px;border:1px solid rgba(188,168,144,.25)}
+  .result .tag{display:inline-block;background:var(--gold);color:#fff;font-weight:600;font-size:.72rem;letter-spacing:.08em;text-transform:uppercase;padding:5px 13px;border-radius:999px;margin-bottom:14px}
+  .result h2{font-family:var(--serif);font-size:1.45rem;margin-bottom:4px;text-align:center}
+  .result .lead{font-family:var(--serif-body);opacity:.9;text-align:center;margin-bottom:16px;font-style:italic}
+  .idea{background:#fff;border-radius:14px;padding:16px 16px 14px;margin-top:12px;box-shadow:0 4px 14px rgba(64,59,56,.06);border:1px solid rgba(188,168,144,.2);text-align:left}
+  .idea h3{font-family:var(--serif);font-size:1.12rem;margin-bottom:4px;display:flex;align-items:center;gap:8px}
+  .idea h3 .num{flex:0 0 auto;width:26px;height:26px;border-radius:50%;background:var(--mint);color:var(--charcoal);font-family:var(--sans);font-weight:700;font-size:.8rem;display:flex;align-items:center;justify-content:center}
+  .idea p{font-family:var(--serif-body);font-size:.95rem;opacity:.9}
+  .idea .meta{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+  .idea .chip{font-family:var(--sans);font-size:.7rem;font-weight:600;letter-spacing:.04em;text-transform:uppercase;padding:4px 10px;border-radius:999px;background:var(--blush-soft);color:var(--charcoal)}
+  .idea .why{margin-top:10px;font-size:.88rem;font-style:italic;opacity:.82;font-family:var(--serif-body)}
+  .idea .why strong{font-style:normal;font-family:var(--sans);font-weight:700;color:var(--gold);font-size:.72rem;letter-spacing:.06em;text-transform:uppercase;display:block;margin-bottom:2px}
+  .empty{font-family:var(--serif-body);font-style:italic;opacity:.8;text-align:center;padding:8px 0}
+  .toast{position:fixed;left:50%;bottom:28px;transform:translateX(-50%) translateY(20px);background:var(--charcoal);color:#fff;font-family:var(--sans);font-weight:600;font-size:.92rem;padding:12px 22px;border-radius:999px;box-shadow:var(--shadow-lg);opacity:0;pointer-events:none;transition:opacity .25s,transform .25s;z-index:50}
+  .toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+  .app-footer{margin-top:38px;text-align:center;font-family:var(--serif-body);font-style:italic;opacity:.8;border-top:1px solid rgba(188,168,144,.3);padding-top:20px;font-size:.92rem}
+  .app-footer a{color:var(--gold);font-family:var(--sans);font-style:normal;font-weight:600;text-decoration:none}
+  @media (max-width:520px){.app-header h1{font-size:1.45rem}}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header class="app-header">
+    <div class="wordmark">Just Start Creators Club</div>
+    <h1>Craft-to-Digital Converter</h1>
+    <div class="sub">Turn a physical craft into a digital or printable version</div>
+  </header>
+
+  <p class="desc">Love making things with your hands? Let's turn that craft into something you can sell once and deliver forever. Pick your craft and I'll show you digital twins. 💛</p>
+
+  <div class="card">
+    <label for="craft">What craft do you make?</label>
+    <select id="craft">
+      <option value="">Choose a craft…</option>
+    </select>
+
+    <label for="custom">…or type your own craft</label>
+    <input id="custom" type="text" placeholder="e.g. macramé, calligraphy, soap making" autocomplete="off" />
+
+    <button class="btn btn-primary" id="go">Show Me Digital Versions</button>
+    <button class="btn btn-ghost" id="more" style="display:none">Show Me More Options 🔄</button>
+    <button class="btn btn-ghost" id="copy" style="display:none">Copy Ideas 💛</button>
+    <button class="btn btn-ghost" id="reset" style="display:none">Start Over</button>
+
+    <div id="out" class="empty" style="margin-top:18px">Every handmade thing has a digital twin waiting to be sold. Let's find yours. 💛</div>
+  </div>
+
+  <footer class="app-footer">
+    Just Start. Perfect Not Required. 💛<br />
+    Just Start Creators Club
+  </footer>
+
+</div>
+
+<div class="toast" id="toast">Copied! 💛</div>
+
+<script>
+  /* Each idea: [name, one-line description, format, why it sells] */
+  var LIB = {
+    "Knitting":[
+      ["Knitting Pattern PDF","A polished, step-by-step pattern for one of your favourite makes.","PDF","Knitters happily pay for patterns — and you sell the same file again and again."],
+      ["Stitch Library Printable","A reference chart of your go-to stitches with photos and counts.","Printable PDF","Beginners crave clear references they can print and keep beside them."],
+      ["Beginner Knitting Mini-Course","A short how-to guide that walks a true beginner from cast-on to first project.","eBook / PDF Guide","People pay to skip the frustration of learning from scattered videos."],
+      ["Yarn & Gauge Planner","A fill-in worksheet for tracking projects, gauge swatches and yarn stash.","Printable Worksheet","Hobbyists love organising tools — easy impulse buy under $5."],
+      ["Pattern Bundle","A themed collection of 5 patterns (e.g. cosy winter set) at a value price.","PDF Bundle","Bundles raise your order value and feel like a treat."]
+    ],
+    "Crochet":[
+      ["Crochet Pattern PDF","Your signature project written up with stitch counts and photos.","PDF","Crochet patterns are one of the best-selling digital craft products online."],
+      ["Amigurumi Pattern Pack","A set of cute character patterns sold as one downloadable bundle.","PDF Bundle","Amigurumi has a huge, loyal buying audience."],
+      ["Stitch Symbol Chart","A printable cheat sheet of crochet symbols and abbreviations.","Printable PDF","Quick reference printables are low-effort, repeat sellers."],
+      ["Beginner Crochet Guide","A friendly walkthrough from holding the hook to a finished granny square.","eBook / PDF","New crocheters will pay to feel confident faster."],
+      ["Project Planner Printable","Track hooks, yarn weight, hook size and progress on each make.","Printable Worksheet","Adds value to your shop and pairs nicely with your patterns."]
+    ],
+    "Sewing":[
+      ["Sewing Pattern PDF","A print-at-home pattern with cut lines and clear instructions.","Printable PDF Pattern","PDF sewing patterns sell endlessly with zero shipping."],
+      ["Sewing Cheat Sheet","A reference for seam allowances, stitch types and fabric care.","Printable PDF","Sewists love printables that live by the machine."],
+      ["Beginner Sewing Course","A guide that takes someone from threading a machine to a finished tote.","eBook / Video Guide","Removes overwhelm — and overwhelm is what stops beginners buying fabric."],
+      ["Project Planner & Fabric Tracker","Plan makes, log measurements and track your fabric stash.","Printable Worksheet","Organisation tools are an easy add-on sale."],
+      ["Measurement Chart Template","A reusable body-measurement sheet for fitting any pattern.","Printable / Editable PDF","Solves a recurring pain point for anyone sewing clothing."]
+    ],
+    "Painting":[
+      ["Printable Wall Art","High-res files of your paintings people can print and frame at home.","Digital Print (JPG/PDF)","Print-on-demand art sells while you sleep, no canvases to ship."],
+      ["Paint-Along Tutorial","A step-by-step guide recreating one of your pieces.","eBook / Video Guide","People love learning your exact technique."],
+      ["Colour Palette Pack","Curated palettes with hex codes inspired by your work.","PDF / Swatch File","Artists and designers buy palettes to save time."],
+      ["Reference Photo Bundle","Your own reference photos others can paint from.","Digital Bundle","Artists constantly need fresh, license-clear references."],
+      ["Printable Colouring Pages","Line-art versions of your designs for adults to colour.","Printable PDF","Colouring pages are a beloved, affordable repeat purchase."]
+    ],
+    "Drawing & Illustration":[
+      ["Procreate / Clip Studio Brush Pack","Your custom brushes packaged for other artists.","Digital Brush File","Brush packs are pure-profit best sellers in art communities."],
+      ["Printable Wall Art","Frame-ready prints of your illustrations.","Digital Print (JPG/PDF)","Sell one file to many buyers, no inventory."],
+      ["How-to-Draw Guide","A beginner workbook teaching your drawing style.","eBook / PDF","Learners pay for a clear path, not scattered tips."],
+      ["Sticker / Clipart Pack","PNG sets of your illustrations for crafters and planners.","PNG Bundle","Digital stickers and clipart are huge on Etsy."],
+      ["Colouring Book PDF","A printable colouring book made from your line art.","Printable PDF","One-time creation, endless downloads."]
+    ],
+    "Candle Making":[
+      ["Candle Recipe & Scent Guide","Your tested wax-to-fragrance ratios and blends in one guide.","eBook / PDF","Aspiring candle makers pay to skip costly trial and error."],
+      ["Printable Candle Labels","Editable templates buyers personalise and print.","Editable PDF / Canva Template","Templates sell forever and are easy to customise."],
+      ["Start-a-Candle-Business Kit","A guide with pricing, supplies and safety basics for selling candles.","eBook + Worksheets","Helps others start — a high-value, premium-priced product."],
+      ["Scent Pairing Cheat Sheet","A quick chart of fragrance combos that work.","Printable PDF","Low-cost, high-charm impulse buy."],
+      ["Candle Care Card Template","Pretty 'how to burn your candle' inserts to print.","Printable / Editable PDF","Every candle maker needs these — recurring demand."]
+    ],
+    "Soap Making":[
+      ["Soap Recipe eBook","Your tried-and-true cold or melt-and-pour recipes.","eBook / PDF","Beginners pay for safe, tested recipes."],
+      ["Printable Soap Labels & Inserts","Editable label and ingredient-card templates.","Editable PDF / Canva Template","Templates are reused by every maker who buys them."],
+      ["Soap Business Starter Guide","Pricing, supplies, regulations and selling tips in one place.","eBook + Worksheets","Premium guide for people ready to sell their own soap."],
+      ["Fragrance & Colour Chart","A printable reference for blends and natural colourants.","Printable PDF","Handy, affordable add-on for your shop."],
+      ["Batch Calculator Worksheet","A fill-in sheet for scaling recipes and tracking batches.","Printable / Spreadsheet","Solves a real maths headache — easy yes for buyers."]
+    ],
+    "Baking & Cake Decorating":[
+      ["Recipe Card Pack","Beautifully designed printable cards for your best bakes.","Printable PDF","Recipe printables are evergreen Etsy favourites."],
+      ["Recipe eBook","A themed collection (e.g. cosy autumn bakes) as one download.","eBook / PDF","An eBook feels premium and sells at a higher price."],
+      ["Cake Decorating Tutorial","A step-by-step guide to one of your signature designs.","eBook / Video Guide","Decorators pay to learn techniques that wow."],
+      ["Editable Recipe Card Template","A Canva template buyers fill with their own recipes.","Canva / Editable PDF","Templates appeal to other food creators and sell on repeat."],
+      ["Meal & Bake Planner Printable","A planner for weekly bakes, shopping and prep.","Printable Worksheet","Useful, affordable and pairs with your recipes."]
+    ],
+    "Jewelry Making":[
+      ["Jewelry Pattern / Tutorial","Step-by-step instructions for a beaded or wire design.","PDF Tutorial","Makers buy patterns to recreate looks they love."],
+      ["Printable Earring / Display Cards","Editable templates for branding handmade jewellery.","Editable PDF / Canva Template","Every jewellery seller needs display cards — reusable income."],
+      ["Bead Pattern Chart","A printable grid pattern for beadwork or peyote designs.","Printable PDF","Bead artists collect patterns endlessly."],
+      ["Jewelry Business Guide","Pricing, photographing and selling handmade jewellery.","eBook + Worksheets","Higher-priced guide for makers ready to sell."],
+      ["Design Planner Worksheet","Sketch designs, log materials and price each piece.","Printable Worksheet","Organisational tool that's an easy add-on."]
+    ],
+    "Woodworking":[
+      ["Woodworking Plan PDF","Measured plans and cut lists for one of your builds.","PDF Plan","DIYers gladly pay for clear, tested plans."],
+      ["SVG / Laser Cut Files","Vector files for signs or décor ready for CNC or laser.","SVG / Digital Cut File","Cut files are massive sellers for the maker market."],
+      ["Beginner Woodworking Guide","Tools, safety and a first easy project explained simply.","eBook / PDF","Removes the fear that stops beginners starting."],
+      ["Project Plan Bundle","A set of related builds (e.g. garden projects) sold together.","PDF Bundle","Bundles lift your average order value."],
+      ["Cut List & Budget Planner","A worksheet to plan materials, cuts and costs.","Printable / Spreadsheet","Saves builders time and money — easy purchase."]
+    ],
+    "Embroidery":[
+      ["Embroidery Pattern PDF","A traceable design with a stitch guide and colour key.","Printable PDF Pattern","Embroidery patterns are top sellers and infinitely re-downloadable."],
+      ["Machine Embroidery Files","Digitised designs ready for embroidery machines.","Digital Stitch File","A dedicated buying audience hunts for these daily."],
+      ["Stitch Guide Printable","An illustrated reference of stitches and how to do them.","Printable PDF","Beginners keep these by their hoop."],
+      ["Beginner Embroidery Kit Guide","A walkthrough from threading to a finished hoop.","eBook / PDF","Learners pay for a clear, friendly path."],
+      ["Pattern Bundle","A themed set of designs (e.g. botanicals) sold as one.","PDF Bundle","Bundles feel like better value and sell well."]
+    ],
+    "Quilting":[
+      ["Quilt Pattern PDF","A full pattern with diagrams, cutting and assembly steps.","PDF Pattern","Quilters invest in patterns — premium pricing works here."],
+      ["Quilt Block Library","A printable collection of block designs and layouts.","Printable PDF","A go-to reference quilters return to."],
+      ["Fabric & Yardage Calculator","A worksheet to plan fabric needs for any quilt size.","Printable / Spreadsheet","Solves a real, recurring planning headache."],
+      ["Beginner Quilting Guide","From choosing fabric to binding your first quilt.","eBook / PDF","New quilters pay to avoid costly mistakes."],
+      ["Foundation Paper-Piecing Templates","Printable templates for precise piecing.","Printable PDF","Specialist templates are sought-after and easy to deliver."]
+    ],
+    "Cross Stitch":[
+      ["Cross Stitch Pattern PDF","A charted pattern with a colour key and symbols.","Printable PDF Pattern","Cross stitch patterns are evergreen digital best sellers."],
+      ["Pattern Bundle","A themed set (e.g. florals or quotes) sold together.","PDF Bundle","Collectors love grabbing a whole set at once."],
+      ["Beginner Cross Stitch Guide","Fabric counts, stitches and finishing explained simply.","eBook / PDF","Helps beginners start with confidence."],
+      ["Custom Pattern Template","An editable file buyers turn into their own charts.","Editable / Software File","Appeals to other designers wanting to create."],
+      ["Floss Inventory Printable","Track DMC colours and stash at a glance.","Printable Worksheet","Stitchers love organisation tools — easy add-on."]
+    ],
+    "Macramé":[
+      ["Macramé Pattern PDF","Knot-by-knot instructions for one of your designs.","PDF Pattern","Pattern buyers want to recreate your exact piece."],
+      ["Knot Reference Guide","An illustrated printable of essential macramé knots.","Printable PDF","Beginners keep this beside them as they learn."],
+      ["Beginner Macramé Guide","Cords, knots and a first plant hanger explained.","eBook / PDF","Removes the guesswork that stalls beginners."],
+      ["Pattern Bundle","A set of related designs (e.g. wall hangings) in one file.","PDF Bundle","Bundles boost order value and feel generous."],
+      ["Project Planner Printable","Plan cord lengths, knots and materials per project.","Printable Worksheet","A handy, low-cost companion product."]
+    ],
+    "Pottery & Ceramics":[
+      ["Glaze Recipe & Notes Guide","Your tested glaze combos and firing notes.","eBook / PDF","Potters pay to skip endless glaze experiments."],
+      ["Pottery Form Templates","Printable shape and measurement guides for consistent pieces.","Printable PDF","Helps makers get repeatable results."],
+      ["Beginner Pottery Guide","Tools, clay basics and a first hand-built project.","eBook / PDF","New potters want a clear, friendly start."],
+      ["Studio & Kiln Log Worksheet","Track firings, glazes and results.","Printable / Spreadsheet","Solves a real record-keeping need."],
+      ["Printable Care & Maker Cards","Pretty inserts for buyers of your ceramics.","Printable / Editable PDF","Every potter who sells needs these."]
+    ],
+    "Scrapbooking & Paper Crafts":[
+      ["Digital Paper Pack","Patterned background papers for digital and print crafting.","PNG / JPG Bundle","Digital papers are wildly popular and pure profit."],
+      ["Printable Journal / Planner Kit","Pages, stickers and inserts to print at home.","Printable PDF","Planner and journal printables have a devoted buying base."],
+      ["Cut File / SVG Set","Vector shapes and titles for Cricut and Silhouette.","SVG Bundle","Cut files sell endlessly to the crafting crowd."],
+      ["Printable Sticker Sheets","Themed sticker sets buyers print and cut.","Printable PDF / PNG","Affordable, collectible and quick to make."],
+      ["Scrapbook Layout Templates","Editable page designs to speed up layouts.","Canva / Editable PDF","Saves crafters time — an easy yes."]
+    ],
+    "Calligraphy & Hand Lettering":[
+      ["Practice Worksheet Pack","Printable drills and alphabets in your style.","Printable PDF","Worksheets are the #1 seller in the lettering world."],
+      ["Procreate Lettering Brushes","Your custom brushes for other letterers.","Digital Brush File","Brush packs are easy, high-margin downloads."],
+      ["Printable Wall Art","Hand-lettered quotes ready to print and frame.","Digital Print (JPG/PDF)","Lettered quote art sells over and over."],
+      ["Beginner Lettering Guide","Tools, strokes and your first words, step by step.","eBook / PDF","Beginners pay for a structured starting path."],
+      ["Editable Quote Templates","Canva templates buyers customise with their own words.","Canva Template","Templates appeal to a huge non-artist audience too."]
+    ],
+    "Floral Design":[
+      ["Floral Arrangement Guide","Your recipes and techniques for signature arrangements.","eBook / PDF","Aspiring florists pay to learn the craft."],
+      ["Printable Wedding / Event Planner","Worksheets for planning floral orders and timelines.","Printable PDF","Solves a real planning pain for couples and DIYers."],
+      ["Pressed-Flower Printable Art","Scanned pressed florals as frame-ready prints.","Digital Print (JPG/PDF)","Turns delicate work into endlessly sellable files."],
+      ["Floral Business Starter Kit","Pricing, sourcing and selling for new florists.","eBook + Worksheets","A premium guide for those ready to sell."],
+      ["Care Card Templates","Pretty 'flower care' inserts for arrangements.","Printable / Editable PDF","Every selling florist needs these — reusable income."]
+    ],
+    "Soy / Wax Melts":[
+      ["Wax Melt Recipe Guide","Your blends, ratios and curing notes.","eBook / PDF","Makers pay to skip expensive testing."],
+      ["Printable Melt Labels","Editable templates buyers brand and print.","Editable PDF / Canva Template","Templates are reused with every batch."],
+      ["Scent Blend Cheat Sheet","Tried-and-true fragrance combinations.","Printable PDF","Charming, affordable impulse buy."],
+      ["Start-a-Melt-Business Guide","Supplies, pricing and selling basics.","eBook + Worksheets","High-value product for aspiring makers."],
+      ["Batch & Cost Calculator","Worksheet to scale recipes and track costs.","Printable / Spreadsheet","Solves a maths headache makers will pay for."]
+    ]
+  };
+
+  /* Generic fallback for any craft typed that isn't in the library */
+  function genericIdeas(craft){
+    var c = craft || "your craft";
+    return [
+      ["Printable Pattern or Template","A print-at-home version of your most popular "+c+" project.","Printable PDF","Patterns and templates sell again and again with zero shipping."],
+      ["Beginner How-To Guide","A friendly guide teaching someone to do "+c+" from scratch.","eBook / PDF Guide","People pay to skip the frustration of learning the hard way."],
+      ["Cheat Sheet / Reference Printable","A quick one-page reference of your go-to "+c+" tips and terms.","Printable PDF","Low-effort to make, and a charming repeat seller."],
+      ["Printable Wall Art or Cards","Frame-ready or giftable designs inspired by your "+c+".","Digital Print (JPG/PDF)","Sell one file to many buyers — no inventory needed."],
+      ["Project Planner Worksheet","A fill-in sheet to plan materials, steps and pricing for "+c+".","Printable Worksheet","Organisation tools are an easy, affordable add-on sale."],
+      ["Starter Business Kit","Pricing, supplies and selling basics for turning "+c+" into income.","eBook + Worksheets","A premium-priced guide for people ready to sell their own."]
+    ];
+  }
+
+  var craftSelect = document.getElementById('custom');
+  var sel = document.getElementById('craft');
+  var customInput = document.getElementById('custom');
+  var out = document.getElementById('out');
+  var moreBtn = document.getElementById('more');
+  var copyBtn = document.getElementById('copy');
+  var resetBtn = document.getElementById('reset');
+  var goBtn = document.getElementById('go');
+  var toast = document.getElementById('toast');
+
+  /* Populate dropdown from library */
+  (function(){
+    var keys = Object.keys(LIB);
+    for(var i=0;i<keys.length;i++){
+      var o=document.createElement('option');
+      o.value=keys[i]; o.textContent=keys[i];
+      sel.appendChild(o);
+    }
+  })();
+
+  var currentName = "";
+  var currentIdeas = [];
+  var shown = [];
+
+  function shuffle(a){
+    var arr=a.slice();
+    for(var i=arr.length-1;i>0;i--){
+      var j=Math.floor(Math.random()*(i+1));
+      var t=arr[i];arr[i]=arr[j];arr[j]=t;
+    }
+    return arr;
+  }
+
+  function resolveCraft(){
+    var typed = customInput.value.trim();
+    if(typed){
+      /* if typed matches a library key (case-insensitive), use the rich library */
+      var keys = Object.keys(LIB);
+      for(var i=0;i<keys.length;i++){
+        if(keys[i].toLowerCase()===typed.toLowerCase()){
+          return {name:keys[i], ideas:LIB[keys[i]]};
+        }
+      }
+      return {name:typed, ideas:genericIdeas(typed)};
+    }
+    if(sel.value){
+      return {name:sel.value, ideas:LIB[sel.value]};
+    }
+    return null;
+  }
+
+  function pickFour(ideas){
+    var s = shuffle(ideas);
+    return s.slice(0, Math.min(5, Math.max(3, Math.min(s.length, 4))));
+  }
+
+  function render(name, ideas){
+    var html='<div class="result"><span class="tag" style="display:block;width:max-content;margin:0 auto 14px">Digital Twins</span>';
+    html+='<h2>'+escapeHtml(name)+' → Digital</h2>';
+    html+='<p class="lead">Here are versions you could sell once and deliver forever. 💛</p>';
+    for(var i=0;i<ideas.length;i++){
+      var d=ideas[i];
+      html+='<div class="idea"><h3><span class="num">'+(i+1)+'</span>'+escapeHtml(d[0])+'</h3>';
+      html+='<p>'+escapeHtml(d[1])+'</p>';
+      html+='<div class="meta"><span class="chip">'+escapeHtml(d[2])+'</span></div>';
+      html+='<div class="why"><strong>Why it sells</strong>'+escapeHtml(d[3])+'</div></div>';
+    }
+    html+='</div>';
+    out.className='';
+    out.innerHTML=html;
+  }
+
+  function escapeHtml(s){
+    return String(s).replace(/[&<>"']/g,function(c){
+      return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];
+    });
+  }
+
+  function generate(){
+    var r = resolveCraft();
+    if(!r){
+      out.className='empty';
+      out.innerHTML='Pick a craft from the list or type your own first, lovely. 💛';
+      return;
+    }
+    currentName = r.name;
+    currentIdeas = r.ideas;
+    shown = pickFour(currentIdeas);
+    render(currentName, shown);
+    goBtn.textContent='Show Me Digital Versions';
+    moreBtn.style.display = currentIdeas.length>shown.length ? 'block':'block';
+    copyBtn.style.display='block';
+    resetBtn.style.display='block';
+  }
+
+  function showMore(){
+    if(!currentIdeas.length) return;
+    shown = pickFour(currentIdeas);
+    render(currentName, shown);
+  }
+
+  function copyIdeas(){
+    if(!shown.length) return;
+    var lines=[currentName+' → Digital Versions','(from Just Start Creators Club)',''];
+    for(var i=0;i<shown.length;i++){
+      var d=shown[i];
+      lines.push((i+1)+'. '+d[0]);
+      lines.push('   '+d[1]);
+      lines.push('   Format: '+d[2]);
+      lines.push('   Why it sells: '+d[3]);
+      lines.push('');
+    }
+    lines.push('Just Start. Perfect Not Required. 💛');
+    var text=lines.join('\n');
+    var done=function(){ showToast(); };
+    if(navigator.clipboard && navigator.clipboard.writeText){
+      navigator.clipboard.writeText(text).then(done,function(){ fallbackCopy(text); done(); });
+    }else{ fallbackCopy(text); done(); }
+  }
+
+  function fallbackCopy(text){
+    var ta=document.createElement('textarea');
+    ta.value=text; ta.style.position='fixed'; ta.style.left='-9999px';
+    document.body.appendChild(ta); ta.select();
+    try{ document.execCommand('copy'); }catch(e){}
+    document.body.removeChild(ta);
+  }
+
+  var toastTimer;
+  function showToast(){
+    toast.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer=setTimeout(function(){ toast.classList.remove('show'); },1900);
+  }
+
+  function reset(){
+    sel.value=''; customInput.value='';
+    currentName=''; currentIdeas=[]; shown=[];
+    out.className='empty';
+    out.innerHTML='Every handmade thing has a digital twin waiting to be sold. Let’s find yours. 💛';
+    moreBtn.style.display='none';
+    copyBtn.style.display='none';
+    resetBtn.style.display='none';
+  }
+
+  /* clear the other input when one is used, for clarity */
+  sel.addEventListener('change',function(){ if(sel.value) customInput.value=''; });
+  customInput.addEventListener('input',function(){ if(customInput.value.trim()) sel.value=''; });
+
+  goBtn.addEventListener('click',generate);
+  moreBtn.addEventListener('click',showMore);
+  copyBtn.addEventListener('click',copyIdeas);
+  resetBtn.addEventListener('click',reset);
+</script>
+</body>
+</html>

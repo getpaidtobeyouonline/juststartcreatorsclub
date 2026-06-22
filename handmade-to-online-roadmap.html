@@ -1,0 +1,269 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Handmade-to-Online Roadmap — Just Start Creators Club</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;600;700&family=Lora:ital,wght@0,400;0,500;1,400&family=Quicksand:wght@400;500;600;700&display=swap" rel="stylesheet" />
+<style>
+  :root{
+    --blush:#E3A9A1;--blush-soft:#F4DAD6;--cream:#FBF6EF;--mint:#B9DDC9;
+    --lilac:#CDB9DE;--taupe:#BCA890;--gold:#C9A53D;--charcoal:#403B38;
+    --serif:'Playfair Display',Georgia,serif;--serif-body:'Lora',Georgia,serif;
+    --sans:'Quicksand',-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;
+    --radius:16px;--radius-lg:20px;
+    --shadow:0 6px 20px rgba(64,59,56,.08);--shadow-lg:0 12px 32px rgba(64,59,56,.12);
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{font-family:var(--sans);color:var(--charcoal);background:var(--cream);line-height:1.6;-webkit-font-smoothing:antialiased}
+  .wrap{max-width:620px;margin:0 auto;padding:20px 18px 56px}
+  .app-header{background:linear-gradient(135deg,var(--blush-soft) 0%,var(--lilac) 55%,var(--blush) 100%);border-radius:var(--radius-lg);padding:24px 22px;box-shadow:var(--shadow);text-align:center;position:relative;overflow:hidden}
+  .app-header::after{content:"";position:absolute;top:-40px;right:-40px;width:130px;height:130px;background:radial-gradient(circle,rgba(201,165,61,.35),transparent 70%)}
+  .wordmark{font-weight:700;letter-spacing:.12em;text-transform:uppercase;font-size:.68rem;color:var(--charcoal);opacity:.75}
+  .app-header h1{font-family:var(--serif);font-weight:700;font-size:1.7rem;margin:6px 0 2px}
+  .app-header .sub{font-family:var(--serif-body);font-style:italic;opacity:.82;font-size:.98rem}
+  .desc{text-align:center;font-family:var(--serif-body);opacity:.85;margin:18px 4px 8px}
+  .card{background:#fff;border-radius:var(--radius);padding:22px;box-shadow:var(--shadow);border:1px solid rgba(188,168,144,.18);margin-top:20px}
+  .btn{font-family:var(--sans);font-weight:600;font-size:1rem;border:none;cursor:pointer;padding:14px 24px;border-radius:999px;transition:transform .15s,box-shadow .15s;box-shadow:var(--shadow);width:100%}
+  .btn:hover{transform:translateY(-2px);box-shadow:var(--shadow-lg)}
+  .btn:active{transform:translateY(0)}
+  .btn-ghost{background:transparent;border:2px solid var(--taupe);color:var(--charcoal);box-shadow:none;margin-top:10px}
+
+  /* progress */
+  .progress-card{background:linear-gradient(135deg,var(--cream),var(--blush-soft));border:1px solid rgba(188,168,144,.25)}
+  .progress-head{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:10px}
+  .progress-head h2{font-family:var(--serif);font-size:1.2rem}
+  .progress-head .count{font-weight:600;font-size:.9rem;color:var(--gold)}
+  .bar{height:14px;background:rgba(188,168,144,.25);border-radius:999px;overflow:hidden}
+  .bar-fill{height:100%;width:0;background:linear-gradient(90deg,var(--mint),var(--gold));border-radius:999px;transition:width .4s ease}
+  .encourage{font-family:var(--serif-body);font-style:italic;text-align:center;margin-top:12px;opacity:.9;min-height:1.4em}
+
+  /* phases */
+  .phase{margin-top:22px}
+  .phase-head{display:flex;align-items:center;gap:12px;margin-bottom:4px}
+  .phase-num{flex:0 0 auto;width:38px;height:38px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:700;font-family:var(--serif);color:#fff;background:var(--blush);box-shadow:var(--shadow)}
+  .phase:nth-child(1) .phase-num{background:var(--blush)}
+  .phase-title{font-family:var(--serif);font-size:1.18rem;line-height:1.25}
+  .phase-sub{font-family:var(--serif-body);font-style:italic;font-size:.86rem;opacity:.78;margin:2px 0 10px 50px}
+
+  ul.steps{list-style:none}
+  ul.steps li{margin-top:10px}
+  .step{display:flex;align-items:flex-start;gap:12px;background:#fff;border:1.5px solid rgba(188,168,144,.35);border-radius:14px;padding:14px 15px;cursor:pointer;transition:border-color .15s,background .15s,transform .1s;min-height:56px}
+  .step:hover{border-color:var(--blush)}
+  .step:active{transform:scale(.995)}
+  .step .box{flex:0 0 auto;width:26px;height:26px;border-radius:8px;border:2px solid var(--taupe);display:flex;align-items:center;justify-content:center;font-size:1rem;color:#fff;background:#fff;transition:background .15s,border-color .15s;margin-top:1px}
+  .step .txt{font-size:.97rem}
+  .step.done{background:linear-gradient(135deg,#fff,var(--blush-soft));border-color:var(--mint)}
+  .step.done .box{background:var(--mint);border-color:var(--mint)}
+  .step.done .txt{opacity:.62;text-decoration:line-through;text-decoration-color:rgba(64,59,56,.35)}
+
+  .celebrate{margin-top:22px;background:linear-gradient(135deg,var(--mint),var(--blush-soft));border-radius:var(--radius);padding:22px;text-align:center;border:1px solid rgba(188,168,144,.3);display:none}
+  .celebrate.show{display:block}
+  .celebrate h2{font-family:var(--serif);font-size:1.4rem;margin-bottom:6px}
+  .celebrate p{font-family:var(--serif-body);opacity:.9}
+
+  .app-footer{margin-top:38px;text-align:center;font-family:var(--serif-body);font-style:italic;opacity:.8;border-top:1px solid rgba(188,168,144,.3);padding-top:20px;font-size:.92rem}
+  .app-footer a{color:var(--gold);font-family:var(--sans);font-style:normal;font-weight:600;text-decoration:none}
+  @media (max-width:520px){.app-header h1{font-size:1.45rem}.phase-sub{margin-left:50px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header class="app-header">
+    <div class="wordmark">Just Start Creators Club</div>
+    <h1>Handmade-to-Online Roadmap</h1>
+    <div class="sub">Move your offline handmade sales online, step by step</div>
+  </header>
+
+  <p class="desc">You already make beautiful things, lovely. Now let's get them in front of the world — one tiny tap at a time. 💛</p>
+
+  <div class="card progress-card">
+    <div class="progress-head">
+      <h2>Your progress</h2>
+      <div class="count" id="count">0 of 0 done</div>
+    </div>
+    <div class="bar"><div class="bar-fill" id="barFill"></div></div>
+    <div class="encourage" id="encourage">Take a breath — every shop online started exactly where you are now.</div>
+  </div>
+
+  <div id="roadmap"></div>
+
+  <div class="celebrate" id="celebrate">
+    <h2>You did it, Craft Diva! 🎉</h2>
+    <p>Every single step is checked. Your handmade work officially lives online now — and you're only getting started. Go celebrate, then come share the news in the Club. 💛</p>
+  </div>
+
+  <button class="btn btn-ghost" id="reset">Reset my roadmap</button>
+
+  <footer class="app-footer">
+    Just Start. Perfect Not Required. 💛<br />
+    Just Start Creators Club
+  </footer>
+
+</div>
+
+<script>
+  var PHASES = [
+    {
+      title:"Set up your shop",
+      sub:"Give your work a home base online. Pick ONE platform — done beats perfect.",
+      steps:[
+        "Choose one place to sell (Etsy, Shopify, or a free shop like Payhip).",
+        "Create your account and pick a shop name that sounds like you.",
+        "Write a 2–3 sentence bio: who you are and what you lovingly make.",
+        "Add a friendly profile photo or your logo.",
+        "Set up how you'll get paid (PayPal, Stripe, or the platform's payouts)."
+      ]
+    },
+    {
+      title:"Photograph & list your products",
+      sub:"Good photos do the selling for you. Natural light is your best (free) friend.",
+      steps:[
+        "Pick your 3 best-selling or favourite items to list first.",
+        "Photograph each one near a window in daylight — 3–5 shots each.",
+        "Take one close-up showing the lovely details and texture.",
+        "Write a title with what it is + who it's for (e.g. 'Hand-poured soy candle for cosy nights').",
+        "Add a short description: materials, size, and the feeling it gives.",
+        "Set a price that covers materials, your time, and a fair profit.",
+        "Publish your first 3 listings — your shop is officially open!"
+      ]
+    },
+    {
+      title:"Get found",
+      sub:"You can't sell to people who can't find you. Let's gently spread the word.",
+      steps:[
+        "Add simple keywords/tags buyers would actually search for.",
+        "Tell your existing customers your shop is now online (text, email, or in person).",
+        "Share your shop link in your social media bio.",
+        "Post 1 photo of a product with the link to buy.",
+        "Post 1 'behind the scenes' of you making something.",
+        "Join 1 group or community where your ideal buyers hang out."
+      ]
+    },
+    {
+      title:"Your first online sale",
+      sub:"This is the magic moment. Make it easy and joyful to say yes.",
+      steps:[
+        "DM or message 3 people who've admired your work before.",
+        "Offer a small launch treat (free shipping or 10% off your first 5 buyers).",
+        "Prepare your packaging so you're ready to ship the moment it sells.",
+        "Make your 'It's here!' announcement post and ask people to share.",
+        "Celebrate your first sale — screenshot it and thank your buyer warmly!"
+      ]
+    },
+    {
+      title:"Grow",
+      sub:"Turn first buyers into repeat fans. Small, steady steps compound.",
+      steps:[
+        "Pop a thank-you note (and a discount code) in every order.",
+        "Ask happy customers for a quick review or photo.",
+        "List 2–3 new products to keep your shop fresh.",
+        "Set a simple weekly rhythm: 1 listing + 2 posts.",
+        "Start a list of buyers' emails or numbers to tell about new drops.",
+        "Review what sold best and make more of what people love."
+      ]
+    }
+  ];
+
+  var KEY = 'jscc_handmade_roadmap';
+  var ENCOURAGE = [
+    "Take a breath — every shop online started exactly where you are now.",
+    "Look at you go — the first step is the bravest one. 💛",
+    "You're building momentum. Keep tapping those steps.",
+    "Almost halfway, Craft Diva. Your future buyers are waiting.",
+    "Over halfway! This is really happening now.",
+    "So close you can feel it. Don't stop now, lovely.",
+    "One or two left — finish strong! 🌟"
+  ];
+
+  function totalSteps(){
+    var n=0; for(var p=0;p<PHASES.length;p++){ n+=PHASES[p].steps.length; } return n;
+  }
+
+  function loadState(){
+    try{
+      var raw=localStorage.getItem(KEY);
+      return raw?JSON.parse(raw):{};
+    }catch(e){ return {}; }
+  }
+  function saveState(state){
+    try{ localStorage.setItem(KEY,JSON.stringify(state)); }catch(e){}
+  }
+
+  var state = loadState();
+
+  function render(){
+    var root=document.getElementById('roadmap');
+    root.innerHTML='';
+    for(var p=0;p<PHASES.length;p++){
+      var phase=PHASES[p];
+      var sec=document.createElement('div');
+      sec.className='phase';
+      var head='<div class="phase-head"><div class="phase-num">'+(p+1)+'</div><div class="phase-title">Phase '+(p+1)+': '+phase.title+'</div></div>';
+      head+='<div class="phase-sub">'+phase.sub+'</div>';
+      var ul='<ul class="steps">';
+      for(var s=0;s<phase.steps.length;s++){
+        var id=p+'-'+s;
+        var done=!!state[id];
+        ul+='<li><div class="step'+(done?' done':'')+'" data-id="'+id+'">'
+          +'<div class="box">'+(done?'✓':'')+'</div>'
+          +'<div class="txt">'+phase.steps[s]+'</div></div></li>';
+      }
+      ul+='</ul>';
+      sec.innerHTML=head+ul;
+      root.appendChild(sec);
+    }
+    bindSteps();
+    updateProgress();
+  }
+
+  function bindSteps(){
+    var els=document.querySelectorAll('.step');
+    for(var i=0;i<els.length;i++){
+      els[i].addEventListener('click',function(){
+        var id=this.getAttribute('data-id');
+        if(state[id]){ delete state[id]; } else { state[id]=true; }
+        saveState(state);
+        this.classList.toggle('done');
+        this.querySelector('.box').innerHTML=state[id]?'✓':'';
+        updateProgress();
+      });
+    }
+  }
+
+  function countDone(){
+    var n=0; for(var k in state){ if(state[k]) n++; } return n;
+  }
+
+  function updateProgress(){
+    var total=totalSteps();
+    var done=countDone();
+    var pct=total?Math.round((done/total)*100):0;
+    document.getElementById('count').textContent=done+' of '+total+' done';
+    document.getElementById('barFill').style.width=pct+'%';
+
+    var msg;
+    if(done===0){ msg=ENCOURAGE[0]; }
+    else if(done>=total){ msg="Every step done — incredible work! 🎉"; }
+    else {
+      var idx=Math.min(ENCOURAGE.length-1, Math.floor((done/total)*ENCOURAGE.length)+1);
+      msg=ENCOURAGE[idx];
+    }
+    document.getElementById('encourage').textContent=msg;
+    document.getElementById('celebrate').classList.toggle('show', done>=total && total>0);
+  }
+
+  document.getElementById('reset').addEventListener('click',function(){
+    if(!confirm('Reset your whole roadmap? Your checked steps will be cleared.')) return;
+    state={};
+    saveState(state);
+    render();
+  });
+
+  render();
+</script>
+</body>
+</html>

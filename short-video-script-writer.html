@@ -1,0 +1,301 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Short Video Script Writer — Just Start Creators Club</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;600;700&family=Lora:ital,wght@0,400;0,500;1,400&family=Quicksand:wght@400;500;600;700&display=swap" rel="stylesheet" />
+<style>
+  :root{
+    --blush:#E3A9A1;--blush-soft:#F4DAD6;--cream:#FBF6EF;--mint:#B9DDC9;
+    --lilac:#CDB9DE;--taupe:#BCA890;--gold:#C9A53D;--charcoal:#403B38;
+    --serif:'Playfair Display',Georgia,serif;--serif-body:'Lora',Georgia,serif;
+    --sans:'Quicksand',-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;
+    --radius:16px;--radius-lg:20px;
+    --shadow:0 6px 20px rgba(64,59,56,.08);--shadow-lg:0 12px 32px rgba(64,59,56,.12);
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{font-family:var(--sans);color:var(--charcoal);background:var(--cream);line-height:1.6;-webkit-font-smoothing:antialiased}
+  .wrap{max-width:620px;margin:0 auto;padding:20px 18px 56px}
+  .app-header{background:linear-gradient(135deg,var(--blush-soft) 0%,var(--lilac) 55%,var(--blush) 100%);border-radius:var(--radius-lg);padding:24px 22px;box-shadow:var(--shadow);text-align:center;position:relative;overflow:hidden}
+  .app-header::after{content:"";position:absolute;top:-40px;right:-40px;width:130px;height:130px;background:radial-gradient(circle,rgba(201,165,61,.35),transparent 70%)}
+  .wordmark{font-weight:700;letter-spacing:.12em;text-transform:uppercase;font-size:.68rem;color:var(--charcoal);opacity:.75}
+  .app-header h1{font-family:var(--serif);font-weight:700;font-size:1.7rem;margin:6px 0 2px}
+  .app-header .sub{font-family:var(--serif-body);font-style:italic;opacity:.82;font-size:.98rem}
+  .desc{text-align:center;font-family:var(--serif-body);opacity:.85;margin:18px 4px 8px}
+  .card{background:#fff;border-radius:var(--radius);padding:22px;box-shadow:var(--shadow);border:1px solid rgba(188,168,144,.18);margin-top:20px}
+  label{display:block;font-weight:600;font-size:.9rem;margin:12px 0 6px}
+  select,input{width:100%;font-family:var(--sans);font-size:1rem;color:var(--charcoal);padding:13px 15px;border:1.5px solid rgba(188,168,144,.45);border-radius:12px;background:#fff}
+  select:focus,input:focus{outline:none;border-color:var(--blush);box-shadow:0 0 0 3px var(--blush-soft)}
+  .row{display:flex;gap:12px}
+  .row > div{flex:1}
+  .btn{font-family:var(--sans);font-weight:600;font-size:1rem;border:none;cursor:pointer;padding:14px 24px;border-radius:999px;transition:transform .15s,box-shadow .15s;box-shadow:var(--shadow);width:100%}
+  .btn:hover{transform:translateY(-2px);box-shadow:var(--shadow-lg)}
+  .btn:active{transform:translateY(0)}
+  .btn-primary{background:var(--gold);color:#fff;margin-top:18px}
+  .btn-ghost{background:transparent;border:2px solid var(--taupe);color:var(--charcoal);box-shadow:none;margin-top:10px}
+  .result{margin-top:20px;background:linear-gradient(135deg,var(--cream),var(--blush-soft));border-radius:var(--radius);padding:24px;border:1px solid rgba(188,168,144,.25)}
+  .result .tag{display:inline-block;background:var(--gold);color:#fff;font-weight:600;font-size:.72rem;letter-spacing:.08em;text-transform:uppercase;padding:5px 13px;border-radius:999px;margin-bottom:14px}
+  .result h2{font-family:var(--serif);font-size:1.4rem;margin-bottom:4px;text-align:center}
+  .result .meta{text-align:center;font-family:var(--serif-body);font-style:italic;opacity:.8;font-size:.9rem;margin-bottom:16px}
+  .sect{background:#fff;border-radius:12px;padding:14px 16px;margin-top:12px;border:1px solid rgba(188,168,144,.2);box-shadow:0 2px 8px rgba(64,59,56,.05)}
+  .sect .slab{font-weight:700;font-size:.72rem;letter-spacing:.08em;text-transform:uppercase;color:var(--gold)}
+  .sect .stime{font-weight:600;font-size:.72rem;color:var(--taupe);float:right}
+  .sect p{font-family:var(--serif-body);margin-top:6px}
+  .sect ul{margin:6px 0 0 18px;font-family:var(--serif-body)}
+  .sect ul li{margin-top:4px}
+  .note{background:rgba(185,221,201,.35);border-left:3px solid var(--mint)}
+  .note .slab{color:#5a8c70}
+  .ost{background:rgba(205,185,222,.3);border-left:3px solid var(--lilac)}
+  .ost .slab{color:#7a5e93}
+  .empty{font-family:var(--serif-body);font-style:italic;opacity:.8;text-align:center;padding:8px 0}
+  .copied{text-align:center;margin-top:12px;font-weight:600;color:var(--gold);font-size:.92rem;min-height:1.2em}
+  .app-footer{margin-top:38px;text-align:center;font-family:var(--serif-body);font-style:italic;opacity:.8;border-top:1px solid rgba(188,168,144,.3);padding-top:20px;font-size:.92rem}
+  .app-footer a{color:var(--gold);font-family:var(--sans);font-style:normal;font-weight:600;text-decoration:none}
+  @media (max-width:520px){.app-header h1{font-size:1.45rem}.row{flex-direction:column;gap:0}}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header class="app-header">
+    <div class="wordmark">Just Start Creators Club</div>
+    <h1>Short Video Script Writer</h1>
+    <div class="sub">Draft simple Reels and Shorts scripts in seconds</div>
+  </header>
+
+  <p class="desc">Tell me your topic, pick your goal, and I'll hand you a ready-to-film script — hook, body, CTA and all. You just press record. 💛</p>
+
+  <div class="card">
+    <label for="topic">What's your video about?</label>
+    <input id="topic" type="text" placeholder="e.g. how I plan my content in 20 minutes" />
+
+    <label for="goal">What do you want it to do?</label>
+    <select id="goal">
+      <option value="teach">Teach a quick tip</option>
+      <option value="story">Share a story / moment</option>
+      <option value="promote">Promote my offer</option>
+      <option value="viral">Go viral / relatable</option>
+    </select>
+
+    <div class="row">
+      <div>
+        <label for="length">How long?</label>
+        <select id="length">
+          <option value="15">15 seconds</option>
+          <option value="30" selected>30 seconds</option>
+          <option value="60">60 seconds</option>
+        </select>
+      </div>
+    </div>
+
+    <button class="btn btn-primary" id="go">Write My Script</button>
+    <button class="btn btn-ghost" id="again" style="display:none">Generate Another Version</button>
+    <button class="btn btn-ghost" id="copy" style="display:none">Copy Script</button>
+    <button class="btn btn-ghost" id="reset" style="display:none">Reset</button>
+
+    <div id="out" class="empty" style="margin-top:18px">Don't overthink it, friend — your first script doesn't have to be perfect. Just type a topic and let's go. 💛</div>
+    <div class="copied" id="copied"></div>
+  </div>
+
+  <footer class="app-footer">
+    Just Start. Perfect Not Required. 💛<br />
+    Just Start Creators Club
+  </footer>
+
+</div>
+
+<script>
+  var GOAL_LABELS={teach:"Teach a Tip",story:"Share a Story",promote:"Promote",viral:"Go Viral / Relatable"};
+
+  /* HOOKS by goal — {T} gets replaced with the topic */
+  var HOOKS={
+    teach:[
+      "Nobody told me this about {T} — so I'm telling you.",
+      "Stop scrolling — here's the {T} tip I wish I knew sooner.",
+      "If {T} feels confusing, watch this for 30 seconds.",
+      "The fastest way to figure out {T}? Right here.",
+      "3 things I learned the hard way about {T}."
+    ],
+    story:[
+      "I almost gave up on {T}... here's what changed.",
+      "Let me tell you about the day {T} finally clicked for me.",
+      "A year ago I was terrified of {T}. Now? Watch this.",
+      "This is the {T} moment I'll never forget.",
+      "Nobody saw this {T} story coming — including me."
+    ],
+    promote:[
+      "If you've been waiting for help with {T}, this is your sign.",
+      "I made the {T} thing you've been asking me for. 👀",
+      "Here's exactly how I can help you with {T}.",
+      "Struggling with {T}? I built something for you.",
+      "POV: you finally stop guessing your way through {T}."
+    ],
+    viral:[
+      "Tell me you struggle with {T} without telling me. I'll go first.",
+      "It's giving... 'I have no idea what I'm doing with {T}.' Same.",
+      "Why does no one talk about how hard {T} actually is?",
+      "Me pretending I have {T} all figured out: 🙃",
+      "If {T} is your toxic trait too, this video is for you."
+    ]
+  };
+
+  /* BODY beats by goal */
+  var BODY={
+    teach:[
+      ["Name the mistake most people make with {T}.","Show the simple fix in one clear step.","Give a quick example so it actually sticks."],
+      ["Start with the result they want from {T}.","Break it into 3 tiny, doable steps.","Tell them the one step beginners always skip."],
+      ["Share the tool or trick you use for {T}.","Walk through how you actually use it.","Mention how much time or stress it saves you."]
+    ],
+    story:[
+      ["Set the scene: where you were with {T} before.","Hit the turning point — what shifted.","Land on the lesson you took from it."],
+      ["Describe the struggle with {T} honestly.","Show the small decision that changed things.","Reflect on who you are now because of it."]
+    ],
+    promote:[
+      ["Call out the exact problem with {T} they feel.","Introduce your offer as the simple solution.","Name ONE clear benefit they'll get fast."],
+      ["Share a quick win someone got with your {T} help.","Explain what's inside in plain language.","Remind them it's made for beginners, no overwhelm."]
+    ],
+    viral:[
+      ["List 3 super-relatable {T} struggles, fast.","React to each one with humour or 'same.'","Land on the one that hits hardest."],
+      ["Play out the 'expectation vs reality' of {T}.","Exaggerate the messy reality (gently).","Wink at the camera — we've all been there."]
+    ]
+  };
+
+  /* CTAs by goal */
+  var CTAS={
+    teach:["Save this so you don't forget — and follow for more.","Try it today and tell me how it goes in the comments. 💛","Want the full version? It's in my bio."],
+    story:["If this resonated, drop a 💛 — you're not alone.","Follow along for the rest of the journey.","Share this with someone who needs to hear it today."],
+    promote:["Tap the link in my bio to grab it. 💛","Comment the word YES and I'll send you the details.","Limited spots — don't wait, click below."],
+    viral:["Send this to the friend who NEEDS to see it. 😂","Comment which one is SO you.","Follow if you felt personally attacked (lovingly)."]
+  };
+
+  /* On-screen text suggestions */
+  var ONSCREEN={
+    teach:["Big bold text of the tip on screen","Number each step as you say it","End card: 'Save for later 💛'"],
+    story:["Caption the turning point as text","Keep words minimal — let your face tell it","End card: 'You're not alone'"],
+    promote:["Show the offer name in clean text","Add a 'Link in bio 👆' sticker","End card: your offer + price"],
+    viral:["Bold reaction text for each struggle","Use a 'Tell me you're a creator...' header","End card: 'Tag your people'"]
+  };
+
+  /* B-roll / visual notes */
+  var BROLL={
+    teach:["Film a quick screen-record or hands-on demo of {T}.","Point to text on screen as you explain each step.","Use a clean, well-lit close-up so the tip feels trustworthy."],
+    story:["Use a softer, slower vibe — talk straight to camera.","Cut in one 'before' photo or clip if you have it.","Let a pause sit after the lesson for impact."],
+    promote:["Show the actual product, screen, or mockup of {T}.","Smile and speak with warm confidence to camera.","Add a clear arrow pointing toward the link in bio."],
+    viral:["Use quick cuts and a trending audio for energy.","Lean into facial expressions — exaggerate a little.","Keep the background simple so YOU are the focus."]
+  };
+
+  function clean(s){ return s.replace(/\s+/g,' ').trim(); }
+  function fill(str,t){ return str.split('{T}').join(t); }
+  function pick(arr,avoid){
+    var i=Math.floor(Math.random()*arr.length);
+    if(arr.length>1 && typeof avoid==='number'){ while(i===avoid){ i=Math.floor(Math.random()*arr.length); } }
+    return i;
+  }
+
+  var lastHook=-1, lastBody=-1, lastCta=-1, lastBroll=-1;
+  var currentText='';
+
+  function build(){
+    var raw=document.getElementById('topic').value;
+    var topic=clean(raw);
+    if(!topic){ topic="my creative journey"; document.getElementById('topic').value=topic; }
+    var goal=document.getElementById('goal').value;
+    var len=document.getElementById('length').value;
+
+    var hooks=HOOKS[goal], bodies=BODY[goal], ctas=CTAS[goal], onscreen=ONSCREEN[goal], brolls=BROLL[goal];
+
+    var hi=pick(hooks,lastHook); lastHook=hi;
+    var bi=pick(bodies,lastBody); lastBody=bi;
+    var ci=pick(ctas,lastCta); lastCta=ci;
+    var ri=pick(brolls,lastBroll); lastBroll=ri;
+
+    var hook=fill(hooks[hi],topic);
+    var beats=bodies[bi];
+    var cta=ctas[ci];
+    var broll=fill(brolls[ri],topic);
+
+    /* time segments scale with length */
+    var bodyEnd, ctaStart;
+    if(len==='15'){ bodyEnd='3-12s'; ctaStart='12-15s'; }
+    else if(len==='60'){ bodyEnd='3-50s'; ctaStart='50-60s'; }
+    else { bodyEnd='3-25s'; ctaStart='25-30s'; }
+
+    /* shorter videos = trim body to fewer beats */
+    var shownBeats = (len==='15') ? beats.slice(0,2) : beats;
+
+    var bodyLis=shownBeats.map(function(b){ return '<li>'+fill(b,topic)+'</li>'; }).join('');
+    var osLis=onscreen.map(function(o){ return '<li>'+o+'</li>'; }).join('');
+
+    /* plain-text version for clipboard */
+    var txt='SHORT VIDEO SCRIPT — '+GOAL_LABELS[goal]+' ('+len+'s)\n';
+    txt+='Topic: '+topic+'\n\n';
+    txt+='HOOK (0-3s):\n'+hook+'\n\n';
+    txt+='BODY ('+bodyEnd+'):\n';
+    shownBeats.forEach(function(b,i){ txt+=(i+1)+'. '+fill(b,topic)+'\n'; });
+    txt+='\nCTA ('+ctaStart+'):\n'+cta+'\n\n';
+    txt+='ON-SCREEN TEXT:\n';
+    onscreen.forEach(function(o){ txt+='• '+o+'\n'; });
+    txt+='\nB-ROLL / VISUAL NOTE:\n'+broll+'\n';
+    txt+='\n— Just Start Creators Club · Just Start. Perfect Not Required. 💛';
+    currentText=txt;
+
+    document.getElementById('out').className='';
+    document.getElementById('out').innerHTML=
+      '<div class="result">'+
+        '<span class="tag">'+GOAL_LABELS[goal]+' · '+len+'s</span>'+
+        '<h2>'+topic.charAt(0).toUpperCase()+topic.slice(1)+'</h2>'+
+        '<div class="meta">Your ready-to-film script 🎬</div>'+
+        '<div class="sect"><span class="stime">0-3s</span><div class="slab">Hook</div><p>'+hook+'</p></div>'+
+        '<div class="sect"><span class="stime">'+bodyEnd+'</span><div class="slab">Body — Value</div><ul>'+bodyLis+'</ul></div>'+
+        '<div class="sect"><span class="stime">'+ctaStart+'</span><div class="slab">Call to Action</div><p>'+cta+'</p></div>'+
+        '<div class="sect ost"><div class="slab">On-Screen Text</div><ul>'+osLis+'</ul></div>'+
+        '<div class="sect note"><div class="slab">B-Roll / Visual Note</div><p>'+broll+'</p></div>'+
+      '</div>';
+
+    document.getElementById('again').style.display='block';
+    document.getElementById('copy').style.display='block';
+    document.getElementById('reset').style.display='block';
+    document.getElementById('copied').textContent='';
+  }
+
+  function copyScript(){
+    var done=function(){ document.getElementById('copied').textContent='Copied! 💛'; };
+    if(navigator.clipboard && navigator.clipboard.writeText){
+      navigator.clipboard.writeText(currentText).then(done,fallback);
+    } else { fallback(); }
+    function fallback(){
+      try{
+        var ta=document.createElement('textarea');
+        ta.value=currentText; ta.style.position='fixed'; ta.style.opacity='0';
+        document.body.appendChild(ta); ta.focus(); ta.select();
+        document.execCommand('copy'); document.body.removeChild(ta); done();
+      }catch(e){ document.getElementById('copied').textContent='Press and hold to copy 💛'; }
+    }
+  }
+
+  function reset(){
+    document.getElementById('topic').value='';
+    document.getElementById('goal').selectedIndex=0;
+    document.getElementById('length').value='30';
+    lastHook=lastBody=lastCta=lastBroll=-1; currentText='';
+    document.getElementById('out').className='empty';
+    document.getElementById('out').style.marginTop='18px';
+    document.getElementById('out').innerHTML="Don't overthink it, friend — your first script doesn't have to be perfect. Just type a topic and let's go. 💛";
+    document.getElementById('again').style.display='none';
+    document.getElementById('copy').style.display='none';
+    document.getElementById('reset').style.display='none';
+    document.getElementById('copied').textContent='';
+    document.getElementById('topic').focus();
+  }
+
+  document.getElementById('go').addEventListener('click',build);
+  document.getElementById('again').addEventListener('click',build);
+  document.getElementById('copy').addEventListener('click',copyScript);
+  document.getElementById('reset').addEventListener('click',reset);
+  document.getElementById('topic').addEventListener('keydown',function(e){ if(e.key==='Enter'){ build(); } });
+</script>
+</body>
+</html>

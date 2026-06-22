@@ -1,0 +1,277 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>AI Product Generator — Just Start Creators Club</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;600;700&family=Lora:ital,wght@0,400;0,500;1,400&family=Quicksand:wght@400;500;600;700&display=swap" rel="stylesheet" />
+<style>
+  :root{
+    --blush:#E3A9A1;--blush-soft:#F4DAD6;--cream:#FBF6EF;--mint:#B9DDC9;
+    --lilac:#CDB9DE;--taupe:#BCA890;--gold:#C9A53D;--charcoal:#403B38;
+    --serif:'Playfair Display',Georgia,serif;--serif-body:'Lora',Georgia,serif;
+    --sans:'Quicksand',-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;
+    --radius:16px;--radius-lg:20px;
+    --shadow:0 6px 20px rgba(64,59,56,.08);--shadow-lg:0 12px 32px rgba(64,59,56,.12);
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{font-family:var(--sans);color:var(--charcoal);background:var(--cream);line-height:1.6;-webkit-font-smoothing:antialiased}
+  .wrap{max-width:620px;margin:0 auto;padding:20px 18px 56px}
+  .app-header{background:linear-gradient(135deg,var(--blush-soft) 0%,var(--lilac) 55%,var(--blush) 100%);border-radius:var(--radius-lg);padding:24px 22px;box-shadow:var(--shadow);text-align:center;position:relative;overflow:hidden}
+  .app-header::after{content:"";position:absolute;top:-40px;right:-40px;width:130px;height:130px;background:radial-gradient(circle,rgba(201,165,61,.35),transparent 70%)}
+  .wordmark{font-weight:700;letter-spacing:.12em;text-transform:uppercase;font-size:.68rem;color:var(--charcoal);opacity:.75}
+  .app-header h1{font-family:var(--serif);font-weight:700;font-size:1.7rem;margin:6px 0 2px}
+  .app-header .sub{font-family:var(--serif-body);font-style:italic;opacity:.82;font-size:.98rem}
+  .desc{text-align:center;font-family:var(--serif-body);opacity:.85;margin:18px 4px 8px}
+  .card{background:#fff;border-radius:var(--radius);padding:22px;box-shadow:var(--shadow);border:1px solid rgba(188,168,144,.18);margin-top:20px}
+  label{display:block;font-weight:600;font-size:.9rem;margin:12px 0 6px}
+  .hint{font-weight:400;font-size:.82rem;opacity:.7;font-family:var(--serif-body);font-style:italic}
+  select,input{width:100%;font-family:var(--sans);font-size:1rem;color:var(--charcoal);padding:13px 15px;border:1.5px solid rgba(188,168,144,.45);border-radius:12px;background:#fff}
+  select:focus,input:focus{outline:none;border-color:var(--blush);box-shadow:0 0 0 3px var(--blush-soft)}
+  .btn{font-family:var(--sans);font-weight:600;font-size:1rem;border:none;cursor:pointer;padding:14px 24px;border-radius:999px;transition:transform .15s,box-shadow .15s;box-shadow:var(--shadow);width:100%}
+  .btn:hover{transform:translateY(-2px);box-shadow:var(--shadow-lg)}
+  .btn:active{transform:translateY(0)}
+  .btn-primary{background:var(--gold);color:#fff;margin-top:18px}
+  .btn-ghost{background:transparent;border:2px solid var(--taupe);color:var(--charcoal);box-shadow:none;margin-top:10px}
+  .result{margin-top:20px;background:linear-gradient(135deg,var(--cream),var(--blush-soft));border-radius:var(--radius);padding:24px;border:1px solid rgba(188,168,144,.25)}
+  .result .tag{display:inline-block;background:var(--gold);color:#fff;font-weight:600;font-size:.72rem;letter-spacing:.08em;text-transform:uppercase;padding:5px 13px;border-radius:999px;margin-bottom:12px}
+  .result h2{font-family:var(--serif);font-size:1.4rem;margin-bottom:6px;text-align:center}
+  .result .why{margin:0 auto 14px;font-size:.9rem;font-style:italic;opacity:.85;font-family:var(--serif-body);text-align:center;max-width:440px}
+  .prompt-box{background:#fff;border:1px solid rgba(188,168,144,.35);border-radius:12px;padding:16px 16px;font-family:var(--serif-body);font-size:.92rem;line-height:1.55;white-space:pre-wrap;word-wrap:break-word;max-height:340px;overflow-y:auto;text-align:left;color:var(--charcoal)}
+  .paste-note{text-align:center;font-family:var(--serif-body);font-style:italic;font-size:.88rem;opacity:.8;margin-top:14px}
+  .paste-note strong{font-style:normal;font-family:var(--sans);font-weight:600;color:var(--gold)}
+  .empty{font-family:var(--serif-body);font-style:italic;opacity:.8;text-align:center;padding:8px 0}
+  .app-footer{margin-top:38px;text-align:center;font-family:var(--serif-body);font-style:italic;opacity:.8;border-top:1px solid rgba(188,168,144,.3);padding-top:20px;font-size:.92rem}
+  .app-footer a{color:var(--gold);font-family:var(--sans);font-style:normal;font-weight:600;text-decoration:none}
+  @media (max-width:520px){.app-header h1{font-size:1.45rem}}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header class="app-header">
+    <div class="wordmark">Just Start Creators Club</div>
+    <h1>AI Product Generator</h1>
+    <div class="sub">Get a ready-to-paste prompt that drafts your digital product</div>
+  </header>
+
+  <p class="desc">Pick what you want to make, tell us the topic and who it's for, and we'll hand you a beautifully-written prompt. Paste it into ChatGPT or Claude and watch your first draft appear. 💛</p>
+
+  <div class="card">
+    <label for="ptype">What do you want to create?</label>
+    <select id="ptype">
+      <option value="ebook">Ebook</option>
+      <option value="planner">Planner</option>
+      <option value="checklist">Checklist</option>
+      <option value="workbook">Workbook</option>
+      <option value="course">Mini-course</option>
+      <option value="email">Email sequence</option>
+      <option value="leadmagnet">Lead magnet</option>
+    </select>
+
+    <label for="topic">What's it about? <span class="hint">(the topic)</span></label>
+    <input id="topic" type="text" placeholder="e.g. meal planning for busy mums" />
+
+    <label for="audience">Who's it for? <span class="hint">(your audience)</span></label>
+    <input id="audience" type="text" placeholder="e.g. new mums short on time" />
+
+    <label for="tone">What tone feels like you?</label>
+    <select id="tone">
+      <option value="warm" selected>Warm &amp; encouraging</option>
+      <option value="faith">Faith-led &amp; gentle</option>
+      <option value="bold">Bold &amp; motivating</option>
+      <option value="calm">Calm &amp; soothing</option>
+      <option value="friendly">Friendly &amp; conversational</option>
+      <option value="pro">Polished &amp; professional</option>
+    </select>
+
+    <button class="btn btn-primary" id="go">Generate My Prompt</button>
+    <button class="btn btn-ghost" id="reset" style="display:none">Start Over</button>
+
+    <div id="out" class="empty" style="margin-top:18px">No tech skills needed, friend. Fill in the blanks above and we'll do the wording for you. 💛</div>
+  </div>
+
+  <footer class="app-footer">
+    Just Start. Perfect Not Required. 💛<br />
+    Just Start Creators Club
+  </footer>
+
+</div>
+
+<script>
+  var TYPE_LABEL = {
+    ebook:"Ebook", planner:"Planner", checklist:"Checklist", workbook:"Workbook",
+    course:"Mini-course", email:"Email Sequence", leadmagnet:"Lead Magnet"
+  };
+
+  var TONE_LABEL = {
+    warm:"warm and encouraging, like a supportive big sister",
+    faith:"faith-led and gentle, weaving in quiet encouragement and hope",
+    bold:"bold and motivating, full of energy and confidence",
+    calm:"calm and soothing, unhurried and reassuring",
+    friendly:"friendly and conversational, like chatting over coffee",
+    pro:"polished and professional, clear and authoritative"
+  };
+
+  // Each product type returns the body of the prompt (after role + context).
+  function buildBody(type, topic, audience){
+    var t = topic, a = audience;
+    switch(type){
+      case "ebook":
+        return "Write the complete first draft of a short, beginner-friendly EBOOK titled with a compelling, benefit-driven title about \""+t+"\".\n\n"
+          + "Structure it as follows:\n"
+          + "1. A warm Introduction (200-300 words) that names the reader's struggle and promises the transformation.\n"
+          + "2. 5-7 chapters, each with a clear headline, a short teaching section, a relatable example or story, and 2-3 simple action steps the reader can take immediately.\n"
+          + "3. A short Conclusion that recaps the key wins and gives one encouraging next step.\n"
+          + "4. A 'Quick-Start Checklist' summarising the whole ebook in 5-7 bullet points.\n\n"
+          + "Keep paragraphs short and scannable. Use plain language a complete beginner understands. Aim for roughly 2,500-3,500 words total.";
+      case "planner":
+        return "Design the full content for a printable PLANNER focused on \""+t+"\".\n\n"
+          + "Include:\n"
+          + "1. A motivating cover page concept (title + subtitle + one-line promise).\n"
+          + "2. A 'How to use this planner' page (3-4 friendly steps).\n"
+          + "3. A goal-setting page with prompts that help the reader define what success looks like for them.\n"
+          + "4. A weekly planning spread: list the labels, prompts, and small reflection questions for each section.\n"
+          + "5. A daily layout: list every section/field (e.g. top 3 priorities, schedule, gratitude, notes).\n"
+          + "6. A monthly review/reflection page with 4-5 thoughtful prompts.\n\n"
+          + "For every page, write out the exact wording, headers, and prompts so it could be laid out in Canva straight away. Keep it clean, encouraging, and easy to follow.";
+      case "checklist":
+        return "Create a clear, actionable CHECKLIST about \""+t+"\".\n\n"
+          + "Include:\n"
+          + "1. A short, benefit-driven title and a one-sentence intro explaining who it's for and what they'll achieve.\n"
+          + "2. The checklist itself, organised into 3-5 logical phases or sections with headers.\n"
+          + "3. 5-8 specific, do-this-now checkbox items under each section (start each with an action verb). No vague items.\n"
+          + "4. A short 'You did it!' closing note with one encouraging next step.\n\n"
+          + "Make every item concrete and tick-able. Keep the language simple and confidence-building.";
+      case "workbook":
+        return "Write the full content for an interactive WORKBOOK on \""+t+"\".\n\n"
+          + "Structure it as a guided journey:\n"
+          + "1. A welcome page that sets the intention and tells the reader what they'll walk away with.\n"
+          + "2. 4-6 sections/exercises. For EACH one include: a short teaching paragraph, a real-life example, 2-4 reflection or journaling questions with space prompts, and one small 'do this now' action.\n"
+          + "3. A self-assessment or progress tracker the reader can fill in.\n"
+          + "4. A closing page celebrating their effort with a final reflection question.\n\n"
+          + "Write out every question and prompt in full. Keep it interactive, warm, and beginner-friendly so the reader feels guided, not overwhelmed.";
+      case "course":
+        return "Create the complete outline and lesson scripts for a beginner-friendly MINI-COURSE about \""+t+"\".\n\n"
+          + "Include:\n"
+          + "1. A course title, a one-paragraph promise, and the single transformation it delivers.\n"
+          + "2. 4-6 short lessons (10-15 min each). For EACH lesson provide: a clear title, the learning goal, a teaching script written in spoken, easy-to-follow language (300-500 words), and a small homework/action task.\n"
+          + "3. Suggested slide bullet points for each lesson (3-5 per lesson).\n"
+          + "4. A final 'next steps' lesson that motivates the student to keep going.\n\n"
+          + "Write it so a non-techy creator could record or teach it as-is. Keep each lesson focused on ONE idea.";
+      case "email":
+        return "Write a complete 5-EMAIL SEQUENCE about \""+t+"\" designed to nurture subscribers and build trust.\n\n"
+          + "For EACH of the 5 emails provide:\n"
+          + "- A subject line (plus one alternate) that gets opened.\n"
+          + "- A short preview/preheader line.\n"
+          + "- The full email body (150-300 words), written to one person, with a clear single call to action.\n\n"
+          + "Sequence flow:\n"
+          + "Email 1: Warm welcome + quick win.\n"
+          + "Email 2: Share a relatable story or lesson.\n"
+          + "Email 3: Teach one genuinely useful tip.\n"
+          + "Email 4: Handle a common doubt or objection.\n"
+          + "Email 5: Gentle invitation/offer with a reason to act now.\n\n"
+          + "Keep each email skimmable with short paragraphs and a natural, human voice.";
+      case "leadmagnet":
+        return "Create a high-value, quick-win LEAD MAGNET about \""+t+"\" that someone would happily swap their email for.\n\n"
+          + "Include:\n"
+          + "1. 3 irresistible title options (benefit-driven, specific).\n"
+          + "2. A one-line promise of the result they'll get.\n"
+          + "3. The full content: a short intro (100 words) + the core value delivered as a simple framework, guide, or set of 5-7 steps/tips, each explained in 2-4 sentences.\n"
+          + "4. A 'quick action' the reader can take in the next 10 minutes.\n"
+          + "5. A soft call to action inviting them to the next step (e.g. join a community or grab a paid product).\n\n"
+          + "Keep it short, immediately useful, and easy to consume in under 5 minutes.";
+    }
+    return "";
+  }
+
+  function buildPrompt(type, topic, audience, tone){
+    var typeName = TYPE_LABEL[type];
+    var toneDesc = TONE_LABEL[tone];
+    var head = "You are an expert digital product creator and copywriter who specialises in making simple, valuable products for everyday creators. "
+      + "I want you to create a "+typeName.toLowerCase()+".\n\n"
+      + "TOPIC: "+topic+"\n"
+      + "TARGET AUDIENCE: "+audience+"\n"
+      + "TONE & VOICE: "+toneDesc+". Speak directly to the reader as \"you\". Avoid jargon and keep it beginner-friendly.\n\n"
+      + "YOUR TASK:\n";
+    var body = buildBody(type, topic, audience);
+    var tail = "\n\nBefore you start, briefly confirm the audience and the main outcome in one sentence, then write the full draft. "
+      + "If anything would help you tailor it better, make a smart assumption rather than asking me lots of questions. Let's begin.";
+    return head + body + tail;
+  }
+
+  function escapeHtml(s){
+    return s.replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;");
+  }
+
+  var lastPrompt = "";
+
+  function generate(){
+    var type = document.getElementById('ptype').value;
+    var topic = document.getElementById('topic').value.trim();
+    var audience = document.getElementById('audience').value.trim();
+    var tone = document.getElementById('tone').value;
+    var out = document.getElementById('out');
+
+    if(!topic){
+      out.className='empty';
+      out.innerHTML="Pop in a topic first, love — even a few words is enough to get us started. 💛";
+      document.getElementById('topic').focus();
+      return;
+    }
+    if(!audience){ audience = "anyone who wants help with this"; }
+
+    lastPrompt = buildPrompt(type, topic, audience, tone);
+
+    out.className='';
+    out.innerHTML =
+      '<div class="result">'
+      + '<div style="text-align:center"><span class="tag">Your '+TYPE_LABEL[type]+' Prompt</span></div>'
+      + '<h2>Ready to paste 💛</h2>'
+      + '<p class="why">Copy this, open ChatGPT or Claude, and paste it in. Your first draft is moments away — perfect not required!</p>'
+      + '<div class="prompt-box" id="promptText">'+escapeHtml(lastPrompt)+'</div>'
+      + '<button class="btn btn-primary" id="copyBtn">Copy my prompt</button>'
+      + '<p class="paste-note"><strong>Next:</strong> paste it into ChatGPT or Claude and hit enter.</p>'
+      + '</div>';
+
+    document.getElementById('reset').style.display='block';
+    document.getElementById('copyBtn').addEventListener('click', copyPrompt);
+    out.scrollIntoView({behavior:'smooth', block:'nearest'});
+  }
+
+  function copyPrompt(){
+    var btn = document.getElementById('copyBtn');
+    function done(){ btn.textContent="Copied! 💛"; setTimeout(function(){ btn.textContent="Copy my prompt"; }, 2200); }
+    function fallback(){
+      try{
+        var ta=document.createElement('textarea');
+        ta.value=lastPrompt; ta.style.position='fixed'; ta.style.opacity='0';
+        document.body.appendChild(ta); ta.focus(); ta.select();
+        document.execCommand('copy'); document.body.removeChild(ta); done();
+      }catch(e){ btn.textContent="Press Ctrl/Cmd+C"; }
+    }
+    if(navigator.clipboard && navigator.clipboard.writeText){
+      navigator.clipboard.writeText(lastPrompt).then(done, fallback);
+    } else { fallback(); }
+  }
+
+  function reset(){
+    document.getElementById('topic').value='';
+    document.getElementById('audience').value='';
+    document.getElementById('ptype').selectedIndex=0;
+    document.getElementById('tone').value='warm';
+    lastPrompt='';
+    var out=document.getElementById('out');
+    out.className='empty';
+    out.innerHTML="No tech skills needed, friend. Fill in the blanks above and we'll do the wording for you. 💛";
+    document.getElementById('reset').style.display='none';
+    document.getElementById('topic').focus();
+  }
+
+  document.getElementById('go').addEventListener('click', generate);
+  document.getElementById('reset').addEventListener('click', reset);
+</script>
+</body>
+</html>

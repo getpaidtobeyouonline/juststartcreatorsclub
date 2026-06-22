@@ -1,0 +1,283 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Fear-of-Posting Buster — Just Start Creators Club</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;600;700&family=Lora:ital,wght@0,400;0,500;1,400&family=Quicksand:wght@400;500;600;700&display=swap" rel="stylesheet" />
+<style>
+  :root{
+    --blush:#E3A9A1;--blush-soft:#F4DAD6;--cream:#FBF6EF;--mint:#B9DDC9;
+    --lilac:#CDB9DE;--taupe:#BCA890;--gold:#C9A53D;--charcoal:#403B38;
+    --serif:'Playfair Display',Georgia,serif;--serif-body:'Lora',Georgia,serif;
+    --sans:'Quicksand',-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;
+    --radius:16px;--radius-lg:20px;
+    --shadow:0 6px 20px rgba(64,59,56,.08);--shadow-lg:0 12px 32px rgba(64,59,56,.12);
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{font-family:var(--sans);color:var(--charcoal);background:var(--cream);line-height:1.6;-webkit-font-smoothing:antialiased}
+  .wrap{max-width:620px;margin:0 auto;padding:20px 18px 56px}
+  .app-header{background:linear-gradient(135deg,var(--blush-soft) 0%,var(--lilac) 55%,var(--blush) 100%);border-radius:var(--radius-lg);padding:24px 22px;box-shadow:var(--shadow);text-align:center;position:relative;overflow:hidden}
+  .app-header::after{content:"";position:absolute;top:-40px;right:-40px;width:130px;height:130px;background:radial-gradient(circle,rgba(201,165,61,.35),transparent 70%)}
+  .wordmark{font-weight:700;letter-spacing:.12em;text-transform:uppercase;font-size:.68rem;color:var(--charcoal);opacity:.75}
+  .app-header h1{font-family:var(--serif);font-weight:700;font-size:1.7rem;margin:6px 0 2px}
+  .app-header .sub{font-family:var(--serif-body);font-style:italic;opacity:.82;font-size:.98rem}
+  .desc{text-align:center;font-family:var(--serif-body);opacity:.85;margin:18px 4px 8px}
+  .card{background:#fff;border-radius:var(--radius);padding:22px;box-shadow:var(--shadow);border:1px solid rgba(188,168,144,.18);margin-top:20px}
+  label{display:block;font-weight:600;font-size:.9rem;margin:12px 0 6px}
+  .fears{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:6px}
+  .fear-btn{font-family:var(--sans);font-weight:600;font-size:.92rem;color:var(--charcoal);text-align:left;cursor:pointer;padding:14px 15px;border:1.5px solid rgba(188,168,144,.45);border-radius:12px;background:#fff;transition:transform .15s,box-shadow .15s,border-color .15s,background .15s;line-height:1.35}
+  .fear-btn:hover{transform:translateY(-2px);box-shadow:var(--shadow);border-color:var(--blush)}
+  .fear-btn:active{transform:translateY(0)}
+  .fear-btn.active{background:var(--blush-soft);border-color:var(--blush);box-shadow:0 0 0 3px var(--blush-soft)}
+  @media (max-width:420px){.fears{grid-template-columns:1fr}}
+  .btn{font-family:var(--sans);font-weight:600;font-size:1rem;border:none;cursor:pointer;padding:14px 24px;border-radius:999px;transition:transform .15s,box-shadow .15s;box-shadow:var(--shadow);width:100%}
+  .btn:hover{transform:translateY(-2px);box-shadow:var(--shadow-lg)}
+  .btn:active{transform:translateY(0)}
+  .btn-primary{background:var(--gold);color:#fff;margin-top:18px}
+  .btn-ghost{background:transparent;border:2px solid var(--taupe);color:var(--charcoal);box-shadow:none;margin-top:10px}
+  .btn-mint{background:var(--mint);color:var(--charcoal);margin-top:10px}
+  .result{margin-top:20px;background:linear-gradient(135deg,var(--cream),var(--blush-soft));border-radius:var(--radius);padding:24px;text-align:center;border:1px solid rgba(188,168,144,.25)}
+  .result .tag{display:inline-block;background:var(--gold);color:#fff;font-weight:600;font-size:.72rem;letter-spacing:.08em;text-transform:uppercase;padding:5px 13px;border-radius:999px;margin-bottom:12px}
+  .result h2{font-family:var(--serif);font-size:1.35rem;margin-bottom:8px;line-height:1.3}
+  .result .truth{font-family:var(--serif-body);opacity:.92;margin-top:12px}
+  .result .truth b{font-style:normal;font-weight:600}
+  .result .action{margin-top:16px;background:rgba(185,221,201,.4);border-radius:12px;padding:14px 16px;font-family:var(--sans);font-weight:600;font-size:.95rem}
+  .result .action .lab{display:block;font-size:.7rem;letter-spacing:.08em;text-transform:uppercase;color:var(--gold);margin-bottom:4px}
+  .empty{font-family:var(--serif-body);font-style:italic;opacity:.8;text-align:center;padding:8px 0}
+  .countdown-box{margin-top:20px;background:linear-gradient(135deg,var(--lilac),var(--blush));border-radius:var(--radius);padding:24px;text-align:center;border:1px solid rgba(188,168,144,.25);display:none}
+  .countdown-box .lead{font-family:var(--serif-body);font-style:italic;color:#fff;opacity:.95;margin-bottom:8px}
+  .countdown-num{font-family:var(--serif);font-weight:700;font-size:4.5rem;color:#fff;line-height:1;text-shadow:0 4px 14px rgba(64,59,56,.25);animation:pop .5s ease}
+  .countdown-num.go{color:var(--gold);font-size:3.6rem}
+  @keyframes pop{0%{transform:scale(.4);opacity:0}55%{transform:scale(1.12);opacity:1}100%{transform:scale(1)}}
+  .app-footer{margin-top:38px;text-align:center;font-family:var(--serif-body);font-style:italic;opacity:.8;border-top:1px solid rgba(188,168,144,.3);padding-top:20px;font-size:.92rem}
+  .app-footer a{color:var(--gold);font-family:var(--sans);font-style:normal;font-weight:600;text-decoration:none}
+  @media (max-width:520px){.app-header h1{font-size:1.45rem}}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header class="app-header">
+    <div class="wordmark">Just Start Creators Club</div>
+    <h1>Fear-of-Posting Buster</h1>
+    <div class="sub">Quick prompts to push past the fear of being seen</div>
+  </header>
+
+  <p class="desc">Which fear is whispering today? Tap it — and I'll hand you a reframe, a truth to hold onto, and one tiny brave step. You've got this. 💛</p>
+
+  <div class="card">
+    <label>What's holding you back from posting?</label>
+    <div class="fears" id="fears">
+      <button class="fear-btn" data-fear="think">"What will people think?"</button>
+      <button class="fear-btn" data-fear="enough">"It's not good enough"</button>
+      <button class="fear-btn" data-fear="judged">"I'll be judged"</button>
+      <button class="fear-btn" data-fear="care">"No one will care"</button>
+      <button class="fear-btn" data-fear="salesy">"I'll sound salesy"</button>
+      <button class="fear-btn" data-fear="any">"Just pick one for me"</button>
+    </div>
+
+    <button class="btn btn-primary" id="go">Bust This Fear</button>
+    <button class="btn btn-ghost" id="again" style="display:none">Give Me Another Push</button>
+
+    <div id="out" class="empty" style="margin-top:18px">Take a breath. The version of you who posts anyway is already in here. Let's call her out. 💛</div>
+
+    <div class="countdown-box" id="cdbox">
+      <div class="lead">No more thinking. When it hits GO — you post.</div>
+      <div class="countdown-num" id="cdnum">5</div>
+    </div>
+
+    <button class="btn btn-mint" id="copy" style="display:none">Copy This Pep Talk</button>
+    <button class="btn btn-ghost" id="reset" style="display:none">Start Over</button>
+  </div>
+
+  <footer class="app-footer">
+    Just Start. Perfect Not Required. 💛<br />
+    Just Start Creators Club
+  </footer>
+
+</div>
+
+<script>
+  var BANK = {
+    think:[
+      {reframe:"“What will people think?” usually means “What will the 2 people who'd judge me think?” — not the dozens quietly rooting for you.",
+       truth:"Most people are far too busy worrying about their own post to critique yours.",
+       action:"Post one honest sentence about why you started. No polish, no pitch — just true."},
+      {reframe:"You can't read minds, so your brain is filling the blanks with the scariest story. Swap it for the kindest one.",
+       truth:"The right people aren't judging you — they're relieved someone finally said it out loud.",
+       action:"Share the one thing you wish someone had told YOU when you started."}
+    ],
+    enough:[
+      {reframe:"“Not good enough” is perfectionism wearing a disguise. Done and shared beats perfect and hidden — every single time.",
+       truth:"Your version 1 helps someone who's still on version zero. That's enough.",
+       action:"Post the thing you've been tweaking. Set a 2-minute timer, then hit publish."},
+      {reframe:"Nobody is grading you. There's no panel of judges — just real people who needed exactly your imperfect attempt.",
+       truth:"The post you think is 'too simple' is the one someone screenshots to save.",
+       action:"Share one tip you think is 'too obvious.' It isn't to a beginner."}
+    ],
+    judged:[
+      {reframe:"Judgment fear is just your brain trying to keep you safe in the tribe. But you grew past that cave a long time ago, love.",
+       truth:"The ones who'd judge you were never your people. The ones who matter will cheer.",
+       action:"Post and turn off the urge to check reactions for one hour. Free yourself."},
+      {reframe:"A few people might judge. Far more will be inspired that you were brave enough to show up at all.",
+       truth:"Visibility costs a little comfort and pays in connection. Worth it.",
+       action:"Share a 'before' moment from your journey — the messy, real beginning."}
+    ],
+    care:[
+      {reframe:"“No one will care” is fear's favorite lie because it lets you off the hook. But you only need ONE person to care.",
+       truth:"Reach starts at zero for everyone. The only post guaranteed to flop is the one you never share.",
+       action:"Post it and tag or DM ONE person it could genuinely help today."},
+      {reframe:"Caring isn't measured in likes. One quiet 'this helped me' is worth a hundred scrolls.",
+       truth:"You're not posting for everyone — you're posting for the one who's been waiting for you.",
+       action:"Share a small win. Someone needs proof it's possible right now."}
+    ],
+    salesy:[
+      {reframe:"You only sound salesy when you don't believe what you're sharing. You DO believe it — so let that come through.",
+       truth:"Telling people how you can help isn't pushy. Hiding what helps them is the unkind part.",
+       action:"Post a simple 'here's what I'm working on — it's for you if___.' Warm, not pushy."},
+      {reframe:"Sharing your offer is service, not selling. You're handing someone a door, not shoving them through it.",
+       truth:"People can't say yes to what they never knew you offered.",
+       action:"Make one gentle invitation post. Lead with how it helps, end with one clear next step."}
+    ]
+  };
+
+  var FEAR_KEYS = ['think','enough','judged','care','salesy'];
+  var FEAR_LABELS = {
+    think:'What will people think?',
+    enough:"It's not good enough",
+    judged:"I'll be judged",
+    care:'No one will care',
+    salesy:"I'll sound salesy"
+  };
+
+  var selectedFear = null;
+  var lastKey = '';
+  var lastIdx = -1;
+  var cdTimer = null;
+
+  function selectFear(btn){
+    var all = document.querySelectorAll('.fear-btn');
+    for(var i=0;i<all.length;i++){ all[i].classList.remove('active'); }
+    btn.classList.add('active');
+    selectedFear = btn.getAttribute('data-fear');
+  }
+
+  function resolveKey(){
+    var f = selectedFear;
+    if(f==='any'){
+      var k = FEAR_KEYS[Math.floor(Math.random()*FEAR_KEYS.length)];
+      return k;
+    }
+    return f;
+  }
+
+  function pick(reuseKey){
+    if(!selectedFear){
+      document.getElementById('out').className='empty';
+      document.getElementById('out').innerHTML='Tap one of the fears above first, then I’ll bust it for you. 💛';
+      return;
+    }
+    var key = reuseKey || resolveKey();
+    lastKey = key;
+    var p = BANK[key];
+    var i = Math.floor(Math.random()*p.length);
+    if(p.length>1){ while(i===lastIdx){ i=Math.floor(Math.random()*p.length); } }
+    lastIdx = i;
+    var item = p[i];
+
+    document.getElementById('out').className='';
+    document.getElementById('out').innerHTML=
+      '<div class="result">'
+      +'<span class="tag">Fear: '+FEAR_LABELS[key]+'</span>'
+      +'<h2>'+item.reframe+'</h2>'
+      +'<p class="truth"><b>The truth:</b> '+item.truth+'</p>'
+      +'<div class="action"><span class="lab">One tiny brave action</span>'+item.action+'</div>'
+      +'</div>';
+
+    document.getElementById('again').style.display='block';
+    document.getElementById('copy').style.display='block';
+    document.getElementById('reset').style.display='block';
+    document.getElementById('copy').textContent='Copy This Pep Talk';
+    startCountdown();
+  }
+
+  function startCountdown(){
+    if(cdTimer){ clearInterval(cdTimer); cdTimer=null; }
+    var box = document.getElementById('cdbox');
+    var num = document.getElementById('cdnum');
+    box.style.display='block';
+    var n = 5;
+    num.classList.remove('go');
+    num.textContent = n;
+    num.style.animation='none'; void num.offsetWidth; num.style.animation='';
+    cdTimer = setInterval(function(){
+      n--;
+      num.style.animation='none'; void num.offsetWidth; num.style.animation='';
+      if(n>0){
+        num.classList.remove('go');
+        num.textContent = n;
+      } else {
+        num.classList.add('go');
+        num.textContent = 'GO! 💛';
+        clearInterval(cdTimer); cdTimer=null;
+      }
+    },1000);
+  }
+
+  function buildCopyText(){
+    var t = document.getElementById('out');
+    var h = t.querySelector('h2');
+    var truth = t.querySelector('.truth');
+    var action = t.querySelector('.action');
+    if(!h) return '';
+    var truthTxt = truth ? truth.textContent : '';
+    var actionTxt = action ? action.textContent.replace('One tiny brave action','').trim() : '';
+    return h.textContent + '\n\n' + truthTxt + '\n\nOne tiny brave action: ' + actionTxt
+      + '\n\n— Just Start. Perfect Not Required. 💛';
+  }
+
+  function copyOut(){
+    var txt = buildCopyText();
+    if(!txt) return;
+    var btn = document.getElementById('copy');
+    function done(){ btn.textContent='Copied! 💛'; setTimeout(function(){ btn.textContent='Copy This Pep Talk'; },1800); }
+    if(navigator.clipboard && navigator.clipboard.writeText){
+      navigator.clipboard.writeText(txt).then(done,function(){ legacyCopy(txt); done(); });
+    } else { legacyCopy(txt); done(); }
+  }
+  function legacyCopy(txt){
+    try{
+      var ta=document.createElement('textarea');
+      ta.value=txt; ta.style.position='fixed'; ta.style.opacity='0';
+      document.body.appendChild(ta); ta.select();
+      document.execCommand('copy'); document.body.removeChild(ta);
+    }catch(e){}
+  }
+
+  function reset(){
+    if(cdTimer){ clearInterval(cdTimer); cdTimer=null; }
+    selectedFear=null; lastKey=''; lastIdx=-1;
+    var all=document.querySelectorAll('.fear-btn');
+    for(var i=0;i<all.length;i++){ all[i].classList.remove('active'); }
+    document.getElementById('out').className='empty';
+    document.getElementById('out').innerHTML='Take a breath. The version of you who posts anyway is already in here. Let’s call her out. 💛';
+    document.getElementById('cdbox').style.display='none';
+    document.getElementById('again').style.display='none';
+    document.getElementById('copy').style.display='none';
+    document.getElementById('reset').style.display='none';
+  }
+
+  var fbtns = document.querySelectorAll('.fear-btn');
+  for(var i=0;i<fbtns.length;i++){
+    fbtns[i].addEventListener('click',function(){ selectFear(this); });
+  }
+  document.getElementById('go').addEventListener('click',function(){ pick(); });
+  document.getElementById('again').addEventListener('click',function(){ pick(lastKey || null); });
+  document.getElementById('copy').addEventListener('click',copyOut);
+  document.getElementById('reset').addEventListener('click',reset);
+</script>
+</body>
+</html>

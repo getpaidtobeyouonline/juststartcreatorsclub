@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>AI Tool Picker — Just Start Creators Club</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;600;700&family=Lora:ital,wght@0,400;0,500;1,400&family=Quicksand:wght@400;500;600;700&display=swap" rel="stylesheet" />
+<style>
+  :root{
+    --blush:#E3A9A1;--blush-soft:#F4DAD6;--cream:#FBF6EF;--mint:#B9DDC9;
+    --lilac:#CDB9DE;--taupe:#BCA890;--gold:#C9A53D;--charcoal:#403B38;
+    --serif:'Playfair Display',Georgia,serif;--serif-body:'Lora',Georgia,serif;
+    --sans:'Quicksand',-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;
+    --radius:16px;--radius-lg:20px;
+    --shadow:0 6px 20px rgba(64,59,56,.08);--shadow-lg:0 12px 32px rgba(64,59,56,.12);
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{font-family:var(--sans);color:var(--charcoal);background:var(--cream);line-height:1.6;-webkit-font-smoothing:antialiased}
+  .wrap{max-width:620px;margin:0 auto;padding:20px 18px 56px}
+  .app-header{background:linear-gradient(135deg,var(--blush-soft) 0%,var(--lilac) 55%,var(--blush) 100%);border-radius:var(--radius-lg);padding:24px 22px;box-shadow:var(--shadow);text-align:center;position:relative;overflow:hidden}
+  .app-header::after{content:"";position:absolute;top:-40px;right:-40px;width:130px;height:130px;background:radial-gradient(circle,rgba(201,165,61,.35),transparent 70%)}
+  .wordmark{font-weight:700;letter-spacing:.12em;text-transform:uppercase;font-size:.68rem;color:var(--charcoal);opacity:.75}
+  .app-header h1{font-family:var(--serif);font-weight:700;font-size:1.7rem;margin:6px 0 2px}
+  .app-header .sub{font-family:var(--serif-body);font-style:italic;opacity:.82;font-size:.98rem}
+  .desc{text-align:center;font-family:var(--serif-body);opacity:.85;margin:18px 4px 8px}
+  .card{background:#fff;border-radius:var(--radius);padding:22px;box-shadow:var(--shadow);border:1px solid rgba(188,168,144,.18);margin-top:20px}
+  label{display:block;font-weight:600;font-size:.9rem;margin:12px 0 6px}
+  select,input{width:100%;font-family:var(--sans);font-size:1rem;color:var(--charcoal);padding:13px 15px;border:1.5px solid rgba(188,168,144,.45);border-radius:12px;background:#fff}
+  select:focus,input:focus{outline:none;border-color:var(--blush);box-shadow:0 0 0 3px var(--blush-soft)}
+  .btn{font-family:var(--sans);font-weight:600;font-size:1rem;border:none;cursor:pointer;padding:14px 24px;border-radius:999px;transition:transform .15s,box-shadow .15s;box-shadow:var(--shadow);width:100%}
+  .btn:hover{transform:translateY(-2px);box-shadow:var(--shadow-lg)}
+  .btn:active{transform:translateY(0)}
+  .btn-primary{background:var(--gold);color:#fff;margin-top:18px}
+  .btn-ghost{background:transparent;border:2px solid var(--taupe);color:var(--charcoal);box-shadow:none;margin-top:10px}
+  .empty{font-family:var(--serif-body);font-style:italic;opacity:.8;text-align:center;padding:8px 0}
+  /* tool result cards */
+  .results-intro{text-align:center;font-family:var(--serif-body);font-style:italic;opacity:.85;margin:20px 0 4px;font-size:.95rem}
+  .tool{margin-top:16px;background:linear-gradient(135deg,var(--cream),var(--blush-soft));border-radius:var(--radius);padding:20px;border:1px solid rgba(188,168,144,.25);text-align:left}
+  .tool-top{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+  .tool h2{font-family:var(--serif);font-size:1.3rem;margin:0}
+  .badge{display:inline-block;font-weight:600;font-size:.68rem;letter-spacing:.06em;text-transform:uppercase;padding:5px 12px;border-radius:999px;white-space:nowrap}
+  .badge-free{background:var(--mint);color:#2f5641}
+  .badge-trial{background:var(--lilac);color:#473356}
+  .tool .great{font-family:var(--serif-body);margin-top:8px;opacity:.92}
+  .tool .tip{margin-top:12px;font-size:.9rem;background:#fff;border-radius:12px;padding:11px 14px;border:1px solid rgba(188,168,144,.25)}
+  .tool .tip b{color:var(--gold)}
+  .disclaimer{margin-top:18px;text-align:center;font-family:var(--serif-body);font-style:italic;font-size:.82rem;opacity:.7;line-height:1.5}
+  .app-footer{margin-top:38px;text-align:center;font-family:var(--serif-body);font-style:italic;opacity:.8;border-top:1px solid rgba(188,168,144,.3);padding-top:20px;font-size:.92rem}
+  .app-footer a{color:var(--gold);font-family:var(--sans);font-style:normal;font-weight:600;text-decoration:none}
+  @media (max-width:520px){.app-header h1{font-size:1.45rem}}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header class="app-header">
+    <div class="wordmark">Just Start Creators Club</div>
+    <h1>AI Tool Picker</h1>
+    <div class="sub">The simple AI tool that fits what you're trying to do</div>
+  </header>
+
+  <p class="desc">No overwhelm, no tech jargon. Tell me what you want to make and I'll point you to a beginner-friendly tool to start with today. 💛</p>
+
+  <div class="card">
+    <label for="task">What do you want to do?</label>
+    <select id="task">
+      <option value="">Choose a task…</option>
+      <option value="write">Write text or captions</option>
+      <option value="images">Make images or graphics</option>
+      <option value="photos">Edit photos</option>
+      <option value="video">Make videos</option>
+      <option value="design">Design (logos, layouts, branding)</option>
+      <option value="plan">Plan &amp; organize</option>
+      <option value="brainstorm">Brainstorm ideas</option>
+      <option value="website">Build a website</option>
+    </select>
+
+    <button class="btn btn-primary" id="go">Find My Tool</button>
+    <button class="btn btn-ghost" id="again" style="display:none">See Another Option</button>
+    <button class="btn btn-ghost" id="reset" style="display:none">Start Over</button>
+
+    <div id="out" class="empty" style="margin-top:18px">Pick a task above and I'll find a friendly tool to get you going. You've got this. 💛</div>
+
+    <div class="disclaimer" id="disc" style="display:none">
+      💛 A gentle note: AI tools change names, features, and free plans all the time.
+      Treat these as friendly starting points, not the only options. Pick one, play, and don't overthink it.
+    </div>
+  </div>
+
+  <footer class="app-footer">
+    Just Start. Perfect Not Required. 💛<br />
+    Just Start Creators Club
+  </footer>
+
+</div>
+
+<script>
+  /* Each tool: [name, what it's great for, freeBadge ('free'|'trial'), beginner tip] */
+  var TOOLS = {
+    write:[
+      ["ChatGPT","Writing captions, emails, blog posts, and rewording your ideas into clear words.","free","Tell it WHO you're writing for. 'Write an Instagram caption for busy moms about…' beats a vague ask every time."],
+      ["Claude","Longer writing, friendly editing, and turning messy notes into something polished.","free","Paste your rough draft and say 'make this warmer and simpler.' Great for keeping your real voice."],
+      ["Canva Magic Write","Quick captions and text built right into your designs.","free","It lives inside Canva, so you can write and design in one place — perfect if switching tabs overwhelms you."]
+    ],
+    images:[
+      ["Canva","Social graphics, quote images, and templates you just swap your words into.","free","Search a template first instead of starting blank. 'Just start' is easier when 80% is already done for you."],
+      ["Canva Magic Media","Turning a sentence into an image right inside Canva.","free","Describe it simply: 'a cozy coffee cup on a pink desk.' Plain words work great — no fancy art terms needed."],
+      ["ChatGPT (image creation)","Custom illustrations and graphics from a written description.","trial","Ask for the same image '3 different ways' and pick your favorite. Beginners learn fast by comparing."]
+    ],
+    photos:[
+      ["Canva Photo Editor","Cropping, brightening, and adding text to your photos.","free","Use the 'Background Remover' to make any product photo look clean and pro in one click."],
+      ["Snapseed","Free, full photo editing right on your phone.","free","Tap 'Tune Image' and just nudge the brightness up a little. Small edits make a big difference."],
+      ["CapCut","Quick photo touch-ups and trendy effects on mobile.","free","It's free and beginner-friendly — try a template to see what's possible before editing from scratch."]
+    ],
+    video:[
+      ["CapCut","Editing short videos, Reels, and TikToks with captions and music.","free","Start with a template, drop in your clips, done. You don't need to learn editing to make something good."],
+      ["Canva Video","Simple slideshow-style videos and Reels using templates.","free","Great if you'd rather assemble than film. Add your photos to a template and export — easy first video."],
+      ["ChatGPT / Claude (for scripts)","Writing your video script or hook before you hit record.","free","Ask for '3 short hooks' so you have options. A good first line is half the battle."]
+    ],
+    design:[
+      ["Canva","Logos, brand kits, and matching graphics from ready-made templates.","free","Use 'Brand Kit' to save your colors and fonts once — then everything you make looks consistent."],
+      ["Looka","Generating simple logo options from your business name.","trial","Type your name, pick styles you like, and let it suggest. A starting point beats a blank page."],
+      ["Claude / ChatGPT (for ideas)","Brainstorming brand names, taglines, and color moods.","free","Ask 'give me 10 calm, feminine brand color palettes.' Then bring your favorite into Canva."]
+    ],
+    plan:[
+      ["Notion","Planning content, to-do lists, and keeping your whole biz in one place.","free","Start with ONE simple page, not a fancy system. A messy list you actually use beats a perfect one you don't."],
+      ["ChatGPT","Turning your big goal into a simple step-by-step plan.","free","Say 'break this into 5 small steps I can do this week.' Tiny steps are how busy women finish things."],
+      ["Google Calendar","Blocking time to actually create, gently.","free","Schedule a 25-minute 'just start' block. Showing up beats waiting for the perfect moment."]
+    ],
+    brainstorm:[
+      ["ChatGPT","Generating content ideas, product names, and 'what should I post?' lists.","free","Ask for 'ideas in a list' so it's scannable. Then pick the ONE that excites you and start there."],
+      ["Claude","Thinking through ideas like a thoughtful friend who asks good questions.","free","Try 'help me think this through' instead of asking for an answer. It's lovely for working out fuzzy ideas."],
+      ["Canva Magic Write","Quick idea sparks while you're already designing.","free","Stuck on a caption? Let it draft a few, then make it sound like you. Editing is easier than starting."]
+    ],
+    website:[
+      ["Carrd","One-page sites and simple link pages — perfect for a first online home.","free","One page is plenty to start. A clear 'who I help + how to reach me' page does more than you'd think."],
+      ["Canva Websites","Turning a Canva design into a simple website, no code.","free","If you can make a slide, you can make this site. Design it, hit publish, refine later."],
+      ["ChatGPT / Claude (for words)","Writing your homepage and 'about me' text.","free","Paste a few facts about you and ask it to 'write a warm about-me in first person.' Then edit to sound like you."]
+    ]
+  };
+
+  var TASK_LABELS = {
+    write:"writing text or captions", images:"making images or graphics",
+    photos:"editing photos", video:"making videos", design:"designing your brand",
+    plan:"planning and organizing", brainstorm:"brainstorming ideas", website:"building a website"
+  };
+
+  var current = null;   // current task key
+  var order = [];       // shuffled indexes for current task
+  var pos = 0;          // how many we've revealed (1..3)
+
+  function shuffle(n){
+    var a=[]; for(var i=0;i<n;i++){a.push(i);}
+    for(var j=a.length-1;j>0;j--){ var k=Math.floor(Math.random()*(j+1)); var t=a[j];a[j]=a[k];a[k]=t; }
+    return a;
+  }
+
+  function toolCard(t){
+    var badge = t[2]==='free'
+      ? '<span class="badge badge-free">✓ Free to start</span>'
+      : '<span class="badge badge-trial">Free trial / limited free</span>';
+    return '<div class="tool"><div class="tool-top"><h2>'+t[0]+'</h2>'+badge+'</div>'
+      +'<p class="great">'+t[1]+'</p>'
+      +'<div class="tip"><b>Beginner tip:</b> '+t[3]+'</div></div>';
+  }
+
+  function render(){
+    var list = TOOLS[current];
+    var html = '<p class="results-intro">For '+TASK_LABELS[current]+', here’s a friendly place to start 💛</p>';
+    for(var i=0;i<pos;i++){ html += toolCard(list[order[i]]); }
+    document.getElementById('out').className='';
+    document.getElementById('out').innerHTML = html;
+    document.getElementById('disc').style.display='block';
+    document.getElementById('reset').style.display='block';
+    // "See another option" only if more remain
+    document.getElementById('again').style.display = (pos < list.length) ? 'block' : 'none';
+    if(pos >= list.length){
+      document.getElementById('out').innerHTML += '<p class="results-intro">That’s all of my favorites for this one. Pick whichever feels the least scary and just start. 💛</p>';
+    }
+  }
+
+  function go(){
+    var sel = document.getElementById('task').value;
+    if(!sel){
+      document.getElementById('out').className='empty';
+      document.getElementById('out').innerHTML='Choose a task above first, then I’ll find your tool. No rush. 💛';
+      return;
+    }
+    current = sel;
+    order = shuffle(TOOLS[sel].length);
+    pos = 1;
+    render();
+  }
+
+  function again(){
+    if(!current) return;
+    if(pos < TOOLS[current].length){ pos++; render(); }
+  }
+
+  function reset(){
+    current=null; order=[]; pos=0;
+    document.getElementById('task').value='';
+    document.getElementById('out').className='empty';
+    document.getElementById('out').innerHTML='Pick a task above and I’ll find a friendly tool to get you going. You’ve got this. 💛';
+    document.getElementById('again').style.display='none';
+    document.getElementById('reset').style.display='none';
+    document.getElementById('disc').style.display='none';
+  }
+
+  document.getElementById('go').addEventListener('click',go);
+  document.getElementById('again').addEventListener('click',again);
+  document.getElementById('reset').addEventListener('click',reset);
+</script>
+</body>
+</html>

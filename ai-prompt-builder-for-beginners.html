@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>AI Prompt Builder for Beginners — Just Start Creators Club</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;600;700&family=Lora:ital,wght@0,400;0,500;1,400&family=Quicksand:wght@400;500;600;700&display=swap" rel="stylesheet" />
+<style>
+  :root{
+    --blush:#E3A9A1;--blush-soft:#F4DAD6;--cream:#FBF6EF;--mint:#B9DDC9;
+    --lilac:#CDB9DE;--taupe:#BCA890;--gold:#C9A53D;--charcoal:#403B38;
+    --serif:'Playfair Display',Georgia,serif;--serif-body:'Lora',Georgia,serif;
+    --sans:'Quicksand',-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;
+    --radius:16px;--radius-lg:20px;
+    --shadow:0 6px 20px rgba(64,59,56,.08);--shadow-lg:0 12px 32px rgba(64,59,56,.12);
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{font-family:var(--sans);color:var(--charcoal);background:var(--cream);line-height:1.6;-webkit-font-smoothing:antialiased}
+  .wrap{max-width:620px;margin:0 auto;padding:20px 18px 56px}
+  .app-header{background:linear-gradient(135deg,var(--blush-soft) 0%,var(--lilac) 55%,var(--blush) 100%);border-radius:var(--radius-lg);padding:24px 22px;box-shadow:var(--shadow);text-align:center;position:relative;overflow:hidden}
+  .app-header::after{content:"";position:absolute;top:-40px;right:-40px;width:130px;height:130px;background:radial-gradient(circle,rgba(201,165,61,.35),transparent 70%)}
+  .wordmark{font-weight:700;letter-spacing:.12em;text-transform:uppercase;font-size:.68rem;color:var(--charcoal);opacity:.75}
+  .app-header h1{font-family:var(--serif);font-weight:700;font-size:1.7rem;margin:6px 0 2px}
+  .app-header .sub{font-family:var(--serif-body);font-style:italic;opacity:.82;font-size:.98rem}
+  .desc{text-align:center;font-family:var(--serif-body);opacity:.85;margin:18px 4px 8px}
+  .card{background:#fff;border-radius:var(--radius);padding:22px;box-shadow:var(--shadow);border:1px solid rgba(188,168,144,.18);margin-top:20px}
+  label{display:block;font-weight:600;font-size:.9rem;margin:12px 0 6px}
+  .hint{font-weight:400;font-size:.8rem;opacity:.7;font-family:var(--serif-body);font-style:italic}
+  select,input,textarea{width:100%;font-family:var(--sans);font-size:1rem;color:var(--charcoal);padding:13px 15px;border:1.5px solid rgba(188,168,144,.45);border-radius:12px;background:#fff;resize:vertical}
+  textarea{min-height:70px;line-height:1.5}
+  select:focus,input:focus,textarea:focus{outline:none;border-color:var(--blush);box-shadow:0 0 0 3px var(--blush-soft)}
+  .presets{margin-top:6px;display:flex;flex-wrap:wrap;gap:8px}
+  .preset{font-family:var(--sans);font-weight:600;font-size:.82rem;cursor:pointer;background:var(--mint);color:var(--charcoal);border:none;padding:9px 14px;border-radius:999px;transition:transform .15s,box-shadow .15s}
+  .preset:hover{transform:translateY(-2px);box-shadow:var(--shadow)}
+  .preset.alt{background:var(--lilac)}
+  .preset.alt2{background:var(--blush-soft)}
+  .preset-label{font-weight:600;font-size:.78rem;letter-spacing:.06em;text-transform:uppercase;opacity:.65;margin-top:4px}
+  .btn{font-family:var(--sans);font-weight:600;font-size:1rem;border:none;cursor:pointer;padding:14px 24px;border-radius:999px;transition:transform .15s,box-shadow .15s;box-shadow:var(--shadow);width:100%}
+  .btn:hover{transform:translateY(-2px);box-shadow:var(--shadow-lg)}
+  .btn:active{transform:translateY(0)}
+  .btn-primary{background:var(--gold);color:#fff;margin-top:18px}
+  .btn-ghost{background:transparent;border:2px solid var(--taupe);color:var(--charcoal);box-shadow:none;margin-top:10px}
+  .result{margin-top:20px;background:linear-gradient(135deg,var(--cream),var(--blush-soft));border-radius:var(--radius);padding:24px;border:1px solid rgba(188,168,144,.25)}
+  .result .tag{display:inline-block;background:var(--gold);color:#fff;font-weight:600;font-size:.72rem;letter-spacing:.08em;text-transform:uppercase;padding:5px 13px;border-radius:999px;margin-bottom:12px}
+  .result h2{font-family:var(--serif);font-size:1.3rem;margin-bottom:10px;text-align:center}
+  .prompt-box{background:#fff;border:1px solid rgba(188,168,144,.35);border-radius:12px;padding:18px;font-family:var(--serif-body);font-size:.98rem;line-height:1.65;white-space:pre-wrap;color:var(--charcoal);text-align:left}
+  .paste-note{margin-top:12px;font-size:.88rem;font-style:italic;opacity:.8;text-align:center;font-family:var(--serif-body)}
+  .empty{font-family:var(--serif-body);font-style:italic;opacity:.8;text-align:center;padding:8px 0}
+  .toast{text-align:center;margin-top:12px;font-size:.92rem;font-weight:600;color:var(--gold);min-height:1.2em}
+  .app-footer{margin-top:38px;text-align:center;font-family:var(--serif-body);font-style:italic;opacity:.8;border-top:1px solid rgba(188,168,144,.3);padding-top:20px;font-size:.92rem}
+  .app-footer a{color:var(--gold);font-family:var(--sans);font-style:normal;font-weight:600;text-decoration:none}
+  @media (max-width:520px){.app-header h1{font-size:1.45rem}}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header class="app-header">
+    <div class="wordmark">Just Start Creators Club</div>
+    <h1>AI Prompt Builder for Beginners</h1>
+    <div class="sub">Build the perfect AI prompt — no tech knowledge needed</div>
+  </header>
+
+  <p class="desc">Fill in a few simple boxes and watch your polished prompt appear. Copy it, paste it, done. You've got this. 💛</p>
+
+  <div class="card">
+
+    <div class="preset-label">✨ In a hurry? Tap an example to fill it in:</div>
+    <div class="presets">
+      <button class="preset" data-preset="caption">Instagram caption</button>
+      <button class="preset alt" data-preset="email">Welcome email</button>
+      <button class="preset alt2" data-preset="bio">Bio / About me</button>
+    </div>
+
+    <label for="role">Who should the AI act as? <span class="hint">— pick an expert</span></label>
+    <select id="role">
+      <option value="">Choose a role…</option>
+      <option value="expert copywriter">Copywriter</option>
+      <option value="supportive business coach">Business coach</option>
+      <option value="creative graphic designer">Graphic designer</option>
+      <option value="friendly social media manager">Social media manager</option>
+      <option value="warm email marketing expert">Email marketing expert</option>
+      <option value="encouraging writing mentor">Writing mentor</option>
+      <option value="savvy marketing strategist">Marketing strategist</option>
+      <option value="helpful virtual assistant">Virtual assistant</option>
+    </select>
+
+    <label for="task">What do you want it to do? <span class="hint">— your main ask</span></label>
+    <textarea id="task" placeholder="e.g. Write 3 Instagram captions to launch my new candle line"></textarea>
+
+    <label for="context">Any details it should know? <span class="hint">— optional, but helps a lot</span></label>
+    <textarea id="context" placeholder="e.g. My brand is cozy and faith-led. My audience is busy moms who love calm evenings."></textarea>
+
+    <label for="tone">What tone feels right?</label>
+    <select id="tone">
+      <option value="">Choose a tone…</option>
+      <option value="warm and encouraging">Warm &amp; encouraging</option>
+      <option value="friendly and casual">Friendly &amp; casual</option>
+      <option value="professional and polished">Professional &amp; polished</option>
+      <option value="playful and fun">Playful &amp; fun</option>
+      <option value="calm and inspiring">Calm &amp; inspiring</option>
+      <option value="bold and confident">Bold &amp; confident</option>
+    </select>
+
+    <label for="format">How should the answer look?</label>
+    <select id="format">
+      <option value="">Choose a format…</option>
+      <option value="a short, easy-to-read paragraph">A short paragraph</option>
+      <option value="a clear bulleted list">A bulleted list</option>
+      <option value="3 separate options to choose from">3 options to choose from</option>
+      <option value="a step-by-step plan">A step-by-step plan</option>
+      <option value="a ready-to-post caption with a few hashtags">A ready-to-post caption</option>
+      <option value="a friendly email I can send right away">A ready-to-send email</option>
+    </select>
+
+    <button class="btn btn-primary" id="copy">Copy My Prompt 💛</button>
+    <button class="btn btn-ghost" id="reset">Start Over</button>
+
+    <div class="toast" id="toast"></div>
+
+    <div id="out">
+      <div class="empty">Start filling in the boxes above — your perfect prompt will build itself right here. 💛</div>
+    </div>
+
+  </div>
+
+  <footer class="app-footer">
+    Just Start. Perfect Not Required. 💛<br />
+    Just Start Creators Club
+  </footer>
+
+</div>
+
+<script>
+  var els={
+    role:document.getElementById('role'),
+    task:document.getElementById('task'),
+    context:document.getElementById('context'),
+    tone:document.getElementById('tone'),
+    format:document.getElementById('format'),
+    out:document.getElementById('out'),
+    toast:document.getElementById('toast')
+  };
+
+  var PRESETS={
+    caption:{role:'friendly social media manager',task:'Write 3 Instagram captions to share my new handmade candle line',context:'My brand is cozy and faith-led. My audience is busy moms who love calm, peaceful evenings at home.',tone:'warm and encouraging',format:'a ready-to-post caption with a few hashtags'},
+    email:{role:'warm email marketing expert',task:'Write a welcome email for new subscribers who just joined my list',context:'I sell digital planners for women starting a side business. I want them to feel seen and excited to begin.',tone:'warm and encouraging',format:'a friendly email I can send right away'},
+    bio:{role:'expert copywriter',task:'Write a short "About me" bio for my website',context:"I'm a self-taught creator who turned my love of art into a small shop. I want it to feel personal and real, not stiff.",tone:'friendly and casual',format:'a short, easy-to-read paragraph'}
+  };
+
+  function buildPrompt(){
+    var role=els.role.value,task=els.task.value.trim(),ctx=els.context.value.trim(),tone=els.tone.value,fmt=els.format.value;
+    if(!role && !task && !ctx && !tone && !fmt) return null;
+
+    var lines=[];
+    lines.push('Act as '+(role?('a '+role):'a helpful expert')+'.');
+    lines.push('');
+    lines.push('Your task: '+(task?task:'[tell me what you want — fill in the "what do you want it to do" box]')+'.');
+    if(ctx){ lines.push(''); lines.push('Here are some details to keep in mind: '+ctx); }
+    if(tone){ lines.push(''); lines.push('Use a '+tone+' tone.'); }
+    if(fmt){ lines.push(''); lines.push('Give me the answer as '+fmt+'.'); }
+    lines.push('');
+    lines.push('Before you finish, double-check it sounds natural and human. If anything is unclear, ask me one quick question first.');
+    return lines.join('\n');
+  }
+
+  function render(){
+    var p=buildPrompt();
+    if(!p){
+      els.out.innerHTML='<div class="empty">Start filling in the boxes above — your perfect prompt will build itself right here. 💛</div>';
+      return;
+    }
+    els.out.innerHTML='<div class="result"><div style="text-align:center"><span class="tag">Your Ready-to-Paste Prompt</span></div>'+
+      '<h2>Here it is — copy &amp; go ✨</h2>'+
+      '<div class="prompt-box" id="promptText"></div>'+
+      '<p class="paste-note">Paste this into ChatGPT or Claude and watch the magic happen.</p></div>';
+    document.getElementById('promptText').textContent=p;
+  }
+
+  function flash(msg){
+    els.toast.textContent=msg;
+    clearTimeout(flash._t);
+    flash._t=setTimeout(function(){els.toast.textContent='';},2600);
+  }
+
+  function copyPrompt(){
+    var p=buildPrompt();
+    if(!p || !els.task.value.trim()){
+      flash('Add what you want it to do first, lovely 💛');
+      return;
+    }
+    var done=function(){flash('Copied! 💛 Now paste it into ChatGPT or Claude.');};
+    if(navigator.clipboard && navigator.clipboard.writeText){
+      navigator.clipboard.writeText(p).then(done,function(){fallbackCopy(p,done);});
+    }else{ fallbackCopy(p,done); }
+  }
+  function fallbackCopy(text,done){
+    try{
+      var ta=document.createElement('textarea');
+      ta.value=text;ta.style.position='fixed';ta.style.opacity='0';
+      document.body.appendChild(ta);ta.focus();ta.select();
+      document.execCommand('copy');document.body.removeChild(ta);done();
+    }catch(e){ flash('Tap and hold the prompt to copy it 💛'); }
+  }
+
+  function loadPreset(key){
+    var d=PRESETS[key];if(!d)return;
+    els.role.value=d.role;els.task.value=d.task;els.context.value=d.context;
+    els.tone.value=d.tone;els.format.value=d.format;
+    render();
+    flash('Example loaded — tweak it or copy as-is ✨');
+  }
+
+  function reset(){
+    els.role.value='';els.task.value='';els.context.value='';els.tone.value='';els.format.value='';
+    render();els.toast.textContent='';
+    els.task.focus();
+  }
+
+  ['role','task','context','tone','format'].forEach(function(k){
+    els[k].addEventListener('input',render);
+    els[k].addEventListener('change',render);
+  });
+  document.getElementById('copy').addEventListener('click',copyPrompt);
+  document.getElementById('reset').addEventListener('click',reset);
+  [].forEach.call(document.querySelectorAll('.preset'),function(b){
+    b.addEventListener('click',function(){loadPreset(b.getAttribute('data-preset'));});
+  });
+
+  render();
+</script>
+</body>
+</html>

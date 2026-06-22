@@ -1,0 +1,280 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Prompt Library Vault — Just Start Creators Club</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;600;700&family=Lora:ital,wght@0,400;0,500;1,400&family=Quicksand:wght@400;500;600;700&display=swap" rel="stylesheet" />
+<style>
+  :root{
+    --blush:#E3A9A1;--blush-soft:#F4DAD6;--cream:#FBF6EF;--mint:#B9DDC9;
+    --lilac:#CDB9DE;--taupe:#BCA890;--gold:#C9A53D;--charcoal:#403B38;
+    --serif:'Playfair Display',Georgia,serif;--serif-body:'Lora',Georgia,serif;
+    --sans:'Quicksand',-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;
+    --radius:16px;--radius-lg:20px;
+    --shadow:0 6px 20px rgba(64,59,56,.08);--shadow-lg:0 12px 32px rgba(64,59,56,.12);
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{font-family:var(--sans);color:var(--charcoal);background:var(--cream);line-height:1.6;-webkit-font-smoothing:antialiased}
+  .wrap{max-width:760px;margin:0 auto;padding:20px 18px 56px}
+  .app-header{background:linear-gradient(135deg,var(--blush-soft) 0%,var(--lilac) 55%,var(--blush) 100%);border-radius:var(--radius-lg);padding:24px 22px;box-shadow:var(--shadow);text-align:center;position:relative;overflow:hidden}
+  .app-header::after{content:"";position:absolute;top:-40px;right:-40px;width:130px;height:130px;background:radial-gradient(circle,rgba(201,165,61,.35),transparent 70%)}
+  .wordmark{font-weight:700;letter-spacing:.12em;text-transform:uppercase;font-size:.68rem;color:var(--charcoal);opacity:.75}
+  .app-header h1{font-family:var(--serif);font-weight:700;font-size:1.7rem;margin:6px 0 2px}
+  .app-header .sub{font-family:var(--serif-body);font-style:italic;opacity:.82;font-size:.98rem}
+  .desc{text-align:center;font-family:var(--serif-body);opacity:.85;margin:18px 4px 8px}
+  .card{background:#fff;border-radius:var(--radius);padding:22px;box-shadow:var(--shadow);border:1px solid rgba(188,168,144,.18);margin-top:20px}
+  label{display:block;font-weight:600;font-size:.9rem;margin:0 0 6px}
+  input[type=search]{width:100%;font-family:var(--sans);font-size:1rem;color:var(--charcoal);padding:13px 15px;border:1.5px solid rgba(188,168,144,.45);border-radius:12px;background:#fff}
+  input[type=search]:focus{outline:none;border-color:var(--blush);box-shadow:0 0 0 3px var(--blush-soft)}
+  .filters{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+  .pill{font-family:var(--sans);font-weight:600;font-size:.8rem;cursor:pointer;padding:8px 15px;border-radius:999px;border:1.5px solid rgba(188,168,144,.45);background:#fff;color:var(--charcoal);transition:all .15s;white-space:nowrap}
+  .pill:hover{border-color:var(--blush)}
+  .pill.active{background:var(--gold);color:#fff;border-color:var(--gold);box-shadow:var(--shadow)}
+  .pill.fav-pill.active{background:var(--blush);border-color:var(--blush)}
+  .count{text-align:center;font-family:var(--serif-body);font-style:italic;opacity:.75;font-size:.9rem;margin-top:18px}
+  .grid{display:grid;grid-template-columns:1fr;gap:16px;margin-top:14px}
+  @media (min-width:600px){.grid{grid-template-columns:1fr 1fr}}
+  .prompt{background:#fff;border-radius:var(--radius);padding:18px;box-shadow:var(--shadow);border:1px solid rgba(188,168,144,.18);display:flex;flex-direction:column}
+  .prompt .top{display:flex;align-items:flex-start;justify-content:space-between;gap:10px}
+  .prompt h3{font-family:var(--serif);font-size:1.08rem;line-height:1.3;margin-bottom:8px}
+  .tag{display:inline-block;background:var(--mint);color:var(--charcoal);font-weight:600;font-size:.66rem;letter-spacing:.06em;text-transform:uppercase;padding:4px 11px;border-radius:999px;margin-bottom:10px}
+  .ptext{font-family:var(--serif-body);font-size:.92rem;opacity:.92;background:linear-gradient(135deg,var(--cream),var(--blush-soft));border-radius:12px;padding:14px;border:1px solid rgba(188,168,144,.22);flex:1}
+  .ptext mark{background:var(--lilac);color:var(--charcoal);border-radius:5px;padding:0 3px;font-style:italic}
+  .heart{background:none;border:none;cursor:pointer;font-size:1.3rem;line-height:1;padding:2px;filter:grayscale(1);opacity:.45;transition:all .15s}
+  .heart:hover{opacity:.8;transform:scale(1.1)}
+  .heart.on{filter:none;opacity:1}
+  .copy{font-family:var(--sans);font-weight:600;font-size:.88rem;border:none;cursor:pointer;padding:11px 18px;border-radius:999px;background:var(--gold);color:#fff;margin-top:14px;transition:transform .15s,box-shadow .15s;box-shadow:var(--shadow)}
+  .copy:hover{transform:translateY(-2px);box-shadow:var(--shadow-lg)}
+  .copy.done{background:var(--mint);color:var(--charcoal)}
+  .empty{font-family:var(--serif-body);font-style:italic;opacity:.85;text-align:center;padding:34px 16px;background:linear-gradient(135deg,var(--cream),var(--blush-soft));border-radius:var(--radius);border:1px solid rgba(188,168,144,.25);margin-top:14px}
+  .app-footer{margin-top:38px;text-align:center;font-family:var(--serif-body);font-style:italic;opacity:.8;border-top:1px solid rgba(188,168,144,.3);padding-top:20px;font-size:.92rem}
+  .app-footer a{color:var(--gold);font-family:var(--sans);font-style:normal;font-weight:600;text-decoration:none}
+  @media (max-width:520px){.app-header h1{font-size:1.45rem}}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header class="app-header">
+    <div class="wordmark">Just Start Creators Club</div>
+    <h1>Prompt Library Vault</h1>
+    <div class="sub">A searchable bank of done-for-you AI prompts by task</div>
+  </header>
+
+  <p class="desc">No more staring at a blank chat. Search, filter, copy, paste — then tweak the [brackets] to make it yours. 💛</p>
+
+  <div class="card">
+    <label for="search">Search the vault</label>
+    <input type="search" id="search" placeholder="Try 'caption', 'launch', 'email'…" autocomplete="off" />
+    <div class="filters" id="filters"></div>
+  </div>
+
+  <div class="count" id="count"></div>
+  <div class="grid" id="grid"></div>
+
+  <footer class="app-footer">
+    Just Start. Perfect Not Required. 💛<br />
+    Just Start Creators Club
+  </footer>
+
+</div>
+
+<script>
+  var PROMPTS = [
+    // Content & Captions
+    {c:"Content & Captions",t:"Scroll-Stopping Hook",p:"Write 5 attention-grabbing first lines (hooks) for a social post about [topic]. Make them feel warm and human, written for [my ideal audience]. Avoid clickbait — make them curious, not gimmicky."},
+    {c:"Content & Captions",t:"Caption From a Photo",p:"I'm posting a photo of [describe the photo]. Write 3 caption options for my [Instagram/Facebook] that share a small lesson or feeling, end with one gentle call-to-action, and include 5 relevant hashtags."},
+    {c:"Content & Captions",t:"Behind-the-Scenes Story",p:"Turn this rough note into a warm behind-the-scenes caption: [paste your messy thoughts]. Keep it in my voice — friendly, encouraging, a little vulnerable — and under 120 words."},
+    {c:"Content & Captions",t:"Carousel Outline",p:"Create a 7-slide Instagram carousel teaching [topic] to beginners. Give me a punchy title slide, 5 value slides (one tip each), and a final slide with a soft call-to-action to [my offer/community]."},
+    {c:"Content & Captions",t:"Repurpose One Idea",p:"Take this single idea: [paste idea or old post]. Turn it into a short-form video script, an Instagram caption, and a Pinterest pin description — all in my warm, beginner-friendly voice."},
+    {c:"Content & Captions",t:"Reel / Video Script",p:"Write a 30-second talking-to-camera script about [topic] for [my audience]. Open with a strong hook, give 3 quick points, and close encouraging them to [action]. Conversational, no jargon."},
+    {c:"Content & Captions",t:"Content Idea Burst",p:"Give me 15 content ideas for a creator who helps [audience] with [topic]. Mix: quick tips, personal stories, myth-busters, behind-the-scenes, and gentle promo. Label each by type."},
+
+    // Products
+    {c:"Products",t:"Digital Product Brainstorm",p:"I help [audience] with [problem/topic]. Suggest 10 simple digital products I could create as a beginner (templates, checklists, mini-guides, etc.). For each, note who it's for and the transformation it gives."},
+    {c:"Products",t:"Validate My Idea",p:"Here's my product idea: [describe it]. Play devil's advocate kindly: who would buy it, what might hold them back, and 3 ways I could make it more irresistible without overcomplicating it."},
+    {c:"Products",t:"Product Outline",p:"Outline a [ebook / workbook / mini-course] on [topic] for beginners. Give me the title, a 1-line promise, and 5–7 sections with a short description of what each covers."},
+    {c:"Products",t:"Name My Product",p:"Brainstorm 12 warm, memorable names for a [type of product] that helps [audience] [achieve result]. Mix clear/descriptive names with a few playful ones. Keep them easy to say and spell."},
+    {c:"Products",t:"Lead Magnet (Freebie)",p:"Design a free lead magnet that naturally leads into my paid offer: [describe offer]. Suggest the format, a catchy title, and the 3–5 things it should include so it's genuinely helpful but leaves them wanting more."},
+    {c:"Products",t:"Product Description",p:"Write a warm, benefit-focused product description for [product name], which helps [audience] [result]. Include a short hook, what's inside (bullet points), and who it's perfect for. Keep it honest and inviting."},
+
+    // Email
+    {c:"Email",t:"Welcome Email",p:"Write a friendly welcome email for new subscribers who joined to get [freebie/reason]. Make them feel seen, set expectations for what's coming, and share one quick win they can use today. Sign off as [my name]."},
+    {c:"Email",t:"Nurture Email (Story)",p:"Write a story-style nurture email about [a lesson I learned / a moment in my journey]. Connect it gently to how I help [audience], and end with a soft invitation to [reply / check out something]. Warm and personal."},
+    {c:"Email",t:"Launch Email",p:"Write a launch announcement email for [product name], a [type] that helps [audience] [result]. Lead with a relatable problem, introduce the product as the bridge, list 3 benefits, and end with a clear call-to-action and price."},
+    {c:"Email",t:"Re-Engagement Email",p:"Write a kind 'I've missed you' email to subscribers who haven't opened in a while. No guilt-tripping — just warmth, one valuable nugget, and an easy invitation to stay or update preferences."},
+    {c:"Email",t:"5-Email Welcome Sequence",p:"Map out a 5-email welcome sequence for someone who downloaded [freebie]. For each email give me the goal, subject line, and 2-sentence summary. Build trust first, then gently introduce [my offer]."},
+    {c:"Email",t:"Subject Line Options",p:"Write 10 email subject lines for an email about [topic/offer]. Mix curiosity, benefit-driven, and personal styles. Keep them under 50 characters and avoid spammy words."},
+
+    // Sales
+    {c:"Sales",t:"One-Sentence Offer",p:"Help me write a clear one-sentence offer for [product]. Format: 'I help [who] [achieve what] without [pain point].' Give me 5 variations so I can pick the one that feels most like me."},
+    {c:"Sales",t:"Sales Page Skeleton",p:"Outline a simple sales page for [product] that helps [audience] [result]. Include sections: hook, the problem, the promise, what's inside, who it's for, FAQ, and call-to-action. Warm and clear, no pushy hype."},
+    {c:"Sales",t:"Handle an Objection",p:"My potential buyers hesitate because [common objection, e.g. 'too expensive' / 'no time' / 'I'm not techy']. Write a kind, honest paragraph I could use in my copy to address this and reassure them."},
+    {c:"Sales",t:"Bonus Stack Ideas",p:"Suggest 5 simple bonuses I could add to [product] to make it feel like a no-brainer. They should be easy for me to create and genuinely valuable for [audience]. Give each a tempting name."},
+    {c:"Sales",t:"Soft Sales Caption",p:"Write a social caption that sells [product] without feeling salesy. Lead with a story or relatable moment, weave in the offer naturally, and end with a low-pressure invitation. Keep my warm, honest voice."},
+    {c:"Sales",t:"FAQ Writer",p:"Write 6 helpful FAQ questions and warm answers for [product], which helps [audience] [result]. Address common worries about price, time, skill level, and refunds in a reassuring tone."},
+
+    // Branding
+    {c:"Branding",t:"Find My Brand Voice",p:"Here are 3 things I've written: [paste samples]. Describe my brand voice in a few adjectives, then give me 5 'do' and 'don't' guidelines so I stay consistent across captions, emails, and products."},
+    {c:"Branding",t:"My Bio / About",p:"Write a warm, relatable 'About Me' bio for a creator who helps [audience] with [topic]. Make it feel human — include my why: [your reason for doing this]. Give me a short version (50 words) and a longer one (120 words)."},
+    {c:"Branding",t:"Tagline Brainstorm",p:"Brainstorm 12 short, memorable taglines for my brand that helps [audience] [result/feeling]. Mix warm and inspiring with clear and simple. Keep them under 8 words."},
+    {c:"Branding",t:"Content Pillars",p:"Help me define 4–5 content pillars (recurring themes) for a brand that helps [audience] with [topic]. For each pillar, give a name and 3 example post ideas so I always know what to talk about."},
+    {c:"Branding",t:"Ideal Audience Profile",p:"Help me get clear on my ideal audience for [my offer/topic]. Describe her day, her biggest frustration, what she secretly wants, and the exact words she might use to describe her problem. Make her feel real."},
+
+    // Planning
+    {c:"Planning",t:"Plan My Week",p:"I have about [X hours] this week for my creator business. My priorities are [list them]. Build me a realistic, gentle weekly plan that fits around [life commitments] and doesn't lead to burnout."},
+    {c:"Planning",t:"Break Down a Big Goal",p:"My big goal is [goal] by [date]. Break it into small, doable weekly steps for a busy beginner. Make the first step tiny enough that I can do it today without overthinking."},
+    {c:"Planning",t:"30-Day Content Calendar",p:"Create a 30-day content calendar for a creator who helps [audience] with [topic]. Give me a posting theme for each week and a mix of post types. Keep it light enough to actually stick to."},
+    {c:"Planning",t:"Launch Timeline",p:"I want to launch [product] on [date]. Work backwards and give me a simple week-by-week launch plan covering pre-launch teasing, opening, and closing — keeping it manageable for a solo beginner."},
+    {c:"Planning",t:"Beat Overwhelm",p:"I'm feeling overwhelmed with my to-do list: [paste it]. Help me find the ONE highest-impact thing to do next, and give me permission to let the rest wait. Be kind but clear."},
+
+    // Faith / Encouragement
+    {c:"Faith / Encouragement",t:"Daily Affirmation",p:"Write 5 short, faith-led affirmations for a woman building her dream business who sometimes doubts herself. Make them gentle, grounded, and encouraging — the kind a big sister would speak over her."},
+    {c:"Faith / Encouragement",t:"Reframe a Fear",p:"I'm afraid that [your fear, e.g. 'no one will buy' / 'I'm not good enough']. Help me reframe this with truth, grace, and encouragement. Remind me why starting imperfectly is still worth it."},
+    {c:"Faith / Encouragement",t:"Encouraging Pep Talk",p:"Give me a warm, faith-filled pep talk for a day when I feel like giving up on my creator dream. Acknowledge how hard it is, then gently remind me of my purpose and that I'm allowed to just start."},
+    {c:"Faith / Encouragement",t:"Gratitude Prompt",p:"Give me 5 reflective journal prompts to help me notice progress and stay grounded in gratitude as I build my business — especially on the slow days when growth feels invisible."},
+    {c:"Faith / Encouragement",t:"Caption With Heart",p:"Write a faith-led, encouraging caption for [audience] about [topic, e.g. starting before you feel ready]. Keep it warm and sincere, weave in gentle hope, and end with a simple call to take one small step today."}
+  ];
+
+  var CATS = ["All","Content & Captions","Products","Email","Sales","Branding","Planning","Faith / Encouragement"];
+  var STORE_KEY = "jscc_prompt_favs";
+  var activeCat = "All";
+  var showFavs = false;
+  var query = "";
+
+  // index prompts
+  PROMPTS.forEach(function(p,i){ p.id = "p"+i; });
+
+  function loadFavs(){
+    try{ return JSON.parse(localStorage.getItem(STORE_KEY)||"[]"); }catch(e){ return []; }
+  }
+  function saveFavs(arr){
+    try{ localStorage.setItem(STORE_KEY,JSON.stringify(arr)); }catch(e){}
+  }
+  function isFav(id){ return loadFavs().indexOf(id)>-1; }
+  function toggleFav(id){
+    var favs=loadFavs(); var i=favs.indexOf(id);
+    if(i>-1){ favs.splice(i,1); } else { favs.push(id); }
+    saveFavs(favs);
+  }
+
+  function esc(s){ return s.replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;"); }
+  // highlight [bracketed blanks]
+  function fmt(s){ return esc(s).replace(/\[([^\]]+)\]/g,'<mark>[$1]</mark>'); }
+
+  function buildFilters(){
+    var box=document.getElementById("filters");
+    var html="";
+    CATS.forEach(function(c){
+      html+='<button class="pill cat" data-cat="'+esc(c)+'">'+esc(c)+'</button>';
+    });
+    html+='<button class="pill fav-pill" id="favBtn">♥ Favorites</button>';
+    box.innerHTML=html;
+    box.querySelectorAll(".cat").forEach(function(b){
+      b.addEventListener("click",function(){
+        activeCat=b.getAttribute("data-cat"); showFavs=false; render();
+      });
+    });
+    document.getElementById("favBtn").addEventListener("click",function(){
+      showFavs=!showFavs; render();
+    });
+  }
+
+  function render(){
+    // sync pill active states
+    document.querySelectorAll(".pill.cat").forEach(function(b){
+      b.classList.toggle("active", !showFavs && b.getAttribute("data-cat")===activeCat);
+    });
+    document.getElementById("favBtn").classList.toggle("active", showFavs);
+
+    var q=query.trim().toLowerCase();
+    var favs=loadFavs();
+    var list=PROMPTS.filter(function(p){
+      if(showFavs && favs.indexOf(p.id)===-1) return false;
+      if(!showFavs && activeCat!=="All" && p.c!==activeCat) return false;
+      if(q){
+        var hay=(p.t+" "+p.p+" "+p.c).toLowerCase();
+        if(hay.indexOf(q)===-1) return false;
+      }
+      return true;
+    });
+
+    var count=document.getElementById("count");
+    var grid=document.getElementById("grid");
+
+    if(list.length===0){
+      count.textContent="";
+      var msg = showFavs
+        ? "No favorites saved yet, lovely. Tap the 🤍 on any prompt you want to keep close. 💛"
+        : "Nothing matched that search — try a simpler word, or browse a category above. Your perfect prompt is in here somewhere. 💛";
+      grid.innerHTML='<div class="empty">'+msg+'</div>';
+      return;
+    }
+
+    count.textContent="Showing "+list.length+" prompt"+(list.length>1?"s":"")+(showFavs?" you saved":"")+" — copy, paste, make it yours.";
+
+    var html="";
+    list.forEach(function(p){
+      var on=favs.indexOf(p.id)>-1;
+      html+='<div class="prompt">'+
+        '<div class="top">'+
+          '<span class="tag">'+esc(p.c)+'</span>'+
+          '<button class="heart'+(on?' on':'')+'" data-id="'+p.id+'" aria-label="Save to favorites" title="Save to favorites">'+(on?'❤️':'🤍')+'</button>'+
+        '</div>'+
+        '<h3>'+esc(p.t)+'</h3>'+
+        '<div class="ptext">'+fmt(p.p)+'</div>'+
+        '<button class="copy" data-copy="'+p.id+'">Copy Prompt</button>'+
+      '</div>';
+    });
+    grid.innerHTML=html;
+
+    grid.querySelectorAll(".heart").forEach(function(b){
+      b.addEventListener("click",function(){
+        toggleFav(b.getAttribute("data-id")); render();
+      });
+    });
+    grid.querySelectorAll(".copy").forEach(function(b){
+      b.addEventListener("click",function(){ doCopy(b); });
+    });
+  }
+
+  function doCopy(btn){
+    var id=btn.getAttribute("data-copy");
+    var p=PROMPTS.filter(function(x){return x.id===id;})[0];
+    if(!p) return;
+    var text=p.p;
+    var done=function(){
+      var orig="Copy Prompt";
+      btn.textContent="Copied! 💛";
+      btn.classList.add("done");
+      setTimeout(function(){ btn.textContent=orig; btn.classList.remove("done"); },1800);
+    };
+    if(navigator.clipboard && navigator.clipboard.writeText){
+      navigator.clipboard.writeText(text).then(done,function(){ fallbackCopy(text,done); });
+    } else { fallbackCopy(text,done); }
+  }
+  function fallbackCopy(text,cb){
+    try{
+      var ta=document.createElement("textarea");
+      ta.value=text; ta.style.position="fixed"; ta.style.opacity="0";
+      document.body.appendChild(ta); ta.focus(); ta.select();
+      document.execCommand("copy");
+      document.body.removeChild(ta);
+      cb();
+    }catch(e){}
+  }
+
+  document.getElementById("search").addEventListener("input",function(e){
+    query=e.target.value; render();
+  });
+
+  buildFilters();
+  // default active
+  activeCat="All";
+  render();
+</script>
+</body>
+</html>

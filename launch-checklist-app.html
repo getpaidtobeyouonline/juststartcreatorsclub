@@ -1,0 +1,314 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Launch Checklist App — Just Start Creators Club</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;600;700&family=Lora:ital,wght@0,400;0,500;1,400&family=Quicksand:wght@400;500;600;700&display=swap" rel="stylesheet" />
+<style>
+  :root{
+    --blush:#E3A9A1;--blush-soft:#F4DAD6;--cream:#FBF6EF;--mint:#B9DDC9;
+    --lilac:#CDB9DE;--taupe:#BCA890;--gold:#C9A53D;--charcoal:#403B38;
+    --serif:'Playfair Display',Georgia,serif;--serif-body:'Lora',Georgia,serif;
+    --sans:'Quicksand',-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;
+    --radius:16px;--radius-lg:20px;
+    --shadow:0 6px 20px rgba(64,59,56,.08);--shadow-lg:0 12px 32px rgba(64,59,56,.12);
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{font-family:var(--sans);color:var(--charcoal);background:var(--cream);line-height:1.6;-webkit-font-smoothing:antialiased}
+  .wrap{max-width:620px;margin:0 auto;padding:20px 18px 56px}
+  .app-header{background:linear-gradient(135deg,var(--blush-soft) 0%,var(--lilac) 55%,var(--blush) 100%);border-radius:var(--radius-lg);padding:24px 22px;box-shadow:var(--shadow);text-align:center;position:relative;overflow:hidden}
+  .app-header::after{content:"";position:absolute;top:-40px;right:-40px;width:130px;height:130px;background:radial-gradient(circle,rgba(201,165,61,.35),transparent 70%)}
+  .wordmark{font-weight:700;letter-spacing:.12em;text-transform:uppercase;font-size:.68rem;color:var(--charcoal);opacity:.75}
+  .app-header h1{font-family:var(--serif);font-weight:700;font-size:1.7rem;margin:6px 0 2px}
+  .app-header .sub{font-family:var(--serif-body);font-style:italic;opacity:.82;font-size:.98rem}
+  .desc{text-align:center;font-family:var(--serif-body);opacity:.85;margin:18px 4px 8px}
+  .card{background:#fff;border-radius:var(--radius);padding:22px;box-shadow:var(--shadow);border:1px solid rgba(188,168,144,.18);margin-top:20px}
+  label{display:block;font-weight:600;font-size:.9rem;margin:12px 0 6px}
+  select,input{width:100%;font-family:var(--sans);font-size:1rem;color:var(--charcoal);padding:13px 15px;border:1.5px solid rgba(188,168,144,.45);border-radius:12px;background:#fff}
+  select:focus,input:focus{outline:none;border-color:var(--blush);box-shadow:0 0 0 3px var(--blush-soft)}
+  .btn{font-family:var(--sans);font-weight:600;font-size:1rem;border:none;cursor:pointer;padding:14px 24px;border-radius:999px;transition:transform .15s,box-shadow .15s;box-shadow:var(--shadow);width:100%}
+  .btn:hover{transform:translateY(-2px);box-shadow:var(--shadow-lg)}
+  .btn:active{transform:translateY(0)}
+  .btn-primary{background:var(--gold);color:#fff;margin-top:18px}
+  .btn-ghost{background:transparent;border:2px solid var(--taupe);color:var(--charcoal);box-shadow:none;margin-top:10px}
+  .app-footer{margin-top:38px;text-align:center;font-family:var(--serif-body);font-style:italic;opacity:.8;border-top:1px solid rgba(188,168,144,.3);padding-top:20px;font-size:.92rem}
+  .app-footer a{color:var(--gold);font-family:var(--sans);font-style:normal;font-weight:600;text-decoration:none}
+
+  /* progress */
+  .progress-wrap{margin-top:4px}
+  .progress-top{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:8px}
+  .progress-top .count{font-weight:700;font-size:.95rem}
+  .progress-top .count span{color:var(--gold)}
+  .progress-pct{font-family:var(--serif);font-size:1.1rem;color:var(--gold)}
+  .bar{height:14px;background:var(--blush-soft);border-radius:999px;overflow:hidden}
+  .bar-fill{height:100%;width:0%;background:linear-gradient(90deg,var(--mint),var(--gold));border-radius:999px;transition:width .4s ease}
+  .milestone{margin-top:12px;text-align:center;font-family:var(--serif-body);font-style:italic;font-size:.95rem;opacity:.9;min-height:1.4em}
+
+  /* phases */
+  .phase{margin-top:18px}
+  .phase h2{font-family:var(--serif);font-size:1.18rem;display:flex;align-items:center;gap:9px;margin-bottom:4px}
+  .phase h2 .emoji{font-style:normal}
+  .phase .phase-sub{font-family:var(--serif-body);font-style:italic;font-size:.85rem;opacity:.7;margin-bottom:10px}
+  .phase-done{font-size:.75rem;font-weight:600;color:var(--gold);margin-left:auto}
+
+  ul.tasks{list-style:none}
+  li.task{display:flex;align-items:flex-start;gap:13px;background:var(--cream);border:1.5px solid rgba(188,168,144,.28);border-radius:14px;padding:14px 15px;margin-bottom:9px;cursor:pointer;transition:background .15s,border-color .15s}
+  li.task:hover{border-color:var(--blush)}
+  li.task.checked{background:linear-gradient(135deg,#fff,var(--blush-soft));border-color:var(--mint)}
+  .box{flex:0 0 auto;width:26px;height:26px;border-radius:8px;border:2px solid var(--taupe);background:#fff;display:flex;align-items:center;justify-content:center;font-size:.95rem;color:#fff;transition:background .15s,border-color .15s;margin-top:1px}
+  li.task.checked .box{background:var(--gold);border-color:var(--gold)}
+  li.task .label{flex:1;font-size:.96rem}
+  li.task.checked .label{text-decoration:line-through;opacity:.6}
+  li.task .remove{flex:0 0 auto;border:none;background:transparent;color:var(--taupe);font-size:1.1rem;cursor:pointer;line-height:1;padding:2px 4px;opacity:.6}
+  li.task .remove:hover{color:var(--blush);opacity:1}
+  .custom-tag{display:inline-block;font-size:.6rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--gold);border:1px solid var(--gold);border-radius:999px;padding:1px 7px;margin-left:7px;vertical-align:middle}
+
+  .add-row{display:flex;gap:10px;margin-top:14px}
+  .add-row input{flex:1}
+  .add-row button{flex:0 0 auto;width:auto;padding:13px 20px;background:var(--mint);color:var(--charcoal)}
+
+  @media (max-width:520px){.app-header h1{font-size:1.45rem}}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header class="app-header">
+    <div class="wordmark">Just Start Creators Club</div>
+    <h1>Launch Checklist App</h1>
+    <div class="sub">A step-by-step launch plan so nothing slips through the cracks</div>
+  </header>
+
+  <p class="desc">Launching feels big — so we broke it into tiny tappable steps. Check them off as you go, and let the progress bar cheer you on. 💛</p>
+
+  <div class="card">
+    <div class="progress-wrap">
+      <div class="progress-top">
+        <div class="count"><span id="doneCount">0</span> of <span id="totalCount">0</span> done</div>
+        <div class="progress-pct" id="pct">0%</div>
+      </div>
+      <div class="bar"><div class="bar-fill" id="barFill"></div></div>
+      <div class="milestone" id="milestone">Every launch starts with one checked box. Tap your first one. 💛</div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div id="phases"></div>
+
+    <label for="customInput" style="margin-top:20px">Add your own step</label>
+    <div class="add-row">
+      <input id="customInput" type="text" placeholder="e.g. Schedule a celebration treat 🎉" maxlength="120" />
+      <button class="btn" id="addBtn">Add</button>
+    </div>
+
+    <button class="btn btn-ghost" id="resetBtn">Reset Checklist</button>
+  </div>
+
+  <footer class="app-footer">
+    Just Start. Perfect Not Required. 💛<br />
+    Just Start Creators Club
+  </footer>
+
+</div>
+
+<script>
+  var STORE_KEY = 'jscc_launch_checklist';
+
+  var PHASES = [
+    {
+      id:'pre', emoji:'🌱', title:'Pre-launch', sub:'Get clear before you build a thing.',
+      tasks:[
+        ['pre1','Write your offer in one sentence: who it helps + what they get.'],
+        ['pre2','Decide your price (pick a number that feels a touch brave).'],
+        ['pre3','Name your product something simple and searchable.'],
+        ['pre4','Pick a launch date and put it on your calendar.'],
+        ['pre5','Write down the ONE result your buyer wants most.']
+      ]
+    },
+    {
+      id:'setup', emoji:'🛠️', title:'Set up', sub:'The behind-the-scenes plumbing.',
+      tasks:[
+        ['set1','Create your sales/checkout page (or product listing).'],
+        ['set2','Set up the payment link and test a purchase yourself.'],
+        ['set3','Upload the product file or set up the delivery email.'],
+        ['set4','Write a short thank-you / next-steps message for buyers.'],
+        ['set5','Double-check spelling, price, and the download link work.']
+      ]
+    },
+    {
+      id:'buzz', emoji:'📣', title:'Build buzz', sub:'Warm people up before the doors open.',
+      tasks:[
+        ['buz1','Post a "something is coming" teaser this week.'],
+        ['buz2','Share the story of WHY you made this.'],
+        ['buz3','Give a sneak peek (a screenshot, page, or behind-the-scenes).'],
+        ['buz4','Invite people to your list / waitlist with one clear ask.'],
+        ['buz5','DM 3–5 people who would genuinely love this.']
+      ]
+    },
+    {
+      id:'launch', emoji:'🚀', title:'Launch day', sub:"It's here! Tell the world (and breathe).",
+      tasks:[
+        ['lnc1','Post your "It’s LIVE!" announcement with the link.'],
+        ['lnc2','Share it in your Club / community.'],
+        ['lnc3','Send the launch email to your list.'],
+        ['lnc4','Add the link to your bio and pinned post.'],
+        ['lnc5','Reply to every comment and DM today — momentum loves engagement.']
+      ]
+    },
+    {
+      id:'post', emoji:'💌', title:'Post-launch', sub:'Keep it going and learn for next time.',
+      tasks:[
+        ['pst1','Thank your first buyers personally.'],
+        ['pst2','Ask 2–3 buyers for a quick testimonial.'],
+        ['pst3','Post a "thank you / still available" reminder.'],
+        ['pst4','Write down what worked and what you’d tweak.'],
+        ['pst5','Celebrate — you actually launched. That’s huge. 💛']
+      ]
+    }
+  ];
+
+  /* ---------- state ---------- */
+  function loadState(){
+    try{
+      var raw = localStorage.getItem(STORE_KEY);
+      if(!raw) return {checked:{}, custom:[]};
+      var d = JSON.parse(raw);
+      return {checked:d.checked||{}, custom:d.custom||[]};
+    }catch(e){ return {checked:{}, custom:[]}; }
+  }
+  function saveState(){
+    try{ localStorage.setItem(STORE_KEY, JSON.stringify(state)); }catch(e){}
+  }
+  var state = loadState();
+
+  /* ---------- render ---------- */
+  function allItems(){
+    var items=[];
+    PHASES.forEach(function(p){
+      p.tasks.forEach(function(t){ items.push({phase:p.id,id:t[0],label:t[1],custom:false}); });
+    });
+    state.custom.forEach(function(c){ items.push({phase:c.phase,id:c.id,label:c.label,custom:true}); });
+    return items;
+  }
+
+  function render(){
+    var host = document.getElementById('phases');
+    host.innerHTML = '';
+    PHASES.forEach(function(p){
+      var rows = p.tasks.map(function(t){ return {id:t[0],label:t[1],custom:false}; });
+      state.custom.forEach(function(c){ if(c.phase===p.id){ rows.push({id:c.id,label:c.label,custom:true}); } });
+
+      var doneInPhase = rows.filter(function(r){ return state.checked[r.id]; }).length;
+
+      var div = document.createElement('div');
+      div.className = 'phase';
+      var head = '<h2><span class="emoji">'+p.emoji+'</span> '+p.title+
+                 '<span class="phase-done">'+doneInPhase+'/'+rows.length+'</span></h2>'+
+                 '<div class="phase-sub">'+p.sub+'</div>';
+      var ul = '<ul class="tasks">';
+      rows.forEach(function(r){
+        var on = state.checked[r.id] ? ' checked' : '';
+        var mark = state.checked[r.id] ? '✓' : '';
+        var tag = r.custom ? '<span class="custom-tag">yours</span>' : '';
+        var rm = r.custom ? '<button class="remove" data-remove="'+r.id+'" aria-label="Remove">✕</button>' : '';
+        ul += '<li class="task'+on+'" data-id="'+r.id+'">'+
+                '<span class="box">'+mark+'</span>'+
+                '<span class="label">'+esc(r.label)+tag+'</span>'+rm+
+              '</li>';
+      });
+      ul += '</ul>';
+      div.innerHTML = head + ul;
+      host.appendChild(div);
+    });
+    updateProgress();
+    wireRows();
+  }
+
+  function esc(s){ var d=document.createElement('div'); d.textContent=s; return d.innerHTML; }
+
+  function wireRows(){
+    var lis = document.querySelectorAll('li.task');
+    lis.forEach(function(li){
+      li.addEventListener('click', function(e){
+        if(e.target.getAttribute('data-remove')) return;
+        toggle(li.getAttribute('data-id'));
+      });
+    });
+    var rms = document.querySelectorAll('[data-remove]');
+    rms.forEach(function(b){
+      b.addEventListener('click', function(e){
+        e.stopPropagation();
+        removeCustom(b.getAttribute('data-remove'));
+      });
+    });
+  }
+
+  function toggle(id){
+    state.checked[id] = !state.checked[id];
+    if(!state.checked[id]) delete state.checked[id];
+    saveState();
+    render();
+  }
+
+  /* ---------- progress + milestones ---------- */
+  function updateProgress(){
+    var items = allItems();
+    var total = items.length;
+    var done = items.filter(function(i){ return state.checked[i.id]; }).length;
+    var pct = total ? Math.round(done/total*100) : 0;
+    document.getElementById('doneCount').textContent = done;
+    document.getElementById('totalCount').textContent = total;
+    document.getElementById('pct').textContent = pct + '%';
+    document.getElementById('barFill').style.width = pct + '%';
+    document.getElementById('milestone').textContent = milestoneMsg(done,total,pct);
+  }
+
+  function milestoneMsg(done,total,pct){
+    if(total===0) return 'Add a step to get started. 💛';
+    if(done===0) return 'Every launch starts with one checked box. Tap your first one. 💛';
+    if(done===total) return '🎉 ALL done! You launched, brave creator. So proud of you. 💛';
+    if(pct>=80) return 'Almost there — the finish line is in sight. Keep going! 🚀';
+    if(pct>=50) return "You're past the halfway mark. Look at you go! 💪";
+    if(pct>=25) return 'Real momentum now. One tap at a time. 🌱';
+    return 'You started — that’s the hardest part. Keep it rolling. 💛';
+  }
+
+  /* ---------- custom items ---------- */
+  function addCustom(){
+    var input = document.getElementById('customInput');
+    var val = (input.value||'').trim();
+    if(!val) return;
+    var id = 'custom_' + Date.now();
+    state.custom.push({phase:'post', id:id, label:val});
+    input.value = '';
+    saveState();
+    render();
+  }
+  function removeCustom(id){
+    state.custom = state.custom.filter(function(c){ return c.id!==id; });
+    delete state.checked[id];
+    saveState();
+    render();
+  }
+
+  /* ---------- reset ---------- */
+  function resetAll(){
+    if(!confirm('Clear all checkmarks and your custom steps? This starts the checklist fresh.')) return;
+    state = {checked:{}, custom:[]};
+    saveState();
+    render();
+  }
+
+  document.getElementById('addBtn').addEventListener('click', addCustom);
+  document.getElementById('customInput').addEventListener('keydown', function(e){
+    if(e.key==='Enter'){ e.preventDefault(); addCustom(); }
+  });
+  document.getElementById('resetBtn').addEventListener('click', resetAll);
+
+  render();
+</script>
+</body>
+</html>

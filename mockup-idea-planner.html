@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Mockup Idea Planner — Just Start Creators Club</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;600;700&family=Lora:ital,wght@0,400;0,500;1,400&family=Quicksand:wght@400;500;600;700&display=swap" rel="stylesheet" />
+<style>
+  :root{
+    --blush:#E3A9A1;--blush-soft:#F4DAD6;--cream:#FBF6EF;--mint:#B9DDC9;
+    --lilac:#CDB9DE;--taupe:#BCA890;--gold:#C9A53D;--charcoal:#403B38;
+    --serif:'Playfair Display',Georgia,serif;--serif-body:'Lora',Georgia,serif;
+    --sans:'Quicksand',-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;
+    --radius:16px;--radius-lg:20px;
+    --shadow:0 6px 20px rgba(64,59,56,.08);--shadow-lg:0 12px 32px rgba(64,59,56,.12);
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{font-family:var(--sans);color:var(--charcoal);background:var(--cream);line-height:1.6;-webkit-font-smoothing:antialiased}
+  .wrap{max-width:620px;margin:0 auto;padding:20px 18px 56px}
+  .app-header{background:linear-gradient(135deg,var(--blush-soft) 0%,var(--lilac) 55%,var(--blush) 100%);border-radius:var(--radius-lg);padding:24px 22px;box-shadow:var(--shadow);text-align:center;position:relative;overflow:hidden}
+  .app-header::after{content:"";position:absolute;top:-40px;right:-40px;width:130px;height:130px;background:radial-gradient(circle,rgba(201,165,61,.35),transparent 70%)}
+  .wordmark{font-weight:700;letter-spacing:.12em;text-transform:uppercase;font-size:.68rem;color:var(--charcoal);opacity:.75}
+  .app-header h1{font-family:var(--serif);font-weight:700;font-size:1.7rem;margin:6px 0 2px}
+  .app-header .sub{font-family:var(--serif-body);font-style:italic;opacity:.82;font-size:.98rem}
+  .desc{text-align:center;font-family:var(--serif-body);opacity:.85;margin:18px 4px 8px}
+  .card{background:#fff;border-radius:var(--radius);padding:22px;box-shadow:var(--shadow);border:1px solid rgba(188,168,144,.18);margin-top:20px}
+  label{display:block;font-weight:600;font-size:.9rem;margin:12px 0 6px}
+  select,input{width:100%;font-family:var(--sans);font-size:1rem;color:var(--charcoal);padding:13px 15px;border:1.5px solid rgba(188,168,144,.45);border-radius:12px;background:#fff}
+  select:focus,input:focus{outline:none;border-color:var(--blush);box-shadow:0 0 0 3px var(--blush-soft)}
+  .btn{font-family:var(--sans);font-weight:600;font-size:1rem;border:none;cursor:pointer;padding:14px 24px;border-radius:999px;transition:transform .15s,box-shadow .15s;box-shadow:var(--shadow);width:100%}
+  .btn:hover{transform:translateY(-2px);box-shadow:var(--shadow-lg)}
+  .btn:active{transform:translateY(0)}
+  .btn-primary{background:var(--gold);color:#fff;margin-top:18px}
+  .btn-ghost{background:transparent;border:2px solid var(--taupe);color:var(--charcoal);box-shadow:none;margin-top:10px}
+  .row{display:flex;gap:10px}
+  .row .btn{flex:1}
+  .empty{font-family:var(--serif-body);font-style:italic;opacity:.8;text-align:center;padding:8px 0}
+  .plan{margin-top:20px}
+  .plan-head{background:linear-gradient(135deg,var(--cream),var(--blush-soft));border-radius:var(--radius);padding:20px 22px;text-align:center;border:1px solid rgba(188,168,144,.25)}
+  .plan-head .tag{display:inline-block;background:var(--gold);color:#fff;font-weight:600;font-size:.72rem;letter-spacing:.08em;text-transform:uppercase;padding:5px 13px;border-radius:999px;margin-bottom:12px}
+  .plan-head h2{font-family:var(--serif);font-size:1.45rem;margin-bottom:6px}
+  .plan-head p{font-family:var(--serif-body);opacity:.9;font-size:.95rem}
+  .section{margin-top:18px}
+  .section h3{font-family:var(--serif);font-size:1.1rem;margin-bottom:4px;display:flex;align-items:center;gap:8px}
+  .section .lead{font-size:.85rem;font-style:italic;opacity:.75;font-family:var(--serif-body);margin-bottom:10px}
+  ul.list{list-style:none}
+  ul.list li{background:#fff;border:1px solid rgba(188,168,144,.22);border-left:4px solid var(--mint);border-radius:12px;padding:12px 15px;margin-bottom:9px;font-size:.95rem;box-shadow:var(--shadow)}
+  ul.list.scenes li{border-left-color:var(--blush)}
+  ul.list.tools li{border-left-color:var(--lilac)}
+  ul.list.props li{border-left-color:var(--gold)}
+  ul.list.light li{border-left-color:var(--taupe)}
+  ul.list li b{font-weight:600}
+  .toast{position:fixed;left:50%;bottom:26px;transform:translateX(-50%) translateY(20px);background:var(--charcoal);color:#fff;font-family:var(--sans);font-weight:600;font-size:.95rem;padding:12px 22px;border-radius:999px;box-shadow:var(--shadow-lg);opacity:0;pointer-events:none;transition:opacity .25s,transform .25s;z-index:50}
+  .toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+  .app-footer{margin-top:38px;text-align:center;font-family:var(--serif-body);font-style:italic;opacity:.8;border-top:1px solid rgba(188,168,144,.3);padding-top:20px;font-size:.92rem}
+  .app-footer a{color:var(--gold);font-family:var(--sans);font-style:normal;font-weight:600;text-decoration:none}
+  @media (max-width:520px){.app-header h1{font-size:1.45rem}.row{flex-direction:column}}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header class="app-header">
+    <div class="wordmark">Just Start Creators Club</div>
+    <h1>Mockup Idea Planner</h1>
+    <div class="sub">Plan product mockups that sell — no fancy equipment needed</div>
+  </header>
+
+  <p class="desc">Pick your product, tap the button, and get a full mockup plan — scenes, free tools, props &amp; photo tips. Your phone is plenty. 💛</p>
+
+  <div class="card">
+    <label for="product">What are you making a mockup for?</label>
+    <select id="product">
+      <option value="tshirt">T-shirt / apparel</option>
+      <option value="mug">Mug</option>
+      <option value="wallart">Wall art / print</option>
+      <option value="sticker">Sticker</option>
+      <option value="tote">Tote bag</option>
+      <option value="digital">Digital download</option>
+    </select>
+
+    <label for="vibe">What vibe are you going for?</label>
+    <select id="vibe">
+      <option value="any">Surprise me — any vibe</option>
+      <option value="cozy">Cozy &amp; warm</option>
+      <option value="clean">Clean &amp; minimal</option>
+      <option value="playful">Bright &amp; playful</option>
+    </select>
+
+    <button class="btn btn-primary" id="go">Plan My Mockups</button>
+    <button class="btn btn-ghost" id="more" style="display:none">Show Me More Ideas</button>
+
+    <div class="row" id="actions" style="display:none">
+      <button class="btn btn-ghost" id="copy">Copy Plan</button>
+      <button class="btn btn-ghost" id="reset">Reset</button>
+    </div>
+
+    <div id="out" class="empty" style="margin-top:18px">No studio? No problem. A window, a phone, and a pretty surface is all you need. Let's plan it. 💛</div>
+  </div>
+
+  <footer class="app-footer">
+    Just Start. Perfect Not Required. 💛<br />
+    Just Start Creators Club
+  </footer>
+
+</div>
+
+<div class="toast" id="toast">Copied! 💛</div>
+
+<script>
+  var PRODUCTS = {
+    tshirt:{label:"T-shirt / Apparel",
+      scenes:["Flat lay on soft linen or a cream blanket, smoothed wrinkle-free, shot straight from above","Hanging on a wooden or rattan hanger against a plain wall — simple and editorial","Lifestyle shot: held up against a chest by 'a friend' (or you in the mirror) so the design feels worn","Folded neatly in a stack with a sprig of greenery or a coffee cup beside it","On a hook by a doorway with natural daylight pouring in","Draped casually over the back of a linen armchair for a lived-in feel"],
+      tools:["Canva Free — search 'apparel mockup' for drag-and-drop templates","Placeit-style free generators (Smartmockups free tier) — drop your design on a blank tee","Kittl free mockups for trendy flat-lay tees","Your phone camera in portrait mode for real-life try-on shots"],
+      props:["Plain wooden or rattan hanger","Folded denim or a stack of neutral tees","A single stem of eucalyptus or dried flowers","A warm mug of coffee just in frame"],
+      light:["Shoot near a big window mid-morning — soft, even daylight is your best friend","Lay the tee flat and shoot from directly overhead to avoid distortion","Iron or steam first — wrinkles read as 'amateur' more than anything else","Keep the background neutral so the design is the star"]},
+    mug:{label:"Mug",
+      scenes:["Cozy desk scene: mug beside an open notebook, pen, and a candle","Held in two hands with a soft sweater sleeve peeking in — instant warmth","On a windowsill with steam rising and morning light behind it","Flat lay from above on a wooden tray with a saucer and a tiny treat","Styled on a kitchen shelf next to plants and a few books","Paired with a matching gift box and tissue paper for a 'gift-ready' look"],
+      tools:["Smartmockups free tier — realistic mug mockups in seconds","Canva Free — search 'mug mockup' and drop your design on","Placeit-style free generators for steaming-coffee mug scenes","Phone macro/portrait mode for real cozy lifestyle shots"],
+      props:["A chunky knit sweater or scarf as a backdrop","A small plant, candle, or stack of books","A teaspoon and a little plate with a biscuit","A wooden tray or marble board"],
+      light:["Backlight the mug near a window so steam glows — magic for cozy vibes","Wipe fingerprints and water spots before every shot","Pour real (or warm) liquid so steam is genuine — fake it with a damp cotton ball if needed","Shoot slightly above eye level to show the inside rim and the design together"]},
+    wallart:{label:"Wall Art / Print",
+      scenes:["Framed and propped on a shelf, leaning against the wall with a plant beside it","Hung on a clean neutral wall, shot straight-on and perfectly level","Flat lay: unframed print on linen with a frame, scissors, and washi tape (the 'styling' look)","In a styled gallery-wall corner with 2-3 other neutral frames","Propped on a desk or mantel with a small lamp and a candle","Held in-frame by hands against a soft wall — shows true scale"],
+      tools:["Smartmockups free tier — tons of framed wall-art scenes","Canva Free — search 'frame mockup' or 'wall art mockup'","Placeit-style free generators for interior room scenes","Your phone + a thrifted frame for the realest, warmest shot"],
+      props:["A simple wood or thin black/gold frame","A trailing plant or single stem in a vase","A stack of design books","A small brass or ceramic object for height"],
+      light:["Shoot straight-on and level so the frame isn't skewed — use your phone's grid","Watch for glare on glass; angle slightly or shoot frameless then add a digital frame","Soft daylight beats overhead lights, which cast yellow shadows","Leave breathing room around the frame so it feels gallery-calm"]},
+    sticker:{label:"Sticker",
+      scenes:["Stuck on a laptop lid among a few other stickers — shows real use","Peeled slightly off the backing, held between two fingers","Flat lay of a sticker sheet on a colorful or pastel background","Applied to a water bottle, journal, or phone case in a lifestyle shot","Scattered playfully across a desk with pens and a planner","On a kraft sticker sheet styled like a 'ready to ship' product photo"],
+      tools:["Canva Free — search 'sticker mockup' for sheets and singles","Smartmockups free tier for laptop/bottle sticker scenes","Placeit-style free generators for peeling-sticker effects","Phone close-up mode for that crisp, real peel shot"],
+      props:["A laptop, water bottle, or journal to apply it to","Colorful paper or a pastel desk mat as backdrop","A few coordinating pens or clips","Kraft paper for the 'shop' look"],
+      light:["Bright, even daylight makes colors pop — stickers love light","Get close: fill the frame so the design is unmistakable","Show texture by catching a little shine on the glossy finish","Group an odd number (3 or 5) for a naturally pleasing flat lay"]},
+    tote:{label:"Tote Bag",
+      scenes:["Hung on a wall hook or door handle, gently slouched so it looks used","Carried on a shoulder in a lifestyle walking shot (mirror selfie works!)","Flat lay on linen with the strap arranged in a soft curve","Filled with a baguette, flowers, or a book peeking out — 'farmers market' look","Draped over a chair with a denim jacket nearby","Held open from above to show roominess, on a neutral surface"],
+      tools:["Smartmockups free tier — realistic tote mockups","Canva Free — search 'tote bag mockup'","Placeit-style free generators for held/worn tote scenes","Phone portrait mode for genuine carry shots"],
+      props:["Fresh flowers, a baguette, or a rolled magazine to fill it","A denim jacket or linen shirt nearby","A wall hook or wooden chair","Neutral linen or a textured rug as backdrop"],
+      light:["Stuff the bag lightly so it holds shape — empty totes look flat and sad","Shoot near a window for soft, flattering daylight","Smooth the canvas so the print sits flat and readable","Show the tote in use — lifestyle shots convert better than blank flat lays"]},
+    digital:{label:"Digital Download",
+      scenes:["Mockup on a tablet or laptop screen, propped on a cozy desk","Printed sample held in hands so buyers see it's usable and real","Flat lay of the printed pages fanned out with a pen and coffee","On a phone screen in someone's hand — shows it works on mobile","Framed printable propped on a shelf (great for art/quotes)","A tidy 'what you get' grid graphic showing every page at a glance"],
+      tools:["Canva Free — 'device mockup' and 'what you get' grid templates","Smartmockups free tier for laptop/tablet/phone screen mockups","Placeit-style free generators for device scenes","Phone camera to photograph a real printed copy on your desk"],
+      props:["A tablet, laptop, or phone to display the file","A printed sample copy + a nice pen","A coffee cup and a small plant","A clean desk or linen surface"],
+      light:["Turn screen brightness up and dim the room so the design reads clearly","Make a 'what you get' grid — buyers want to SEE every page","Show it printed AND on-screen so the value feels real","Keep mockups consistent in style so your shop looks pulled-together"]}
+  };
+
+  var VIBE_TIP = {
+    cozy:"Cozy & warm vibe → lean into knit textures, candles, golden window light, and a coffee mug in frame.",
+    clean:"Clean & minimal vibe → neutral backgrounds, lots of white space, one or two props max, straight-on shots.",
+    playful:"Bright & playful vibe → pastel or colorful backdrops, fun props, and odd-numbered groupings."
+  };
+
+  var current=null, currentVibe='any';
+
+  function shuffle(a){
+    a=a.slice();
+    for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1));var t=a[i];a[i]=a[j];a[j]=t;}
+    return a;
+  }
+  function take(a,n){ return shuffle(a).slice(0,n); }
+
+  function build(){
+    var key=document.getElementById('product').value;
+    currentVibe=document.getElementById('vibe').value;
+    var p=PRODUCTS[key];
+    current={key:key,label:p.label,
+      scenes:take(p.scenes, Math.min(p.scenes.length, 4+Math.floor(Math.random()*2))), // 4-5, up to 6
+      tools:take(p.tools, Math.min(p.tools.length,4)),
+      props:take(p.props, Math.min(p.props.length,4)),
+      light:take(p.light, Math.min(p.light.length,4))};
+    render();
+  }
+
+  function li(items){ return items.map(function(s){return '<li>'+s+'</li>';}).join(''); }
+
+  function render(){
+    var p=current;
+    var vibeLine = (currentVibe!=='any' && VIBE_TIP[currentVibe]) ? '<p>'+VIBE_TIP[currentVibe]+'</p>' : '<p>A scroll-stopping mockup plan, ready to shoot. 💛</p>';
+    var html=''+
+      '<div class="plan">'+
+        '<div class="plan-head"><span class="tag">Your Mockup Plan</span><h2>'+p.label+'</h2>'+vibeLine+'</div>'+
+        '<div class="section"><h3>📸 Mockup Scenes &amp; Styling</h3><div class="lead">Try these set-ups — pick the ones that feel like you.</div><ul class="list scenes">'+li(p.scenes)+'</ul></div>'+
+        '<div class="section"><h3>🛠️ Free Tools to Use</h3><div class="lead">All free or free-tier — no fancy gear required.</div><ul class="list tools">'+li(p.tools)+'</ul></div>'+
+        '<div class="section"><h3>🌿 Styling Props</h3><div class="lead">Look around your home — you probably own most of these.</div><ul class="list props">'+li(p.props)+'</ul></div>'+
+        '<div class="section"><h3>💡 Lighting &amp; Photo Tips</h3><div class="lead">Little tweaks that make a phone photo look pro.</div><ul class="list light">'+li(p.light)+'</ul></div>'+
+      '</div>';
+    var out=document.getElementById('out');
+    out.className='';
+    out.innerHTML=html;
+    document.getElementById('more').style.display='block';
+    document.getElementById('actions').style.display='flex';
+  }
+
+  function planText(){
+    var p=current;
+    function block(title,items){ return title+'\n'+items.map(function(s,i){return (i+1)+'. '+s;}).join('\n'); }
+    var vibe=(currentVibe!=='any'&&VIBE_TIP[currentVibe])?'\nVibe: '+VIBE_TIP[currentVibe]+'\n':'';
+    return 'MOCKUP PLAN — '+p.label+' | Just Start Creators Club'+vibe+'\n\n'+
+      block('📸 MOCKUP SCENES & STYLING',p.scenes)+'\n\n'+
+      block('🛠️ FREE TOOLS TO USE',p.tools)+'\n\n'+
+      block('🌿 STYLING PROPS',p.props)+'\n\n'+
+      block('💡 LIGHTING & PHOTO TIPS',p.light)+'\n\n'+
+      'Just Start. Perfect Not Required. 💛';
+  }
+
+  function toast(){
+    var t=document.getElementById('toast');
+    t.classList.add('show');
+    setTimeout(function(){t.classList.remove('show');},1800);
+  }
+
+  function copyPlan(){
+    var text=planText();
+    if(navigator.clipboard&&navigator.clipboard.writeText){
+      navigator.clipboard.writeText(text).then(toast,function(){fallbackCopy(text);});
+    }else{ fallbackCopy(text); }
+  }
+  function fallbackCopy(text){
+    var ta=document.createElement('textarea');
+    ta.value=text;ta.style.position='fixed';ta.style.opacity='0';
+    document.body.appendChild(ta);ta.select();
+    try{document.execCommand('copy');toast();}catch(e){}
+    document.body.removeChild(ta);
+  }
+
+  function reset(){
+    current=null;
+    document.getElementById('out').className='empty';
+    document.getElementById('out').style.marginTop='18px';
+    document.getElementById('out').innerHTML="No studio? No problem. A window, a phone, and a pretty surface is all you need. Let's plan it. 💛";
+    document.getElementById('more').style.display='none';
+    document.getElementById('actions').style.display='none';
+    document.getElementById('product').selectedIndex=0;
+    document.getElementById('vibe').selectedIndex=0;
+  }
+
+  document.getElementById('go').addEventListener('click',build);
+  document.getElementById('more').addEventListener('click',build);
+  document.getElementById('copy').addEventListener('click',copyPlan);
+  document.getElementById('reset').addEventListener('click',reset);
+</script>
+</body>
+</html>

@@ -1,0 +1,312 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Hashtag &amp; Keyword Finder — Just Start Creators Club</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;600;700&family=Lora:ital,wght@0,400;0,500;1,400&family=Quicksand:wght@400;500;600;700&display=swap" rel="stylesheet" />
+<style>
+  :root{
+    --blush:#E3A9A1;--blush-soft:#F4DAD6;--cream:#FBF6EF;--mint:#B9DDC9;
+    --lilac:#CDB9DE;--taupe:#BCA890;--gold:#C9A53D;--charcoal:#403B38;
+    --serif:'Playfair Display',Georgia,serif;--serif-body:'Lora',Georgia,serif;
+    --sans:'Quicksand',-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;
+    --radius:16px;--radius-lg:20px;
+    --shadow:0 6px 20px rgba(64,59,56,.08);--shadow-lg:0 12px 32px rgba(64,59,56,.12);
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{font-family:var(--sans);color:var(--charcoal);background:var(--cream);line-height:1.6;-webkit-font-smoothing:antialiased}
+  .wrap{max-width:620px;margin:0 auto;padding:20px 18px 56px}
+  .app-header{background:linear-gradient(135deg,var(--blush-soft) 0%,var(--lilac) 55%,var(--blush) 100%);border-radius:var(--radius-lg);padding:24px 22px;box-shadow:var(--shadow);text-align:center;position:relative;overflow:hidden}
+  .app-header::after{content:"";position:absolute;top:-40px;right:-40px;width:130px;height:130px;background:radial-gradient(circle,rgba(201,165,61,.35),transparent 70%)}
+  .wordmark{font-weight:700;letter-spacing:.12em;text-transform:uppercase;font-size:.68rem;color:var(--charcoal);opacity:.75}
+  .app-header h1{font-family:var(--serif);font-weight:700;font-size:1.7rem;margin:6px 0 2px}
+  .app-header .sub{font-family:var(--serif-body);font-style:italic;opacity:.82;font-size:.98rem}
+  .desc{text-align:center;font-family:var(--serif-body);opacity:.85;margin:18px 4px 8px}
+  .card{background:#fff;border-radius:var(--radius);padding:22px;box-shadow:var(--shadow);border:1px solid rgba(188,168,144,.18);margin-top:20px}
+  label{display:block;font-weight:600;font-size:.9rem;margin:12px 0 6px}
+  select,input{width:100%;font-family:var(--sans);font-size:1rem;color:var(--charcoal);padding:13px 15px;border:1.5px solid rgba(188,168,144,.45);border-radius:12px;background:#fff}
+  select:focus,input:focus{outline:none;border-color:var(--blush);box-shadow:0 0 0 3px var(--blush-soft)}
+  .btn{font-family:var(--sans);font-weight:600;font-size:1rem;border:none;cursor:pointer;padding:14px 24px;border-radius:999px;transition:transform .15s,box-shadow .15s;box-shadow:var(--shadow);width:100%}
+  .btn:hover{transform:translateY(-2px);box-shadow:var(--shadow-lg)}
+  .btn:active{transform:translateY(0)}
+  .btn-primary{background:var(--gold);color:#fff;margin-top:18px}
+  .btn-ghost{background:transparent;border:2px solid var(--taupe);color:var(--charcoal);box-shadow:none;margin-top:10px}
+  .result{margin-top:20px;background:linear-gradient(135deg,var(--cream),var(--blush-soft));border-radius:var(--radius);padding:24px 20px;border:1px solid rgba(188,168,144,.25)}
+  .result .tag{display:inline-block;background:var(--gold);color:#fff;font-weight:600;font-size:.72rem;letter-spacing:.08em;text-transform:uppercase;padding:5px 13px;border-radius:999px;margin-bottom:14px}
+  .empty{font-family:var(--serif-body);font-style:italic;opacity:.8;text-align:center;padding:8px 0}
+  .group{margin-bottom:18px}
+  .group:last-of-type{margin-bottom:0}
+  .group-head{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:8px}
+  .group-title{font-family:var(--serif);font-size:1.08rem;font-weight:600;display:flex;align-items:center;gap:8px}
+  .dot{width:10px;height:10px;border-radius:50%;display:inline-block;flex:none}
+  .dot.broad{background:var(--mint)}
+  .dot.medium{background:var(--lilac)}
+  .dot.niche{background:var(--blush)}
+  .dot.kw{background:var(--gold)}
+  .group-sub{font-size:.78rem;font-style:italic;font-family:var(--serif-body);opacity:.7;margin-bottom:8px}
+  .copy-mini{font-family:var(--sans);font-weight:600;font-size:.74rem;color:var(--charcoal);background:#fff;border:1.5px solid rgba(188,168,144,.5);border-radius:999px;padding:5px 12px;cursor:pointer;white-space:nowrap;transition:background .15s,border-color .15s}
+  .copy-mini:hover{border-color:var(--gold)}
+  .copy-mini.done{background:var(--mint);border-color:var(--mint)}
+  .tags{display:flex;flex-wrap:wrap;gap:7px}
+  .pill{background:#fff;border:1px solid rgba(188,168,144,.4);border-radius:999px;padding:6px 12px;font-size:.86rem;font-weight:500}
+  .pill.kw{font-family:var(--serif-body);font-style:italic;background:linear-gradient(135deg,#fff,var(--blush-soft));border-color:rgba(201,165,61,.4)}
+  .tip{margin-top:18px;background:var(--mint);border-radius:var(--radius);padding:14px 16px;font-size:.9rem;font-family:var(--serif-body)}
+  .tip strong{font-family:var(--sans);font-weight:600}
+  .app-footer{margin-top:38px;text-align:center;font-family:var(--serif-body);font-style:italic;opacity:.8;border-top:1px solid rgba(188,168,144,.3);padding-top:20px;font-size:.92rem}
+  .app-footer a{color:var(--gold);font-family:var(--sans);font-style:normal;font-weight:600;text-decoration:none}
+  @media (max-width:520px){.app-header h1{font-size:1.45rem}}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header class="app-header">
+    <div class="wordmark">Just Start Creators Club</div>
+    <h1>Hashtag &amp; Keyword Finder</h1>
+    <div class="sub">Reach-boosting hashtags and keywords for your posts</div>
+  </header>
+
+  <p class="desc">Tell me what your post is about, pick your platform, and I'll mix you a smart batch of hashtags plus a few caption keywords. 💛</p>
+
+  <div class="card">
+    <label for="topic">What's your post about?</label>
+    <input id="topic" type="text" placeholder="e.g. faith journaling, handmade candles, budget recipes" />
+
+    <label for="platform">Where are you posting?</label>
+    <select id="platform">
+      <option value="instagram">Instagram</option>
+      <option value="tiktok">TikTok</option>
+      <option value="pinterest">Pinterest</option>
+    </select>
+
+    <button class="btn btn-primary" id="go">Find My Hashtags</button>
+    <button class="btn btn-ghost" id="again" style="display:none">Generate More</button>
+    <button class="btn btn-ghost" id="reset" style="display:none">Start Over</button>
+
+    <div id="out" class="empty" style="margin-top:18px">Type in your topic above and let's get your post seen, lovely. No perfect wording required. 💛</div>
+  </div>
+
+  <footer class="app-footer">
+    Just Start. Perfect Not Required. 💛<br />
+    Just Start Creators Club
+  </footer>
+
+</div>
+
+<script>
+  /* curated modifier banks per platform — used to build hashtags around the user's topic */
+  var PLATFORMS = {
+    instagram:{
+      label:'Instagram',
+      broad:['love','daily','inspiration','community','vibes','aesthetic','life','reels'],
+      medium:['tips','ideas','journey','smallbusiness','lover','obsessed','life','everyday','guide','routine'],
+      niche:['forbeginners','athome','overcoming','onabudget','madewithlove','behindthescenes','that','ofinstagram','community','formoms','diy','realtalk'],
+      kwPrefix:['easy','beginner-friendly','simple','daily','best']
+    },
+    tiktok:{
+      label:'TikTok',
+      broad:['fyp','foryou','viral','trending','tiktok','foryoupage'],
+      medium:['tok','tips','hack','howto','tutorial','check','challenge','transformation','grwm'],
+      niche:['fortbeginners','forbeginners','toktips','communitytiktok','satisfying','asmr','smallbusinesscheck','dayinmylife','tutorialtiktok','relatable','realistic'],
+      kwPrefix:['how to','easy','quick','step by step','beginner']
+    },
+    pinterest:{
+      label:'Pinterest',
+      broad:['ideas','inspiration','diy','design','decor','aesthetic'],
+      medium:['tips','guide','planner','printable','inspo','ideasforbeginners','onabudget','checklist','tutorial','roundup'],
+      niche:['ideasforbeginners','forbeginners','stepbystep','athome','onabudget','minimalist','cozy','aestheticideas','formoms','simpleideas','freeprintable','2025ideas'],
+      kwPrefix:['best','easy','simple','beginner','step-by-step','aesthetic']
+    }
+  };
+
+  var KW_SUFFIX = ['ideas','for beginners','tips','at home','on a budget','that actually work','step by step','for moms','routine','guide'];
+
+  /* turn raw topic text into clean hashtag tokens */
+  function tokenize(topic){
+    var clean = topic.toLowerCase().replace(/[^a-z0-9 ]/g,' ').replace(/\s+/g,' ').trim();
+    if(!clean) return {words:[], compact:'', phrase:''};
+    var words = clean.split(' ').filter(function(w){return w.length>1;});
+    var compact = words.join('');               /* faithjournaling */
+    return {words:words, compact:compact, phrase:clean};
+  }
+
+  function cap(s){ return s.charAt(0).toUpperCase()+s.slice(1); }
+
+  /* shuffle helper (Fisher–Yates) */
+  function shuffle(a){
+    a=a.slice();
+    for(var i=a.length-1;i>0;i--){ var j=Math.floor(Math.random()*(i+1)); var t=a[i];a[i]=a[j];a[j]=t; }
+    return a;
+  }
+
+  /* pick n unique tags into a Set-backed list, avoiding dupes already used */
+  function take(candidates, n, used){
+    var out=[];
+    for(var i=0;i<candidates.length && out.length<n;i++){
+      var c=candidates[i];
+      if(c && c.length>2 && !used[c]){ used[c]=true; out.push(c); }
+    }
+    return out;
+  }
+
+  function build(topic, platform){
+    var P = PLATFORMS[platform];
+    var tk = tokenize(topic);
+    var used = {};
+
+    /* ---- BROAD / POPULAR ---- */
+    var broadCand = [];
+    /* a couple of clean topic-only tags */
+    if(tk.compact) broadCand.push(tk.compact);
+    if(tk.words.length>1) broadCand.push(tk.words[tk.words.length-1]); /* last word, often the category */
+    /* platform broad terms combined with topic */
+    shuffle(P.broad).forEach(function(b){
+      broadCand.push(b);
+      if(tk.compact) broadCand.push(tk.compact+b);
+    });
+    var broad = take(broadCand, 7, used);
+
+    /* ---- MEDIUM ---- */
+    var medCand = [];
+    shuffle(P.medium).forEach(function(m){
+      if(tk.compact) medCand.push(tk.compact+m);
+      if(tk.words.length>1) medCand.push(tk.words[0]+m);
+    });
+    shuffle(P.medium).forEach(function(m){ medCand.push(m); });
+    var medium = take(medCand, 9, used);
+
+    /* ---- NICHE / SPECIFIC ---- */
+    var nicheCand = [];
+    shuffle(P.niche).forEach(function(s){
+      if(tk.compact) nicheCand.push(tk.compact+s);
+    });
+    /* multi-word combos for specificity */
+    if(tk.words.length>1){
+      nicheCand.push(tk.words.join(''));
+      nicheCand.push(tk.words[0]+'tips');
+      nicheCand.push(tk.words[0]+'lover');
+    }
+    var niche = take(nicheCand, 9, used);
+
+    /* ---- KEYWORD PHRASES (SEO captions / Pinterest) ---- */
+    var kwCand = [];
+    var base = tk.phrase || 'your topic';
+    shuffle(P.kwPrefix).forEach(function(pre){ kwCand.push(pre+' '+base); });
+    shuffle(KW_SUFFIX).forEach(function(suf){ kwCand.push(base+' '+suf); });
+    var kwUsed={}; var keywords=[];
+    for(var i=0;i<kwCand.length && keywords.length<5;i++){
+      var k=kwCand[i].replace(/\s+/g,' ').trim();
+      if(k && !kwUsed[k]){ kwUsed[k]=true; keywords.push(k); }
+    }
+
+    return {broad:broad, medium:medium, niche:niche, keywords:keywords, platform:P.label};
+  }
+
+  function hashList(arr){ return arr.map(function(t){return '#'+t;}); }
+
+  function render(data){
+    var groups = [
+      {key:'broad', cls:'broad', title:'Broad &amp; Popular', sub:'High reach, lots of competition — a few of these widen your net.', tags:hashList(data.broad)},
+      {key:'medium', cls:'medium', title:'Medium Reach', sub:'The sweet spot — enough audience, less crowding.', tags:hashList(data.medium)},
+      {key:'niche', cls:'niche', title:'Niche &amp; Specific', sub:'Smaller, hungry audiences who really want your thing.', tags:hashList(data.niche)},
+      {key:'kw', cls:'kw', title:'Caption &amp; SEO Keywords', sub:'Work these phrases into captions, pins &amp; descriptions.', tags:data.keywords, kw:true}
+    ];
+
+    var html = '<div class="result"><span class="tag">'+data.platform+' Mix</span>';
+    groups.forEach(function(g,gi){
+      if(!g.tags.length) return;
+      var pills = g.tags.map(function(t){
+        return '<span class="pill'+(g.kw?' kw':'')+'">'+t+'</span>';
+      }).join('');
+      var copyVal = g.tags.join(g.kw ? ', ' : ' ');
+      html += '<div class="group">'
+        + '<div class="group-head">'
+        +   '<span class="group-title"><span class="dot '+g.cls+'"></span>'+g.title+'</span>'
+        +   '<button class="copy-mini" data-copy="'+encodeURIComponent(copyVal)+'">Copy</button>'
+        + '</div>'
+        + '<div class="group-sub">'+g.sub+'</div>'
+        + '<div class="tags">'+pills+'</div>'
+        + '</div>';
+    });
+
+    /* all hashtags (not keywords) for the main copy button */
+    var allTags = hashList(data.broad.concat(data.medium, data.niche)).join(' ');
+    html += '<button class="btn btn-primary" data-copy-all="'+encodeURIComponent(allTags)+'" style="margin-top:6px">Copy All Hashtags</button>';
+    html += '<div class="tip"><strong>Craft Diva tip:</strong> Mix all three tiers in one post — a couple of broad, several medium, and plenty of niche. That blend gets you seen <em>and</em> found by the right people. 💛</div>';
+    html += '</div>';
+
+    var out=document.getElementById('out');
+    out.className='';
+    out.innerHTML=html;
+
+    /* wire per-group copy buttons */
+    Array.prototype.forEach.call(out.querySelectorAll('.copy-mini'),function(btn){
+      btn.addEventListener('click',function(){
+        copyText(decodeURIComponent(btn.getAttribute('data-copy')));
+        btn.classList.add('done'); btn.textContent='Copied! 💛';
+        setTimeout(function(){ btn.classList.remove('done'); btn.textContent='Copy'; },1600);
+      });
+    });
+    /* wire copy-all */
+    var allBtn=out.querySelector('[data-copy-all]');
+    if(allBtn){
+      allBtn.addEventListener('click',function(){
+        copyText(decodeURIComponent(allBtn.getAttribute('data-copy-all')));
+        var orig=allBtn.textContent;
+        allBtn.textContent='Copied! 💛';
+        setTimeout(function(){ allBtn.textContent=orig; },1600);
+      });
+    }
+
+    document.getElementById('again').style.display='block';
+    document.getElementById('reset').style.display='block';
+  }
+
+  function copyText(text){
+    if(navigator.clipboard && navigator.clipboard.writeText){
+      navigator.clipboard.writeText(text).catch(function(){ fallbackCopy(text); });
+    } else { fallbackCopy(text); }
+  }
+  function fallbackCopy(text){
+    var ta=document.createElement('textarea');
+    ta.value=text; ta.style.position='fixed'; ta.style.opacity='0';
+    document.body.appendChild(ta); ta.focus(); ta.select();
+    try{ document.execCommand('copy'); }catch(e){}
+    document.body.removeChild(ta);
+  }
+
+  function generate(){
+    var topic=document.getElementById('topic').value.trim();
+    var platform=document.getElementById('platform').value;
+    if(!topic){
+      var out=document.getElementById('out');
+      out.className='empty';
+      out.innerHTML='Pop a topic in the box first, lovely — even one word works. ✨';
+      document.getElementById('again').style.display='none';
+      document.getElementById('reset').style.display='none';
+      return;
+    }
+    render(build(topic, platform));
+  }
+
+  function reset(){
+    document.getElementById('topic').value='';
+    document.getElementById('platform').value='instagram';
+    var out=document.getElementById('out');
+    out.className='empty';
+    out.innerHTML='Type in your topic above and let’s get your post seen, lovely. No perfect wording required. 💛';
+    document.getElementById('again').style.display='none';
+    document.getElementById('reset').style.display='none';
+    document.getElementById('topic').focus();
+  }
+
+  document.getElementById('go').addEventListener('click',generate);
+  document.getElementById('again').addEventListener('click',generate);
+  document.getElementById('reset').addEventListener('click',reset);
+  document.getElementById('topic').addEventListener('keydown',function(e){ if(e.key==='Enter'){ generate(); } });
+</script>
+</body>
+</html>

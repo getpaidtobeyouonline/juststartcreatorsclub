@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>First Product Finder — Just Start Creators Club</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;600;700&family=Lora:ital,wght@0,400;0,500;1,400&family=Quicksand:wght@400;500;600;700&display=swap" rel="stylesheet" />
+<style>
+  :root{
+    --blush:#E3A9A1;--blush-soft:#F4DAD6;--cream:#FBF6EF;--mint:#B9DDC9;
+    --lilac:#CDB9DE;--taupe:#BCA890;--gold:#C9A53D;--charcoal:#403B38;
+    --serif:'Playfair Display',Georgia,serif;--serif-body:'Lora',Georgia,serif;
+    --sans:'Quicksand',-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;
+    --radius:16px;--radius-lg:20px;
+    --shadow:0 6px 20px rgba(64,59,56,.08);--shadow-lg:0 12px 32px rgba(64,59,56,.12);
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{font-family:var(--sans);color:var(--charcoal);background:var(--cream);line-height:1.6;-webkit-font-smoothing:antialiased}
+  .wrap{max-width:620px;margin:0 auto;padding:20px 18px 56px}
+  .app-header{background:linear-gradient(135deg,var(--blush-soft) 0%,var(--lilac) 55%,var(--blush) 100%);border-radius:var(--radius-lg);padding:24px 22px;box-shadow:var(--shadow);text-align:center;position:relative;overflow:hidden}
+  .app-header::after{content:"";position:absolute;top:-40px;right:-40px;width:130px;height:130px;background:radial-gradient(circle,rgba(201,165,61,.35),transparent 70%)}
+  .wordmark{font-weight:700;letter-spacing:.12em;text-transform:uppercase;font-size:.68rem;color:var(--charcoal);opacity:.75}
+  .app-header h1{font-family:var(--serif);font-weight:700;font-size:1.7rem;margin:6px 0 2px}
+  .app-header .sub{font-family:var(--serif-body);font-style:italic;opacity:.82;font-size:.98rem}
+  .desc{text-align:center;font-family:var(--serif-body);opacity:.85;margin:18px 4px 8px}
+  .card{background:#fff;border-radius:var(--radius);padding:22px;box-shadow:var(--shadow);border:1px solid rgba(188,168,144,.18);margin-top:20px}
+  label{display:block;font-weight:600;font-size:.9rem;margin:12px 0 6px}
+  select,input{width:100%;font-family:var(--sans);font-size:1rem;color:var(--charcoal);padding:13px 15px;border:1.5px solid rgba(188,168,144,.45);border-radius:12px;background:#fff}
+  select:focus,input:focus{outline:none;border-color:var(--blush);box-shadow:0 0 0 3px var(--blush-soft)}
+  .btn{font-family:var(--sans);font-weight:600;font-size:1rem;border:none;cursor:pointer;padding:14px 24px;border-radius:999px;transition:transform .15s,box-shadow .15s;box-shadow:var(--shadow);width:100%}
+  .btn:hover{transform:translateY(-2px);box-shadow:var(--shadow-lg)}
+  .btn:active{transform:translateY(0)}
+  .btn-primary{background:var(--gold);color:#fff;margin-top:18px}
+  .btn-ghost{background:transparent;border:2px solid var(--taupe);color:var(--charcoal);box-shadow:none;margin-top:10px}
+  .result{margin-top:20px;background:linear-gradient(135deg,var(--cream),var(--blush-soft));border-radius:var(--radius);padding:24px;text-align:center;border:1px solid rgba(188,168,144,.25)}
+  .result .tag{display:inline-block;background:var(--gold);color:#fff;font-weight:600;font-size:.72rem;letter-spacing:.08em;text-transform:uppercase;padding:5px 13px;border-radius:999px;margin-bottom:12px}
+  .result .emoji{font-size:2.1rem;line-height:1;display:block;margin-bottom:6px}
+  .result h2{font-family:var(--serif);font-size:1.45rem;margin-bottom:8px}
+  .result p{font-family:var(--serif-body);opacity:.9}
+  .result .why{margin-top:12px;font-size:.92rem;opacity:.88}
+  .result .step{margin-top:16px;background:#fff;border-radius:12px;padding:14px 16px;border:1px solid rgba(188,168,144,.25);text-align:left}
+  .result .step strong{display:block;font-family:var(--sans);font-size:.72rem;letter-spacing:.08em;text-transform:uppercase;color:var(--gold);margin-bottom:4px}
+  .result .step span{font-family:var(--serif-body);font-size:.95rem}
+  .empty{font-family:var(--serif-body);font-style:italic;opacity:.8;text-align:center;padding:8px 0}
+  .app-footer{margin-top:38px;text-align:center;font-family:var(--serif-body);font-style:italic;opacity:.8;border-top:1px solid rgba(188,168,144,.3);padding-top:20px;font-size:.92rem}
+  .app-footer a{color:var(--gold);font-family:var(--sans);font-style:normal;font-weight:600;text-decoration:none}
+  @media (max-width:520px){.app-header h1{font-size:1.45rem}}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header class="app-header">
+    <div class="wordmark">Just Start Creators Club</div>
+    <h1>First Product Finder</h1>
+    <div class="sub">Find the perfect first thing to create — no overthinking required</div>
+  </header>
+
+  <p class="desc">Answer a few friendly questions and discover the perfect first product to create. 💛</p>
+
+  <div class="card">
+    <label for="enjoy">What do you most enjoy making?</label>
+    <select id="enjoy">
+      <option value="visual">Pretty, visual things (layouts, designs)</option>
+      <option value="words">Sharing words, advice or stories</option>
+      <option value="organise">Organising &amp; planning life</option>
+      <option value="teach">Teaching what I know</option>
+      <option value="art">Drawing, painting or making art</option>
+    </select>
+
+    <label for="time">How much time do you have to start?</label>
+    <select id="time">
+      <option value="tiny">Just a little — an hour here and there</option>
+      <option value="some" selected>A few evenings this week</option>
+      <option value="lots">I'm ready to dive in</option>
+    </select>
+
+    <label for="style">When you sit down to create, you'd rather…</label>
+    <select id="style">
+      <option value="design">Design &amp; make it look beautiful</option>
+      <option value="write">Write &amp; put my thoughts on the page</option>
+      <option value="mix">A little of both</option>
+    </select>
+
+    <label for="easy">What feels EASIEST to start right now?</label>
+    <select id="easy">
+      <option value="template">Making a template others can reuse</option>
+      <option value="onefile">Filling in one simple document</option>
+      <option value="list">Writing a list or steps</option>
+      <option value="record">Talking or recording what I know</option>
+      <option value="create">Just creating something pretty</option>
+    </select>
+
+    <label for="goal">Mostly, you want your first product to…</label>
+    <select id="goal">
+      <option value="fast">Be done FAST so I feel the win</option>
+      <option value="value">Really help someone solve a problem</option>
+      <option value="express">Let me express my creativity</option>
+    </select>
+
+    <button class="btn btn-primary" id="go">Find My First Product</button>
+    <button class="btn btn-ghost" id="again" style="display:none">Show Me Another Match</button>
+    <button class="btn btn-ghost" id="reset" style="display:none">Start Over</button>
+
+    <div id="out" class="empty" style="margin-top:18px">Take a breath — you're closer than you think. Let's start. 💛</div>
+  </div>
+
+  <footer class="app-footer">
+    Just Start. Perfect Not Required. 💛<br />
+    <a href="#">Join the Club</a>
+  </footer>
+
+</div>
+
+<script>
+  /* Each product: emoji, name, why (warm), first step */
+  var PRODUCTS = {
+    planner:{emoji:"🗓️",name:"Printable Planner",
+      why:"You love bringing order to the chaos, lovely — and a planner turns that gift into something people happily pay for. It's one of the simplest, most-loved first products out there.",
+      step:"Open Canva and lay out ONE page — a daily or weekly planner. Just one. That single page is your product's heart."},
+    ebook:{emoji:"📖",name:"Ebook / Mini Guide",
+      why:"You've got wisdom and words in you, and people are searching for exactly what you know. A short guide (even 8–12 pages) lets you share it in a way that helps — and sells.",
+      step:"Write a 5-bullet outline of the 5 things someone needs to know about your topic. Each bullet becomes a page."},
+    canva:{emoji:"🎨",name:"Canva Template Pack",
+      why:"You're a natural at making things look good, and creators everywhere need beautiful templates they can reuse. This plays straight to your strength — design once, sell forever.",
+      step:"Create one Instagram or social template in Canva. Make it pretty and editable — that's template #1 of your pack."},
+    checklist:{emoji:"✅",name:"Checklist / Cheat Sheet",
+      why:"Quick, clear, and SO satisfying to finish — a checklist is the fastest first win there is. People adore a shortcut, and you can make this today.",
+      step:"List the exact steps you'd give a friend to do one thing well. That list, tidied up, is your product."},
+    minicourse:{emoji:"🎓",name:"Mini-Course",
+      why:"You light up when you teach — and a tiny course (3–5 short lessons) lets you do that at scale. It feels big, but starting is just sharing what you already know.",
+      step:"Write the titles of 3 short lessons. Just the titles. You've now sketched your whole course."},
+    art:{emoji:"🖼️",name:"Digital Art / Wall Print",
+      why:"Your creativity wants to be SEEN, and a printable wall print lets it shine in people's homes. It's pure expression — and a gorgeous, easy first product.",
+      step:"Create one square design with a phrase or pattern you love. That's your first print, ready to share."},
+    journal:{emoji:"📓",name:"Guided Journal",
+      why:"You blend heart and structure beautifully — a guided journal with gentle prompts helps people reflect, and it's deeply meaningful to make. A truly lovely first creation.",
+      step:"Write 7 journal prompts (one per day of the week). That little set is the soul of your journal."}
+  };
+
+  /* Score each product from the answers, then pick the top matches */
+  function score(a){
+    var s={planner:0,ebook:0,canva:0,checklist:0,minicourse:0,art:0,journal:0};
+
+    /* enjoy */
+    if(a.enjoy==='visual'){s.canva+=3;s.planner+=2;s.art+=1;}
+    if(a.enjoy==='words'){s.ebook+=3;s.journal+=2;s.checklist+=1;}
+    if(a.enjoy==='organise'){s.planner+=3;s.checklist+=2;s.journal+=1;}
+    if(a.enjoy==='teach'){s.minicourse+=3;s.ebook+=2;s.checklist+=1;}
+    if(a.enjoy==='art'){s.art+=3;s.canva+=2;s.journal+=1;}
+
+    /* time */
+    if(a.time==='tiny'){s.checklist+=2;s.art+=2;s.planner+=1;}
+    if(a.time==='some'){s.canva+=1;s.planner+=1;s.journal+=1;s.ebook+=1;}
+    if(a.time==='lots'){s.minicourse+=2;s.ebook+=2;}
+
+    /* style */
+    if(a.style==='design'){s.canva+=2;s.art+=2;s.planner+=1;}
+    if(a.style==='write'){s.ebook+=2;s.checklist+=1;s.journal+=1;}
+    if(a.style==='mix'){s.planner+=1;s.journal+=2;s.minicourse+=1;}
+
+    /* easy */
+    if(a.easy==='template'){s.canva+=3;s.planner+=1;}
+    if(a.easy==='onefile'){s.journal+=2;s.planner+=2;s.ebook+=1;}
+    if(a.easy==='list'){s.checklist+=3;s.planner+=1;}
+    if(a.easy==='record'){s.minicourse+=3;s.ebook+=1;}
+    if(a.easy==='create'){s.art+=3;s.canva+=1;}
+
+    /* goal */
+    if(a.goal==='fast'){s.checklist+=2;s.art+=2;s.canva+=1;}
+    if(a.goal==='value'){s.ebook+=2;s.minicourse+=2;s.planner+=1;s.checklist+=1;}
+    if(a.goal==='express'){s.art+=2;s.journal+=2;s.canva+=1;}
+
+    return s;
+  }
+
+  function ranked(a){
+    var s=score(a);
+    var arr=[];
+    for(var k in s){ if(s.hasOwnProperty(k)){ arr.push([k,s[k]]); } }
+    /* stable shuffle of ties: tiny random jitter so "another match" feels fresh but stays sensible */
+    arr.sort(function(x,y){ return (y[1]+Math.random()*0.4) - (x[1]+Math.random()*0.4); });
+    return arr.map(function(p){ return p[0]; });
+  }
+
+  function answers(){
+    return {
+      enjoy:document.getElementById('enjoy').value,
+      time:document.getElementById('time').value,
+      style:document.getElementById('style').value,
+      easy:document.getElementById('easy').value,
+      goal:document.getElementById('goal').value
+    };
+  }
+
+  var order=[], pos=0;
+
+  function render(key,isAlt){
+    var p=PRODUCTS[key];
+    document.getElementById('out').className='';
+    document.getElementById('out').innerHTML=
+      '<div class="result">'+
+        '<span class="tag">'+(isAlt?'Another Match':'Your First Product')+'</span>'+
+        '<span class="emoji">'+p.emoji+'</span>'+
+        '<h2>'+p.name+'</h2>'+
+        '<p class="why">'+p.why+'</p>'+
+        '<div class="step"><strong>Your tiny first step</strong><span>'+p.step+'</span></div>'+
+      '</div>';
+    document.getElementById('again').style.display='block';
+    document.getElementById('reset').style.display='block';
+    save(key);
+  }
+
+  function find(){
+    order=ranked(answers());
+    pos=0;
+    render(order[pos],false);
+  }
+
+  function another(){
+    if(!order.length){ find(); return; }
+    pos=(pos+1)%order.length;
+    render(order[pos], pos!==0);
+  }
+
+  function reset(){
+    order=[]; pos=0;
+    document.getElementById('out').className='empty';
+    document.getElementById('out').innerHTML="Take a breath — you're closer than you think. Let's start. 💛";
+    document.getElementById('again').style.display='none';
+    document.getElementById('reset').style.display='none';
+    try{ localStorage.removeItem('jscc_first_product'); }catch(e){}
+  }
+
+  function save(key){
+    try{ localStorage.setItem('jscc_first_product',JSON.stringify({last:key,t:Date.now()})); }catch(e){}
+  }
+
+  document.getElementById('go').addEventListener('click',find);
+  document.getElementById('again').addEventListener('click',another);
+  document.getElementById('reset').addEventListener('click',reset);
+</script>
+</body>
+</html>

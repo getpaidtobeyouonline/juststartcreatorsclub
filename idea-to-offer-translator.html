@@ -1,0 +1,278 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Idea-to-Offer Translator — Just Start Creators Club</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;600;700&family=Lora:ital,wght@0,400;0,500;1,400&family=Quicksand:wght@400;500;600;700&display=swap" rel="stylesheet" />
+<style>
+  :root{
+    --blush:#E3A9A1;--blush-soft:#F4DAD6;--cream:#FBF6EF;--mint:#B9DDC9;
+    --lilac:#CDB9DE;--taupe:#BCA890;--gold:#C9A53D;--charcoal:#403B38;
+    --serif:'Playfair Display',Georgia,serif;--serif-body:'Lora',Georgia,serif;
+    --sans:'Quicksand',-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;
+    --radius:16px;--radius-lg:20px;
+    --shadow:0 6px 20px rgba(64,59,56,.08);--shadow-lg:0 12px 32px rgba(64,59,56,.12);
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{font-family:var(--sans);color:var(--charcoal);background:var(--cream);line-height:1.6;-webkit-font-smoothing:antialiased}
+  .wrap{max-width:620px;margin:0 auto;padding:20px 18px 56px}
+  .app-header{background:linear-gradient(135deg,var(--blush-soft) 0%,var(--lilac) 55%,var(--blush) 100%);border-radius:var(--radius-lg);padding:24px 22px;box-shadow:var(--shadow);text-align:center;position:relative;overflow:hidden}
+  .app-header::after{content:"";position:absolute;top:-40px;right:-40px;width:130px;height:130px;background:radial-gradient(circle,rgba(201,165,61,.35),transparent 70%)}
+  .wordmark{font-weight:700;letter-spacing:.12em;text-transform:uppercase;font-size:.68rem;color:var(--charcoal);opacity:.75}
+  .app-header h1{font-family:var(--serif);font-weight:700;font-size:1.7rem;margin:6px 0 2px}
+  .app-header .sub{font-family:var(--serif-body);font-style:italic;opacity:.82;font-size:.98rem}
+  .desc{text-align:center;font-family:var(--serif-body);opacity:.85;margin:18px 4px 8px}
+  .card{background:#fff;border-radius:var(--radius);padding:22px;box-shadow:var(--shadow);border:1px solid rgba(188,168,144,.18);margin-top:20px}
+  label{display:block;font-weight:600;font-size:.9rem;margin:12px 0 6px}
+  .hint{font-weight:400;font-size:.8rem;opacity:.7;font-family:var(--serif-body);font-style:italic}
+  select,input{width:100%;font-family:var(--sans);font-size:1rem;color:var(--charcoal);padding:13px 15px;border:1.5px solid rgba(188,168,144,.45);border-radius:12px;background:#fff}
+  select:focus,input:focus{outline:none;border-color:var(--blush);box-shadow:0 0 0 3px var(--blush-soft)}
+  .btn{font-family:var(--sans);font-weight:600;font-size:1rem;border:none;cursor:pointer;padding:14px 24px;border-radius:999px;transition:transform .15s,box-shadow .15s;box-shadow:var(--shadow);width:100%}
+  .btn:hover{transform:translateY(-2px);box-shadow:var(--shadow-lg)}
+  .btn:active{transform:translateY(0)}
+  .btn-primary{background:var(--gold);color:#fff;margin-top:18px}
+  .btn-ghost{background:transparent;border:2px solid var(--taupe);color:var(--charcoal);box-shadow:none;margin-top:10px}
+  .result{margin-top:20px;background:linear-gradient(135deg,var(--cream),var(--blush-soft));border-radius:var(--radius);padding:24px;border:1px solid rgba(188,168,144,.25)}
+  .result .tag{display:inline-block;background:var(--gold);color:#fff;font-weight:600;font-size:.72rem;letter-spacing:.08em;text-transform:uppercase;padding:5px 13px;border-radius:999px;margin-bottom:14px}
+  .result .block{margin-bottom:18px}
+  .result .block:last-child{margin-bottom:0}
+  .result .klabel{font-family:var(--sans);font-weight:700;font-size:.72rem;letter-spacing:.07em;text-transform:uppercase;color:var(--taupe);margin-bottom:5px}
+  .result h2{font-family:var(--serif);font-size:1.45rem;line-height:1.25}
+  .result .promise{font-family:var(--serif-body);font-size:1.12rem;font-style:italic;opacity:.92}
+  .result ul{list-style:none;padding:0;margin:0}
+  .result li{font-family:var(--serif-body);padding:6px 0 6px 26px;position:relative}
+  .result li::before{content:"💛";position:absolute;left:0;top:5px;font-size:.95rem}
+  .result .price{font-family:var(--serif);font-size:1.3rem;color:var(--gold);font-weight:700}
+  .result .price small{font-family:var(--serif-body);font-size:.85rem;color:var(--charcoal);opacity:.7;font-weight:400;font-style:italic;display:block;margin-top:2px}
+  .empty{font-family:var(--serif-body);font-style:italic;opacity:.8;text-align:center;padding:8px 0}
+  .toast{text-align:center;margin-top:14px;font-size:.92rem;font-weight:600;color:var(--gold);min-height:20px}
+  .app-footer{margin-top:38px;text-align:center;font-family:var(--serif-body);font-style:italic;opacity:.8;border-top:1px solid rgba(188,168,144,.3);padding-top:20px;font-size:.92rem}
+  .app-footer a{color:var(--gold);font-family:var(--sans);font-style:normal;font-weight:600;text-decoration:none}
+  @media (max-width:520px){.app-header h1{font-size:1.45rem}}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header class="app-header">
+    <div class="wordmark">Just Start Creators Club</div>
+    <h1>Idea-to-Offer Translator</h1>
+    <div class="sub">Turn a vague idea into a clear, sellable offer</div>
+  </header>
+
+  <p class="desc">Tell me about your idea in plain words. I'll translate it into an offer you can actually put out into the world. 💛</p>
+
+  <div class="card">
+    <label for="idea">What's your rough idea? <span class="hint">(don't overthink it)</span></label>
+    <input id="idea" type="text" placeholder="e.g. a planner that helps moms meal prep" />
+
+    <label for="audience">Who is it for?</label>
+    <input id="audience" type="text" placeholder="e.g. busy Christian moms" />
+
+    <label for="problem">What's the main problem it solves?</label>
+    <input id="problem" type="text" placeholder="e.g. they feel overwhelmed at dinnertime" />
+
+    <label for="format">What format is it?</label>
+    <select id="format">
+      <option value="">Pick a format…</option>
+      <option value="printable">Printable / PDF</option>
+      <option value="ebook">eBook / guide</option>
+      <option value="template">Canva template</option>
+      <option value="workbook">Workbook / journal</option>
+      <option value="course">Mini-course / video</option>
+      <option value="checklist">Checklist / cheat sheet</option>
+      <option value="planner">Planner / tracker</option>
+      <option value="membership">Membership / community</option>
+      <option value="coaching">1:1 coaching / service</option>
+    </select>
+
+    <button class="btn btn-primary" id="go">Translate My Idea ✨</button>
+    <button class="btn btn-ghost" id="copy" style="display:none">Copy My Offer 💛</button>
+    <button class="btn btn-ghost" id="reset" style="display:none">Start Over</button>
+
+    <div id="out" class="empty" style="margin-top:18px">Your idea is enough to begin with — let's give it words. Fill in the blanks above and hit translate. 💛</div>
+    <div class="toast" id="toast"></div>
+  </div>
+
+  <footer class="app-footer">
+    Just Start. Perfect Not Required. 💛<br />
+    <a href="#">Join the Club</a>
+  </footer>
+
+</div>
+
+<script>
+  var FORMATS = {
+    printable:{noun:"printable",phrase:"a done-for-you printable",verb:"print and use today"},
+    ebook:{noun:"guide",phrase:"a simple step-by-step guide",verb:"follow at your own pace"},
+    template:{noun:"template",phrase:"a ready-to-edit Canva template",verb:"customize in minutes"},
+    workbook:{noun:"workbook",phrase:"a guided workbook",verb:"work through page by page"},
+    course:{noun:"mini-course",phrase:"a short, friendly mini-course",verb:"watch and follow along"},
+    checklist:{noun:"checklist",phrase:"a no-fluff checklist",verb:"check off and stay on track"},
+    planner:{noun:"planner",phrase:"a beautiful planner",verb:"plan with zero overwhelm"},
+    membership:{noun:"membership",phrase:"a warm little membership",verb:"get support every step"},
+    coaching:{noun:"coaching",phrase:"personal coaching",verb:"get guided one-on-one"}
+  };
+
+  /* suggested price ranges by format (USD) */
+  var PRICES = {
+    printable:["$7","$17","start small and irresistible"],
+    ebook:["$12","$27","priced for an easy yes"],
+    template:["$15","$37","people pay for time saved"],
+    workbook:["$17","$39","guided work is worth more"],
+    course:["$27","$97","teaching commands a premium"],
+    checklist:["$5","$12","a perfect low-cost entry offer"],
+    planner:["$12","$29","pretty + useful sells well"],
+    membership:["$15","$47","per month, recurring income"],
+    coaching:["$97","$297","your time is the value here"]
+  };
+
+  function clean(s){ return (s||"").trim().replace(/\s+/g," "); }
+  function lower(s){ return clean(s).toLowerCase(); }
+  function cap(s){ s=clean(s); return s ? s.charAt(0).toUpperCase()+s.slice(1) : s; }
+
+  /* build a name suggestion from the idea + audience */
+  function offerName(idea,audience,fmt){
+    var f=FORMATS[fmt]||{noun:"offer"};
+    var core=cap(idea);
+    /* trim trailing "for ..." so we don't double up */
+    core=core.replace(/\s+for\s+.*$/i,"");
+    var aud=clean(audience);
+    var noun=f.noun.charAt(0).toUpperCase()+f.noun.slice(1);
+    if(aud){
+      return "The "+core+" "+noun+" for "+cap(aud).replace(/^The\s+/i,"");
+    }
+    return "The "+core+" "+noun;
+  }
+
+  function benefits(idea,audience,problem,fmt){
+    var f=FORMATS[fmt]||{verb:"get started"};
+    var p=lower(problem)||"feeling stuck";
+    var aud=lower(audience)||"you";
+    return [
+      "Finally move past "+p+" — without the overwhelm.",
+      "Made for "+aud+", so it actually fits your real life.",
+      "Easy to "+f.verb+" — no tech headaches, no perfectionism."
+    ];
+  }
+
+  var current="";
+
+  function build(){
+    var idea=clean(document.getElementById('idea').value);
+    var audience=clean(document.getElementById('audience').value);
+    var problem=clean(document.getElementById('problem').value);
+    var fmt=document.getElementById('format').value;
+
+    if(!idea || !audience || !problem || !fmt){
+      document.getElementById('out').className='empty';
+      document.getElementById('out').innerHTML='Let’s fill in all four boxes first, love — that’s how we get an offer that truly fits. 💛';
+      document.getElementById('toast').textContent='';
+      return;
+    }
+
+    var f=FORMATS[fmt];
+    var name=offerName(idea,audience,fmt);
+    var promise="I help "+lower(audience)+" "+overcome(problem)+" with "+f.phrase+" — without "+pain(problem)+".";
+    var bens=benefits(idea,audience,problem,fmt);
+    var pr=PRICES[fmt];
+
+    document.getElementById('out').className='';
+    document.getElementById('out').innerHTML=
+      '<div class="result">'+
+        '<span class="tag">Your Offer, Translated</span>'+
+        '<div class="block"><div class="klabel">Offer Name</div><h2>'+esc(name)+'</h2></div>'+
+        '<div class="block"><div class="klabel">Your One-Sentence Promise</div><p class="promise">“'+esc(promise)+'”</p></div>'+
+        '<div class="block"><div class="klabel">Why They’ll Love It</div><ul><li>'+esc(bens[0])+'</li><li>'+esc(bens[1])+'</li><li>'+esc(bens[2])+'</li></ul></div>'+
+        '<div class="block"><div class="klabel">Suggested Price</div><p class="price">'+pr[0]+' – '+pr[1]+'<small>'+pr[2]+'</small></p></div>'+
+      '</div>';
+
+    /* plain-text version for copying */
+    current=
+      "OFFER NAME\n"+name+"\n\n"+
+      "MY PROMISE\n“"+promise+"”\n\n"+
+      "WHY THEY’LL LOVE IT\n• "+bens[0]+"\n• "+bens[1]+"\n• "+bens[2]+"\n\n"+
+      "SUGGESTED PRICE\n"+pr[0]+" – "+pr[1]+" ("+pr[2]+")\n\n"+
+      "— Made with the Idea-to-Offer Translator · Just Start Creators Club 💛";
+
+    document.getElementById('copy').style.display='block';
+    document.getElementById('reset').style.display='block';
+    document.getElementById('toast').textContent='';
+  }
+
+  /* turn a problem into an outcome phrase */
+  function overcome(problem){
+    var p=lower(problem);
+    p=p.replace(/^(they|i|we|you)\s+/,"");
+    p=p.replace(/^(feel|feels|are|is)\s+/,"feel less ");
+    if(/\boverwhelm/.test(p)) return "feel calm and in control";
+    if(/\bstuck|stick/.test(p)) return "get unstuck and moving";
+    if(/\bconfus/.test(p)) return "get clear and confident";
+    if(/\btime|busy\b/.test(p)) return "save time and breathe easier";
+    if(/\bmoney|broke|budget/.test(p)) return "stretch their money further";
+    return "finally "+(p.indexOf("feel less")===0?"":"")+("solve "+stripped(problem));
+  }
+
+  function pain(problem){
+    var p=lower(problem);
+    p=p.replace(/^(they|i|we|you)\s+/,"");
+    if(/\boverwhelm/.test(p)) return "the overwhelm";
+    if(/\bstuck/.test(p)) return "the second-guessing";
+    if(/\bconfus/.test(p)) return "the confusion";
+    if(/\btime|busy\b/.test(p)) return "wasting hours";
+    if(/\bmoney|broke|budget/.test(p)) return "overspending";
+    return "the stress of "+stripped(problem);
+  }
+
+  function stripped(problem){
+    var p=lower(problem);
+    p=p.replace(/^(they|i|we|you)\s+/,"");
+    p=p.replace(/^(feel|feels|are|is)\s+/,"");
+    return p;
+  }
+
+  function esc(s){
+    return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;");
+  }
+
+  function copyOffer(){
+    if(!current) return;
+    var done=function(){
+      document.getElementById('toast').textContent='Copied! 💛';
+      setTimeout(function(){document.getElementById('toast').textContent='';},2200);
+    };
+    if(navigator.clipboard && navigator.clipboard.writeText){
+      navigator.clipboard.writeText(current).then(done,fallback);
+    } else { fallback(); }
+    function fallback(){
+      var ta=document.createElement('textarea');
+      ta.value=current; ta.style.position='fixed'; ta.style.opacity='0';
+      document.body.appendChild(ta); ta.select();
+      try{ document.execCommand('copy'); done(); }catch(e){}
+      document.body.removeChild(ta);
+    }
+  }
+
+  function reset(){
+    document.getElementById('idea').value='';
+    document.getElementById('audience').value='';
+    document.getElementById('problem').value='';
+    document.getElementById('format').value='';
+    current='';
+    document.getElementById('out').className='empty';
+    document.getElementById('out').innerHTML='Fresh start, fresh idea. What are we translating next? 💛';
+    document.getElementById('copy').style.display='none';
+    document.getElementById('reset').style.display='none';
+    document.getElementById('toast').textContent='';
+    document.getElementById('idea').focus();
+  }
+
+  document.getElementById('go').addEventListener('click',build);
+  document.getElementById('copy').addEventListener('click',copyOffer);
+  document.getElementById('reset').addEventListener('click',reset);
+</script>
+</body>
+</html>

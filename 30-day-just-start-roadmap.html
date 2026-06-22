@@ -1,0 +1,253 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>30-Day Just Start Roadmap — Just Start Creators Club</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;600;700&family=Lora:ital,wght@0,400;0,500;1,400&family=Quicksand:wght@400;500;600;700&display=swap" rel="stylesheet" />
+<style>
+  :root{
+    --blush:#E3A9A1;--blush-soft:#F4DAD6;--cream:#FBF6EF;--mint:#B9DDC9;
+    --lilac:#CDB9DE;--taupe:#BCA890;--gold:#C9A53D;--charcoal:#403B38;
+    --serif:'Playfair Display',Georgia,serif;--serif-body:'Lora',Georgia,serif;
+    --sans:'Quicksand',-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;
+    --radius:16px;--radius-lg:20px;
+    --shadow:0 6px 20px rgba(64,59,56,.08);--shadow-lg:0 12px 32px rgba(64,59,56,.12);
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{font-family:var(--sans);color:var(--charcoal);background:var(--cream);line-height:1.6;-webkit-font-smoothing:antialiased}
+  .wrap{max-width:620px;margin:0 auto;padding:20px 18px 56px}
+  .app-header{background:linear-gradient(135deg,var(--blush-soft) 0%,var(--lilac) 55%,var(--blush) 100%);border-radius:var(--radius-lg);padding:24px 22px;box-shadow:var(--shadow);text-align:center;position:relative;overflow:hidden}
+  .app-header::after{content:"";position:absolute;top:-40px;right:-40px;width:130px;height:130px;background:radial-gradient(circle,rgba(201,165,61,.35),transparent 70%)}
+  .wordmark{font-weight:700;letter-spacing:.12em;text-transform:uppercase;font-size:.68rem;color:var(--charcoal);opacity:.75}
+  .app-header h1{font-family:var(--serif);font-weight:700;font-size:1.7rem;margin:6px 0 2px}
+  .app-header .sub{font-family:var(--serif-body);font-style:italic;opacity:.82;font-size:.98rem}
+  .desc{text-align:center;font-family:var(--serif-body);opacity:.85;margin:18px 4px 8px}
+  .card{background:#fff;border-radius:var(--radius);padding:22px;box-shadow:var(--shadow);border:1px solid rgba(188,168,144,.18);margin-top:20px}
+  .btn{font-family:var(--sans);font-weight:600;font-size:1rem;border:none;cursor:pointer;padding:14px 24px;border-radius:999px;transition:transform .15s,box-shadow .15s;box-shadow:var(--shadow);width:100%}
+  .btn:hover{transform:translateY(-2px);box-shadow:var(--shadow-lg)}
+  .btn:active{transform:translateY(0)}
+  .btn-ghost{background:transparent;border:2px solid var(--taupe);color:var(--charcoal);box-shadow:none;margin-top:10px}
+
+  /* progress */
+  .progress-card{background:linear-gradient(135deg,var(--cream),var(--blush-soft));border:1px solid rgba(188,168,144,.25)}
+  .progress-top{display:flex;align-items:baseline;justify-content:space-between;gap:10px;margin-bottom:12px}
+  .progress-count{font-family:var(--serif);font-size:1.4rem;font-weight:700}
+  .progress-count span{color:var(--gold)}
+  .progress-pct{font-weight:600;font-size:.9rem;opacity:.75}
+  .bar{height:14px;border-radius:999px;background:rgba(188,168,144,.25);overflow:hidden}
+  .bar-fill{height:100%;width:0;border-radius:999px;background:linear-gradient(90deg,var(--mint),var(--gold));transition:width .4s ease}
+  .encourage{font-family:var(--serif-body);font-style:italic;text-align:center;margin-top:14px;opacity:.9;font-size:.96rem}
+
+  /* weeks */
+  .week{margin-top:22px}
+  .week-head{display:flex;align-items:center;gap:10px;margin:0 4px 10px}
+  .week-pill{display:inline-block;background:var(--gold);color:#fff;font-weight:700;font-size:.66rem;letter-spacing:.08em;text-transform:uppercase;padding:5px 12px;border-radius:999px;white-space:nowrap}
+  .week-title{font-family:var(--serif);font-size:1.12rem;font-weight:600}
+
+  /* day items */
+  .day{display:flex;align-items:flex-start;gap:13px;background:#fff;border:1px solid rgba(188,168,144,.22);border-radius:var(--radius);padding:14px 16px;margin-bottom:10px;cursor:pointer;transition:background .2s,border-color .2s;min-height:58px}
+  .day:hover{border-color:var(--blush)}
+  .day .box{flex:0 0 auto;width:28px;height:28px;border-radius:9px;border:2px solid var(--taupe);background:#fff;display:flex;align-items:center;justify-content:center;font-size:1rem;color:#fff;transition:background .2s,border-color .2s;margin-top:2px}
+  .day .meta{flex:1 1 auto}
+  .day .dnum{font-weight:700;font-size:.72rem;letter-spacing:.06em;text-transform:uppercase;color:var(--taupe)}
+  .day .task{font-family:var(--serif-body);font-size:.98rem;margin-top:1px}
+  .day.done{background:linear-gradient(135deg,var(--cream),var(--mint));border-color:transparent}
+  .day.done .box{background:var(--gold);border-color:var(--gold)}
+  .day.done .task{text-decoration:line-through;opacity:.65}
+
+  .app-footer{margin-top:38px;text-align:center;font-family:var(--serif-body);font-style:italic;opacity:.8;border-top:1px solid rgba(188,168,144,.3);padding-top:20px;font-size:.92rem}
+  .app-footer a{color:var(--gold);font-family:var(--sans);font-style:normal;font-weight:600;text-decoration:none}
+  @media (max-width:520px){.app-header h1{font-size:1.45rem}}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header class="app-header">
+    <div class="wordmark">Just Start Creators Club</div>
+    <h1>30-Day Just Start Roadmap</h1>
+    <div class="sub">Your first month broken into tiny daily steps toward a first sale</div>
+  </header>
+
+  <p class="desc">One small, doable thing a day. Tap each day as you go — your progress saves itself. You've got this. 💛</p>
+
+  <div class="card progress-card">
+    <div class="progress-top">
+      <div class="progress-count"><span id="doneCount">0</span> of 30 done</div>
+      <div class="progress-pct" id="pct">0%</div>
+    </div>
+    <div class="bar"><div class="bar-fill" id="barFill"></div></div>
+    <div class="encourage" id="encourage">Day 1 is the bravest step. Tap it when you're ready. 💛</div>
+  </div>
+
+  <div id="roadmap"></div>
+
+  <button class="btn btn-ghost" id="reset">Reset my roadmap</button>
+
+  <footer class="app-footer">
+    Just Start. Perfect Not Required. 💛<br />
+    <a href="#">Join the Club</a>
+  </footer>
+
+</div>
+
+<script>
+  var STORAGE_KEY='jscc_30day_roadmap';
+
+  var WEEKS=[
+    {pill:'Week 1',title:'Find your idea',days:[
+      "Brain-dump 10 things people already come to you for. Your idea is hiding in here.",
+      "Write one sentence: “I help ___ do ___.” Messy is perfectly fine.",
+      "Spend 15 min on Etsy or Pinterest and save 3 products you could put your spin on.",
+      "Ask 3 people what they’d happily pay you $10 for. Write down their answers.",
+      "Pick your ONE idea today. Circle it. Deciding is the hard part — you just did it.",
+      "Describe your dream buyer in 5 lines: who she is and what she’s stuck on.",
+      "Post your idea in the Club and ask “would you want this?” Feedback now saves weeks later."
+    ]},
+    {pill:'Week 2',title:'Create it',days:[
+      "Outline your product in 5 simple bullet points. A skeleton today, a product tomorrow.",
+      "Open Canva (or a blank doc) and make just the cover or title page.",
+      "Build the first section. Set a 25-min timer, no editing allowed.",
+      "Build the second section. Done beats perfect — keep moving.",
+      "Finish the middle. You’re past halfway on the hardest part.",
+      "Add the last section and a warm “welcome” or “thank you” note.",
+      "Read it through once and fix only the obvious things. Then stop. It’s good enough to sell."
+    ]},
+    {pill:'Week 3',title:'Set up your offer',days:[
+      "Write your offer in one sentence: what she gets + the result it gives her.",
+      "Set your price using a number that feels slightly brave. Underpricing helps no one.",
+      "Write a short, friendly product title and a 3-line description.",
+      "List 3 reasons this is worth it — these become your sales bullet points.",
+      "Set up where you’ll sell it (Gumroad, Stan, Etsy, or a simple link).",
+      "Upload your product and test the checkout yourself, start to finish.",
+      "Write a “thank you for buying” message so every customer feels cared for."
+    ]},
+    {pill:'Week 4',title:'Launch & first sale',days:[
+      "Tell ONE person it’s coming. Saying it out loud makes it real.",
+      "Write your “it’s here!” announcement post — keep it warm and simple.",
+      "Post your launch announcement. Hit publish before you feel ready.",
+      "DM 3 people who might love this. No pressure — just share what you made.",
+      "Share a behind-the-scenes peek of you creating it. People buy from people.",
+      "Post a tiny lesson you learned this month. Teaching builds trust and sales.",
+      "Follow up kindly with anyone who showed interest. The fortune is in the follow-up.",
+      "Ask your first buyer (or supporter) for one sentence of feedback or a kind word.",
+      "Celebrate. Write down 3 things you’re proud of — then plan your next tiny step. 💛"
+    ]}
+  ];
+
+  // Flatten into 30 days with a global day number
+  var DAYS=[];
+  (function(){
+    var n=0;
+    for(var w=0;w<WEEKS.length;w++){
+      for(var d=0;d<WEEKS[w].days.length;d++){
+        n++;
+        DAYS.push({num:n,task:WEEKS[w].days[d]});
+      }
+    }
+  })();
+
+  function loadState(){
+    try{
+      var raw=localStorage.getItem(STORAGE_KEY);
+      if(!raw) return {};
+      return JSON.parse(raw)||{};
+    }catch(e){ return {}; }
+  }
+  function saveState(state){
+    try{ localStorage.setItem(STORAGE_KEY,JSON.stringify(state)); }catch(e){}
+  }
+
+  var state=loadState();
+
+  function render(){
+    var html='';
+    var dayIndex=0;
+    for(var w=0;w<WEEKS.length;w++){
+      var week=WEEKS[w];
+      html+='<section class="week">';
+      html+='<div class="week-head"><span class="week-pill">'+week.pill+'</span><span class="week-title">'+week.title+'</span></div>';
+      for(var d=0;d<week.days.length;d++){
+        var day=DAYS[dayIndex];
+        var done=!!state['d'+day.num];
+        html+='<div class="day'+(done?' done':'')+'" data-day="'+day.num+'" role="button" tabindex="0" aria-pressed="'+done+'">'
+            +'<div class="box">'+(done?'✓':'')+'</div>'
+            +'<div class="meta"><div class="dnum">Day '+day.num+'</div><div class="task">'+day.task+'</div></div>'
+            +'</div>';
+        dayIndex++;
+      }
+      html+='</section>';
+    }
+    document.getElementById('roadmap').innerHTML=html;
+    updateProgress();
+  }
+
+  function countDone(){
+    var c=0;
+    for(var i=1;i<=30;i++){ if(state['d'+i]) c++; }
+    return c;
+  }
+
+  function message(done){
+    if(done===0) return "Day 1 is the bravest step. Tap it when you’re ready. 💛";
+    if(done<=3) return "Look at you — you started! That’s the whole secret.";
+    if(done<=6) return "You’re building a habit. Tiny steps, big future.";
+    if(done===7) return "Week 1 done — you’ve got your idea. So proud of you.";
+    if(done<=13) return "You’re creating something real. Keep going, gorgeous.";
+    if(done===14) return "Halfway-ish and your product is taking shape. Incredible.";
+    if(done<=20) return "Your offer is coming together. The world is about to meet it.";
+    if(done===21) return "Offer set up and ready. Launch week is YOURS.";
+    if(done<=27) return "You’re launching out loud. That takes real courage.";
+    if(done<=29) return "Almost there — your first sale is so close I can feel it.";
+    return "30 days. Done. You actually did it. 🎉 Perfect was never required. 💛";
+  }
+
+  function updateProgress(){
+    var done=countDone();
+    var pct=Math.round((done/30)*100);
+    document.getElementById('doneCount').textContent=done;
+    document.getElementById('pct').textContent=pct+'%';
+    document.getElementById('barFill').style.width=pct+'%';
+    document.getElementById('encourage').textContent=message(done);
+  }
+
+  function toggleDay(num){
+    var key='d'+num;
+    if(state[key]) delete state[key]; else state[key]=true;
+    saveState(state);
+    var el=document.querySelector('.day[data-day="'+num+'"]');
+    if(el){
+      var done=!!state[key];
+      el.classList.toggle('done',done);
+      el.setAttribute('aria-pressed',done);
+      el.querySelector('.box').innerHTML=done?'✓':'';
+    }
+    updateProgress();
+  }
+
+  document.getElementById('roadmap').addEventListener('click',function(e){
+    var el=e.target.closest('.day');
+    if(el) toggleDay(parseInt(el.getAttribute('data-day'),10));
+  });
+  document.getElementById('roadmap').addEventListener('keydown',function(e){
+    if(e.key==='Enter'||e.key===' '){
+      var el=e.target.closest('.day');
+      if(el){ e.preventDefault(); toggleDay(parseInt(el.getAttribute('data-day'),10)); }
+    }
+  });
+
+  document.getElementById('reset').addEventListener('click',function(){
+    if(confirm('Start fresh and uncheck all 30 days? Your progress will be cleared.')){
+      state={};
+      saveState(state);
+      render();
+    }
+  });
+
+  render();
+</script>
+</body>
+</html>

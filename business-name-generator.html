@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Business Name Generator — Just Start Creators Club</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;600;700&family=Lora:ital,wght@0,400;0,500;1,400&family=Quicksand:wght@400;500;600;700&display=swap" rel="stylesheet" />
+<style>
+  :root{
+    --blush:#E3A9A1;--blush-soft:#F4DAD6;--cream:#FBF6EF;--mint:#B9DDC9;
+    --lilac:#CDB9DE;--taupe:#BCA890;--gold:#C9A53D;--charcoal:#403B38;
+    --serif:'Playfair Display',Georgia,serif;--serif-body:'Lora',Georgia,serif;
+    --sans:'Quicksand',-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;
+    --radius:16px;--radius-lg:20px;
+    --shadow:0 6px 20px rgba(64,59,56,.08);--shadow-lg:0 12px 32px rgba(64,59,56,.12);
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{font-family:var(--sans);color:var(--charcoal);background:var(--cream);line-height:1.6;-webkit-font-smoothing:antialiased}
+  .wrap{max-width:620px;margin:0 auto;padding:20px 18px 56px}
+  .app-header{background:linear-gradient(135deg,var(--blush-soft) 0%,var(--lilac) 55%,var(--blush) 100%);border-radius:var(--radius-lg);padding:24px 22px;box-shadow:var(--shadow);text-align:center;position:relative;overflow:hidden}
+  .app-header::after{content:"";position:absolute;top:-40px;right:-40px;width:130px;height:130px;background:radial-gradient(circle,rgba(201,165,61,.35),transparent 70%)}
+  .wordmark{font-weight:700;letter-spacing:.12em;text-transform:uppercase;font-size:.68rem;color:var(--charcoal);opacity:.75}
+  .app-header h1{font-family:var(--serif);font-weight:700;font-size:1.7rem;margin:6px 0 2px}
+  .app-header .sub{font-family:var(--serif-body);font-style:italic;opacity:.82;font-size:.98rem}
+  .desc{text-align:center;font-family:var(--serif-body);opacity:.85;margin:18px 4px 8px}
+  .card{background:#fff;border-radius:var(--radius);padding:22px;box-shadow:var(--shadow);border:1px solid rgba(188,168,144,.18);margin-top:20px}
+  label{display:block;font-weight:600;font-size:.9rem;margin:12px 0 6px}
+  select,input{width:100%;font-family:var(--sans);font-size:1rem;color:var(--charcoal);padding:13px 15px;border:1.5px solid rgba(188,168,144,.45);border-radius:12px;background:#fff}
+  select:focus,input:focus{outline:none;border-color:var(--blush);box-shadow:0 0 0 3px var(--blush-soft)}
+  .btn{font-family:var(--sans);font-weight:600;font-size:1rem;border:none;cursor:pointer;padding:14px 24px;border-radius:999px;transition:transform .15s,box-shadow .15s;box-shadow:var(--shadow);width:100%}
+  .btn:hover{transform:translateY(-2px);box-shadow:var(--shadow-lg)}
+  .btn:active{transform:translateY(0)}
+  .btn-primary{background:var(--gold);color:#fff;margin-top:18px}
+  .btn-ghost{background:transparent;border:2px solid var(--taupe);color:var(--charcoal);box-shadow:none;margin-top:10px}
+  .empty{font-family:var(--serif-body);font-style:italic;opacity:.8;text-align:center;padding:8px 0}
+  .names{margin-top:20px;display:grid;gap:12px}
+  .name-card{display:flex;align-items:center;justify-content:space-between;gap:12px;background:linear-gradient(135deg,var(--cream),var(--blush-soft));border-radius:var(--radius);padding:16px 18px;border:1px solid rgba(188,168,144,.25);box-shadow:var(--shadow)}
+  .name-card .nm{font-family:var(--serif);font-size:1.18rem;font-weight:600;line-height:1.3;word-break:break-word}
+  .copy-btn{flex:0 0 auto;font-family:var(--sans);font-weight:600;font-size:.82rem;border:2px solid var(--taupe);background:#fff;color:var(--charcoal);cursor:pointer;padding:9px 14px;border-radius:999px;transition:background .15s,color .15s,border-color .15s;white-space:nowrap}
+  .copy-btn:hover{border-color:var(--gold)}
+  .copy-btn.done{background:var(--mint);border-color:var(--mint);color:var(--charcoal)}
+  .app-footer{margin-top:38px;text-align:center;font-family:var(--serif-body);font-style:italic;opacity:.8;border-top:1px solid rgba(188,168,144,.3);padding-top:20px;font-size:.92rem}
+  .app-footer a{color:var(--gold);font-family:var(--sans);font-style:normal;font-weight:600;text-decoration:none}
+  @media (max-width:520px){.app-header h1{font-size:1.45rem}}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header class="app-header">
+    <div class="wordmark">Just Start Creators Club</div>
+    <h1>Business Name Generator</h1>
+    <div class="sub">Get on-brand business and shop name ideas instantly</div>
+  </header>
+
+  <p class="desc">Pop in a word, your name, or your niche, pick the vibe that feels like you, and let's brainstorm. Naming is part of the fun — don't overthink it. 💛</p>
+
+  <div class="card">
+    <label for="word">Your word, name, or niche</label>
+    <input id="word" type="text" placeholder="e.g. Grace, candles, coaching, bloom" autocomplete="off" />
+
+    <label for="vibe">Pick your vibe</label>
+    <select id="vibe">
+      <option value="feminine">Feminine &amp; soft</option>
+      <option value="faith">Faith-led</option>
+      <option value="modern">Modern &amp; bold</option>
+      <option value="playful">Playful &amp; creative</option>
+    </select>
+
+    <button class="btn btn-primary" id="go">Generate Name Ideas</button>
+    <button class="btn btn-ghost" id="more" style="display:none">Generate More</button>
+    <button class="btn btn-ghost" id="reset" style="display:none">Start Over</button>
+
+    <div id="out" class="empty" style="margin-top:18px">Your list of name ideas will bloom right here. Type a word above and tap generate, gorgeous. 💛</div>
+  </div>
+
+  <footer class="app-footer">
+    Just Start. Perfect Not Required. 💛<br />
+    <a href="#">Join the Club</a>
+  </footer>
+
+</div>
+
+<script>
+  var VIBES = {
+    feminine:{
+      prefixes:["The","Bloom","Soft","Petal","Velvet","Rose","Hello","Pure","Little","Dear","Sweet","Golden"],
+      suffixes:["& Co.","Studio","Lane","Atelier","Boutique","Collective","House","Garden","Society","& Bloom","Petals","Grace"],
+      templates:[
+        "{w} & Co.","The {w} Studio","{w} Lane","{w} Atelier","Hello {w}","Bloom & {w}",
+        "{w} Boutique","Soft {w} Studio","The {w} Society","{w} & Bloom","Petal & {w}","Dear {w}","{w} Garden"
+      ]
+    },
+    faith:{
+      prefixes:["Blessed","Grace","Faith","Anchored","Rooted","Redeemed","Beloved","Called","Light","Grateful","Hope","Sown"],
+      suffixes:["& Grace","Ministries","Co.","Collective","& Faith","Studio","House","& Light","Made","Roots","& Co.","Sown"],
+      templates:[
+        "Blessed {w}","{w} & Grace","Rooted in {w}","Faith & {w}","Grace + {w}","Anchored {w}",
+        "The {w} Collective","Called to {w}","{w} & Light","Beloved {w}","Hope & {w}","Sown in {w}","{w} House of Grace"
+      ]
+    },
+    modern:{
+      prefixes:["Bold","North","Iron","Studio","Lux","Nova","Atlas","Forge","Edge","Prime","Mode","Sharp"],
+      suffixes:["Co.","Studio","Lab","Works","HQ","& Co.","House","Brand","Collective","Group","Method","Edit"],
+      templates:[
+        "{w} Co.","{w} Studio","{w} Lab","The {w} Method","{w} & Co.","Studio {w}",
+        "{w} Works","{w} HQ","{w} Collective","Bold {w}","{w} Brand House","Nova {w}","{w} Edit"
+      ]
+    },
+    playful:{
+      prefixes:["Hey","Oh","Little","Happy","Sunny","Doodle","Wild","Merry","Bright","Lucky","Sparkle","Daisy"],
+      suffixes:["& Friends","Club","Studio","Shop","Lab","Co.","Crew","Doodles","Makes","& Co.","Things","Made"],
+      templates:[
+        "Hey {w}!","The {w} Club","{w} & Friends","Little {w} Co.","Happy {w} Shop","{w} Makes",
+        "Sunny {w} Studio","{w} & Co.","Doodle {w}","Wild {w} Crew","{w} Things","Bright {w} Lab","Oh {w}, Yes"
+      ]
+    }
+  };
+
+  function titleCase(s){
+    return s.replace(/\s+/g,' ').trim().split(' ').map(function(p){
+      return p ? p.charAt(0).toUpperCase()+p.slice(1) : p;
+    }).join(' ');
+  }
+
+  function shuffle(arr){
+    var a=arr.slice();
+    for(var i=a.length-1;i>0;i--){
+      var j=Math.floor(Math.random()*(i+1));
+      var t=a[i];a[i]=a[j];a[j]=t;
+    }
+    return a;
+  }
+
+  function buildNames(word,vibeKey){
+    var v=VIBES[vibeKey];
+    var w=titleCase(word);
+    var set={};
+    var out=[];
+
+    // 1) From curated templates
+    shuffle(v.templates).forEach(function(t){
+      var name=t.replace(/\{w\}/g,w);
+      var key=name.toLowerCase();
+      if(!set[key]){ set[key]=1; out.push(name); }
+    });
+
+    // 2) Prefix combos
+    shuffle(v.prefixes).forEach(function(p){
+      var name=p+" "+w;
+      var key=name.toLowerCase();
+      if(!set[key]){ set[key]=1; out.push(name); }
+    });
+
+    // 3) Suffix combos
+    shuffle(v.suffixes).forEach(function(s){
+      var name=s.charAt(0)==="&" ? w+" "+s : w+" "+s;
+      var key=name.toLowerCase();
+      if(!set[key]){ set[key]=1; out.push(name); }
+    });
+
+    return shuffle(out).slice(0,13);
+  }
+
+  function escapeHtml(s){
+    return s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+  }
+
+  function render(names){
+    var out=document.getElementById('out');
+    if(!names.length){
+      out.className='empty';
+      out.innerHTML='Pop a word in the box above so we have something to play with. 💛';
+      return;
+    }
+    out.className='';
+    var html='<div class="names">';
+    names.forEach(function(n){
+      var safe=escapeHtml(n);
+      html+='<div class="name-card"><span class="nm">'+safe+'</span>'
+          +'<button class="copy-btn" data-name="'+safe+'">Copy</button></div>';
+    });
+    html+='</div>';
+    out.innerHTML=html;
+
+    Array.prototype.forEach.call(out.querySelectorAll('.copy-btn'),function(btn){
+      btn.addEventListener('click',function(){
+        var txt=btn.getAttribute('data-name');
+        var done=function(){
+          btn.textContent='Copied! 💛';
+          btn.classList.add('done');
+          setTimeout(function(){ btn.textContent='Copy'; btn.classList.remove('done'); },1600);
+        };
+        if(navigator.clipboard && navigator.clipboard.writeText){
+          navigator.clipboard.writeText(txt).then(done,function(){ legacyCopy(txt); done(); });
+        }else{ legacyCopy(txt); done(); }
+      });
+    });
+  }
+
+  function legacyCopy(txt){
+    try{
+      var ta=document.createElement('textarea');
+      ta.value=txt; ta.style.position='fixed'; ta.style.opacity='0';
+      document.body.appendChild(ta); ta.select();
+      document.execCommand('copy');
+      document.body.removeChild(ta);
+    }catch(e){}
+  }
+
+  function generate(){
+    var word=document.getElementById('word').value.trim();
+    var vibe=document.getElementById('vibe').value;
+    if(!word){
+      var out=document.getElementById('out');
+      out.className='empty';
+      out.innerHTML='Type a word, your name, or your niche first — then watch the magic happen. 💛';
+      document.getElementById('word').focus();
+      return;
+    }
+    render(buildNames(word,vibe));
+    document.getElementById('more').style.display='block';
+    document.getElementById('reset').style.display='block';
+  }
+
+  function reset(){
+    document.getElementById('word').value='';
+    document.getElementById('vibe').selectedIndex=0;
+    var out=document.getElementById('out');
+    out.className='empty';
+    out.innerHTML='Fresh start! Type a new word above and let’s brainstorm again. 💛';
+    document.getElementById('more').style.display='none';
+    document.getElementById('reset').style.display='none';
+    document.getElementById('word').focus();
+  }
+
+  document.getElementById('go').addEventListener('click',generate);
+  document.getElementById('more').addEventListener('click',generate);
+  document.getElementById('reset').addEventListener('click',reset);
+  document.getElementById('word').addEventListener('keydown',function(e){
+    if(e.key==='Enter'){ generate(); }
+  });
+</script>
+</body>
+</html>

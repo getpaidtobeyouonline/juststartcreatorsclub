@@ -1,0 +1,348 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Niche Clarity Quiz — Just Start Creators Club</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;600;700&family=Lora:ital,wght@0,400;0,500;1,400&family=Quicksand:wght@400;500;600;700&display=swap" rel="stylesheet" />
+<style>
+  :root{
+    --blush:#E3A9A1;--blush-soft:#F4DAD6;--cream:#FBF6EF;--mint:#B9DDC9;
+    --lilac:#CDB9DE;--taupe:#BCA890;--gold:#C9A53D;--charcoal:#403B38;
+    --serif:'Playfair Display',Georgia,serif;--serif-body:'Lora',Georgia,serif;
+    --sans:'Quicksand',-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;
+    --radius:16px;--radius-lg:20px;
+    --shadow:0 6px 20px rgba(64,59,56,.08);--shadow-lg:0 12px 32px rgba(64,59,56,.12);
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{font-family:var(--sans);color:var(--charcoal);background:var(--cream);line-height:1.6;-webkit-font-smoothing:antialiased}
+  .wrap{max-width:620px;margin:0 auto;padding:20px 18px 56px}
+  .app-header{background:linear-gradient(135deg,var(--blush-soft) 0%,var(--lilac) 55%,var(--blush) 100%);border-radius:var(--radius-lg);padding:24px 22px;box-shadow:var(--shadow);text-align:center;position:relative;overflow:hidden}
+  .app-header::after{content:"";position:absolute;top:-40px;right:-40px;width:130px;height:130px;background:radial-gradient(circle,rgba(201,165,61,.35),transparent 70%)}
+  .wordmark{font-weight:700;letter-spacing:.12em;text-transform:uppercase;font-size:.68rem;color:var(--charcoal);opacity:.75}
+  .app-header h1{font-family:var(--serif);font-weight:700;font-size:1.7rem;margin:6px 0 2px}
+  .app-header .sub{font-family:var(--serif-body);font-style:italic;opacity:.82;font-size:.98rem}
+  .desc{text-align:center;font-family:var(--serif-body);opacity:.85;margin:18px 4px 8px}
+  .card{background:#fff;border-radius:var(--radius);padding:22px;box-shadow:var(--shadow);border:1px solid rgba(188,168,144,.18);margin-top:20px}
+  .btn{font-family:var(--sans);font-weight:600;font-size:1rem;border:none;cursor:pointer;padding:14px 24px;border-radius:999px;transition:transform .15s,box-shadow .15s;box-shadow:var(--shadow);width:100%}
+  .btn:hover{transform:translateY(-2px);box-shadow:var(--shadow-lg)}
+  .btn:active{transform:translateY(0)}
+  .btn-primary{background:var(--gold);color:#fff;margin-top:18px}
+  .btn-ghost{background:transparent;border:2px solid var(--taupe);color:var(--charcoal);box-shadow:none;margin-top:10px}
+
+  /* progress */
+  .progress{margin:4px 0 18px}
+  .progress-meta{display:flex;justify-content:space-between;align-items:center;font-size:.82rem;font-weight:600;opacity:.85;margin-bottom:7px}
+  .progress-meta .pct{color:var(--gold)}
+  .bar{height:9px;background:var(--blush-soft);border-radius:999px;overflow:hidden}
+  .bar-fill{height:100%;width:0;background:linear-gradient(90deg,var(--gold),var(--blush));border-radius:999px;transition:width .35s ease}
+
+  /* question */
+  .qnum{font-family:var(--sans);font-weight:700;letter-spacing:.1em;text-transform:uppercase;font-size:.68rem;color:var(--gold);margin-bottom:6px}
+  .qtext{font-family:var(--serif);font-weight:600;font-size:1.28rem;margin-bottom:16px;line-height:1.35}
+  .options{display:flex;flex-direction:column;gap:11px}
+  .opt{font-family:var(--sans);font-size:1rem;color:var(--charcoal);text-align:left;background:#fff;border:1.5px solid rgba(188,168,144,.45);border-radius:14px;padding:15px 16px;cursor:pointer;transition:transform .15s,box-shadow .15s,border-color .15s,background .15s;line-height:1.4}
+  .opt:hover{transform:translateY(-2px);box-shadow:var(--shadow);border-color:var(--blush)}
+  .opt:active{transform:translateY(0)}
+  .opt .emoji{margin-right:9px}
+  .backline{text-align:center;margin-top:16px}
+  .backbtn{background:none;border:none;color:var(--taupe);font-family:var(--sans);font-weight:600;font-size:.85rem;cursor:pointer;padding:6px}
+  .backbtn:hover{color:var(--charcoal)}
+
+  /* start state */
+  .start{text-align:center}
+  .start .empty{font-family:var(--serif-body);font-style:italic;opacity:.85;margin:6px 4px 4px}
+
+  /* result */
+  .result{background:linear-gradient(135deg,var(--cream),var(--blush-soft));border-radius:var(--radius);padding:26px 24px;text-align:center;border:1px solid rgba(188,168,144,.25)}
+  .result .tag{display:inline-block;background:var(--gold);color:#fff;font-weight:600;font-size:.72rem;letter-spacing:.08em;text-transform:uppercase;padding:5px 13px;border-radius:999px;margin-bottom:12px}
+  .result .niche-emoji{font-size:2.6rem;line-height:1;margin-bottom:6px}
+  .result h2{font-family:var(--serif);font-size:1.55rem;margin-bottom:10px}
+  .result .blurb{font-family:var(--serif-body);opacity:.92}
+  .result .why{margin-top:14px;font-size:.92rem;font-style:italic;opacity:.85}
+  .ideas{background:#fff;border-radius:14px;padding:18px 18px 8px;margin-top:18px;text-align:left;border:1px solid rgba(188,168,144,.22)}
+  .ideas h3{font-family:var(--sans);font-weight:700;font-size:.72rem;letter-spacing:.1em;text-transform:uppercase;color:var(--gold);margin-bottom:10px}
+  .ideas ul{list-style:none}
+  .ideas li{font-family:var(--serif-body);padding:8px 0 8px 26px;position:relative;border-bottom:1px dashed rgba(188,168,144,.3)}
+  .ideas li:last-child{border-bottom:none}
+  .ideas li::before{content:"💛";position:absolute;left:0;top:8px;font-size:.85rem}
+  .runners{margin-top:16px;font-size:.85rem;opacity:.82}
+  .runners strong{font-weight:700;color:var(--charcoal)}
+
+  .app-footer{margin-top:38px;text-align:center;font-family:var(--serif-body);font-style:italic;opacity:.8;border-top:1px solid rgba(188,168,144,.3);padding-top:20px;font-size:.92rem}
+  .app-footer a{color:var(--gold);font-family:var(--sans);font-style:normal;font-weight:600;text-decoration:none}
+  @media (max-width:520px){.app-header h1{font-size:1.45rem}.qtext{font-size:1.15rem}}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header class="app-header">
+    <div class="wordmark">Just Start Creators Club</div>
+    <h1>Niche Clarity Quiz</h1>
+    <div class="sub">Find the niche that fits your skills and passions</div>
+  </header>
+
+  <p class="desc">Answer a few gentle questions and I'll point you toward the niche that already feels like <em>you</em>. No wrong answers here, lovely. 💛</p>
+
+  <div class="card" id="card"><!-- views render here --></div>
+
+  <footer class="app-footer">
+    Just Start. Perfect Not Required. 💛<br />
+    <a href="#">Join the Club</a>
+  </footer>
+
+</div>
+
+<script>
+  /* ---- niche definitions ---- */
+  var NICHES = {
+    faith:{
+      name:"Faith & Wellness",
+      emoji:"🙏",
+      blurb:"You create from a place of peace, purpose, and quiet encouragement. Women come to you to feel grounded, hopeful, and held.",
+      why:"Your answers leaned toward meaning, calm, and lifting others up — that's the heart of a faith & wellness creator.",
+      ideas:["A 30-day faith & gratitude journal (printable or digital)","Scripture-based affirmation cards or phone wallpapers","A 'soul-care Sunday' planner for busy women"]
+    },
+    home:{
+      name:"Home & Family",
+      emoji:"🏡",
+      blurb:"You make everyday life run smoother and feel cozier. You're the one who turns chaos into calm — and other mamas adore you for it.",
+      why:"You kept choosing helping families, organising, and nurturing — home & family is your sweet spot.",
+      ideas:["A weekly meal-plan + grocery list printable","A family chore & routine chart bundle","A 'reset your home in a weekend' mini guide"]
+    },
+    crafts:{
+      name:"Creative Crafts",
+      emoji:"🎨",
+      blurb:"Your hands love to make things, and beauty is your love language. You turn supplies into little treasures that brighten people's days.",
+      why:"You leaned into making, designing, and hands-on creating — the world needs your crafty heart.",
+      ideas:["Printable craft templates or SVG cut files","A beginner's 'make this in an hour' craft kit guide","Seasonal DIY decor tutorials or patterns"]
+    },
+    digital:{
+      name:"Digital Products & AI",
+      emoji:"💻",
+      blurb:"You love tools, templates, and clever shortcuts. You're drawn to building once and helping many — the modern creator's dream.",
+      why:"You kept choosing tech, templates, and smart systems — digital products & AI are calling your name.",
+      ideas:["A Canva template pack for creators or small biz","An AI prompt library for a specific goal","A Notion or Google Sheets planner template"]
+    },
+    beauty:{
+      name:"Beauty & Self-Care",
+      emoji:"💅",
+      blurb:"You believe feeling good is a form of self-respect. You help women slow down, glow up, and treat themselves with kindness.",
+      why:"Your answers glowed toward self-care, beauty, and feeling your best — this niche fits you beautifully.",
+      ideas:["A self-care challenge or 'glow-up' workbook","Skincare or routine tracker printables","A 'pamper night at home' guide & checklist"]
+    },
+    money:{
+      name:"Business & Money",
+      emoji:"💰",
+      blurb:"You light up when you help women earn, save, and feel confident with money. You make the scary stuff feel doable.",
+      why:"You kept choosing earning, strategy, and helping women build something — business & money is your lane.",
+      ideas:["A simple budget or money-tracker template","A 'start your side hustle' beginner guide","A pricing & offers worksheet for new creators"]
+    },
+    planning:{
+      name:"Planning & Productivity",
+      emoji:"🗓️",
+      blurb:"You turn big goals into tidy little steps. Your planners and systems help overwhelmed women finally feel in control.",
+      why:"You leaned into organising, goal-setting, and getting things done — planning & productivity is your gift.",
+      ideas:["A daily / weekly planner printable set","A goal-setting & habit-tracker workbook","A 'plan your week in 15 minutes' template"]
+    }
+  };
+
+  /* ---- questions: each option awards points to a niche key ---- */
+  var QUESTIONS = [
+    {
+      q:"What do you find yourself doing when you have free time and feel happiest?",
+      opts:[
+        {e:"📖",t:"Reading, praying, or journaling something meaningful",n:"faith"},
+        {e:"🧁",t:"Cooking, tidying, or making my home cozy",n:"home"},
+        {e:"✂️",t:"Making something with my hands — crafts, art, DIY",n:"crafts"},
+        {e:"🖥️",t:"Playing with apps, templates, or new tech tools",n:"digital"},
+        {e:"🛁",t:"Doing skincare, beauty, or a little self-care ritual",n:"beauty"}
+      ]
+    },
+    {
+      q:"Who do you most love helping or talking to?",
+      opts:[
+        {e:"💛",t:"Women who need encouragement and hope",n:"faith"},
+        {e:"👩‍👧",t:"Busy mums and families juggling it all",n:"home"},
+        {e:"🌱",t:"Beginners learning to make or create things",n:"crafts"},
+        {e:"💪",t:"Women who want to earn money or start a business",n:"money"},
+        {e:"📝",t:"People who feel scattered and want to get organised",n:"planning"}
+      ]
+    },
+    {
+      q:"What comes most naturally to you — people always say you're good at it?",
+      opts:[
+        {e:"🕊️",t:"Comforting people and saying the right words",n:"faith"},
+        {e:"🧹",t:"Organising chaos and keeping things running",n:"home"},
+        {e:"🎀",t:"Making things look pretty and creative",n:"crafts"},
+        {e:"⚙️",t:"Figuring out tools, tech, and shortcuts",n:"digital"},
+        {e:"📊",t:"Planning, budgeting, and thinking ahead",n:"money"}
+      ]
+    },
+    {
+      q:"Which of these would you happily learn about for hours?",
+      opts:[
+        {e:"✨",t:"Faith, mindset, and gentle wellness habits",n:"faith"},
+        {e:"🍳",t:"Recipes, home tips, and family routines",n:"home"},
+        {e:"💄",t:"Beauty, skincare, and self-care trends",n:"beauty"},
+        {e:"🤖",t:"AI, digital tools, and online products",n:"digital"},
+        {e:"💵",t:"Side hustles, pricing, and making money",n:"money"}
+      ]
+    },
+    {
+      q:"What kind of impact do you most want to have on someone's day?",
+      opts:[
+        {e:"🙏",t:"Help her feel peaceful and spiritually full",n:"faith"},
+        {e:"🏠",t:"Make her home & family life feel lighter",n:"home"},
+        {e:"🎨",t:"Spark her creativity and joy of making",n:"crafts"},
+        {e:"💅",t:"Help her feel pretty, refreshed, and cared for",n:"beauty"},
+        {e:"🗓️",t:"Help her feel calm, clear, and on top of things",n:"planning"}
+      ]
+    },
+    {
+      q:"If you made your very first product this week, it would probably be a…",
+      opts:[
+        {e:"📓",t:"Faith journal or affirmation set",n:"faith"},
+        {e:"🛒",t:"Meal-plan or family-routine printable",n:"home"},
+        {e:"🧵",t:"Craft template, pattern, or DIY guide",n:"crafts"},
+        {e:"💾",t:"Canva template, AI prompts, or digital planner",n:"digital"},
+        {e:"💳",t:"Budget tracker or 'start a side hustle' guide",n:"money"}
+      ]
+    },
+    {
+      q:"How do you most like to spend a cozy, slow afternoon?",
+      opts:[
+        {e:"☕",t:"Quiet reflection, tea, and self-care",n:"beauty"},
+        {e:"🧶",t:"A creative project I can hold when it's done",n:"crafts"},
+        {e:"📂",t:"Resetting my planner and getting organised",n:"planning"},
+        {e:"📿",t:"Devotion time or something soul-filling",n:"faith"},
+        {e:"💡",t:"Tinkering with a new idea or online tool",n:"digital"}
+      ]
+    },
+    {
+      q:"Last one! What words feel most like YOU?",
+      opts:[
+        {e:"🌸",t:"Nurturing, faithful, encouraging",n:"faith"},
+        {e:"🧡",t:"Warm, practical, family-first",n:"home"},
+        {e:"🖌️",t:"Creative, hands-on, artistic",n:"crafts"},
+        {e:"🚀",t:"Resourceful, modern, tech-savvy",n:"digital"},
+        {e:"📈",t:"Driven, organised, money-smart",n:"money"}
+      ]
+    }
+  ];
+
+  /* ---- state ---- */
+  var step = -1;          // -1 = start screen, 0..n-1 = questions, n = result
+  var answers = [];       // chosen niche key per question
+  var card = document.getElementById('card');
+
+  function tally(){
+    var scores = {};
+    for(var k in NICHES){ scores[k]=0; }
+    answers.forEach(function(a){ if(a){ scores[a]=(scores[a]||0)+1; } });
+    return scores;
+  }
+
+  function topNiches(){
+    var scores = tally();
+    var arr = Object.keys(scores).map(function(k){ return {k:k,v:scores[k]}; });
+    arr.sort(function(a,b){ return b.v-a.v; });
+    return arr;
+  }
+
+  function renderStart(){
+    card.innerHTML =
+      '<div class="start">'+
+        '<p class="empty">Eight quick questions. Tap whatever feels truest — your gut already knows. There are zero wrong answers here. 💛</p>'+
+        '<button class="btn btn-primary" id="begin">Start the Quiz ✨</button>'+
+      '</div>';
+    document.getElementById('begin').addEventListener('click',function(){ step=0; render(); });
+  }
+
+  function renderQuestion(){
+    var q = QUESTIONS[step];
+    var total = QUESTIONS.length;
+    var answered = step;                       // questions completed before this one
+    var pct = Math.round((answered/total)*100);
+    var optsHtml = q.opts.map(function(o,i){
+      return '<button class="opt" data-i="'+i+'"><span class="emoji">'+o.e+'</span>'+o.t+'</button>';
+    }).join('');
+
+    card.innerHTML =
+      '<div class="progress">'+
+        '<div class="progress-meta"><span>Question '+(step+1)+' of '+total+'</span><span class="pct">'+pct+'% there</span></div>'+
+        '<div class="bar"><div class="bar-fill" id="fill"></div></div>'+
+      '</div>'+
+      '<div class="qnum">Niche Clarity</div>'+
+      '<div class="qtext">'+q.q+'</div>'+
+      '<div class="options">'+optsHtml+'</div>'+
+      (step>0 ? '<div class="backline"><button class="backbtn" id="back">‹ Back</button></div>' : '');
+
+    // animate bar after paint
+    requestAnimationFrame(function(){ document.getElementById('fill').style.width = pct+'%'; });
+
+    var btns = card.querySelectorAll('.opt');
+    btns.forEach(function(b){
+      b.addEventListener('click',function(){
+        answers[step] = q.opts[parseInt(b.getAttribute('data-i'),10)].n;
+        step++;
+        render();
+        window.scrollTo({top:0,behavior:'smooth'});
+      });
+    });
+    var back = document.getElementById('back');
+    if(back){ back.addEventListener('click',function(){ step--; render(); }); }
+  }
+
+  function renderResult(){
+    var ranked = topNiches();
+    var winner = NICHES[ranked[0].k];
+    var runnersUp = ranked.slice(1,3).filter(function(r){ return r.v>0; })
+                          .map(function(r){ return NICHES[r.k].emoji+' '+NICHES[r.k].name; });
+
+    var ideasHtml = winner.ideas.map(function(i){ return '<li>'+i+'</li>'; }).join('');
+    var runnerHtml = runnersUp.length
+      ? '<div class="runners">Also peeking through: <strong>'+runnersUp.join('</strong> &amp; <strong>')+'</strong>. You can always blend them as you grow.</div>'
+      : '';
+
+    card.innerHTML =
+      '<div class="progress">'+
+        '<div class="progress-meta"><span>All done, lovely!</span><span class="pct">100% there</span></div>'+
+        '<div class="bar"><div class="bar-fill" style="width:100%"></div></div>'+
+      '</div>'+
+      '<div class="result">'+
+        '<span class="tag">Your Niche Match</span>'+
+        '<div class="niche-emoji">'+winner.emoji+'</div>'+
+        '<h2>'+winner.name+'</h2>'+
+        '<p class="blurb">'+winner.blurb+'</p>'+
+        '<p class="why">Why it fits you: '+winner.why+'</p>'+
+        '<div class="ideas">'+
+          '<h3>3 Starter Product Ideas</h3>'+
+          '<ul>'+ideasHtml+'</ul>'+
+        '</div>'+
+        runnerHtml+
+      '</div>'+
+      '<button class="btn btn-primary" id="join">I\'m Ready — Just Start 💛</button>'+
+      '<button class="btn btn-ghost" id="retake">Retake the Quiz</button>';
+
+    document.getElementById('retake').addEventListener('click',function(){
+      step=-1; answers=[]; render(); window.scrollTo({top:0,behavior:'smooth'});
+    });
+    document.getElementById('join').addEventListener('click',function(){
+      window.location.href='#';
+    });
+  }
+
+  function render(){
+    if(step<0){ renderStart(); }
+    else if(step>=QUESTIONS.length){ renderResult(); }
+    else { renderQuestion(); }
+  }
+
+  render();
+</script>
+</body>
+</html>

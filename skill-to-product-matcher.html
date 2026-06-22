@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Skill-to-Product Matcher — Just Start Creators Club</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;600;700&family=Lora:ital,wght@0,400;0,500;1,400&family=Quicksand:wght@400;500;600;700&display=swap" rel="stylesheet" />
+<style>
+  :root{
+    --blush:#E3A9A1;--blush-soft:#F4DAD6;--cream:#FBF6EF;--mint:#B9DDC9;
+    --lilac:#CDB9DE;--taupe:#BCA890;--gold:#C9A53D;--charcoal:#403B38;
+    --serif:'Playfair Display',Georgia,serif;--serif-body:'Lora',Georgia,serif;
+    --sans:'Quicksand',-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;
+    --radius:16px;--radius-lg:20px;
+    --shadow:0 6px 20px rgba(64,59,56,.08);--shadow-lg:0 12px 32px rgba(64,59,56,.12);
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{font-family:var(--sans);color:var(--charcoal);background:var(--cream);line-height:1.6;-webkit-font-smoothing:antialiased}
+  .wrap{max-width:620px;margin:0 auto;padding:20px 18px 56px}
+  .app-header{background:linear-gradient(135deg,var(--blush-soft) 0%,var(--lilac) 55%,var(--blush) 100%);border-radius:var(--radius-lg);padding:24px 22px;box-shadow:var(--shadow);text-align:center;position:relative;overflow:hidden}
+  .app-header::after{content:"";position:absolute;top:-40px;right:-40px;width:130px;height:130px;background:radial-gradient(circle,rgba(201,165,61,.35),transparent 70%)}
+  .wordmark{font-weight:700;letter-spacing:.12em;text-transform:uppercase;font-size:.68rem;color:var(--charcoal);opacity:.75}
+  .app-header h1{font-family:var(--serif);font-weight:700;font-size:1.7rem;margin:6px 0 2px}
+  .app-header .sub{font-family:var(--serif-body);font-style:italic;opacity:.82;font-size:.98rem}
+  .desc{text-align:center;font-family:var(--serif-body);opacity:.85;margin:18px 4px 8px}
+  .card{background:#fff;border-radius:var(--radius);padding:22px;box-shadow:var(--shadow);border:1px solid rgba(188,168,144,.18);margin-top:20px}
+  label{display:block;font-weight:600;font-size:.9rem;margin:12px 0 6px}
+  .hint{font-family:var(--serif-body);font-style:italic;font-size:.85rem;opacity:.75;margin-bottom:12px}
+  .skills{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:6px}
+  .skill{position:relative}
+  .skill input{position:absolute;opacity:0;pointer-events:none}
+  .skill label{display:flex;align-items:center;gap:8px;margin:0;font-weight:600;font-size:.92rem;cursor:pointer;padding:13px 14px;border:1.5px solid rgba(188,168,144,.45);border-radius:12px;background:#fff;transition:border-color .15s,background .15s,box-shadow .15s;min-height:52px}
+  .skill label .emoji{font-size:1.15rem;line-height:1}
+  .skill input:checked + label{border-color:var(--blush);background:var(--blush-soft);box-shadow:0 0 0 3px rgba(227,169,161,.18)}
+  .skill input:focus-visible + label{outline:2px solid var(--gold);outline-offset:2px}
+  .btn{font-family:var(--sans);font-weight:600;font-size:1rem;border:none;cursor:pointer;padding:14px 24px;border-radius:999px;transition:transform .15s,box-shadow .15s;box-shadow:var(--shadow);width:100%}
+  .btn:hover{transform:translateY(-2px);box-shadow:var(--shadow-lg)}
+  .btn:active{transform:translateY(0)}
+  .btn-primary{background:var(--gold);color:#fff;margin-top:18px}
+  .btn-ghost{background:transparent;border:2px solid var(--taupe);color:var(--charcoal);box-shadow:none;margin-top:10px}
+  .empty{font-family:var(--serif-body);font-style:italic;opacity:.8;text-align:center;padding:8px 0;margin-top:18px}
+  .results{margin-top:8px}
+  .skill-block{margin-top:20px;background:linear-gradient(135deg,var(--cream),var(--blush-soft));border-radius:var(--radius);padding:20px;border:1px solid rgba(188,168,144,.25)}
+  .skill-block .tag{display:inline-flex;align-items:center;gap:6px;background:var(--gold);color:#fff;font-weight:600;font-size:.72rem;letter-spacing:.06em;text-transform:uppercase;padding:5px 13px;border-radius:999px;margin-bottom:6px}
+  .skill-block h2{font-family:var(--serif);font-size:1.35rem;margin:6px 0 4px}
+  .skill-block .lead{font-family:var(--serif-body);font-style:italic;opacity:.85;font-size:.95rem;margin-bottom:6px}
+  .product{background:#fff;border-radius:13px;padding:14px 16px;margin-top:12px;box-shadow:var(--shadow);border:1px solid rgba(188,168,144,.18)}
+  .product .name{font-weight:700;font-size:1rem;display:flex;align-items:baseline;gap:8px}
+  .product .name .dot{color:var(--blush);font-size:1.2rem;line-height:1}
+  .product .why{font-family:var(--serif-body);font-size:.9rem;opacity:.88;margin-top:5px}
+  .product .why b{font-style:normal;color:var(--gold);font-family:var(--sans);font-weight:600}
+  .closer{margin-top:22px;text-align:center;font-family:var(--serif-body);font-style:italic;opacity:.85;font-size:.95rem}
+  .app-footer{margin-top:38px;text-align:center;font-family:var(--serif-body);font-style:italic;opacity:.8;border-top:1px solid rgba(188,168,144,.3);padding-top:20px;font-size:.92rem}
+  .app-footer a{color:var(--gold);font-family:var(--sans);font-style:normal;font-weight:600;text-decoration:none}
+  @media (max-width:520px){.app-header h1{font-size:1.45rem}}
+  @media (max-width:380px){.skills{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header class="app-header">
+    <div class="wordmark">Just Start Creators Club</div>
+    <h1>Skill-to-Product Matcher</h1>
+    <div class="sub">Map what you already know how to do to products you can sell</div>
+  </header>
+
+  <p class="desc">You're already good at things, love. Tick the skills you have and I'll show you real digital products you could create and sell. 💛</p>
+
+  <div class="card">
+    <label>What are you already good at?</label>
+    <div class="hint">Tick everything that feels like a yes — even the "but doesn't everyone do this?" ones. Those count too.</div>
+
+    <div class="skills" id="skills"></div>
+
+    <button class="btn btn-primary" id="go">Show Me What I Can Sell</button>
+    <button class="btn btn-ghost" id="reset" style="display:none">Start Over</button>
+
+    <div id="out" class="empty">Pick a skill or two above, then tap the button. Let's find the product that's been hiding in your everyday. 💛</div>
+  </div>
+
+  <footer class="app-footer">
+    Just Start. Perfect Not Required. 💛<br />
+    <a href="#">Join the Club</a>
+  </footer>
+
+</div>
+
+<script>
+  var LIB = {
+    cooking:{emoji:"🍳",name:"Cooking & Food",
+      lead:"If you can feed people well, you can package that — no fancy camera needed.",
+      products:[
+        ["Printable meal-plan + grocery-list bundle","People crave a done-for-you week of dinners. Make one week in Canva, sell it as a PDF, then build a whole library."],
+        ["Recipe card pack (themed)","Pick one lane — 30-minute dinners, freezer meals, faith-feast holidays — and design 15 pretty cards."],
+        ["\"What's for dinner?\" digital flip cards","A simple printable that ends the nightly question. Easy first product, instant relief for busy mums."],
+        ["Mini eCookbook on one thing you nail","Your famous soups, your batch-cook Sundays. One topic, 10 recipes, one PDF."],
+        ["Pantry & freezer inventory printables","Help people stop wasting food. Quick to make, endlessly useful."]
+      ]},
+    organizing:{emoji:"🧺",name:"Organizing",
+      lead:"That brain that loves order? People will happily pay for it.",
+      products:[
+        ["Printable decluttering checklists","Room-by-room, 15-minutes-a-day style. Start with just the kitchen and grow from there."],
+        ["Home management binder template","Cleaning rotas, contacts, important docs — one beautiful editable binder."],
+        ["Digital planner (GoodNotes-ready)","A dated or undated planner people use on their tablet daily. High demand, high value."],
+        ["Move / spring-clean countdown checklist","One niche moment, one focused printable people search for on purpose."],
+        ["Routine & chore charts for families","Morning, after-school, bedtime. Pretty + practical = an easy yes."]
+      ]},
+    crafting:{emoji:"🧶",name:"Crafting & Making",
+      lead:"Your hands already make lovely things — now let your know-how earn too.",
+      products:[
+        ["Step-by-step printable patterns / tutorials","Turn one project into a clear PDF with photos. Sell the instructions, not just the item."],
+        ["SVG / cut files for Cricut crafters","Design once, sell forever. Start with a small holiday or faith-themed set."],
+        ["Beginner craft starter guide","\"Your first 5 projects + exact supply list.\" Perfect for nervous newbies."],
+        ["Printable gift tags, cards & labels","Quick to make in Canva, easy impulse buy, great for seasonal drops."],
+        ["Craft-along workbook or kit guide","Pair a downloadable guide with a simple supply checklist."]
+      ]},
+    writing:{emoji:"✍️",name:"Writing",
+      lead:"Words are a product. You can sell them on a page or sell the templates.",
+      products:[
+        ["Caption / content templates pack","Fill-in-the-blank posts for a niche — coaches, shop owners, faith creators."],
+        ["Email or welcome-sequence swipe file","Done-for-you words people can paste and tweak. Saves them hours."],
+        ["Journal with guided prompts","One theme — gratitude, healing, prayer — and 30 to 60 prompts."],
+        ["Short eBook or guide on what you know","One problem, one clear solution, 15 to 25 pages. Start small."],
+        ["Printable letter / proposal templates","Thank-you notes, pitch emails, boundary scripts — words people dread writing."]
+      ]},
+    teaching:{emoji:"📚",name:"Teaching & Explaining",
+      lead:"If you can make hard things simple, you've got a product in you.",
+      products:[
+        ["Mini-course or video workshop","Teach one skill in 3 to 5 short lessons. Record on your phone, host it simply."],
+        ["Printable worksheets / workbooks","Turn your lesson into practice pages people can do at their own pace."],
+        ["Lesson plan or unit-study templates","Especially gold for homeschool and faith-education niches."],
+        ["Cheat sheets & quick-reference guides","One page that makes something click. Fast to make, easy to love."],
+        ["Live workshop you sell tickets to","Teach it once, live. Lowest-tech way to test if people want it."]
+      ]},
+    faith:{emoji:"🙏",name:"Prayer & Faith",
+      lead:"Your walk with God can encourage others — and that's a beautiful thing to offer.",
+      products:[
+        ["Printable prayer journal","Space for praises, requests, answered prayers and scripture. A heart-led bestseller."],
+        ["Scripture-writing or Bible-study plan","Pick a theme or book and create a guided reading + reflection plan."],
+        ["Devotional (7, 14 or 30 day)","Short daily entries with a verse, a thought and a prayer. Start with 7 days."],
+        ["Faith affirmation / scripture card deck","Pretty printable cards to declare and display."],
+        ["Printable prayer wall or family-faith kit","Bring faith into the home in a simple, shareable way."]
+      ]},
+    budgeting:{emoji:"💰",name:"Budgeting & Money",
+      lead:"If you've gotten good with money, others want exactly that calm.",
+      products:[
+        ["Printable budget planner","Monthly spending plan, bill tracker, savings goals — the everyday essential."],
+        ["Cash-envelope / sinking-fund printables","A whole little system people use weekly. Easy to bundle and upsell."],
+        ["Debt-payoff tracker (snowball/avalanche)","A motivating, colour-in-as-you-go printable. People love watching progress."],
+        ["Spreadsheet templates (Google Sheets)","Auto-calculating budgets and trackers. Make once, sell endlessly."],
+        ["\"Get out of debt\" mini-guide + workbook","Pair your story with steps. Encouragement sells alongside the tool."]
+      ]},
+    parenting:{emoji:"🧸",name:"Parenting",
+      lead:"The systems that keep your home running? Other tired parents need them too.",
+      products:[
+        ["Printable chore & reward charts","Age-by-age, sticker-friendly. A perennial favourite."],
+        ["Kids' activity / boredom-buster packs","Rainy-day printables, scavenger hunts, screen-free ideas."],
+        ["New-baby or new-mum planner","Feeding logs, milestones, appointment trackers — gift-able and searched for."],
+        ["Behaviour or routine toolkit","Calm-down cards, morning routines, bedtime charts. Practical + pretty."],
+        ["Faith-based kids' printables","Verse colouring pages, prayer cards, character-trait charts."]
+      ]},
+    design:{emoji:"🎨",name:"Design & Pretty Things",
+      lead:"An eye for beautiful is rarer than you think — and very sellable.",
+      products:[
+        ["Canva templates pack","Instagram posts, story templates, lead magnets — people pay to skip the design."],
+        ["Digital wall art / printable prints","Quotes, scripture, nursery sets. Design once, sell on autopilot."],
+        ["Logo or brand-kit starter templates","Editable kits for new small businesses who can't afford a designer yet."],
+        ["Phone / tablet wallpapers & widgets","Tiny, charming, easy impulse buys. Great seasonal drops."],
+        ["Done-for-you social media kit","A month of matching templates a busy creator can edit in minutes."]
+      ]},
+    planning:{emoji:"🗓️",name:"Planning",
+      lead:"You think in steps and systems — bottle that and sell the structure.",
+      products:[
+        ["Goal-setting workbook","Quarterly or yearly. Vision, milestones, weekly action — guided, not blank."],
+        ["Project / launch planner","Help others map a big thing into doable steps. Great for fellow creators."],
+        ["Habit & routine tracker bundle","Daily, weekly, monthly. People restart these every season."],
+        ["Wedding / event / party planner","Pick one occasion and build the full checklist + timeline + budget."],
+        ["Content or business planner","A focused planner for one type of business owner you understand."]
+      ]}
+  };
+
+  var ORDER = ["cooking","organizing","crafting","writing","teaching","faith","budgeting","parenting","design","planning"];
+
+  var skillsEl = document.getElementById('skills');
+  ORDER.forEach(function(key){
+    var s = LIB[key];
+    var div = document.createElement('div');
+    div.className = 'skill';
+    div.innerHTML =
+      '<input type="checkbox" id="sk_'+key+'" value="'+key+'">'+
+      '<label for="sk_'+key+'"><span class="emoji">'+s.emoji+'</span>'+s.name+'</label>';
+    skillsEl.appendChild(div);
+  });
+
+  function selected(){
+    return ORDER.filter(function(k){ return document.getElementById('sk_'+k).checked; });
+  }
+
+  function render(){
+    var picks = selected();
+    var out = document.getElementById('out');
+    if(picks.length === 0){
+      out.className = 'empty';
+      out.innerHTML = "Hmm, nothing's ticked yet, love. Choose at least one skill above — I promise you have more than you think. 💛";
+      document.getElementById('reset').style.display = 'none';
+      return;
+    }
+    out.className = 'results';
+    var html = '';
+    picks.forEach(function(key){
+      var s = LIB[key];
+      html += '<div class="skill-block">';
+      html += '<span class="tag">'+s.emoji+' '+s.name+'</span>';
+      html += '<h2>Things you could make &amp; sell</h2>';
+      html += '<p class="lead">'+s.lead+'</p>';
+      s.products.forEach(function(p){
+        html += '<div class="product"><div class="name"><span class="dot">•</span>'+p[0]+'</div>'+
+                '<div class="why"><b>Start here:</b> '+p[1]+'</div></div>';
+      });
+      html += '</div>';
+    });
+    var n = picks.length;
+    html += '<p class="closer">That\'s '+ (n*5) +'+ product ideas from '+n+' skill'+(n>1?'s':'')+' you already have. '+
+            'You don\'t need a new talent, love — just pick ONE and start. 💛</p>';
+    out.innerHTML = html;
+    document.getElementById('reset').style.display = 'block';
+    out.scrollIntoView({behavior:'smooth', block:'nearest'});
+  }
+
+  function reset(){
+    ORDER.forEach(function(k){ document.getElementById('sk_'+k).checked = false; });
+    var out = document.getElementById('out');
+    out.className = 'empty';
+    out.innerHTML = "Clean slate. Tick the skills you have and let's find your next product. 💛";
+    document.getElementById('reset').style.display = 'none';
+    document.getElementById('skills').scrollIntoView({behavior:'smooth', block:'nearest'});
+  }
+
+  document.getElementById('go').addEventListener('click', render);
+  document.getElementById('reset').addEventListener('click', reset);
+</script>
+</body>
+</html>

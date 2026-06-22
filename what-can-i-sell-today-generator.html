@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>What Can I Sell Today? Generator — Just Start Creators Club</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;600;700&family=Lora:ital,wght@0,400;0,500;1,400&family=Quicksand:wght@400;500;600;700&display=swap" rel="stylesheet" />
+<style>
+  :root{
+    --blush:#E3A9A1;--blush-soft:#F4DAD6;--cream:#FBF6EF;--mint:#B9DDC9;
+    --lilac:#CDB9DE;--taupe:#BCA890;--gold:#C9A53D;--charcoal:#403B38;
+    --serif:'Playfair Display',Georgia,serif;--serif-body:'Lora',Georgia,serif;
+    --sans:'Quicksand',-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;
+    --radius:16px;--radius-lg:20px;
+    --shadow:0 6px 20px rgba(64,59,56,.08);--shadow-lg:0 12px 32px rgba(64,59,56,.12);
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{font-family:var(--sans);color:var(--charcoal);background:var(--cream);line-height:1.6;-webkit-font-smoothing:antialiased}
+  .wrap{max-width:620px;margin:0 auto;padding:20px 18px 56px}
+  .app-header{background:linear-gradient(135deg,var(--blush-soft) 0%,var(--lilac) 55%,var(--blush) 100%);border-radius:var(--radius-lg);padding:24px 22px;box-shadow:var(--shadow);text-align:center;position:relative;overflow:hidden}
+  .app-header::after{content:"";position:absolute;top:-40px;right:-40px;width:130px;height:130px;background:radial-gradient(circle,rgba(201,165,61,.35),transparent 70%)}
+  .wordmark{font-weight:700;letter-spacing:.12em;text-transform:uppercase;font-size:.68rem;color:var(--charcoal);opacity:.75}
+  .app-header h1{font-family:var(--serif);font-weight:700;font-size:1.7rem;margin:6px 0 2px}
+  .app-header .sub{font-family:var(--serif-body);font-style:italic;opacity:.82;font-size:.98rem}
+  .desc{text-align:center;font-family:var(--serif-body);opacity:.85;margin:18px 4px 8px}
+  .card{background:#fff;border-radius:var(--radius);padding:22px;box-shadow:var(--shadow);border:1px solid rgba(188,168,144,.18);margin-top:20px}
+  label{display:block;font-weight:600;font-size:.9rem;margin:12px 0 6px}
+  select,input{width:100%;font-family:var(--sans);font-size:1rem;color:var(--charcoal);padding:13px 15px;border:1.5px solid rgba(188,168,144,.45);border-radius:12px;background:#fff}
+  select:focus,input:focus{outline:none;border-color:var(--blush);box-shadow:0 0 0 3px var(--blush-soft)}
+  .btn{font-family:var(--sans);font-weight:600;font-size:1rem;border:none;cursor:pointer;padding:14px 24px;border-radius:999px;transition:transform .15s,box-shadow .15s;box-shadow:var(--shadow);width:100%}
+  .btn:hover{transform:translateY(-2px);box-shadow:var(--shadow-lg)}
+  .btn:active{transform:translateY(0)}
+  .btn-primary{background:var(--gold);color:#fff;margin-top:18px}
+  .btn-ghost{background:transparent;border:2px solid var(--taupe);color:var(--charcoal);box-shadow:none;margin-top:10px}
+  .result{margin-top:20px;background:linear-gradient(135deg,var(--cream),var(--blush-soft));border-radius:var(--radius);padding:24px;border:1px solid rgba(188,168,144,.25)}
+  .result .tag{display:inline-block;background:var(--gold);color:#fff;font-weight:600;font-size:.72rem;letter-spacing:.08em;text-transform:uppercase;padding:5px 13px;border-radius:999px;margin-bottom:12px}
+  .result .type{display:inline-block;background:var(--mint);color:var(--charcoal);font-weight:600;font-size:.72rem;letter-spacing:.06em;text-transform:uppercase;padding:5px 13px;border-radius:999px;margin-bottom:12px;margin-left:6px}
+  .result h2{font-family:var(--serif);font-size:1.45rem;margin-bottom:8px;text-align:center}
+  .result p{font-family:var(--serif-body);opacity:.9}
+  .result .why{margin-top:12px;font-size:.92rem;font-style:italic;opacity:.85;text-align:center}
+  .price{text-align:center;margin:16px 0 4px;font-family:var(--serif);font-size:1.25rem;color:var(--gold);font-weight:700}
+  .price small{display:block;font-family:var(--serif-body);font-style:italic;font-size:.78rem;color:var(--charcoal);opacity:.7;font-weight:400}
+  .plan{margin-top:18px;background:#fff;border-radius:12px;padding:16px 18px;border:1px solid rgba(188,168,144,.25)}
+  .plan h3{font-family:var(--sans);font-weight:700;font-size:.8rem;letter-spacing:.08em;text-transform:uppercase;color:var(--taupe);margin-bottom:10px;text-align:center}
+  .plan ol{list-style:none;counter-reset:step}
+  .plan li{counter-increment:step;position:relative;padding:8px 0 8px 38px;font-family:var(--serif-body);font-size:.95rem}
+  .plan li::before{content:counter(step);position:absolute;left:0;top:7px;width:26px;height:26px;background:var(--lilac);color:#fff;border-radius:999px;font-family:var(--sans);font-weight:700;font-size:.85rem;display:flex;align-items:center;justify-content:center}
+  .plan li+li{border-top:1px dashed rgba(188,168,144,.3)}
+  .empty{font-family:var(--serif-body);font-style:italic;opacity:.8;text-align:center;padding:8px 0}
+  .app-footer{margin-top:38px;text-align:center;font-family:var(--serif-body);font-style:italic;opacity:.8;border-top:1px solid rgba(188,168,144,.3);padding-top:20px;font-size:.92rem}
+  .app-footer a{color:var(--gold);font-family:var(--sans);font-style:normal;font-weight:600;text-decoration:none}
+  @media (max-width:520px){.app-header h1{font-size:1.45rem}}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header class="app-header">
+    <div class="wordmark">Just Start Creators Club</div>
+    <h1>What Can I Sell Today?</h1>
+    <div class="sub">Quick-win product ideas you can launch this week</div>
+  </header>
+
+  <p class="desc">Tell me a little about you (or don't!), tap the button, and I'll hand you ONE realistic thing you could make and sell fast. No big launch, no overthinking. 💛</p>
+
+  <div class="card">
+    <label for="niche">What's your thing? (optional)</label>
+    <select id="niche">
+      <option value="any">Surprise me — anything works</option>
+      <option value="faith">Faith &amp; devotion</option>
+      <option value="wellness">Wellness &amp; self-care</option>
+      <option value="motherhood">Motherhood &amp; family</option>
+      <option value="money">Money &amp; budgeting</option>
+      <option value="productivity">Productivity &amp; planning</option>
+      <option value="business">Small business &amp; creators</option>
+      <option value="home">Home &amp; organising</option>
+      <option value="creative">Creative &amp; crafts</option>
+    </select>
+
+    <label for="speed">How fast do you want to launch?</label>
+    <select id="speed">
+      <option value="today">Today — I want it live by tonight</option>
+      <option value="week" selected>This week — a few focused hours</option>
+    </select>
+
+    <button class="btn btn-primary" id="go">Show Me What to Sell</button>
+    <button class="btn btn-ghost" id="again" style="display:none">Give Me Another Idea</button>
+    <button class="btn btn-ghost" id="reset" style="display:none">Start Over</button>
+
+    <div id="out" class="empty" style="margin-top:18px">You already have everything you need to make your first $10, love. Let's find it together. 💛</div>
+  </div>
+
+  <footer class="app-footer">
+    Just Start. Perfect Not Required. 💛<br />
+    <a href="#">Join the Club</a>
+  </footer>
+
+</div>
+
+<script>
+  /* Each idea: [title, type, why, priceToday, priceWeek, [step1, step2, step3]] */
+  var IDEAS = {
+    faith:[
+      ["30 Days of Scripture Affirmations","One-page printable","It's just one beautiful page of verse-based affirmations — women love printing these for their mirror or journal.","$5","$7",
+        ["Pick 30 verses you love and turn each into a short 'I am' affirmation.","Lay them out on one page in Canva with a soft background.","Save as PDF and list it with a cozy cover image."]],
+      ["Prayer Journal Prompts Pack","Printable pack","Beginners struggle to know WHAT to pray — guided prompts solve that instantly, so it sells itself.","$7","$12",
+        ["Write 30 short prayer prompts (morning, gratitude, surrender, etc.).","Format them as fillable journal pages in Canva.","Bundle as a PDF and share your 'why' in the listing."]],
+      ["Faith-Over-Fear Wallpaper Set","Phone wallpapers","Tiny digital download, huge emotional pull — people buy these on impulse to keep faith front of mind.","$3","$5",
+        ["Choose 6 verses about courage and peace.","Design each as a phone-sized graphic in Canva.","Zip them up and sell as a 'set of 6'."]],
+      ["Sunday Reset Devotional Checklist","Checklist printable","One page that helps women start the week grounded — simple to make, genuinely useful.","$4","$6",
+        ["List the 8–10 things in a faith-led weekly reset.","Design it as a pretty checklist page.","Export to PDF and write a warm, real listing."]],
+      ["Bible Study Note-Taking Template","Canva/printable template","People want a pretty, structured place to study — a template saves them setup and gives you an easy sale.","$6","$9",
+        ["Map the sections of a good study note (verse, observation, application, prayer).","Build it as one clean Canva page.","Offer it as a printable PDF + editable link."]]
+    ],
+    wellness:[
+      ["Self-Care Reset Checklist","One-page printable","Overwhelmed women adore a 'just do these things' list — it's calming and instantly shareable.","$4","$6",
+        ["List 12 small self-care actions across mind, body, soul.","Design a soft, spa-like checklist in Canva.","Save as PDF and price it gently."]],
+      ["7-Day Calm Morning Routine","Mini guide","A short, doable routine beats a 50-page book — beginners buy 'simple' over 'thorough' every time.","$7","$12",
+        ["Outline a 7-day plan with one tiny habit per day.","Write 1–2 supportive lines for each day.","Format as a 5–8 page PDF guide."]],
+      ["Mood & Energy Tracker","Printable tracker","People love noticing patterns — a beautiful tracker is low effort to make and easy to repeat-sell.","$5","$8",
+        ["Sketch a simple monthly grid for mood + energy.","Make it pretty and printable in Canva.","List it as a 'print again and again' tracker."]],
+      ["Anxiety Grounding Card Set","Digital cards","Bite-sized, comforting, and giftable — these get bought as a quick pick-me-up.","$5","$8",
+        ["Write 10 grounding techniques in calm, kind language.","Design them as printable cards in Canva.","Bundle into a PDF set with a soothing cover."]],
+      ["Hydration & Habit Wall Tracker","Printable poster","Visual, fun, and reusable — perfect impulse buy for anyone building healthy habits.","$4","$6",
+        ["Design a colourful checkbox tracker for water + 3 habits.","Make it large enough to print and stick on a wall.","Save as PDF and show a styled photo in the listing."]]
+    ],
+    motherhood:[
+      ["After-School Routine Cards","Printable cards","Tired mums want their evenings to run themselves — visual routine cards are a beloved quick win.","$5","$8",
+        ["List the steps of a smooth after-school evening.","Turn each into a friendly illustrated card in Canva.","Export as a printable PDF set."]],
+      ["Weekly Family Meal Planner","One-page printable","Meal planning is a daily pain — a clean, reusable page sells fast to busy parents.","$4","$6",
+        ["Design a 7-day meal grid + a tear-off shopping list.","Keep it simple and printer-friendly in Canva.","List it as a 'reset your week' planner."]],
+      ["Chore Chart for Kids","Printable + sticker spots","Parents happily pay for tools that make kids help — fun design = easy yes.","$5","$8",
+        ["Create age-friendly chore rows with reward spaces.","Add cheerful colours and icons in Canva.","Save as PDF and offer boy/girl/neutral versions."]],
+      ["Baby Milestone Tracker Pack","Printable pack","New mums are emotional, generous buyers — keepsake printables are an easy first product.","$7","$12",
+        ["List the milestones to track in year one.","Design sweet milestone + memory pages.","Bundle into a printable keepsake PDF."]],
+      ["Calm-Down Corner Kit","Printable kit","Every parent of a toddler wants this — emotional value makes the price feel like nothing.","$6","$10",
+        ["Write 6 simple calming strategies for little ones.","Design posters + feelings cards in Canva.","Package as a printable 'corner kit' PDF."]]
+    ],
+    money:[
+      ["Monthly Budget Tracker","One-page printable","Money stress is universal — a clean, no-jargon budget page is a reliable, repeat seller.","$5","$8",
+        ["Lay out income, fixed bills, spending and savings sections.","Make it simple and welcoming, not intimidating.","Save as a printable PDF and write a beginner-friendly listing."]],
+      ["Debt Snowball Tracker","Printable tracker","People paying off debt LOVE visible progress — colouring in a tracker is oddly addictive.","$5","$8",
+        ["Design a visual 'fill it in' debt payoff chart.","Add a small wins / celebration section.","Export to PDF and frame it as motivation, not shame."]],
+      ["No-Spend Challenge Pack","Printable challenge","Trendy, fun, and shareable — challenges spread on their own and bring you buyers.","$6","$10",
+        ["Create a 30-day no-spend calendar + reflection page.","Add daily money-saving tips.","Bundle into a cheerful printable PDF."]],
+      ["Sinking Funds Planner","Printable planner","Once people learn this trick they want a tool for it — niche but eager buyers.","$6","$9",
+        ["Explain sinking funds in 2 plain-English lines.","Design category pages to plan ahead.","List as a 'never get surprised by a bill' planner."]],
+      ["Money Date Worksheet","One-page printable","Couples and solo planners alike want a friendly money check-in — gentle topic, easy yes.","$4","$6",
+        ["Write 8 kind questions for a monthly money check-in.","Design it as one inviting worksheet in Canva.","Save as PDF with a warm, judgment-free listing."]]
+    ],
+    productivity:[
+      ["Daily Top 3 Planner","One-page printable","Overwhelmed people want LESS, not more — a 'just 3 things' page is refreshingly doable.","$4","$6",
+        ["Design a page with Top 3 tasks + a tiny self-care spot.","Keep it minimal and calming in Canva.","Save as a printable PDF."]],
+      ["Weekly Reset Checklist","Checklist printable","Everyone wants a fresh-start ritual — this is simple to make and endlessly reusable.","$4","$6",
+        ["List the 10 things in a good Sunday reset.","Design a clean, satisfying checklist.","Export to PDF and show it styled on a desk."]],
+      ["Brain Dump + Sort Pages","Printable pack","People feel scattered — a place to dump and sort thoughts is a quiet bestseller.","$5","$8",
+        ["Create a brain-dump page + a 'sort it' action page.","Make the layout open and uncluttered.","Bundle as a printable PDF pair."]],
+      ["90-Minute Focus Block Tracker","Printable tracker","Deep-work fans love structure — a focused tool for a focused crowd sells easily.","$5","$8",
+        ["Design a daily focus-block log with breaks built in.","Add a tiny 'what I got done' line.","Save as a printable PDF."]],
+      ["Notion-Free Goal Map","Printable planner","Not everyone wants an app — a print-and-write goal map reaches people apps miss.","$6","$9",
+        ["Map a goal into quarter / month / week / today.","Design it on one elegant page in Canva.","List it as 'planning without another app'."]]
+    ],
+    business:[
+      ["Content Idea Prompt Pack","Prompt pack","Creators panic over 'what do I post?' — 50 prompts ends that pain instantly.","$7","$12",
+        ["Write 50 post prompts for your niche.","Drop them into a clean, branded PDF.","List it as 'never stare at a blank screen again'."]],
+      ["Canva Instagram Template Set","Canva templates","Pretty templates save people hours — editable design is a high-value, fast-to-make product.","$9","$17",
+        ["Design 6 cohesive post templates in Canva.","Test that every element is easy to edit.","Share via a Canva template link + how-to note."]],
+      ["AI Prompt Pack for Small Biz","Prompt pack","AI is hot and people want plug-and-play prompts — easy to make, easy to sell.","$9","$17",
+        ["Write 30 tested prompts (captions, emails, ideas).","Organise them by task in a clean PDF.","List with a sample prompt so buyers see the value."]],
+      ["First Offer Worksheet","One-page printable","New creators freeze on pricing — a guided worksheet turns confusion into a real offer.","$5","$8",
+        ["Build a fill-in template: who / what / price / promise.","Add 2 gentle prompts per box.","Save as a printable PDF."]],
+      ["Email Welcome Sequence Templates","Swipe file","Writing emails is scary — fill-in-the-blank templates are a relief people pay for.","$12","$19",
+        ["Write 3 warm welcome-email templates with [blanks].","Add a one-line note on when to send each.","Deliver as an editable doc + PDF."]]
+    ],
+    home:[
+      ["Cleaning Schedule Printable","One-page printable","A tidy-home plan is a perennial favourite — simple to make, easy to sell over and over.","$4","$6",
+        ["Map a daily / weekly / monthly cleaning rhythm.","Design it on one calm, printable page.","Save as PDF and show a styled fridge photo."]],
+      ["Home Inventory Pack","Printable pack","Useful and practical — people buy these for moving, insurance, and peace of mind.","$6","$9",
+        ["Create room-by-room inventory pages.","Add a 'value + photo' column.","Bundle into a printable PDF."]],
+      ["Pantry & Freezer Labels","Printable labels","Aesthetic + practical = instant impulse buy for the organising crowd.","$5","$8",
+        ["Design a sheet of pretty, editable labels in Canva.","Cover pantry, spice and freezer staples.","Deliver as a printable PDF + editable link."]],
+      ["Moving Day Checklist","Checklist printable","Moving is stressful — a thorough checklist is a grateful, easy purchase.","$5","$7",
+        ["List every move task from 8 weeks out to day one.","Group it into clear, calming phases.","Export to PDF with a tidy cover."]],
+      ["Declutter in 15 Minutes Cards","Printable cards","Tiny, doable tasks feel achievable — bite-sized cards sell because they remove overwhelm.","$5","$8",
+        ["Write 30 quick 15-minute declutter missions.","Design them as draw-a-card prompts in Canva.","Bundle as a printable card set PDF."]]
+    ],
+    creative:[
+      ["Watercolour Clip Art Pack","Digital art pack","Other creators need pretty assets — make once, sell forever with no extra work.","$8","$15",
+        ["Create or curate 12 cohesive elements you own the rights to.","Save them as clean PNGs with transparent backgrounds.","Zip and list as a commercial-use pack."]],
+      ["Hand-Lettered Quote Prints","Printable wall art","Wall art is a beloved instant download — make a few and let them sell on repeat.","$5","$8",
+        ["Letter or design 5 uplifting quotes.","Export each as a print-ready PDF (multiple sizes).","List as a 'set of 5 printable prints'."]],
+      ["Beginner Procreate Brush Set","Digital tools","Artists buy brushes constantly — a small starter set is an easy entry product.","$7","$14",
+        ["Create 6 simple, useful brushes you made yourself.","Bundle them into one Procreate brush file.","Add a one-page how-to-install note."]],
+      ["Coloring Page Bundle","Printable pack","Relaxing, giftable, and evergreen — colouring pages quietly sell year-round.","$5","$9",
+        ["Design or draw 10 themed line-art pages.","Save as a high-resolution printable PDF.","List with a styled preview of 2 pages."]],
+      ["DIY Craft Template Kit","Printable kit","Crafters love a shortcut — ready-to-cut templates turn your skill into passive income.","$6","$11",
+        ["Pick one craft and create cut-out templates for it.","Add a simple 1-page instruction sheet.","Bundle as a printable PDF kit."]]
+    ]
+  };
+
+  function buildAllPool(){
+    var all=[];
+    for(var k in IDEAS){ if(IDEAS.hasOwnProperty(k)){ all=all.concat(IDEAS[k]); } }
+    return all;
+  }
+
+  function pool(niche){
+    if(niche==='any') return buildAllPool();
+    return IDEAS[niche]||buildAllPool();
+  }
+
+  var lastTitle='';
+  function pick(){
+    var niche=document.getElementById('niche').value;
+    var speed=document.getElementById('speed').value;
+    var p=pool(niche);
+    var idx=Math.floor(Math.random()*p.length);
+    if(p.length>1){ while(p[idx][0]===lastTitle){ idx=Math.floor(Math.random()*p.length); } }
+    lastTitle=p[idx][0];
+    var d=p[idx];
+    var price=(speed==='today')?d[3]:d[4];
+    var speedNote=(speed==='today')?'a price that gets your first quick yes':'room to add a little extra polish';
+    var planTag=(speed==='today')?'Launch It Today' : 'Launch It This Week';
+
+    var planHtml='';
+    for(var s=0;s<d[5].length;s++){ planHtml+='<li>'+d[5][s]+'</li>'; }
+
+    document.getElementById('out').className='';
+    document.getElementById('out').innerHTML=
+      '<div class="result">'+
+        '<div style="text-align:center"><span class="tag">Sell This</span><span class="type">'+d[1]+'</span></div>'+
+        '<h2>'+d[0]+'</h2>'+
+        '<p class="why">'+d[2]+'</p>'+
+        '<div class="price">'+price+'<small>'+speedNote+'</small></div>'+
+        '<div class="plan"><h3>'+planTag+'</h3><ol>'+planHtml+'</ol></div>'+
+      '</div>';
+
+    document.getElementById('again').style.display='block';
+    document.getElementById('reset').style.display='block';
+  }
+
+  function reset(){
+    lastTitle='';
+    document.getElementById('niche').value='any';
+    document.getElementById('speed').value='week';
+    var out=document.getElementById('out');
+    out.className='empty';
+    out.style.marginTop='18px';
+    out.innerHTML='You already have everything you need to make your first $10, love. Let’s find it together. 💛';
+    document.getElementById('again').style.display='none';
+    document.getElementById('reset').style.display='none';
+  }
+
+  document.getElementById('go').addEventListener('click',pick);
+  document.getElementById('again').addEventListener('click',pick);
+  document.getElementById('reset').addEventListener('click',reset);
+</script>
+</body>
+</html>

@@ -1,0 +1,317 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Overwhelm Buster — Just Start Creators Club</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;600;700&family=Lora:ital,wght@0,400;0,500;1,400&family=Quicksand:wght@400;500;600;700&display=swap" rel="stylesheet" />
+<style>
+  :root{
+    --blush:#E3A9A1;--blush-soft:#F4DAD6;--cream:#FBF6EF;--mint:#B9DDC9;
+    --lilac:#CDB9DE;--taupe:#BCA890;--gold:#C9A53D;--charcoal:#403B38;
+    --serif:'Playfair Display',Georgia,serif;--serif-body:'Lora',Georgia,serif;
+    --sans:'Quicksand',-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;
+    --radius:16px;--radius-lg:20px;
+    --shadow:0 6px 20px rgba(64,59,56,.08);--shadow-lg:0 12px 32px rgba(64,59,56,.12);
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{font-family:var(--sans);color:var(--charcoal);background:var(--cream);line-height:1.6;-webkit-font-smoothing:antialiased}
+  .wrap{max-width:620px;margin:0 auto;padding:20px 18px 56px}
+  .app-header{background:linear-gradient(135deg,var(--blush-soft) 0%,var(--lilac) 55%,var(--blush) 100%);border-radius:var(--radius-lg);padding:24px 22px;box-shadow:var(--shadow);text-align:center;position:relative;overflow:hidden}
+  .app-header::after{content:"";position:absolute;top:-40px;right:-40px;width:130px;height:130px;background:radial-gradient(circle,rgba(201,165,61,.35),transparent 70%)}
+  .wordmark{font-weight:700;letter-spacing:.12em;text-transform:uppercase;font-size:.68rem;color:var(--charcoal);opacity:.75}
+  .app-header h1{font-family:var(--serif);font-weight:700;font-size:1.7rem;margin:6px 0 2px}
+  .app-header .sub{font-family:var(--serif-body);font-style:italic;opacity:.82;font-size:.98rem}
+  .desc{text-align:center;font-family:var(--serif-body);opacity:.85;margin:18px 4px 8px}
+  .card{background:#fff;border-radius:var(--radius);padding:22px;box-shadow:var(--shadow);border:1px solid rgba(188,168,144,.18);margin-top:20px}
+  label{display:block;font-weight:600;font-size:.9rem;margin:12px 0 6px}
+  textarea,select,input{width:100%;font-family:var(--sans);font-size:1rem;color:var(--charcoal);padding:13px 15px;border:1.5px solid rgba(188,168,144,.45);border-radius:12px;background:#fff}
+  textarea{min-height:150px;resize:vertical;line-height:1.7}
+  textarea:focus,select:focus,input:focus{outline:none;border-color:var(--blush);box-shadow:0 0 0 3px var(--blush-soft)}
+  .helper{font-family:var(--serif-body);font-style:italic;font-size:.85rem;opacity:.75;margin:6px 2px 0}
+  .btn{font-family:var(--sans);font-weight:600;font-size:1rem;border:none;cursor:pointer;padding:14px 24px;border-radius:999px;transition:transform .15s,box-shadow .15s;box-shadow:var(--shadow);width:100%}
+  .btn:hover{transform:translateY(-2px);box-shadow:var(--shadow-lg)}
+  .btn:active{transform:translateY(0)}
+  .btn-primary{background:var(--gold);color:#fff;margin-top:18px}
+  .btn-ghost{background:transparent;border:2px solid var(--taupe);color:var(--charcoal);box-shadow:none;margin-top:10px}
+  .result{margin-top:20px;background:linear-gradient(135deg,var(--cream),var(--blush-soft));border-radius:var(--radius);padding:26px 24px;text-align:center;border:1px solid rgba(188,168,144,.25)}
+  .result .tag{display:inline-block;background:var(--gold);color:#fff;font-weight:600;font-size:.72rem;letter-spacing:.08em;text-transform:uppercase;padding:5px 13px;border-radius:999px;margin-bottom:14px}
+  .result h2{font-family:var(--serif);font-size:1.55rem;margin-bottom:10px;line-height:1.3}
+  .result p{font-family:var(--serif-body);opacity:.9}
+  .result .why{margin-top:12px;font-size:.92rem;font-style:italic;opacity:.85}
+  .result .count{margin-top:16px;font-size:.85rem;font-weight:600;opacity:.8}
+  .result .count span{color:var(--gold)}
+  .empty{font-family:var(--serif-body);font-style:italic;opacity:.8;text-align:center;padding:8px 0}
+  .question{margin-top:16px}
+  .question .q{font-family:var(--serif-body);font-style:italic;font-size:.95rem;opacity:.9;margin-bottom:8px;text-align:center}
+  .chips{display:flex;flex-wrap:wrap;gap:8px;justify-content:center}
+  .chip{font-family:var(--sans);font-weight:600;font-size:.85rem;cursor:pointer;padding:9px 16px;border-radius:999px;border:1.5px solid rgba(188,168,144,.45);background:#fff;color:var(--charcoal);transition:all .15s}
+  .chip:hover{border-color:var(--blush);background:var(--blush-soft)}
+  .chip.on{background:var(--gold);color:#fff;border-color:var(--gold)}
+  .done-msg{font-family:var(--serif-body);font-style:italic;text-align:center;margin-top:18px;opacity:.85}
+  .app-footer{margin-top:38px;text-align:center;font-family:var(--serif-body);font-style:italic;opacity:.8;border-top:1px solid rgba(188,168,144,.3);padding-top:20px;font-size:.92rem}
+  .app-footer a{color:var(--gold);font-family:var(--sans);font-style:normal;font-weight:600;text-decoration:none}
+  @media (max-width:520px){.app-header h1{font-size:1.45rem}}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header class="app-header">
+    <div class="wordmark">Just Start Creators Club</div>
+    <h1>Overwhelm Buster</h1>
+    <div class="sub">Dump your whole to-do list and get back the ONE next step</div>
+  </header>
+
+  <p class="desc">When everything feels like too much, your brain just needs one thing to do next. Empty it all out below — I'll help you find your one calm next step. 💛</p>
+
+  <div class="card" id="inputCard">
+    <label for="dump">What's swirling around in your head right now?</label>
+    <textarea id="dump" placeholder="One task per line — write it all out, messy is welcome:&#10;&#10;Finish the Canva cover&#10;Reply to that email&#10;Plan next week's posts&#10;Order more packaging&#10;Call the bank"></textarea>
+    <p class="helper">Don't organise it. Don't judge it. Just let it land on the page.</p>
+
+    <button class="btn btn-primary" id="go">Help Me Pick One</button>
+    <button class="btn btn-ghost" id="clear">Clear the List</button>
+
+    <div id="emptyState" class="empty" style="margin-top:18px">Take a slow breath. You don't have to do it all — you just have to do the next thing. 💛</div>
+  </div>
+
+  <div class="card" id="guideCard" style="display:none">
+    <div class="question">
+      <div class="q">Quick gut-check — which one of these would feel like the biggest weight off your shoulders if it were done?</div>
+      <div class="chips" id="weightChips"></div>
+    </div>
+    <div class="question" style="margin-top:20px">
+      <div class="q">And honestly — how much energy do you have right now?</div>
+      <div class="chips" id="energyChips">
+        <button class="chip" data-energy="low">A little — keep it gentle</button>
+        <button class="chip on" data-energy="med">Some — I can focus a bit</button>
+        <button class="chip" data-energy="high">Plenty — let's go</button>
+      </div>
+    </div>
+    <button class="btn btn-primary" id="spotlight">Show Me My One Next Step</button>
+    <button class="btn btn-ghost" id="backToList">Back to My List</button>
+  </div>
+
+  <div id="resultArea"></div>
+
+  <footer class="app-footer">
+    Just Start. Perfect Not Required. 💛<br />
+    <a href="#">Join the Club</a>
+  </footer>
+
+</div>
+
+<script>
+  var KEY='jscc_overwhelm_buster';
+  var dumpEl=document.getElementById('dump');
+  var inputCard=document.getElementById('inputCard');
+  var guideCard=document.getElementById('guideCard');
+  var resultArea=document.getElementById('resultArea');
+  var emptyState=document.getElementById('emptyState');
+  var weightChips=document.getElementById('weightChips');
+
+  var chosenWeight=null;   // index of the "biggest weight off" task, or null
+  var chosenEnergy='med';
+
+  var YOUVEGOTTHIS=[
+    "You've got this. One step. That's all today needs.",
+    "This is the one. Everything else can wait its turn.",
+    "Small and done beats big and someday. Go gently.",
+    "You're not behind — you're right on time. Start here.",
+    "Deep breath. This single step is enough for now.",
+    "Perfect not required. Just begin with this one.",
+    "Your future self will thank you for this little win."
+  ];
+  var NEXTUP=[
+    "Lovely work. Here's the next gentle step whenever you're ready.",
+    "One down — feel that? Here's what's next, no rush.",
+    "Look at you go. The next one is waiting calmly for you.",
+    "Momentum, not pressure. Here's your next step.",
+    "Proud of you. Take a breath, then here's the next."
+  ];
+
+  /* ---- localStorage (try/catch) ---- */
+  function save(){
+    try{ localStorage.setItem(KEY, JSON.stringify({text:dumpEl.value})); }catch(e){}
+  }
+  function load(){
+    try{
+      var raw=localStorage.getItem(KEY);
+      if(raw){
+        var data=JSON.parse(raw);
+        if(data && typeof data.text==='string'){ dumpEl.value=data.text; }
+      }
+    }catch(e){}
+  }
+
+  function tasks(){
+    return dumpEl.value.split('\n')
+      .map(function(t){ return t.replace(/^[\s\-\*•✓✔\d\.\)]+/, '').trim(); })
+      .filter(function(t){ return t.length>0; });
+  }
+
+  function pick(a){ return a[Math.floor(Math.random()*a.length)]; }
+
+  function buildWeightChips(list){
+    weightChips.innerHTML='';
+    // offer up to 6 of her tasks as quick-pick chips, plus a "not sure" option
+    var max=Math.min(list.length,6);
+    for(var i=0;i<max;i++){
+      (function(idx){
+        var b=document.createElement('button');
+        b.className='chip';
+        b.textContent=list[idx].length>42 ? list[idx].slice(0,42)+'…' : list[idx];
+        b.addEventListener('click',function(){
+          chosenWeight=idx;
+          setActiveChip(weightChips,b);
+        });
+        weightChips.appendChild(b);
+      })(i);
+    }
+    var ns=document.createElement('button');
+    ns.className='chip on';
+    ns.textContent="I'm not sure — you pick for me";
+    ns.addEventListener('click',function(){ chosenWeight=null; setActiveChip(weightChips,ns); });
+    weightChips.appendChild(ns);
+    chosenWeight=null;
+  }
+
+  function setActiveChip(group,el){
+    var all=group.querySelectorAll('.chip');
+    for(var i=0;i<all.length;i++){ all[i].classList.remove('on'); }
+    el.classList.add('on');
+  }
+
+  /* energy chips */
+  var energyChips=document.getElementById('energyChips');
+  energyChips.addEventListener('click',function(e){
+    var b=e.target.closest('.chip'); if(!b)return;
+    chosenEnergy=b.getAttribute('data-energy');
+    setActiveChip(energyChips,b);
+  });
+
+  /* ---- flow ---- */
+  document.getElementById('go').addEventListener('click',function(){
+    var list=tasks();
+    if(list.length===0){
+      emptyState.textContent="Pop at least one thing on the list above — even a tiny one counts. 💛";
+      dumpEl.focus();
+      return;
+    }
+    save();
+    buildWeightChips(list);
+    inputCard.style.display='none';
+    resultArea.innerHTML='';
+    guideCard.style.display='block';
+    guideCard.scrollIntoView({behavior:'smooth',block:'start'});
+  });
+
+  document.getElementById('backToList').addEventListener('click',function(){
+    guideCard.style.display='none';
+    inputCard.style.display='block';
+  });
+
+  document.getElementById('spotlight').addEventListener('click',function(){
+    var list=tasks();
+    if(list.length===0){ document.getElementById('backToList').click(); return; }
+    guideCard.style.display='none';
+
+    var order=buildOrder(list);
+    spotlight(order,0,list.length);
+  });
+
+  document.getElementById('clear').addEventListener('click',function(){
+    dumpEl.value='';
+    save();
+    resultArea.innerHTML='';
+    emptyState.textContent="Clean slate. Take a slow breath — you don't have to do it all. 💛";
+    inputCard.style.display='block';
+    guideCard.style.display='none';
+    dumpEl.focus();
+  });
+
+  /* Decide the order: her "biggest weight" first (highest impact + doable),
+     then the rest in original order so nothing gets lost. */
+  function buildOrder(list){
+    var idxs=[];
+    for(var i=0;i<list.length;i++){ idxs.push(i); }
+    if(chosenWeight!==null && chosenWeight<list.length){
+      idxs.splice(idxs.indexOf(chosenWeight),1);
+      idxs.unshift(chosenWeight);
+    }
+    // low energy: gently float the shortest task to the very front so it's the easiest win
+    if(chosenEnergy==='low'){
+      var shortest=0;
+      for(var j=1;j<list.length;j++){ if(list[j].length<list[shortest].length){ shortest=j; } }
+      idxs.splice(idxs.indexOf(shortest),1);
+      idxs.unshift(shortest);
+    }
+    return idxs;
+  }
+
+  function spotlight(order,pos,total){
+    if(pos>=order.length){
+      resultArea.innerHTML=
+        '<div class="result">'+
+        '<span class="tag">All Done</span>'+
+        '<h2>That’s the whole list, lovely.</h2>'+
+        '<p>You faced the overwhelm and chipped away at it one calm step at a time. That’s exactly how it’s done. 💛</p>'+
+        '</div>';
+      var b1=mkBtn('Start a Fresh List','btn-primary');
+      b1.addEventListener('click',function(){ document.getElementById('clear').click(); });
+      resultArea.querySelector('.result').appendChild(b1);
+      resultArea.scrollIntoView({behavior:'smooth',block:'start'});
+      return;
+    }
+    var list=tasks();
+    var idx=order[pos];
+    var task=list[idx]!==undefined ? list[idx] : list[0];
+    var msg = pos===0 ? pick(YOUVEGOTTHIS) : pick(NEXTUP);
+    var label = pos===0 ? 'Your One Next Step' : 'Next Step';
+    var remaining=order.length-pos-1;
+
+    resultArea.innerHTML=
+      '<div class="result">'+
+      '<span class="tag">'+label+'</span>'+
+      '<h2>'+escapeHtml(task)+'</h2>'+
+      '<p class="why">'+msg+'</p>'+
+      '<div class="count">'+(remaining>0
+          ? 'Just this one for now. <span>'+remaining+'</span> can wait their turn.'
+          : 'This is the last one. <span>You’re almost there.</span>')+'</div>'+
+      '</div>';
+
+    var card=resultArea.querySelector('.result');
+    var doneBtn=mkBtn(remaining>0 ? 'I did it — show me the next one ✓' : 'I did it — finish strong ✓','btn-primary');
+    doneBtn.addEventListener('click',function(){ spotlight(order,pos+1,total); });
+    card.appendChild(doneBtn);
+
+    var editBtn=mkBtn('Not this one — back to my list','btn-ghost');
+    editBtn.addEventListener('click',function(){
+      resultArea.innerHTML='';
+      inputCard.style.display='block';
+      dumpEl.focus();
+    });
+    card.appendChild(editBtn);
+
+    resultArea.scrollIntoView({behavior:'smooth',block:'start'});
+  }
+
+  function mkBtn(text,cls){
+    var b=document.createElement('button');
+    b.className='btn '+cls;
+    b.textContent=text;
+    return b;
+  }
+
+  function escapeHtml(s){
+    return s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+  }
+
+  dumpEl.addEventListener('input',save);
+  load();
+</script>
+</body>
+</html>
